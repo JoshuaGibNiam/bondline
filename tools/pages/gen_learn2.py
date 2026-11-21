@@ -98,6 +98,7 @@ cards = [
  ('/learn/stereochemistry/', 'Stereochemistry', 'A chiral molecule in 3D, R and S, optical activity, E/Z and diastereomers.', '#7fd1b9'),
  ('/learn/biochemistry/', 'Biochemistry', 'Zwitterions, peptide bonds, protein folding, enzymes and DNA.', '#7be0a6'),
  ('/learn/mechanisms/', 'SN1 vs SN2', 'Both substitution mechanisms with energy profiles, and a mechanism predictor.', '#ffc857'),
+ ('/lab/', 'Virtual chemistry lab', 'Walk around a 3D school lab: PPE, titration, flame tests, test-tube reactions, spectra and safety drills.', '#5fd39a'),
  ('/lab/nmr/', 'Virtual NMR spectrometer', 'Load a sample into a 3D magnet, shim it, record an FID and read the spectrum.', '#9fc0ff'),
  ('/guides/amino-acids/', 'Amino acid flashcards', 'All 20 amino acids with structures and codes, and spaced-repetition flashcards.', '#b18cff'),
 ]

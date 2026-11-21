@@ -24,6 +24,18 @@ To check the rules, use the **Rules Playground** button on the Rules page:
 - Signed in as any user, a `get` of `/users/<that user's id>/notes/test` is **allowed**, and of `/users/someone-else/notes/test` is **denied**.
 - A `create` of `/notebooks/abc` is **allowed** when the data has `owner` and `memberIds` set to your own id, and **denied** when `owner` is someone else.
 
+## New in version 40: a 3D virtual chemistry lab
+
+Open **bondline.site/lab** (short link **/vlab**, or Tools → Virtual chemistry lab). It is a first-person 3D lab you can walk around freely: WASD + mouse on a laptop, a joystick and drag-to-look on phones.
+
+- **Seven missions**, tracked in a lab notebook (Tab): put on PPE, a full acid–base titration, flame tests, test-tube reactions on organic unknowns, identifying unknowns from IR / mass / ¹H NMR spectra, a hazard-spotting inspection and two emergency drills.
+- **Titration** done properly: rinse and fill the burette, remove the funnel, clear the jet bubble, pipette 25.00 cm³, read the meniscus, titrate drop by drop to the indicator colour change, repeat for concordant titres, then work out the concentration. pH is calculated exactly (strong or weak acid) and sloppy technique gives real errors.
+- **Flame tests** with a working Bunsen (air hole, gas tap, igniter), six ions, cobalt glass and two unknowns.
+- **Test-tube reactions**: bromine water, acidified dichromate, Tollens', Fehling's, 2,4-DNPH, NaHCO₃ and iodoform on four random unknowns, with a water bath for tests that need warming.
+- **Spectroscopy bench**: run IR and mass spectra, print the NMR spectrum, click peaks to see what they mean.
+- **Safety**: a score that drops for unsafe actions (no goggles, lighting a Bunsen with the air hole open, heating ethanol over a flame, leaving gas on…), an eye-splash drill at the eyewash station and a fire drill with the right (and wrong) extinguisher.
+- The NMR lab is now reached through a door in the virtual lab.
+
 ## New in version 39: interactive lessons, a virtual NMR lab and a faster first visit
 
 No Firebase changes. Service worker version is `bondline-v39-1`.
