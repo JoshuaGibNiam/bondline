@@ -878,3 +878,5 @@ html.app-loading.lp-off body::after{content:"Loading Bondline…";position:fixed
 /* Toasts: size to their text (up to the screen width) so short messages don't wrap into a narrow column. */
 .toast{width:max-content;max-width:calc(100% - 32px)}
 .toast a,.toast button{white-space:nowrap}
+/* Keep the achievement pop-up above the phone tab bar, like toasts. */
+.has-mbar .ach-pop{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
