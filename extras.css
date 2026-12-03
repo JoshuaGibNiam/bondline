@@ -869,3 +869,12 @@ html.app-loading.lp-off body::after{content:"Loading Bondline…";position:fixed
 .mi-pgrid i{font-style:normal;font-size:11.5px;opacity:.7;text-transform:uppercase;letter-spacing:.03em}
 .mi-psrc{display:block;margin-top:8px;font-size:12px;opacity:.75}
 .mi-pmut{opacity:.7;font-size:13px}
+
+/* v41 polish: the Home card container shares the .h7-row class with list rows, which added side padding,
+   a bottom border and a hover shift. Undo those for the container so the cards line up with the rest of Home. */
+#homePage .h7-row:has(>section),#homePage .h7-row:has(>section):hover{padding:0;border-bottom:0;background:none;border-radius:0}
+#homePage .h7-row>section{width:100%;max-width:none;box-sizing:border-box;margin-left:0;margin-right:0}
+#homePage .dy-home{margin-top:0}
+/* Toasts: size to their text (up to the screen width) so short messages don't wrap into a narrow column. */
+.toast{width:max-content;max-width:calc(100% - 32px)}
+.toast a,.toast button{white-space:nowrap}
