@@ -29,12 +29,17 @@
     if (window.THREE) return cb();
     var s = document.createElement('script'); s.src = 'vendor/three.min.js'; s.onload = cb; s.onerror = flat; document.head.appendChild(s);
   }
-  var started = false;
-  function maybeStart() {
+  // v41: three.js (589 KB) waits until the page has loaded and the browser is idle, unless the visitor scrolls
+  // close to the 3D section first. Before, it started at once on phones and held up the page's load event.
+  var started = false, loaded = document.readyState === 'complete';
+  function maybeStart(force) {
     if (started) return; var r = sec.getBoundingClientRect();
-    if (r.top < innerHeight * 2.5) { started = true; load(init); }
+    if (r.top < innerHeight * 1.2 || (force === true && loaded)) { started = true; load(init); }
   }
-  lp.addEventListener('scroll', maybeStart, { passive: true }); maybeStart();
+  lp.addEventListener('scroll', maybeStart, { passive: true });
+  function idle() { loaded = true; if ('requestIdleCallback' in window) requestIdleCallback(function () { maybeStart(true); }, { timeout: 3000 }); else setTimeout(function () { maybeStart(true); }, 1500); }
+  if (loaded) idle(); else window.addEventListener('load', idle);
+  maybeStart();
 
   function init() {
     var T = window.THREE; if (!T) return flat();
