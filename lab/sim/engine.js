@@ -110,7 +110,7 @@
     if (!S.done[id]) { S.done[id] = Date.now(); LAB.save(); LAB.toast('<b>Mission complete</b> ' + html, 'win', 6000); LAB.sfx('good'); }
     LAB.updateHud(); LAB.renderMissions();
     var all = LAB.MISSIONS.every(function (m) { return S.done[m[0]]; });
-    if (all && !S.done.cert) { S.done.cert = Date.now(); LAB.save(); setTimeout(function () { LAB.sfx('good'); LAB.toast('<b>🎓 All seven missions complete!</b> You’ve earned your Bondline lab certificate, with a safety score of ' + S.safety + '. It’s in your notebook.', 'win', 10000); LAB.note('Certificate', '<b>Bondline virtual lab certificate</b>: PPE, titration, flame tests, organic analysis, spectroscopy, safety inspection and emergency drills all completed. Safety score ' + S.safety + '/100.'); }, 2500); }
+    if (all && !S.done.cert) { S.done.cert = Date.now(); LAB.save(); setTimeout(function () { LAB.sfx('good'); LAB.toast('<b>🎓 All ' + LAB.MISSIONS.length + ' missions complete!</b> You’ve earned your Bondline lab certificate, with a safety score of ' + S.safety + '. It’s in your notebook.', 'win', 10000); LAB.note('Certificate', '<b>Bondline virtual lab certificate</b>: PPE, titration, flame tests, organic and inorganic analysis, spectroscopy, rates of reaction, voltaic cells, electrolysis, safety inspection and emergency drills all completed. Safety score ' + S.safety + '/100.'); }, 2500); }
   };
   LAB.MISSIONS = [
     ['ppe', 'Put on your lab coat, goggles and gloves', 'PPE rack by the door'],
@@ -120,6 +120,10 @@
     ['spectra', 'Identify an unknown from its IR, mass and NMR spectra', 'Spectroscopy bench (north-east)'],
     ['inspect', 'Safety inspection: find all 8 hazards', 'Clipboard by the door'],
     ['drills', 'Pass both emergency drills', 'Clipboard by the door'],
+    ['qual', 'Identify the cation and anion in four unknown salts', 'Inorganic analysis bench (south-west island)'],
+    ['rates', 'Show how acid concentration changes the rate of reaction', 'Rates bench (south-east island)'],
+    ['cells', 'Measure the e.m.f. of three different voltaic cells', 'Electrochemistry bench (south-east island)'],
+    ['electrolysis', 'Work out the electrolysis products of three solutions', 'Electrochemistry bench (south-east island)'],
   ];
   LAB.renderMissions = function () {
     var el = $('#missions'); if (!el) return;

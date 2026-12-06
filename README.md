@@ -1,4 +1,4 @@
-# Bondline: organic chemistry notebook (version 39)
+# Bondline: chemistry notebook (version 41)
 
 An installable web app for organic chemistry:
 
@@ -23,6 +23,22 @@ Version 12 needs **new Firestore security rules** for shared notebooks and your 
 To check the rules, use the **Rules Playground** button on the Rules page:
 - Signed in as any user, a `get` of `/users/<that user's id>/notes/test` is **allowed**, and of `/users/someone-else/notes/test` is **denied**.
 - A `create` of `/notebooks/abc` is **allowed** when the data has `owner` and `memberIds` set to your own id, and **denied** when `owner` is someone else.
+
+## New in version 41: the big one (lab, NMR, Bondle, chemistry toolkit)
+
+No Firebase changes. Service worker version is `bondline-v41-2`.
+
+- **Virtual lab: three new benches** on two new islands near the door (`lab/sim/qual.js`, `rates.js`, `cells.js`; islands and signs in `room.js`, missions in `engine.js`, 11 in all).
+  - *Inorganic analysis*: four unknowns drawn from 12 salts; NaOH(aq) and NH₃(aq) (a few drops, then excess), NaOH + warm with litmus, acidified AgNO₃, acidified BaCl₂, dilute acid + limewater, and the Devarda's-style Al/NaOH nitrate test.
+  - *Rates of reaction*: 0.050 g Mg + 50 cm³ HCl into a gas syringe. Concentration, water-bath temperature and ribbon/powder; live volume–time graph, up to 8 runs. Mission: three concentrations with the other variables unchanged.
+  - *Electrochemistry*: voltaic cells from six metal half-cells at 0.001–1 mol dm⁻³ (Nernst equation, salt bridge in/out), and electrolysis of six aqueous solutions with graphite or copper electrodes, with gas tests.
+- **NMR lab 2.0** (`lab/nmr/`): type any molecule (name or SMILES) or pick from a 52-molecule library; field 60/300/400/600 MHz; CDCl₃ or DMSO-d₆; D₂O shake; DEPT-135; integrals, peak labels, drag-to-zoom and PNG download. Deep link: `/lab/nmr/?mol=aspirin`. Your molecules are kept in `bondline.nmrOwn`.
+  - Predicted shifts come from `lab/nmr/predict.js` (additive increments: alkyl α/β, Pascual–Meier–Simon alkenes, benzene o/m/p, Grant–Paul ¹³C) on the molecule graph from `chem-core.js`.
+  - `chem-core.js` is the chemistry part of `app.js` (SMILES and name parsing, naming, spectra), copied out by `tools/build-chem-core.mjs` with the API in `tools/chem-core-api.js`. **Re-run it after changing those parts of `app.js`**: `npm i --no-save acorn eslint-scope@7 && node tools/build-chem-core.mjs`.
+  - The ten classic samples now carry carbon H counts for DEPT (`tools/pages/gen_nmr.py` writes them too).
+- **Chemistry toolkit** at `/toolkit/` (`toolkit/toolkit.js`, data in `toolkit/elements.js` from the mendeleev package): periodic table coloured by type, block, electronegativity, radius, ionisation energy, electron affinity, melting/boiling point, density, state at any temperature or discovery year, with trend plots; molar mass and moles; equation balancer (exact rational arithmetic, ionic and redox equations); pH of strong/weak/buffer solutions and titration curves with indicator choice; equilibrium ICE solver; ideal gas law; cell potentials with ΔG° and K; Arrhenius and rate laws; calorimetry. Linked from the Tools menu.
+- **Bondle**: 33 new categories (phys, bio, earth, space, general science and everyday chemistry). They carry `from:29`, so they join the daily schedule on Bondle #30 (7 December 2026) and every earlier day is unchanged (`bondle-core.js` skips prompts whose `from` is after the day). Topic practice (`?practice=phys|bio|earth|space|gensci`), challenge links (`/bondle/?ch=seed.kind.score.hard.seconds`), a full archive of past puzzles, and per-topic stats.
+- **Short links** for reels: `/tk`, `/ptable`, `/balance`, `/titration`, `/mynmr`.
 
 ## New in version 40: a 3D virtual chemistry lab
 

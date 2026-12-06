@@ -193,11 +193,13 @@ function dailyIds(bank,idx){
     if(pools.length){
       while(S.gdays.length<=idx-GENERAL_FROM){var gd=S.gdays.length,gr=rng(40503*(gd+1)+977),gs={groups:{},hard:0,easy:0,last:false},gp=[];
         var ord=pools.map(function(L,i){return{L:L,t:gr(),i:i}}).sort(function(a,b){return a.t-b.t});
-        ord.forEach(function(o,n){gs.last=n===ord.length-1;
-          var one=pickFrom(o.L.filter(function(p){return!(p.g==='people'&&gs.people)}),1,S.glast,gr,gs)[0]||pickFrom(o.L,1,S.glast,gr,gs)[0];
+        // Prompts with from:N join the schedule on Bondle #N+1, so adding prompts never changes earlier days.
+        var dayN=GENERAL_FROM+gd,live=function(L){return L.filter(function(p){return!(p.from>dayN)})};
+        ord.forEach(function(o,n){gs.last=n===ord.length-1;var OL=live(o.L);
+          var one=pickFrom(OL.filter(function(p){return!(p.g==='people'&&gs.people)}),1,S.glast,gr,gs)[0]||pickFrom(OL,1,S.glast,gr,gs)[0];
           if(one){gp.push(one);if(one.g==='people')gs.people=1}});
         // Top up to six rounds if a topic has no prompts.
-        if(gp.length<ROUNDS){var rest=bank.filter(function(p){return isGeneral(p)&&gp.indexOf(p)<0});gp=gp.concat(pickFrom(rest,ROUNDS-gp.length,S.glast,gr,gs))}
+        if(gp.length<ROUNDS){var rest=live(bank).filter(function(p){return isGeneral(p)&&gp.indexOf(p)<0});gp=gp.concat(pickFrom(rest,ROUNDS-gp.length,S.glast,gr,gs))}
         gp.forEach(function(p){S.glast[p.id]=gd});S.gdays.push(gp.map(function(p){return p.id}))}
       return S.gdays[idx-GENERAL_FROM].slice();
     }
@@ -223,9 +225,12 @@ function daily(bank,idx,override){
   }
   return{idx:idx,num:idx+1,key:indexToKey(idx),theme:theme,rounds:rounds};
 }
-// Practice: 'mix' = general science (one round per topic), 'sci' = everything but chemistry, 'chem' = all chemistry.
+// Practice: 'mix' = general science (one round per topic), 'sci' = everything but chemistry, 'chem' = all chemistry,
+// or one topic: 'phys', 'bio', 'earth', 'space', 'gensci' (general science only).
 function practice(bank,seed,kind){var r=rng(seed>>>0),shuf=function(L){L=L.slice();for(var i=L.length-1;i>0;i--){var j=Math.floor(r()*(i+1)),t=L[i];L[i]=L[j];L[j]=t}return L};
   var chem=shuf(bank.filter(isChem)),sci=shuf(bank.filter(function(p){return!isChem(p)})),out;
+  var one={phys:'phys',bio:'bio',earth:'earth',space:'space',gensci:'sci'}[kind];
+  if(one){var L=shuf(bank.filter(function(p){return topic(p)===one}));if(L.length>=ROUNDS)return L.slice(0,ROUNDS).sort(function(x,y){return (x.lv||2)-(y.lv||2)})}
   if(kind==='chem'||!sci.length)out=chem.slice(0,ROUNDS);else if(kind==='sci')out=sci.slice(0,ROUNDS);
   else{out=[];DAY_TOPICS.forEach(function(t){var L=shuf(bank.filter(function(p){return topic(p)===t&&isGeneral(p)}));if(L.length)out.push(L[0])});
     if(out.length<ROUNDS)out=out.concat(shuf(bank.filter(function(p){return isGeneral(p)&&out.indexOf(p)<0})).slice(0,ROUNDS-out.length))}

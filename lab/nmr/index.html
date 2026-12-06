@@ -4,26 +4,56 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Virtual NMR spectrometer: run your own ¹H and ¹³C NMR | Bondline</title>
-<meta name="description" content="Operate a 3D NMR spectrometer in your browser: load a sample tube, lock and shim the magnet, record the FID, Fourier transform it and read the spectrum. Free.">
+<meta name="description" content="Operate a 3D NMR spectrometer in your browser: load a sample tube (or type any molecule), lock and shim the magnet, record the FID, Fourier transform it and read ¹H, ¹³C and DEPT spectra at 60–600 MHz. Free.">
 <link rel="canonical" href="https://bondline.site/lab/nmr/">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Bondline">
 <meta property="og:title" content="Virtual NMR spectrometer: run your own ¹H and ¹³C NMR | Bondline">
-<meta property="og:description" content="Operate a 3D NMR spectrometer in your browser: load a sample tube, lock and shim the magnet, record the FID, Fourier transform it and read the spectrum. Free.">
+<meta property="og:description" content="Operate a 3D NMR spectrometer in your browser: load a sample tube (or type any molecule), lock and shim the magnet, record the FID, Fourier transform it and read ¹H, ¹³C and DEPT spectra at 60–600 MHz. Free.">
 <meta property="og:url" content="https://bondline.site/lab/nmr/">
 <meta property="og:image" content="https://bondline.site/og-image.png">
 <meta property="og:image:alt" content="Bondline, the free organic chemistry notebook">
 <meta property="og:locale" content="en_GB">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Virtual NMR spectrometer: run your own ¹H and ¹³C NMR | Bondline">
-<meta name="twitter:description" content="Operate a 3D NMR spectrometer in your browser: load a sample tube, lock and shim the magnet, record the FID, Fourier transform it and read the spectrum. Free.">
+<meta name="twitter:description" content="Operate a 3D NMR spectrometer in your browser: load a sample tube (or type any molecule), lock and shim the magnet, record the FID, Fourier transform it and read ¹H, ¹³C and DEPT spectra at 60–600 MHz. Free.">
 <meta name="theme-color" content="#0a0f17">
 <link rel="icon" type="image/png" sizes="32x32" href="/icons/icon-32.png">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/assets/learn.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "headline": "Virtual NMR spectrometer: run your own ¹H and ¹³C NMR", "description": "Operate a 3D NMR spectrometer in your browser: load a sample tube, lock and shim the magnet, record the FID, Fourier transform it and read the spectrum. Free.", "url": "https://bondline.site/lab/nmr/", "mainEntityOfPage": "https://bondline.site/lab/nmr/", "datePublished": "2026-11-21", "dateModified": "2026-11-21", "author": {"@type": "Organization", "name": "Bondline", "url": "https://bondline.site/"}, "publisher": {"@type": "Organization", "name": "Bondline", "logo": {"@type": "ImageObject", "url": "https://bondline.site/icons/icon-512.png"}}, "image": "https://bondline.site/og-image.png", "inLanguage": "en", "about": "NMR spectroscopy"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "headline": "Virtual NMR spectrometer: run your own ¹H and ¹³C NMR", "description": "Operate a 3D NMR spectrometer in your browser: load a sample tube (or type any molecule), lock and shim the magnet, record the FID, Fourier transform it and read ¹H, ¹³C and DEPT spectra at 60–600 MHz. Free.", "url": "https://bondline.site/lab/nmr/", "mainEntityOfPage": "https://bondline.site/lab/nmr/", "datePublished": "2026-11-21", "dateModified": "2026-11-21", "author": {"@type": "Organization", "name": "Bondline", "url": "https://bondline.site/"}, "publisher": {"@type": "Organization", "name": "Bondline", "logo": {"@type": "ImageObject", "url": "https://bondline.site/icons/icon-512.png"}}, "image": "https://bondline.site/og-image.png", "inLanguage": "en", "about": "NMR spectroscopy"}]}</script>
+<style>
+.nl-mysrc{width:100%;margin:0 0 8px;font:inherit;font-size:13px;padding:6px 8px;border-radius:9px;background:#162042;color:#e9edf6;border:1px solid #2a365a}
+.nl-samples button{position:relative}
+.nl-samples button.cu{border-style:dashed}
+.nl-x{position:absolute;top:2px;right:6px;font-size:15px;color:#8d98b3;padding:0 3px;line-height:1.2}
+.nl-x:hover{color:#ff9e8f}
+.nl-own{margin-top:12px;padding:12px;border-radius:12px;background:#0e1530;border:1px solid #26314f}
+.nl-own label{display:block;font-size:13px;font-weight:700;color:#e9edf6;margin-bottom:6px}
+.nl-own>div{display:flex;gap:6px}
+.nl-own input{flex:1;min-width:0;font:inherit;font-size:14px;padding:8px 10px;border-radius:9px;border:1px solid #2e3a60;background:#0b1020;color:#fff}
+.nl-own input:focus{outline:2px solid #ff9e8f;outline-offset:1px}
+.nl-own button{font:inherit;font-weight:700;font-size:13.5px;padding:8px 12px;border-radius:9px;border:0;background:#ff9e8f;color:#0b1020;cursor:pointer;white-space:nowrap}
+.nl-ownmsg{font-size:12.5px;color:#aeb9d3;margin:8px 0 6px;line-height:1.4}
+.nl-ownmsg.bad{color:#ffb4a8}
+.nl-lib{display:flex;flex-wrap:wrap;gap:5px}
+.nl-lib button{font:inherit;font-size:12px;padding:4px 9px;border-radius:999px;border:1px solid #2e3a60;background:#162042;color:#d6deef;cursor:pointer}
+.nl-lib button:hover{border-color:#ff9e8f}
+.nl-lib button.more{background:none;color:#9fc0ff;border-style:dashed}
+.nl-set{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:6px 0;font-size:13.5px;color:#c7d0e4}
+.nl-seg{display:flex;border:1px solid #2e3a60;border-radius:999px;overflow:hidden}
+.nl-seg button{font:inherit;font-size:12.5px;padding:5px 10px;border:0;background:#162042;color:#d6deef;cursor:pointer}
+.nl-seg button+button{border-left:1px solid #2e3a60}
+.nl-seg button.on{background:#ff9e8f;color:#0b1020;font-weight:700}
+.nl-chk{justify-content:flex-start;cursor:pointer}
+.nl-chk input{accent-color:#ff9e8f;width:16px;height:16px}
+.nl-chk small{color:#8d98b3}
+.nl-stools{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin:4px 0}
+.nl-stools button:not(.linkbtn){font:inherit;font-size:12px;padding:3px 10px;border-radius:999px;border:1px solid #ccd3df;background:#fff;color:#121a24;cursor:pointer}
+.nl-stools button.on{background:#121a24;color:#fff;border-color:#121a24}
+</style>
 </head>
 <body class="nl-body">
 <div class="nl-wrap">
@@ -35,7 +65,14 @@
   <h2>Steps</h2>
   <ol class="nl-steps"><li>Choose a sample</li><li>Put it in the magnet</li><li>Switch on the spectrometer</li><li>Lock and shim</li><li>Acquire the FID</li><li>Fourier transform</li><li>Read the spectrum</li></ol>
   <h2>Samples <label style="float:right;text-transform:none;letter-spacing:0;font-size:13px;color:#c7d0e4"><input type="checkbox" id="mystery"> Mystery mode</label></h2>
+  <select class="nl-mysrc" hidden aria-label="Where the unknowns come from"><option value="classic">Unknowns from the 10 classics</option><option value="lib">Unknowns from the 52-molecule library</option></select>
   <div class="nl-samples"></div>
+  <form class="nl-own" id="ownF" autocomplete="off"><label for="own">Your own molecule</label><div><input id="own" type="text" placeholder="Name or SMILES, e.g. ethyl benzoate" spellcheck="false" autocapitalize="off" maxlength="160"><button>Make sample</button></div>
+    <p class="nl-ownmsg" aria-live="polite">Any organic molecule: Bondline predicts its spectrum and adds the tube to the rack.</p><div class="nl-lib" aria-label="Try one of these"></div></form>
+  <h2>Spectrometer settings</h2>
+  <div class="nl-set"><span>Field</span><div class="nl-seg"><button data-mhz="60">60</button><button data-mhz="300">300</button><button data-mhz="400" class="on">400</button><button data-mhz="600">600 MHz</button></div></div>
+  <div class="nl-set"><span>Solvent</span><div class="nl-seg"><button data-solv="CDCl3" class="on">CDCl₃</button><button data-solv="DMSO">DMSO-d₆</button></div></div>
+  <label class="nl-set nl-chk"><input type="checkbox" id="d2o"> <span><b>D₂O shake</b> <small>removes O–H and N–H peaks</small></span></label>
   <h2>Controls</h2>
   <div class="nl-act">
     <button id="bIns">Lower sample into the magnet</button>
@@ -44,23 +81,24 @@
       <label for="z1">Z1 shim</label><input type="range" id="z1" min="-100" max="100" value="0">
       <label for="z2">Z2 shim</label><input type="range" id="z2" min="-100" max="100" value="0">
       <button id="bAuto" class="sec" style="margin-top:8px;width:100%">Auto-shim</button></div>
-    <div class="nl-tog"><button data-nuc="H" class="on" style="color:#fff;background:#1c2648;border-color:#2e3a60">¹H</button><button data-nuc="C" style="color:#fff;background:#1c2648;border-color:#2e3a60">¹³C</button>
+    <div class="nl-tog"><button data-nuc="H" class="on" style="color:#fff;background:#1c2648;border-color:#2e3a60">¹H</button><button data-nuc="C" style="color:#fff;background:#1c2648;border-color:#2e3a60">¹³C</button><button data-nuc="D" style="color:#fff;background:#1c2648;border-color:#2e3a60" title="DEPT-135: CH and CH₃ up, CH₂ down">DEPT</button>
       <span style="flex:1"></span><button data-scans="1" style="color:#fff;background:#1c2648;border-color:#2e3a60">1 scan</button><button data-scans="8" class="on" style="color:#fff;background:#1c2648;border-color:#2e3a60">8</button><button data-scans="64" style="color:#fff;background:#1c2648;border-color:#2e3a60">64</button></div>
     <button id="bAcq">Acquire</button>
     <button id="bFT">Fourier transform</button>
     <button id="bEj" class="sec">Eject sample</button>
   </div>
   <div class="nl-spec"><canvas id="spc"></canvas>
-    <div style="display:flex;justify-content:flex-end"><button class="linkbtn" id="bZoom" hidden style="font-size:12px">Show the whole spectrum</button></div>
+    <div class="nl-stools"><button type="button" id="bInt" aria-pressed="true">∫ Integrals</button><button type="button" id="bPick" aria-pressed="false">Peak labels</button><button type="button" id="bPng">Download PNG</button><span style="flex:1"></span><button class="linkbtn" id="bZoom" hidden style="font-size:12px">Show the whole spectrum</button></div>
     <div class="nl-mol"><div class="sv"></div><p class="nl-peak"></p></div>
   </div>
   <div class="nl-guess" hidden><h2>What is the unknown?</h2><div class="lx-row"></div><p class="nl-fb" aria-live="polite"></p></div>
   <pre class="nl-log" aria-live="polite"></pre>
-  <p style="font-size:13px;color:#8d98b3">Spectra are simulated at 400 MHz in CDCl₃ from typical literature shifts, using first-order splitting (the n + 1 rule). Learn to read them in the <a href="/learn/spectroscopy/">spectroscopy lesson</a> or the <a href="/guides/nmr-splitting-n-plus-1-rule/">n + 1 rule guide</a>.</p>
+  <p style="font-size:13px;color:#8d98b3">Spectra are simulated with first-order splitting (the n + 1 rule) at the field and in the solvent you choose. The ten classic samples use literature shifts; molecules you add use shifts Bondline predicts from standard increment rules, good to a few tenths of a ppm. Learn to read them in the <a href="/learn/spectroscopy/">spectroscopy lesson</a> or the <a href="/guides/nmr-splitting-n-plus-1-rule/">n + 1 rule guide</a>.</p>
 </aside>
 </div>
 <script src="/vendor/three.min.js"></script>
 <script src="/lab/nmr/data.js"></script>
+<script src="/lab/nmr/predict.js"></script>
 <script src="/lab/nmr/lab.js"></script>
 <script src="/assets/track.js" defer></script>
 </body>

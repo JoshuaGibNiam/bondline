@@ -85,10 +85,10 @@ async function intro(){
    <p class="fine">One go per day. The clock keeps running if you leave the page mid-round.</p></div>`;
 }
 const tierList=()=>C.TIERS.slice(1).map(T=>`<li style="--c:${COLORS[T.n]}">${badge(T.n)}<b>${esc(T.name)}</b><small>${T.pts} kJ/mol</small></li>`).join('');
-async function begin(kind,k){
+async function begin(kind,k,opt){
   clearInterval(G.timer);
-  if(kind==='practice'){const rounds=C.practice(BANK,(Date.now()^Math.floor(Math.random()*1e9))>>>0,k||'mix');
-    G.run={rec:{ids:rounds.map(p=>p.id),r:[],tot:0,done:false,began:Date.now(),hard:hardPref()},mode:'practice',kind:k||'mix',k:'practice',num:0,rounds};return round()}
+  if(kind==='practice'){const seed=opt&&opt.seed!=null?opt.seed>>>0:((Date.now()^Math.floor(Math.random()*1e9))>>>0),pk=PKIND[k]?k:'mix',rounds=C.practice(BANK,seed,pk);
+    G.run={rec:{ids:rounds.map(p=>p.id),r:[],tot:0,done:false,began:Date.now(),hard:opt&&opt.ch?!!opt.ch.hard:hardPref()},mode:'practice',kind:pk,k:'practice',num:0,rounds,seed,ch:opt&&opt.ch||null};return round()}
   k=k||todayKey();const s=store(),past=k!==todayKey();
   if(s.days[k]){G.run=mk(s.days[k],k);return s.days[k].done?results():round()}
   const ov=await override(k),day=C.daily(BANK,C.keyToIndex(k),ov||null),ids=new Set(BANK.map(p=>p.id));
@@ -97,7 +97,8 @@ async function begin(kind,k){
 }
 const mk=(rec,k)=>({rec,mode:rec.past?'past':'daily',k,num:C.keyToIndex(k)+1,rounds:roundsFor(rec)});
 function persist(){const R=G.run;if(!R||R.mode==='practice')return;const s=store();s.days[R.k]=R.rec;save(s)}
-const label=R=>(R.rec&&R.rec.hard?'★ ':'')+(R.mode==='practice'?`Practice · ${({chem:'Chemistry only',sci:'No chemistry',mix:'General science'})[R.kind]}`:R.mode==='past'?`Bondle #${R.num} · past puzzle`:`Bondle #${R.num}`);
+const PKIND={mix:'General science',sci:'No chemistry',chem:'Chemistry only',phys:'Physics',bio:'Biology',earth:'Earth science',space:'Space',gensci:'General science only'};
+const label=R=>(R.rec&&R.rec.hard?'★ ':'')+(R.mode==='practice'?`${R.ch?'Challenge':'Practice'} · ${PKIND[R.kind]||'General science'}`:R.mode==='past'?`Bondle #${R.num} · past puzzle`:`Bondle #${R.num}`);
 function head(R,i,cur){return`<div class="rtop">${hex('prog',R.rec.r.map(r=>r.t),cur)}<div><div class="kick">${esc(label(R))} · Round ${i+1} of ${R.rounds.length}</div><div class="run"><b>${R.rec.tot}</b> kJ/mol</div></div>${cur>=0?`<div class="ring" role="timer" aria-label="Time left"><svg viewBox="0 0 44 44" aria-hidden="true"><circle class="rg-bg" cx="22" cy="22" r="19"/><circle class="rg-fg" id="rg" cx="22" cy="22" r="19" pathLength="100"/></svg><span id="sec">${LIMIT}</span></div>`:''}<button class="quit" data-go="leave" aria-label="Leave this puzzle" title="Leave">×</button></div>`}
 function round(){
   const R=G.run,rec=R.rec,i=rec.r.length;clearInterval(G.timer);
@@ -171,7 +172,8 @@ function results(){
    <div class="score">${hex('bighex',rec.r.map(r=>r.t),-1)}<div class="total"><b>${rec.tot}</b><span>kJ/mol</span></div></div>
    ${R.pb?`<div class="pb">${svgI('trophy')} New personal best</div>`:''}<p class="bond">${bond}</p><div class="brow big" role="img" aria-label="Your rounds: ${esc(rec.r.map(r=>C.TIERS[r.t].name).join(', '))}">${badges(rec,'m')}</div>
    <div class="chips">${rec.hard?`<span class="chip hard">${svgI('star')} Hard mode</span>`:''}<span class="chip">${svgI('clock')} ${fmtT(ansMs(rec))} answer time</span></div>
-   <div class="acts">${R.mode==='practice'?`<button class="btn primary" data-practice="${R.kind}">Another practice round</button>`:`<button class="btn primary" data-go="share">Share</button>`}${s.days[todayKey()]?'':'<button class="btn" data-go="today">Play today’s Bondle</button>'}${R.mode!=='practice'?'<button class="btn" data-practice="mix">Practice round</button>':''}</div>
+   ${R.mode==='practice'&&R.ch?vsHTML(R):''}
+   <div class="acts">${R.mode==='practice'?`<button class="btn primary" data-go="challenge">${R.ch?'Challenge someone else':'Challenge a friend'}</button><button class="btn" data-practice="${R.kind}">Another practice round</button>`:`<button class="btn primary" data-go="share">Share</button>`}${s.days[todayKey()]?'':'<button class="btn" data-go="today">Play today’s Bondle</button>'}${R.mode!=='practice'?'<button class="btn" data-practice="mix">Practice round</button>':''}</div>
    ${isDaily?`<p class="pct" id="pct"></p><div class="stats4">${stat4(s)}</div><div class="next">Next Bondle in <b id="cd2">${countdown()}</b></div>`:''}
    <h3 class="rh">Your rounds</h3><ol class="rl">${rec.r.map(row).join('')}</ol>
    ${R.mode!=='practice'?'<p class="fine">Think an answer should have counted? <button class="link" data-go="suggest">Suggest an answer we missed</button></p>':''}</div>`;
@@ -191,10 +193,11 @@ function days(){
   for(let i=1;i<=7;i++){const k=dayKey(Date.now()-i*DAY),idx=C.keyToIndex(k);if(idx<0)break;const r=s.days[k];
     out.push(`<li><span class="dn">#${idx+1}</span><span class="dd">${esc(shortDay(k))}</span>${r&&r.done?`<span class="ds"><b>${r.tot}</b>${r.hard?' ★':''} <span class="brow">${badges(r,'xs')}</span></span><button class="link" data-past="${k}">Review</button>`:r?`<span class="ds">In progress</span><button class="link" data-past="${k}">Continue</button>`:`<span class="ds muted">Not played</span><button class="btn small" data-past="${k}">Play</button>`}</li>`)}
   $('#days').innerHTML=out.join('')||'<li class="note">Past puzzles appear here from tomorrow.</li>';
+  const all=C.keyToIndex(todayKey()),ab=$('#archBtn');if(ab){ab.hidden=all<=7;ab.textContent=`All ${all} past puzzles →`}
   if(!out.length)$('#past').classList.add('empty');
 }
 function statsDialog(){const s=store(),max=Math.max(1,...s.hist);
-  $('#statsBody').innerHTML=s.played?`<div class="stats4">${stat4(s)}</div><h3 class="rh c">Your scores</h3><div class="dist">${s.hist.map((n,i)=>`<div class="drow"><span>${i*100}${i<6?'+':''}</span><i style="--w:${Math.max(n?6:0,100*n/max)}%"></i><b>${n}</b></div>`).join('')}</div><p class="fine">Best score: <b>${s.best}</b> kJ/mol. Stats are kept in this browser.</p>`:'<p>Play your first Bondle to start your stats.</p>';
+  $('#statsBody').innerHTML=s.played?`<div class="stats4">${stat4(s)}</div><h3 class="rh c">Your scores</h3><div class="dist">${s.hist.map((n,i)=>`<div class="drow"><span>${i*100}${i<6?'+':''}</span><i style="--w:${Math.max(n?6:0,100*n/max)}%"></i><b>${n}</b></div>`).join('')}</div><p class="fine">Best score: <b>${s.best}</b> kJ/mol. Stats are kept in this browser.</p>${topicStats(s)}`:'<p>Play your first Bondle to start your stats.</p>';
   $('#stats').showModal()}
 function suggestDialog(){const R=G.run;$('#sugQ').innerHTML=(R?R.rounds:[]).map(p=>`<option value="${esc(p.id)}">${esc(p.q)}</option>`).join('')+'<option value="">Something else</option>';
   $('#sugA').value='';$('#sugErr').hidden=true;$('#sugForm').hidden=false;$('#sugThx').hidden=true;$('#suggest').showModal();setTimeout(()=>$('#sugA').focus(),40)}
@@ -204,10 +207,44 @@ $('#sugForm').addEventListener('submit',async e=>{e.preventDefault();const R=G.r
   $('#sugSend').disabled=true;try{await req('POST','/feedback',{fields:enc(doc).mapValue.fields});$('#sugForm').hidden=true;$('#sugThx').hidden=false}catch(x){$('#sugErr').innerHTML='That didn’t send. Try again, or email <a href="mailto:bondlinenotes@gmail.com">bondlinenotes@gmail.com</a>.';$('#sugErr').hidden=false}
   $('#sugSend').disabled=false});
 
+/* ---------- v41: challenge links ---------- */
+// A challenge is a practice set (seed + kind) plus the sender's score. Anyone opening the link plays the same six rounds.
+function chURL(R){const rec=R.rec;return location.origin+'/bondle/?ch='+[R.seed.toString(36),R.kind,rec.tot,rec.hard?1:0,Math.round(ansMs(rec)/1000)].join('.')}
+function parseCh(v){const m=/^([0-9a-z]{1,8})\.([a-z]{2,8})\.(\d{1,3})\.([01])\.(\d{1,4})$/.exec(String(v||''));if(!m||!PKIND[m[2]])return null;const tot=+m[3];if(tot>600||tot%5)return null;return{seed:parseInt(m[1],36),kind:m[2],tot,hard:m[4]==='1',sec:+m[5]}}
+async function challenge(){const R=G.run;if(!R||R.mode!=='practice'||!R.rec.done)return;const url=chURL(R),rec=R.rec;
+  const txt=`I scored ${rec.tot} kJ/mol on this Bondle ${PKIND[R.kind]} set${rec.hard?' (★ Hard mode)':''}. Same six rounds, same 30-second clock. Can you beat me?\n${url}`;
+  try{if(navigator.share&&isMob()){await navigator.share({text:txt});return}}catch(e){if(e&&e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(txt);toast('Challenge link copied. Send it to a friend!')}catch(e){prompt('Copy your challenge link:',url)}}
+function vsHTML(R){const me=R.rec.tot,them=R.ch.tot,mt=Math.round(ansMs(R.rec)/1000),tt=R.ch.sec;
+  const res=me>them||(me===them&&mt<tt)?['win','You win! 🏆']:me===them&&mt===tt?['tie','A perfect tie']:['lose','Your friend wins this one'];
+  return`<div class="vs ${res[0]}"><div><b>${me}</b><small>You · ${fmtT(mt*1000)}</small></div><span>${res[1]}</span><div><b>${them}</b><small>Friend · ${fmtT(tt*1000)}</small></div></div>${me===them?'<p class="fine">Equal scores are split by answer time.</p>':''}`}
+function chIntro(ch){
+  game().innerHTML=`<div class="intro"><div class="kick">Bondle challenge</div><h2 class="big">A friend scored <b>${ch.tot}</b> kJ/mol. Can you beat it?</h2>
+   <p class="fine">Six ${esc(PKIND[ch.kind])} rounds${ch.hard?', in ★ Hard mode (one try per round)':''}. Same rounds and the same 30-second clock they had. It doesn’t affect your daily streak.</p>
+   <div class="go"><button class="btn primary huge" data-go="accept">Accept the challenge</button><button class="btn" data-go="today">Play today’s Bondle instead</button></div></div>`;
+  G.pending=ch}
+
+/* ---------- v41: the full archive ---------- */
+function archive(){
+  const s=store(),today=C.keyToIndex(todayKey()),rows=[];
+  for(let i=today-1;i>=0;i--){const k=C.indexToKey(i),r=s.days[k];
+    rows.push(`<li><span class="dn">#${i+1}</span><span class="dd">${esc(shortDay(k))}</span>${r&&r.done?`<span class="ds"><b>${r.tot}</b>${r.hard?' ★':''} <span class="brow">${badges(r,'xs')}</span></span><button class="link" data-past="${k}">Review</button>`:r?`<span class="ds">In progress</span><button class="link" data-past="${k}">Continue</button>`:`<span class="ds muted">Not played</span><button class="link" data-past="${k}">Play</button>`}</li>`)}
+  const done=rows.length?Object.keys(s.days).filter(k=>s.days[k].done&&k!==todayKey()).length:0;
+  $('#archBody').innerHTML=rows.length?`<p class="fine">${rows.length} past puzzle${rows.length===1?'':'s'} · you’ve finished ${done}. Past puzzles don’t change your streak.</p><ol class="days">${rows.join('')}</ol>`:'<p>Past puzzles appear here from tomorrow.</p>';
+  $('#archive').showModal()}
+
+/* ---------- v41: how you do in each topic ---------- */
+function topicStats(s){
+  const m=byId(),acc={};
+  Object.keys(s.days).forEach(k=>{const rec=s.days[k];if(!rec||!rec.done)return;const cm={};(rec.custom||[]).forEach(p=>cm[p.id]=p);
+    rec.r.forEach(r=>{const p=m[r.q]||cm[r.q];if(!p)return;const t=C.topic(p),a=acc[t]=acc[t]||{n:0,pts:0,mole:0,miss:0};a.n++;a.pts+=r.p||0;if(r.t===5)a.mole++;if(!r.t)a.miss++})});
+  const keys=['chem','phys','bio','earth','space','sci'].filter(t=>acc[t]);if(!keys.length)return'';
+  return`<h3 class="rh c">By topic</h3><div class="tstat">${keys.map(t=>{const a=acc[t],avg=Math.round(a.pts/a.n);return`<div class="trow t-${t}"><span class="tl">${svgI(TOPIC_IC[t]||'lens')} ${esc(C.TOPICS[t])}</span><i style="--w:${avg}%"></i><b>${avg}</b><small>${a.n} round${a.n===1?'':'s'}${a.mole?` · ${a.mole}× ⚛️`:''}</small></div>`}).join('')}</div><p class="fine">Average points per round (100 = One in a Mole every time).</p>`}
+
 /* ---------- events ---------- */
 document.addEventListener('click',e=>{
   const go=e.target.closest('[data-go]');
-  if(go){const a=go.dataset.go;({start:()=>begin('daily'),next:round,share,suggest:suggestDialog,today:()=>{G.run=null;start()},leave:()=>{if(G.run&&G.run.mode==='practice'){G.run=null;clearInterval(G.timer);start();return}clearInterval(G.timer);G.run=null;start()}}[a]||(()=>{}))();return}
+  if(go){const a=go.dataset.go;({start:()=>begin('daily'),next:round,share,suggest:suggestDialog,challenge,archive,accept:()=>{const ch=G.pending;G.pending=null;if(ch)begin('practice',ch.kind,{seed:ch.seed,ch})},today:()=>{G.run=null;start()},leave:()=>{if(G.run&&G.run.mode==='practice'){G.run=null;clearInterval(G.timer);start();return}clearInterval(G.timer);G.run=null;start()}}[a]||(()=>{}))();return}
   const pr=e.target.closest('[data-practice]');if(pr){begin('practice',pr.dataset.practice);game().scrollIntoView({behavior:'smooth',block:'start'});return}
   const pa=e.target.closest('[data-past]');if(pa){begin('past',pa.dataset.past);game().scrollIntoView({behavior:'smooth',block:'start'});return}
   const op=e.target.closest('[data-open]');if(op){op.dataset.open==='stats'?statsDialog():$('#'+op.dataset.open).showModal()}
@@ -227,7 +264,8 @@ function boot(){
   meta();setInterval(()=>{const c=$('#cd'),c2=$('#cd2');if(c)c.textContent=countdown();if(c2)c2.textContent=countdown();
     if(G.day&&G.day!==todayKey()){G.day=todayKey();meta();if(!G.run||G.run.mode!=='practice'){G.run=null;start()}days()}},1000);G.day=todayKey();
   const q=new URLSearchParams(location.search);
-  if(q.has('practice'))begin('practice',['chem','sci','mix'].includes(q.get('practice'))?q.get('practice'):'mix');else start();
+  const ch=parseCh(q.get('ch'));
+  if(ch)chIntro(ch);else if(q.has('practice'))begin('practice',PKIND[q.get('practice')]?q.get('practice'):'mix');else start();
   days();
   if(!ls.raw('bondline.bondleSeen')){ls.rawSet('bondline.bondleSeen','1');if(!store().played)setTimeout(()=>{try{$('#help').showModal()}catch(e){}},500)}
   if(/[?&]bltest\b/.test(location.search))window.__bondle={G,begin,start,store};

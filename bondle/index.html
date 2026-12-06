@@ -52,14 +52,23 @@
       <h2>Past puzzles</h2>
       <p class="sub">Missed a day? Play it now. Past puzzles don’t change your streak.</p>
       <ol class="days" id="days"></ol>
+      <button type="button" class="btn arch" id="archBtn" data-go="archive" hidden>All past puzzles →</button>
     </div>
     <div class="panel">
       <h2>Practice</h2>
-      <p class="sub">Unlimited random rounds, any time. Nothing is scored.</p>
+      <p class="sub">Unlimited random rounds, any time. Nothing is scored, but you can challenge a friend to beat your score on the same six rounds.</p>
       <div class="prac">
         <button type="button" class="btn" data-practice="mix"><span class="pi" data-ic="lens"></span> General science</button>
         <button type="button" class="btn" data-practice="sci"><span class="pi" data-ic="scope"></span> No chemistry</button>
         <button type="button" class="btn" data-practice="chem"><span class="pi" data-ic="beaker"></span> Chemistry only</button>
+      </div>
+      <p class="sub" style="margin:12px 0 6px">Or one topic:</p>
+      <div class="prac-t">
+        <button type="button" class="chipb t-phys" data-practice="phys"><span class="pi" data-ic="bolt"></span> Physics</button>
+        <button type="button" class="chipb t-bio" data-practice="bio"><span class="pi" data-ic="dna"></span> Biology</button>
+        <button type="button" class="chipb t-earth" data-practice="earth"><span class="pi" data-ic="globe"></span> Earth</button>
+        <button type="button" class="chipb t-space" data-practice="space"><span class="pi" data-ic="planet"></span> Space</button>
+        <button type="button" class="chipb t-sci" data-practice="gensci"><span class="pi" data-ic="lens"></span> General</button>
       </div>
     </div>
   </section>
@@ -79,6 +88,7 @@
     <details><summary>My answer was right but didn’t count!</summary><p>Each category has a long list of accepted answers. Short forms count too: symbols and formulas (CO2, Hz), initials (ISS, LED), a surname, part of a name (“Fuji” for Mount Fuji), plurals, British or American spelling, and extra words such as “the planet Mars”. Small typos are forgiven. If we still missed a correct answer, use “Suggest an answer we missed” on the results screen and we’ll add it.</p></details>
     <details><summary>Why doesn’t “ethene” count as a typo of “ethane”?</summary><p>In science, one letter can make a different thing. Typos and short forms are accepted only when what you typed isn’t itself another real answer.</p></details>
     <details><summary>Where did the organic chemistry rounds go?</summary><p>The daily puzzle is now general science. The specialist chemistry categories are still there: choose “Chemistry only” under Practice.</p></details>
+    <details><summary>Can I play against a friend?</summary><p>Yes. Finish any practice round and press “Challenge a friend”. They get a link to the same six rounds with your score to beat, on the same 30-second clock. You can practise one topic at a time too: physics, biology, earth science, space or general science.</p></details>
     <details><summary>What is Bondline?</summary><p><a href="/">Bondline</a> is a free organic chemistry notebook: notes, curly-arrow mechanisms, 3D molecules, and practice for naming, stereochemistry and spectra. Bondle is its daily puzzle.</p></details>
   </section>
 </main>
@@ -100,6 +110,11 @@
   <ul class="tiers" id="tiers2"></ul>
 </dialog>
 
+<dialog id="archive" class="dlg" aria-labelledby="archT">
+  <form method="dialog" class="dlg-x"><button aria-label="Close">×</button></form>
+  <h2 id="archT">Every past Bondle</h2>
+  <div id="archBody"></div>
+</dialog>
 <dialog id="stats" class="dlg" aria-labelledby="statsT">
   <form method="dialog" class="dlg-x"><button aria-label="Close">×</button></form>
   <h2 id="statsT">Your statistics</h2>

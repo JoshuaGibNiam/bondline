@@ -7361,8 +7361,9 @@ function renderToolsMenu(){$('#toolsMenu').innerHTML=`<div class="v7-mh">Tools</
   menuItem('ref',ico('<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9.5h16M9.5 4v16"/>'),'Quick reference','Periodic table, pKa, IR and NMR tables')+
   `<div class="v7-msep"></div>`+
   menuItem('learn',ico('<path d="M4 6.5l8-3.5 8 3.5-8 3.5z"/><path d="M7 8.2v5c0 1.6 2.2 3 5 3s5-1.4 5-3v-5M20 6.5v6"/>'),'Interactive lessons','Spectroscopy, stereo, biochemistry, SN1/SN2')+
-  menuItem('vlab',ico('<path d="M9 3h6M10 3v6l-5 9a2 2 0 001.8 3h10.4a2 2 0 001.8-3l-5-9V3"/><path d="M7.5 15h9"/>'),'Virtual chemistry lab','Walk around, titrate, flame tests, safety')+
-  menuItem('nmrlab',ico('<rect x="7" y="7" width="10" height="13" rx="5"/><path d="M12 3v6M10 3h4"/>'),'Virtual NMR lab','Run a 3D spectrometer yourself')+
+  menuItem('vlab',ico('<path d="M9 3h6M10 3v6l-5 9a2 2 0 001.8 3h10.4a2 2 0 001.8-3l-5-9V3"/><path d="M7.5 15h9"/>'),'Virtual chemistry lab','Titrations, ion tests, rates, cells, safety')+
+  menuItem('nmrlab',ico('<rect x="7" y="7" width="10" height="13" rx="5"/><path d="M12 3v6M10 3h4"/>'),'Virtual NMR lab','Any molecule, ¹H, ¹³C and DEPT')+
+  menuItem('toolkit',ico('<rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M3.5 10h17M9 5v14M14.5 5v14"/>'),'Chemistry toolkit','Periodic table, balancer, pH, equilibrium')+
   menuItem('aa',ico('<rect x="4" y="5" width="12" height="15" rx="2"/><path d="M8 3h11a1 1 0 011 1v13"/>'),'Amino acid flashcards','All 20, with structures and codes')+
   `<div class="v7-msep"></div>`+menuItem('cmd',ico('<path d="M8 4.5a2.5 2.5 0 100 5h8a2.5 2.5 0 100-5 2.5 2.5 0 00-2.5 2.5v10a2.5 2.5 0 102.5-2.5H8a2.5 2.5 0 102.5 2.5V7A2.5 2.5 0 008 4.5z"/>'),'Search everything',`<kbd>${/Mac|iP/.test(navigator.platform)?'⌘':'Ctrl'} K</kbd>`)}
 function renderAcctMenu(){const u=FB&&FB.user,name=u?(u.displayName||u.email||'Your account'):'',tn=App.trash.length;
@@ -7376,7 +7377,7 @@ function renderAcctMenu(){const u=FB&&FB.user,name=u?(u.displayName||u.email||'Y
   menuItem('settings',ico('<circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.4M12 18.8v2.4M21.2 12h-2.4M5.2 12H2.8M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7M18.5 18.5l-1.7-1.7M7.2 7.2L5.5 5.5"/>'),'Settings','Appearance, account, backups')}
 function menuGo(k){closeMenus();if(isMob())$('#side').classList.remove('open');
   ({predict:openPredictor,rxn:()=>openLibrary(),prac:()=>openPractice(),gloss:()=>openGlossary(),ref:()=>openRef(),cmd:openCmd,
-    learn:()=>{location.href='/learn/'},vlab:()=>{location.href='/lab/'},nmrlab:()=>{location.href='/lab/nmr/'},aa:()=>{location.href='/guides/amino-acids/'},
+    learn:()=>{location.href='/learn/'},vlab:()=>{location.href='/lab/'},nmrlab:()=>{location.href='/lab/nmr/'},toolkit:()=>{location.href='/toolkit/'},aa:()=>{location.href='/guides/amino-acids/'},
     new:openWhatsNew,tour:startTour,guide:()=>openGuide(),trash:openTrash,settings:()=>openSettings(),signin:()=>openSettings('#setAcctSec')}[k]||(()=>{}))()}
 function syncAcctBtn(){const b=$('#acctBtn');if(!b)return;const u=FB&&FB.user,name=u?(u.displayName||u.email||''):'';
   b.querySelector('.ab-av').innerHTML=u?`<span class="acct-av sm">${esc((name.trim()[0]||'?').toUpperCase())}</span>`:ico('<circle cx="12" cy="8.5" r="3.6"/><path d="M4.8 20c.8-3.9 3.6-6 7.2-6s6.4 2.1 7.2 6"/>');
@@ -13400,6 +13401,12 @@ CHANGELOG.unshift({v:'38',d:'20 November 2026',t:'Physical and inorganic chemist
   ['17 new units','Moles and calculations, states of matter, energetics, lattice energy and Gibbs energy, redox, electrochemistry, equilibrium, acids and bases (with buffers and K<sub>sp</sub>), kinetics, solutions and colligative properties, periodicity, Group 2, Group 17, nitrogen and sulfur, the p-block, transition elements and coordination compounds.'.replace(/<\/?sub>/g,'')],
   ['In every course that needs them','A Level now has 36 units, STPM 36, IB 29, and JEE and NEET 33 each, covering their physical and inorganic syllabus points. Each new unit has full lessons, worked examples and an exam-style question with answers.'],
   ['Practice questions later','The new units are notes for now. Quizzes for them will follow in a later update.']]});
+CHANGELOG.unshift({v:'41',d:'6 December 2026',t:'The big one: lab, NMR, Bondle and a chemistry toolkit',items:[
+  ['Three new lab benches','The virtual lab has an inorganic analysis bench (test four unknown salts for their cation and anion), a rates bench (magnesium and acid with a gas syringe, a stopwatch and a live graph) and an electrochemistry bench (build voltaic cells from six metals, then electrolyse six solutions). Four new missions, so 11 in all.'],
+  ['Any molecule in the NMR lab','Type a name or SMILES, or pick from a 52-molecule library, and Bondline predicts its spectrum and puts the tube in the rack. Mystery mode can now draw unknowns from the whole library.'],
+  ['A spectrometer you control','Choose 60, 300, 400 or 600 MHz and watch multiplets spread out or overlap, switch between CDCl₃ and DMSO-d₆, do a D₂O shake, and run DEPT-135. Integrals, peak labels, drag-to-zoom and PNG download for every spectrum.'],
+  ['Chemistry toolkit','A new page beyond organic chemistry (bondline.site/toolkit): an interactive periodic table with trends, states at any temperature and discovery dates, plus a molar mass calculator, an equation balancer for ionic and redox equations, pH and titration curves, an equilibrium ICE solver, the ideal gas law, cell potentials, kinetics and calorimetry.'],
+  ['Bondle: more rounds and more ways to play','33 new categories join the daily puzzle from tomorrow. Practise one topic at a time, challenge a friend to beat your score on the same six rounds, play any past puzzle from the archive, and see how you do in each topic.']]});
 CHANGELOG.unshift({v:'40',d:'3 December 2026',t:'Quizzes for physical and inorganic chemistry',items:[
   ['960 new questions','All 17 physical and inorganic units now have quizzes, with at least 50 questions per unit in every course: moles, gases, energetics, lattice and Gibbs energy, redox, electrochemistry, equilibrium, acids and bases, kinetics, solutions, periodicity, Groups 2 and 17, nitrogen and sulfur, the p-block, transition elements and coordination compounds.'],
   ['Matched to your course','Questions on topics only some syllabuses cover, such as the Nernst equation, colligative properties or crystal field theory, appear only in the courses that need them.'],

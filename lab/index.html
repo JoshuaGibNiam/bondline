@@ -33,7 +33,7 @@
   <a class="brand" href="/?about" aria-label="Bondline home"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.5l10.8 6.25v12.5L16 28.5 5.2 22.25V9.75z"/><path class="c" d="M9.5 19.5c1-6 6-9.5 12-8"/><path class="c" d="M19 8.3l3.1 3.1-3.6 2.3"/></svg></a>
   <div class="ppe" aria-label="Protective equipment"><span id="ppe-coat" title="Lab coat">🥼</span><span id="ppe-goggles" title="Goggles">🥽</span><span id="ppe-gloves" title="Gloves">🧤</span></div>
   <div class="score ok" title="Safety score">Safety <b id="safety">100</b></div>
-  <button id="bookbtn" class="hbtn">Missions <b id="mcount">0/7</b> · Notebook <kbd>Tab</kbd></button>
+  <button id="bookbtn" class="hbtn">Missions <b id="mcount">0/11</b> · Notebook <kbd>Tab</kbd></button>
 </div>
 <canvas id="minimap" aria-label="Map of the lab"></canvas>
 <p id="prompt" hidden></p>
@@ -57,8 +57,8 @@
   <div class="in">
     <p class="kick">Bondline · virtual lab</p>
     <h1>Your own chemistry lab</h1>
-    <p>Walk around a real-feeling school lab. Put on your PPE, run a titration, do flame tests and test-tube reactions, identify unknowns from their spectra, and practise what to do when things go wrong.</p>
-    <ul class="feat"><li>⚗️ Titration with real pH maths</li><li>🔥 Flame tests and organic tests</li><li>📈 IR, mass spec and NMR</li><li>🧯 Safety inspection and drills</li></ul>
+    <p>Walk around a real-feeling school lab. Put on your PPE, run a titration, do flame tests, organic and inorganic tests, follow a reaction rate with a gas syringe, build voltaic cells, electrolyse solutions, identify unknowns from their spectra, and practise what to do when things go wrong.</p>
+    <ul class="feat"><li>⚗️ Titration with real pH maths</li><li>🔥 Flame tests and organic tests</li><li>📈 IR, mass spec and NMR</li><li>🧪 Inorganic ion tests</li><li>⏱️ Rates of reaction</li><li>🔋 Cells and electrolysis</li><li>🧯 Safety inspection and drills</li></ul>
     <button class="go">Enter the lab</button>
     <p class="nogl" hidden>This lab needs 3D graphics (WebGL), which this browser has turned off.</p>
     <p class="ctl">Computer: <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> to walk, mouse to look, <kbd>E</kbd> to use. Phone: left thumb to walk, drag to look, tap Use.</p>
@@ -74,6 +74,9 @@
 <script src="/lab/sim/tests.js"></script>
 <script src="/lab/nmr/data.js"></script>
 <script src="/lab/sim/spectra.js"></script>
+<script src="/lab/sim/qual.js"></script>
+<script src="/lab/sim/rates.js"></script>
+<script src="/lab/sim/cells.js"></script>
 <script src="/lab/sim/main.js"></script>
 <script src="/assets/track.js" defer></script>
 </body>
