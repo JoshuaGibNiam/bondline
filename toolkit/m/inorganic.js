@@ -70,12 +70,14 @@
   };
   B.def('salt', function (root) {
     var st = B.store('saltStats') || { played: 0, won: 0, streak: 0, best: 0 }, g;
+    // v46: class work: a set number of salts, score = salts identified correctly (cation and anion).
+    var A = B.asg && B.asg.tool === 'salt' ? B.asg : null, AN_ = A ? Math.max(1, Math.min(20, (A.cfg && A.cfg.n) | 0 || 3)) : 0, AS = { i: 0, ok: 0, t0: Date.now(), log: [] };
     function fresh() {
       var c, a; do { c = pick(Object.keys(CAT)); a = pick(Object.keys(AN)); } while (!soluble(c, a));
       g = { c: c, a: a, used: [], done: false };
       var catOpts = [['', 'Choose…']].concat(Object.keys(CAT).map(function (k) { return [k, B.uni(k) + ' ' + CAT[k].n]; }));
       var anOpts = [['', 'Choose…']].concat(Object.keys(AN).map(function (k) { return [k, B.uni(k) + ' ' + AN[k].n]; }));
-      root.innerHTML = '<p>You have a solution of an unknown salt. Run as few tests as you can, then name the cation and the anion. <span class="tk-note">Played ' + st.played + ' · solved ' + st.won + ' · streak ' + st.streak + ' · best streak ' + st.best + '</span></p>' +
+      root.innerHTML = (A ? '<p class="tk-tag">Class work · salt ' + (AS.i + 1) + ' of ' + AN_ + '</p>' : '') + '<p>You have a solution of an unknown salt. Run as few tests as you can, then name the cation and the anion. <span class="tk-note">Played ' + st.played + ' · solved ' + st.won + ' · streak ' + st.streak + ' · best streak ' + st.best + '</span></p>' +
         '<div class="tk-split"><div><div class="tk-opts" id="saT" style="grid-template-columns:1fr">' + TESTS.map(function (t) { return '<button data-t="' + t[0] + '">' + t[1] + '</button>'; }).join('') + '</div></div>' +
         '<div><h3 style="margin-top:0">Lab notebook</h3><ol class="tk-steps" id="saLog"><li class="tk-note" style="list-style:none;margin-left:-20px">Pick a test to start.</li></ol>' +
         '<h3>Your answer</h3><div class="tk-row">' + B.sel('saC', 'Cation', catOpts, '') + B.sel('saA', 'Anion', anOpts, '') + '</div><button class="tk-btn pri" id="saGo">Check my answer</button><div id="saOut"></div></div></div>';
@@ -92,11 +94,13 @@
       var c = $('#saC').value, a = $('#saA').value; if (!c || !a) { B.out('saOut', B.err('Choose a cation and an anion.')); return; }
       g.done = true; var ok = c === g.c && a === g.a, s = saltName(g.c, g.a), n = g.used.length;
       st.played++; if (ok) { st.won++; st.streak++; st.best = Math.max(st.best, st.streak); } else st.streak = 0; B.store('saltStats', st);
+      if (A) { AS.i++; if (ok) AS.ok++; AS.log.push(ok ? 1 : 0); }
       var stars = ok ? (n <= 4 ? 3 : n <= 6 ? 2 : 1) : 0;
       B.out('saOut', '<div class="tk-box"><p class="' + (ok ? 'tk-good' : 'tk-bad') + '">' + (ok ? 'Solved in ' + n + ' test' + (n === 1 ? '' : 's') + '! ' + '★'.repeat(stars) + '☆'.repeat(3 - stars) : 'Not quite.') + ' It was <b>' + esc(s.name) + '</b>, ' + chem(s.f) + '.</p>' +
         '<ul class="tk-steps"><li><b>' + chem(g.c) + ':</b> ' + esc(WHY[g.c]) + (c !== g.c ? ' <span class="tk-mis" style="display:block">You chose ' + chem(c) + '. ' + esc(WHY[c]) + ' Check whether your results really showed that.</span>' : '') + '</li><li><b>' + chem(g.a) + ':</b> ' + esc(WHY[g.a]) + (a !== g.a ? ' <span class="tk-mis" style="display:block">You chose ' + chem(a) + '. ' + esc(WHY[a]) + '</span>' : '') + '</li></ul>' +
         '<div class="tk-row"><button class="tk-btn pri" id="saNew">Next salt</button>' + (ok ? '<button class="tk-btn" id="saShare">Share my result</button>' : '') + '</div></div>');
       $('#saNew').onclick = fresh;
+      if (A) { var nb = $('#saNew'), shb = $('#saShare'); if (shb) shb.remove(); if (AS.i >= AN_) { nb.textContent = 'Finish and send my score'; nb.onclick = function () { root.innerHTML = '<div class="tk-big"><span>salts identified</span> <b>' + AS.ok + '/' + AN_ + '</b></div><p class="tk-note">Sending your score to your teacher…</p>'; A.done(AS.ok, AN_, { secs: Math.round((Date.now() - AS.t0) / 1000), qo: AS.log }); }; } return; }
       if (ok) $('#saShare').onclick = function () { B.share({ kicker: 'Identify the unknown salt', title: 'I identified ' + s.name + ' in ' + n + ' test' + (n === 1 ? '' : 's'), big: '★'.repeat(stars) + '☆'.repeat(3 - stars), sub: 'Streak: ' + st.streak + ' salt' + (st.streak === 1 ? '' : 's') + ' in a row', lines: g.used.map(function (t) { return observe(t, g.c, g.a); }).slice(0, 4), url: 'bondline.site/salt', file: 'bondline-salt', text: 'I identified an unknown salt in ' + n + ' tests on Bondline. Your turn:', accent: '#ffb000' }); };
     }
     fresh();

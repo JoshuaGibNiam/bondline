@@ -154,7 +154,7 @@
       risk: 'NaOH is corrosive to eyes: goggles. Fill the burette below eye level.' }
   ];
   B.def('planner', function (root) {
-    var p, order;
+    var p, order, A = B.asg && B.asg.tool === 'planner' ? B.asg : null, t0 = Date.now();
     function start(i) {
       p = PLANS[i]; order = shuffle(p.steps.map(function (s, k) { return k; }));
       root.innerHTML = '<div class="tk-row">' + B.sel('plS', 'Investigation', PLANS.map(function (x, k) { return [k, x.t]; }), i) + '</div>' +
@@ -162,6 +162,7 @@
         '<p>Control variables (tick every one you must keep the same):</p><div class="tk-grid2">' + shuffle(p.cv.map(function (c, k) { return k; })).map(function (k) { return '<label style="display:flex;gap:8px"><input type="checkbox" data-cv="' + k + '">' + esc(p.cv[k][0]) + '</label>'; }).join('') + '</div>' +
         '<h3>2. Method: put the steps in order</h3><ol class="tk-steps" id="plM"></ol><h3>3. Risk assessment</h3><textarea class="tk-ta" id="plR" placeholder="What is the main hazard, and how will you reduce the risk?" style="min-height:70px"></textarea><p><button class="tk-btn pri" id="plGo">Check my plan</button></p><div id="plO"></div>';
       $('#plS').onchange = function () { start(+this.value); };
+      if (A) $('#plS').disabled = true;
       drawM(); $('#plGo').onclick = check;
     }
     function drawM() {
@@ -177,9 +178,10 @@
       var inPlace = order.filter(function (k, i) { return k === i; }).length; sc += Math.round(3 * inPlace / order.length);
       out.push(inPlace === order.length ? '<li class="tk-good">Method in the right order.</li>' : '<li class="tk-bad">' + inPlace + ' of ' + order.length + ' steps in the right place. The order is:<ol>' + p.steps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol></li>');
       var r = $('#plR').value.trim(); if (r.length > 25) { sc += 1; out.push('<li>Your risk assessment is noted. Compare: ' + esc(p.risk) + '</li>'); } else out.push('<li class="tk-bad">Add a risk assessment. For example: ' + esc(p.risk) + '</li>');
-      B.out('plO', '<div class="tk-box"><div class="tk-big"><span>plan score</span> <b>' + sc + '/10</b></div><ul class="tk-steps">' + out.join('') + '</ul></div>');
+      B.out('plO', '<div class="tk-box"><div class="tk-big"><span>plan score</span> <b>' + sc + '/10</b></div><ul class="tk-steps">' + out.join('') + '</ul>' + (A ? '<p class="tk-note">Your score has been sent to your teacher.</p>' : '') + '</div>');
+      if (A) { $('#plGo').disabled = true; A.done(sc, 10, { secs: Math.round((Date.now() - t0) / 1000) }); }
     }
-    start(0);
+    start(A ? Math.max(0, Math.min(PLANS.length - 1, (A.cfg && A.cfg.plan) | 0)) : 0);
   });
 
   // =============== Data analysis ===============

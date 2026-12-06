@@ -1,4 +1,4 @@
-# Bondline: chemistry notebook (version 45)
+# Bondline: chemistry notebook (version 46)
 
 An installable web app for organic chemistry:
 
@@ -23,6 +23,32 @@ Version 12 needs **new Firestore security rules** for shared notebooks and your 
 To check the rules, use the **Rules Playground** button on the Rules page:
 - Signed in as any user, a `get` of `/users/<that user's id>/notes/test` is **allowed**, and of `/users/someone-else/notes/test` is **denied**.
 - A `create` of `/notebooks/abc` is **allowed** when the data has `owner` and `memberIds` set to your own id, and **denied** when `owner` is someone else.
+
+## New in version 46: new tools, class work from the toolkit, and your mistakes
+
+Service worker version is `bondline-v46-1`. **One Firebase step:** publish the new `firestore.rules` (Firebase console → Firestore Database → Rules → paste the whole file → Publish). Until then, toolkit assignments can't be saved and progress sync quietly does nothing; everything else works.
+
+**Firestore rule changes**
+- `validAssignment`: new kind `'toolkit'`; `cfg` may also hold `tool`, `level`, `n` and `plan`. `cfg.tool` must be one of `drills`, `balancegame`, `salt`, `spectra`, `planner`, and is only allowed on toolkit assignments; `level` is an int 0–5, `n` an int 1–20, `plan` an int 0–20. Drill topics reuse `cfg.topics` (at most 12) and `cfg.len` (1–50).
+- `validDoc`: new document `users/{uid}/notes/_tk` with only `v` (int), `at` (map, at most 20 entries) and these string fields, each a JSON string with a size cap: `fc` 100000, `drillStats` 8000, `drillBest` 100, `balProg` 400, `bookletBest` 100, `saltStats` 400, `specStats` 400, `bhStats` 4000, `chromStats` 4000, `halideGame` 2000, `dailyCalc` 20000, `elementle` 40000, `bondleWeekly` 8000, `slips` 60000. The general note rule now excludes `_tk`.
+
+**What's new**
+- **Show me around** (`app.js`, v46 block): a spotlight tour of what's new in versions 45 and 46, built on the existing guided-tour engine (`startTour(steps, 'wn')`; steps can be `soft` (centred if the target isn't on screen), carry a `tag`, preview `html` and a `link`). Offered once to returning users after an update (instead of the plain "updated" toast), from a button in What's new, from the account menu, the command palette and `/?app&wntour` (short link `/tour`). Seen state: `bondline.wnTour` = app version. `APP_VER` is now `'46'`.
+- **Toolkit tour** (`toolkit/tour.js`): a 5-step tour offered once in the corner to first-time toolkit visitors (`bondline.tkTour`), also at `/toolkit/#tour` or any `[data-tk-tour]` link. Keyboard and phone friendly.
+- **13 new toolkit tools** (47 in all), each in a module that loads when opened:
+  - `toolkit/m/physical2.js`: `bhdrill` (fill-the-gap Born–Haber and Hess drills, any step can be missing, named mistakes), `buffer` (buffer designer from 18 real acid/base pairs, Henderson–Hasselbalch, capacity, adding acid or alkali), `electrolysis` (molten and aqueous, inert and active electrodes, half-equations, Faraday calculator), `gibbs` (ΔG against T, crossover temperature, sign cases, quiz).
+  - `toolkit/m/inorganic2.js`: `period3` (elements, oxides, chlorides, mp chart, water and pH, quiz), `groups` (Group 2 solubility and thermal stability lab; Group 17 displacement, conc. H₂SO₄, silver halides, identify-the-halide game), `redox` (KMnO₄ and K₂Cr₂O₇ titration simulator with concordant titres and a checked step-by-step calculation), `isomers` (three.js cis/trans and optical isomers with a mirror view and a superimpose search).
+  - `toolkit/m/analytical2.js`: `mselem` (isotope spectra, Ar working, Cl₂/Br₂ patterns, quiz), `chrom` (TLC/paper Rf game with a ruler; GC retention times and peak-area %).
+  - `toolkit/m/bio2.js`: `dna` (base pairing, antiparallel strands, transcription and translation, 3D helix), `lipids` (triglyceride builder, hydrolysis and saponification; glycosidic links, starch vs cellulose).
+  - `toolkit/m/daily.js`: `daily`, one calculation a day for everyone (the drill generators run with a date-seeded random number generator), one go, streaks in `bondline.dailyCalc`, share card. Local only (no leaderboard). Short link `/calc`.
+  - Toolkit styles moved from `toolkit/index.html` to `toolkit/toolkit.css` so the notebook can reuse them.
+- **Toolkit work for classes**: new assignment type "Chemistry toolkit" (kind `toolkit`): calculation drills (topics and number of questions), balancing game (level), unknown salts (how many), identify the compound (how many) and the experiment planner (which investigation). Students open it from their class; the tool runs inside the notebook (`BLTK.mount(root, id, arg, asg)` in `toolkit/toolkit.js`, with `asg = {tool, cfg, done}`), and each tool calls `asg.done(score, total, {secs, qo})`. The notebook checks the total matches the assignment, the score is a whole number in range and the time is believable, sends it once with `tcSubmit` (so it appears in Results and on class challenge leaderboards) and ignores anything after that. Like the existing drills, the score is worked out in the student's browser, so it is no harder to fake than those.
+- **My mistakes** (Progress → My mistakes, `/?app&mistakes`, short link `/mistakes`): recent wrong answers grouped by slip type (units, mole ratio, sign, upside-down fraction, kelvin/Celsius, square roots, pH/pOH, swapped terms, other) with counts, tips and practice links. Records live in `bondline.slips` (last 200) and come from course quizzes and mock exams (via `BLMistakeHTML`), typed number answers in class quizzes (which now show "Likely slip" too), the toolkit drills and the daily calculation (`BLTK.slip`). `mistakes.js` gained `BLMistake.classify`, `BLMistake.TYPES` and `BLMistake.log`.
+- **Practise from your course**: physical and inorganic units (and the biochemistry and analysis units) in every course get toolkit links, chosen by unit title (`tkForUnit` in `app.js`); organic units are left alone.
+- **Progress sync** (`assets/tksync.js`, `BLTkSync`): toolkit and game progress (keys above) syncs with `users/{uid}/notes/_tk` for signed-in users. Newest copy of each item wins (recent mistakes are merged); data never synced from a device counts as oldest, so a new device takes the account's copy first. The toolkit page loads the Firebase compat SDK only when `bondline.uid` shows someone has signed in on that device; the notebook uses its own Firebase. It never blocks anything offline or signed out.
+- **Cheat sheets**: two new double-sided sheets in `sheets.js`, `physdata` (physical chemistry equations and data) and `inorgtests` (inorganic colours, tests and trends): 14 sheets in all, gated like the others.
+- **All of chemistry** (`chemistry/index.html`): cards for every new tool and five new map nodes (Entropy and ΔG, Electrolysis, Period 3 and groups, DNA and biomolecules, Chromatography). `chemistry/chemistry.js` now reads the connections from the map itself.
+- **Short links**: `/bornhaber`, `/buffer`, `/electrolysis`, `/gibbs`, `/period3`, `/halogens`, `/redox`, `/isomers`, `/isotopes`, `/chrom`, `/dna`, `/lipids`, `/calc`, `/tour`, `/mistakes`. No new public pages, so the sitemap is unchanged apart from dates.
 
 ## New in version 45: all of chemistry
 
@@ -571,7 +597,7 @@ If you change any files, edit the version near the top of `sw.js` (for example `
 
 ## v44 (December 2026): gift codes, cheat sheets, Bondline Supporter
 - **Gift codes** (`/gifts/`, `assets/gifts.js`): `POST /api/checkout {plan: semester|exam, from: 'giftcode', to, frm}` needs no account. After paying, Stripe returns to `/gifts/?session=cs_…`; `netlify/functions/gift-code.mjs` checks the session with Stripe and shows the code. Codes (`BOND-XXXX-XXXX`) live in `giftCodes/{code}`, with `giftOrders/{payment}` pointing at them; both are server-only (no Firestore rules needed). `netlify/functions/redeem.mjs` redeems a code once and extends `passUntil`. Refunds or disputes void the code and remove the pass if used. In the app: account menu → Redeem a gift code, or `/?app&redeem=CODE` (short link `/redeem`).
-- **Cheat sheets** (`sheets.js`, Tools → Printable cheat sheets, `/?app&sheets`): twelve double-sided A4 sheets (24 pages; `pages` array per sheet) printed through the app's print area. Unlocked by Pro, Supporter, or the one-off pack (`plan: 'sheets'` → `entitlements.sheets = 1`).
+- **Cheat sheets** (`sheets.js`, Tools → Printable cheat sheets, `/?app&sheets`): fourteen double-sided A4 sheets (28 pages since v46; `pages` array per sheet) printed through the app's print area. Unlocked by Pro, Supporter, or the one-off pack (`plan: 'sheets'` → `entitlements.sheets = 1`).
 - **Bondline Supporter** (`plan: 'supporter'`, monthly subscription): the webhook writes `supUntil/supStatus/supId/supAt`, separate from Pro's `sub*` fields. Perks: heart on the account button, the Aurora and Gold Leaf schemes, cheat sheets.
 - Shared server code: `netlify/shared/store.mjs`.
 - **Netlify environment variables to add:** `STRIPE_PRICE_SHEETS` (one-off price, US$5), `STRIPE_PRICE_SUPPORTER` (recurring monthly price, US$3), `GIFT_SECRET` (any long random text). Gift codes reuse the semester and exam prices. In the Stripe webhook settings, keep `checkout.session.completed`, `customer.subscription.*`, `charge.refunded` and `charge.dispute.created` turned on.

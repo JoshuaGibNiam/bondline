@@ -72,10 +72,12 @@
   }
   B.def('spectra', function (root) {
     var st = B.store('specStats') || { played: 0, pts: 0, streak: 0 }, g;
+    // v46: class work: a set number of compounds, score = compounds identified (within two guesses).
+    var A = B.asg && B.asg.tool === 'spectra' ? B.asg : null, AN_ = A ? Math.max(1, Math.min(20, (A.cfg && A.cfg.n) | 0 || 5)) : 0, AS = { i: 0, ok: 0, t0: Date.now(), log: [] };
     function fresh() {
       var c = pick(C), others = shuffle(C.filter(function (x) { return x !== c; })).sort(function (a, b) { return (b.f === c.f) - (a.f === c.f); }).slice(0, 5);
       g = { c: c, opts: shuffle(others.concat([c])), shown: 1, done: false, wrong: 0 };
-      root.innerHTML = '<p>Each spectrum you reveal costs points. Identify the compound with as few as you can. <span class="tk-note">Played ' + st.played + ' · total ' + st.pts + ' points · streak ' + st.streak + '</span></p><div id="spV"></div><div class="tk-row"><button class="tk-btn" id="spMore">Reveal the next spectrum</button><span class="tk-note" id="spPts"></span></div><h3>Which compound is it?</h3><div class="tk-opts" id="spO">' + g.opts.map(function (o, i) { return '<button data-i="' + i + '">' + esc(o.n) + ' <span class="tk-note">' + B.chem(o.f) + '</span></button>'; }).join('') + '</div><div id="spOut"></div>';
+      root.innerHTML = (A ? '<p class="tk-tag">Class work · compound ' + (AS.i + 1) + ' of ' + AN_ + '</p>' : '') + '<p>Each spectrum you reveal costs points. Identify the compound with as few as you can. <span class="tk-note">Played ' + st.played + ' · total ' + st.pts + ' points · streak ' + st.streak + '</span></p><div id="spV"></div><div class="tk-row"><button class="tk-btn" id="spMore">Reveal the next spectrum</button><span class="tk-note" id="spPts"></span></div><h3>Which compound is it?</h3><div class="tk-opts" id="spO">' + g.opts.map(function (o, i) { return '<button data-i="' + i + '">' + esc(o.n) + ' <span class="tk-note">' + B.chem(o.f) + '</span></button>'; }).join('') + '</div><div id="spOut"></div>';
       $('#spMore').onclick = function () { if (g.shown < 4) { g.shown++; draw(); } };
       $('#spO').onclick = function (e) { var b = e.target.closest('[data-i]'); if (!b || g.done) return; var o = g.opts[+b.dataset.i]; if (o === g.c) { b.classList.add('right'); finish(true); } else { b.classList.add('wrong'); b.disabled = true; g.wrong++; if (g.wrong >= 2) finish(false); else B.out('spOut', '<div class="tk-mis">Not ' + esc(o.n) + '. ' + hint(o) + '</div>'); } };
       draw();
@@ -97,6 +99,7 @@
       g.shown = 4; draw();
       B.out('spOut', '<div class="tk-box"><p class="' + (ok ? 'tk-good' : 'tk-bad') + '">' + (ok ? '+' + p + ' points.' : 'Out of guesses.') + ' It’s <b>' + esc(g.c.n) + '</b>, ' + B.chem(g.c.f) + '.</p>' + explain(g.c) + '<div class="tk-row"><button class="tk-btn pri" id="spNew">Next compound</button>' + (ok ? '<button class="tk-btn" id="spSh">Share</button>' : '') + '</div></div>');
       $('#spNew').onclick = fresh;
+      if (A) { AS.i++; if (ok) AS.ok++; AS.log.push(ok ? 1 : 0); var sh = $('#spSh'); if (sh) sh.remove(); if (AS.i >= AN_) { var nb = $('#spNew'); nb.textContent = 'Finish and send my score'; nb.onclick = function () { root.innerHTML = '<div class="tk-big"><span>identified</span> <b>' + AS.ok + '/' + AN_ + '</b></div><p class="tk-note">Sending your score to your teacher…</p>'; A.done(AS.ok, AN_, { secs: Math.round((Date.now() - AS.t0) / 1000), qo: AS.log }); }; } return; }
       if (ok) $('#spSh').onclick = function () { B.share({ kicker: 'Identify the compound', title: 'I identified ' + g.c.n + ' from its spectra', big: p + ' pts', sub: 'Streak: ' + st.streak, lines: ['Mass spec, IR, ¹H NMR and UV-vis', 'Fewer spectra = more points'], url: 'bondline.site/whatisit', file: 'bondline-spectra', text: 'I identified ' + g.c.n + ' from its spectra on Bondline (' + p + ' points). Can you?', accent: '#2fbf71' }); };
     }
     fresh();

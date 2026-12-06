@@ -39,8 +39,12 @@
     kc: ['Equilibrium constant Kc', function () { var a = R(0.1, 0.8, 2), b = R(0.1, 0.8, 2), c = R(0.2, 1.5, 2); return { q: 'For H₂(g) + I₂(g) ⇌ 2HI(g), the equilibrium concentrations are [H₂] = ' + a + ', [I₂] = ' + b + ' and [HI] = ' + c + ' mol dm⁻³. What is K<sub>c</sub>?', ans: c * c / (a * b), unit: '(no units)', d: 3, steps: ['K<sub>c</sub> = [HI]² ÷ ([H₂][I₂])', '= ' + c + '² ÷ (' + a + ' × ' + b + ')'], wrong: [[c / (a * b), 'Raise each concentration to the power of its coefficient: [HI]².'], [a * b / (c * c), 'Products go on top, reactants underneath.'], [2 * c / (a * b), 'The coefficient is a power, not a multiplier: [HI]², not 2[HI].']] }; }]
   };
   function fmtN(x, d, fixed) { if (fixed != null) return x.toFixed(fixed); return sig(x, d); }
+  B.drillGen = GEN; B.drillFmt = fmtN; // v46: the daily calculation reuses these generators
   B.def('drills', function (root, arg) {
     var stats = B.store('drillStats') || {}, sel = arg && GEN[arg] ? [arg] : Object.keys(GEN), run = null;
+    // v46: class work. The teacher chose the topics and the number of questions; the score goes back to the class.
+    var A = B.asg && B.asg.tool === 'drills' ? B.asg : null, LEN = A ? Math.max(1, Math.min(50, (A.cfg && A.cfg.len) | 0 || 10)) : 10;
+    if (A) { var tp = ((A.cfg && A.cfg.topics) || []).filter(function (k) { return GEN[k]; }); sel = tp.length ? tp : Object.keys(GEN); }
     function home() {
       root.innerHTML = '<p>Ten questions at a time. Every wrong option is a real mistake students make, so if you pick one you’ll see exactly what went wrong.</p><div class="tk-chips" id="drT">' + Object.keys(GEN).map(function (k) { var s = stats[k] || { n: 0, c: 0 }; return '<button data-k="' + k + '" class="' + (sel.indexOf(k) >= 0 ? 'on' : '') + '" style="' + (sel.indexOf(k) >= 0 ? 'background:#121a24;color:#fff' : '') + '">' + GEN[k][0] + (s.n ? ' · ' + Math.round(100 * s.c / s.n) + '%' : '') + '</button>'; }).join('') + '</div><p class="tk-note">Tap topics to include or leave them out. Percentages are your accuracy so far.</p><div class="tk-row"><button class="tk-btn pri" id="drGo">Start 10 questions</button><button class="tk-btn" id="drWeak">Practise my weakest topic</button></div>';
       $('#drT').onclick = function (e) { var b = e.target.closest('[data-k]'); if (!b) return; var k = b.dataset.k, i = sel.indexOf(k); if (i >= 0) { if (sel.length > 1) sel.splice(i, 1); } else sel.push(k); home(); };
@@ -49,27 +53,30 @@
     }
     function start(ks) { run = { ks: ks, i: 0, ok: 0, t0: Date.now(), log: [] }; next(); }
     function next() {
-      if (run.i >= 10) return done();
+      if (run.i >= LEN) return done();
       var k = pick(run.ks), g = GEN[k][1](), opts = [[g.ans, null]];
       g.wrong.forEach(function (w) { if (isFinite(w[0]) && opts.every(function (o) { return Math.abs(o[0] - w[0]) > Math.abs(g.ans) * 0.02 + 1e-12; })) opts.push(w); });
       while (opts.length < 4) { var f = pick([10, 0.1, 2, 0.5]), v = g.ans * f; if (opts.every(function (o) { return Math.abs(o[0] - v) > Math.abs(g.ans) * 0.02; })) opts.push([v, f === 10 || f === 0.1 ? 'Out by a factor of 10: check your unit conversions (cm³ ↔ dm³, g ↔ kg, J ↔ kJ).' : 'Out by a factor of 2: check the mole ratio from the balanced equation.']); }
       opts = shuffle(opts);
-      root.innerHTML = '<div class="tk-row" style="justify-content:space-between"><span class="tk-tag">' + GEN[k][0] + '</span><span class="tk-note">Question ' + (run.i + 1) + ' of 10 · ' + run.ok + ' right</span></div><p style="font-size:18px">' + g.q + '</p><div class="tk-opts">' + opts.map(function (o, i) { return '<button data-i="' + i + '">' + fmtN(o[0], g.d, g.fixed) + ' ' + g.unit + '</button>'; }).join('') + '</div><div id="drF"></div>';
+      root.innerHTML = '<div class="tk-row" style="justify-content:space-between"><span class="tk-tag">' + GEN[k][0] + '</span><span class="tk-note">Question ' + (run.i + 1) + ' of ' + LEN + ' · ' + run.ok + ' right</span></div><p style="font-size:18px">' + g.q + '</p><div class="tk-opts">' + opts.map(function (o, i) { return '<button data-i="' + i + '">' + fmtN(o[0], g.d, g.fixed) + ' ' + g.unit + '</button>'; }).join('') + '</div><div id="drF"></div>';
       root.querySelector('.tk-opts').onclick = function (e) {
         var b = e.target.closest('[data-i]'); if (!b || b.disabled) return; var o = opts[+b.dataset.i], ok = !o[1];
         $$('.tk-opts button', root).forEach(function (x, i) { x.disabled = true; if (!opts[i][1]) x.classList.add('right'); else if (x === b) x.classList.add('wrong'); });
         var s = stats[k] || { n: 0, c: 0 }; s.n++; if (ok) { s.c++; run.ok++; } stats[k] = s; B.store('drillStats', stats); run.log.push(ok);
-        B.out('drF', (ok ? '<p class="tk-good">Correct.</p>' : '<div class="tk-mis"><b>What went wrong:</b> ' + o[1] + '</div>') + '<p><b>Worked answer:</b></p><ol class="tk-steps">' + g.steps.map(function (s) { return '<li>' + s + '</li>'; }).join('') + '<li><b>' + fmtN(g.ans, g.d, g.fixed) + ' ' + g.unit + '</b></li></ol><button class="tk-btn pri" id="drN">' + (run.i === 9 ? 'See my score' : 'Next question') + '</button>');
+        if (!ok) B.slip(g.q, fmtN(g.ans, g.d, g.fixed), fmtN(o[0], g.d, g.fixed), { tool: 'drills', msg: o[1] });
+        B.out('drF', (ok ? '<p class="tk-good">Correct.</p>' : '<div class="tk-mis"><b>What went wrong:</b> ' + o[1] + '</div>') + '<p><b>Worked answer:</b></p><ol class="tk-steps">' + g.steps.map(function (s) { return '<li>' + s + '</li>'; }).join('') + '<li><b>' + fmtN(g.ans, g.d, g.fixed) + ' ' + g.unit + '</b></li></ol><button class="tk-btn pri" id="drN">' + (run.i === LEN - 1 ? (A ? 'Finish and send my score' : 'See my score') : 'Next question') + '</button>');
         $('#drN').onclick = function () { run.i++; next(); }; $('#drN').focus();
       };
     }
     function done() {
-      var secs = Math.round((Date.now() - run.t0) / 1000), best = B.store('drillBest') || 0; if (run.ok > best) B.store('drillBest', run.ok);
+      var secs = Math.round((Date.now() - run.t0) / 1000), best = B.store('drillBest') || 0;
+      if (A) { root.innerHTML = '<div class="tk-big"><span>score</span> <b>' + run.ok + '/' + LEN + '</b> <span>in ' + Math.floor(secs / 60) + ' min ' + secs % 60 + ' s</span></div><p>' + run.log.map(function (x) { return x ? '🟩' : '🟥'; }).join('') + '</p><p class="tk-note">Sending your score to your teacher…</p>'; A.done(run.ok, LEN, { secs: secs, qo: run.log.map(function (x) { return x ? 1 : 0; }) }); return; }
+      if (run.ok > best) B.store('drillBest', run.ok);
       root.innerHTML = '<div class="tk-big"><span>score</span> <b>' + run.ok + '/10</b> <span>in ' + Math.floor(secs / 60) + ' min ' + secs % 60 + ' s' + (run.ok > best ? ' · new best!' : '') + '</span></div><p>' + run.log.map(function (x) { return x ? '🟩' : '🟥'; }).join('') + '</p><div class="tk-row"><button class="tk-btn pri" id="drA">Another 10</button><button class="tk-btn" id="drH">Choose topics</button><button class="tk-btn" id="drS">Share my score</button></div>';
       $('#drA').onclick = function () { start(run.ks); }; $('#drH').onclick = home;
       $('#drS').onclick = function () { B.share({ kicker: 'Chemistry calculation drill', title: run.ks.length === 1 ? GEN[run.ks[0]][0] : 'Mixed calculations', big: run.ok + '/10', sub: 'in ' + Math.floor(secs / 60) + ' min ' + secs % 60 + ' s', tiles: [run.log.map(function (x) { return x ? '#2fbf71' : '#ff5a5f'; })], url: 'bondline.site/drills', file: 'bondline-drill', text: 'I scored ' + run.ok + '/10 on a Bondline chemistry calculation drill. Beat me:' }); };
     }
-    if (arg && GEN[arg]) start([arg]); else home();
+    if (A) start(sel); else if (arg && GEN[arg]) start([arg]); else home();
   });
 
   // =============== Balancing game ===============
@@ -83,7 +90,7 @@
   ];
   var show = function (f) { return chem(f.replace('^', '')); };
   B.def('balancegame', function (root) {
-    var prog = B.store('balProg') || { lv: 0, best: 0 }, g;
+    var prog = B.store('balProg') || { lv: 0, best: 0 }, g, A = B.asg && B.asg.tool === 'balancegame' ? B.asg : null;
     function home() {
       root.innerHTML = '<p>Type the coefficients. Leave a box empty for 1. You have 60 seconds per level; each level has five equations. Get four right to unlock the next.</p><div class="tk-opts">' + LV.map(function (l, i) { var lock = i > prog.lv; return '<button data-l="' + i + '"' + (lock ? ' disabled' : '') + '><b>Level ' + (i + 1) + ':</b> ' + l[0] + (lock ? ' 🔒' : '') + '</button>'; }).join('') + '</div><p class="tk-note">Best total score: ' + prog.best + '</p>';
       root.querySelector('.tk-opts').onclick = function (e) { var b = e.target.closest('[data-l]'); if (b && !b.disabled) play(+b.dataset.l); };
@@ -119,13 +126,14 @@
     }
     function finish() {
       g.over = true; clearTimeout(g.tm); var pass = g.ok >= 4;
+      if (A) { root.innerHTML = '<div class="tk-big"><span>Level ' + (g.l + 1) + '</span> <b>' + g.ok + '/5</b></div><p>' + g.log.concat(Array(5 - g.log.length).fill(null)).map(function (x) { return x ? '🟩' : x === false ? '🟥' : '⬜'; }).join('') + '</p><p class="tk-note">Sending your score to your teacher…</p>'; A.done(g.ok, 5, { secs: Math.round((Date.now() - g.end + 60000) / 1000), qo: g.log.concat(Array(5 - g.log.length).fill(false)).map(function (x) { return x ? 1 : 0; }) }); return; }
       if (pass && g.l >= prog.lv) prog.lv = Math.min(LV.length - 1, g.l + 1); prog.best = Math.max(prog.best, (g.l + 1) * 10 + g.ok); B.store('balProg', prog);
       root.innerHTML = '<div class="tk-big"><span>Level ' + (g.l + 1) + '</span> <b>' + g.ok + '/5</b></div><p>' + g.log.concat(Array(5 - g.log.length).fill(null)).map(function (x) { return x ? '🟩' : x === false ? '🟥' : '⬜'; }).join('') + '</p><p>' + (pass ? (g.l + 1 < LV.length ? 'Level ' + (g.l + 2) + ' unlocked!' : 'You’ve beaten every level, including redox half-equations.') : 'Get 4 right to unlock the next level.') + '</p><div class="tk-row"><button class="tk-btn pri" id="bgA">' + (pass && g.l + 1 < LV.length ? 'Next level' : 'Try again') + '</button><button class="tk-btn" id="bgH">All levels</button><button class="tk-btn" id="bgS">Share</button></div>';
       $('#bgA').onclick = function () { play(pass && g.l + 1 < LV.length ? g.l + 1 : g.l); }; $('#bgH').onclick = home;
       $('#bgS').onclick = function () { B.share({ kicker: 'Balancing game', title: 'Level ' + (g.l + 1) + ': ' + LV[g.l][0], big: g.ok + '/5', sub: 'in 60 seconds', tiles: [g.log.concat(Array(5 - g.log.length).fill(null)).map(function (x) { return x ? '#2fbf71' : x === false ? '#ff5a5f' : '#3a4a60'; })], url: 'bondline.site/balancegame', file: 'bondline-balance', text: 'I balanced ' + g.ok + '/5 equations in 60 s on Bondline (level ' + (g.l + 1) + '). Your turn:' }); };
     }
     B.cleanup = function () { if (g) { g.over = true; clearTimeout(g.tm); } };
-    home();
+    if (A) play(Math.max(0, Math.min(LV.length - 1, (A.cfg && A.cfg.level) | 0))); else home();
   });
 
   // =============== Data booklet trainer ===============

@@ -244,7 +244,26 @@ service cloud.firestore {
                 && d.exams is list && d.exams.size() <= 200
                 && d.sessions is list && d.sessions.size() <= 3000
                 && d.goals is map && d.timer is map)
-          || (docId != '_meta' && docId != '_quiz' && docId != '_gloss' && docId != '_study'
+          || (docId == '_tk'
+                // v46: toolkit and game progress (assets/tksync.js). Each item is a JSON string with a size cap.
+                && d.keys().hasOnly(['v', 'at', 'fc', 'drillStats', 'drillBest', 'balProg', 'bookletBest', 'saltStats', 'specStats', 'bhStats', 'chromStats', 'halideGame', 'dailyCalc', 'elementle', 'bondleWeekly', 'slips'])
+                && d.v is int
+                && d.at is map && d.at.size() <= 20
+                && (!('fc' in d) || (d.fc is string && d.fc.size() <= 100000))
+                && (!('drillStats' in d) || (d.drillStats is string && d.drillStats.size() <= 8000))
+                && (!('drillBest' in d) || (d.drillBest is string && d.drillBest.size() <= 100))
+                && (!('balProg' in d) || (d.balProg is string && d.balProg.size() <= 400))
+                && (!('bookletBest' in d) || (d.bookletBest is string && d.bookletBest.size() <= 100))
+                && (!('saltStats' in d) || (d.saltStats is string && d.saltStats.size() <= 400))
+                && (!('specStats' in d) || (d.specStats is string && d.specStats.size() <= 400))
+                && (!('bhStats' in d) || (d.bhStats is string && d.bhStats.size() <= 4000))
+                && (!('chromStats' in d) || (d.chromStats is string && d.chromStats.size() <= 4000))
+                && (!('halideGame' in d) || (d.halideGame is string && d.halideGame.size() <= 2000))
+                && (!('dailyCalc' in d) || (d.dailyCalc is string && d.dailyCalc.size() <= 20000))
+                && (!('elementle' in d) || (d.elementle is string && d.elementle.size() <= 40000))
+                && (!('bondleWeekly' in d) || (d.bondleWeekly is string && d.bondleWeekly.size() <= 8000))
+                && (!('slips' in d) || (d.slips is string && d.slips.size() <= 60000)))
+          || (docId != '_meta' && docId != '_quiz' && docId != '_gloss' && docId != '_study' && docId != '_tk'
                 && docId.size() <= 100
                 && d.keys().hasOnly(['title', 'tag', 'tags', 'folder', 'pinned', 'comments', 'deleted', 'share', 'updated', 'blocks'])
                 && d.title is string && d.title.size() <= 500
@@ -457,8 +476,14 @@ service cloud.firestore {
     function validAssignment(d) {
       return d.keys().hasOnly(['title', 'kind', 'cfg', 'due', 'at', 'by', 'qs', 'opt', 'deck', 'nq', 'qid'])
           && d.title is string && d.title.size() > 0 && d.title.size() <= 120
-          && d.kind in ['naming', 'spectra', 'mech', 'synth', 'quiz', 'drill', 'cards']
-          && d.cfg is map && d.cfg.keys().hasOnly(['topics', 'len', 'style', 'ids', 'drill', 'rounds'])
+          && d.kind in ['naming', 'spectra', 'mech', 'synth', 'quiz', 'drill', 'cards', 'toolkit']
+          && d.cfg is map && d.cfg.keys().hasOnly(['topics', 'len', 'style', 'ids', 'drill', 'rounds', 'tool', 'level', 'n', 'plan'])
+          // v46: toolkit class work. cfg.tool picks the tool; level (balancing game), n (salts or compounds) and plan (experiment planner) are small whole numbers.
+          && (d.kind != 'toolkit' || (d.cfg.tool in ['drills', 'balancegame', 'salt', 'spectra', 'planner']))
+          && (!('tool' in d.cfg) || d.kind == 'toolkit')
+          && (!('level' in d.cfg) || (d.cfg.level is int && d.cfg.level >= 0 && d.cfg.level <= 5))
+          && (!('n' in d.cfg) || (d.cfg.n is int && d.cfg.n >= 1 && d.cfg.n <= 20))
+          && (!('plan' in d.cfg) || (d.cfg.plan is int && d.cfg.plan >= 0 && d.cfg.plan <= 20))
           && (!('topics' in d.cfg) || (d.cfg.topics is list && d.cfg.topics.size() <= 12))
           && (!('ids' in d.cfg) || (d.cfg.ids is list && d.cfg.ids.size() <= 40))
           && (!('len' in d.cfg) || (d.cfg.len is int && d.cfg.len > 0 && d.cfg.len <= 50))

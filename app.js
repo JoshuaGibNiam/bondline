@@ -7293,7 +7293,7 @@ function wireV16(){
 if(/[?&]bltest\b/.test(location.search))Object.assign(window.__bl||(window.__bl={}),{SYN,SYP,CL,LM,noteSlides,exportPPTX,openLecture,clRender,clRenderClass,synStart,routeScheme,structSVG,mechRow,RXN,smilesToScheme,schemeSVG,smilesSVG,drawScheme,PRINT,bbox,App,setMode,openNote,insertReaction,FB,Store,NM_TOPICS,SP_TOPICS,STUDY_TIPS,analyseDrawing});
 
 /* ---------- v17: grouped sidebar, focused Home, guided tour, What's new ---------- */
-const APP_VER='40';
+const APP_VER='46';
 const PX_MODES=['cards','naming','spectra','synth','orbitals'];
 const PX_LABEL={cards:'Flashcards',naming:'Naming',spectra:'Spectra',synth:'Synthesis',orbitals:'Orbitals'};
 function v17ls(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}}
@@ -7364,7 +7364,7 @@ function renderToolsMenu(){$('#toolsMenu').innerHTML=`<div class="v7-mh">Tools</
   menuItem('vlab',ico('<path d="M9 3h6M10 3v6l-5 9a2 2 0 001.8 3h10.4a2 2 0 001.8-3l-5-9V3"/><path d="M7.5 15h9"/>'),'Virtual chemistry lab','15 practicals: synthesis, distillation, cells…')+
   menuItem('nmrlab',ico('<rect x="7" y="7" width="10" height="13" rx="5"/><path d="M12 3v6M10 3h4"/>'),'Virtual NMR lab','Any molecule, ¹H, ¹³C and DEPT')+
   menuItem('allchem',ico('<circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="7" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8.3 7l7.3.4M7.2 8.2l3.8 7.6M16.9 9.3l-3.6 6.6"/>'),'All of chemistry','Every branch, and how the topics connect')+
-  menuItem('toolkit',ico('<rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M3.5 10h17M9 5v14M14.5 5v14"/>'),'Chemistry toolkit','34 tools: physical, inorganic, analytical and more')+
+  menuItem('toolkit',ico('<rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M3.5 10h17M9 5v14M14.5 5v14"/>'),'Chemistry toolkit','47 tools: physical, inorganic, analytical and more')+
   menuItem('aa',ico('<rect x="4" y="5" width="12" height="15" rx="2"/><path d="M8 3h11a1 1 0 011 1v13"/>'),'Amino acid flashcards','All 20, with structures and codes')+
   `<div class="v7-msep"></div>`+menuItem('cmd',ico('<path d="M8 4.5a2.5 2.5 0 100 5h8a2.5 2.5 0 100-5 2.5 2.5 0 00-2.5 2.5v10a2.5 2.5 0 102.5-2.5H8a2.5 2.5 0 102.5 2.5V7A2.5 2.5 0 008 4.5z"/>'),'Search everything',`<kbd>${/Mac|iP/.test(navigator.platform)?'⌘':'Ctrl'} K</kbd>`)}
 function renderAcctMenu(){const u=FB&&FB.user,name=u?(u.displayName||u.email||'Your account'):'',tn=App.trash.length;
@@ -7483,7 +7483,7 @@ function tourSteps(){const drawer=()=>{if(isMob())$('#side').classList.add('open
   {sel:'#acctBtn',t:'Account, settings and help',b:'Sign in to sync your notes, change the look in Settings, find deleted notes in Trash, read what’s new, or take this tour again.',prep:()=>{closeMenus();drawer()}},
   {center:true,t:'You’re all set',b:'That’s everything you need to start. Your notes save as you type.',end:true,prep:()=>{noDrawer();closeMenus()}}]}
 function startTour(){closeMenus();if(typeof closeHello==='function'&&!$('#hello').hidden)closeHello();if(!$('#welcome').hidden)closeWelcome();
-  if(TR.on)endTour(false);TR.on=true;TR.i=0;TR.steps=tourSteps();
+  if(TR.on)endTour(false);TR.on=true;TR.i=0;TR.kind=arguments[1]||'main';TR.steps=Array.isArray(arguments[0])?arguments[0]:tourSteps();
   const L=document.createElement('div');L.className='tr-layer';L.innerHTML=`<div class="tr-ring" aria-hidden="true"><i class="tr-pulse"></i></div>${'<div class="tr-blk"></div>'.repeat(4)}<div class="tr-card" role="dialog" aria-modal="true" aria-labelledby="trT" aria-describedby="trB" tabindex="-1"></div>`;
   document.body.appendChild(L);TR.layer=L;TR.ring=L.querySelector('.tr-ring');TR.card=L.querySelector('.tr-card');TR.blk=[...L.querySelectorAll('.tr-blk')];
   L.addEventListener('click',trCardClick);document.addEventListener('click',trTargetClick,true);document.addEventListener('keydown',trKey,true);addEventListener('resize',trPlaceSoon);
@@ -7492,26 +7492,26 @@ function endTour(done){if(!TR.on)return;TR.on=false;cancelAnimationFrame(TR.raf)
   const s=TR.steps[TR.i];if(s&&s.done)s.done();closeMenus();if(isMob())$('#side').classList.remove('open');
   document.removeEventListener('click',trTargetClick,true);document.removeEventListener('keydown',trKey,true);removeEventListener('resize',trPlaceSoon);
   document.documentElement.classList.remove('tr-active');const L=TR.layer;TR.layer=null;if(L){L.classList.add('out');setTimeout(()=>L.remove(),260)}
-  v17ls('bondline.tourDone',done?'1':'skip');try{localStorage.setItem('bondline.welcomed','1')}catch(e){}
+  if(TR.kind==='wn'){v17ls('bondline.wnTour',APP_VER);v17ls('bondline.seenVer',APP_VER);try{syncAcctBtn()}catch(e){}}else v17ls('bondline.tourDone',done?'1':'skip');try{localStorage.setItem('bondline.welcomed','1')}catch(e){}
   if(done!==null&&App.mode==='home')renderHome()}
 function trTarget(s){if(!s.sel)return null;for(const el of document.querySelectorAll(s.sel)){const r=el.getBoundingClientRect();if(r.width>2&&r.height>2&&getComputedStyle(el).visibility!=='hidden')return el}return null}
 function trShow(i,dir){const prev=TR.steps[TR.i];if(prev&&prev.done&&i!==TR.i)prev.done();
   TR.i=i;const s=TR.steps[i];cancelAnimationFrame(TR.raf);clearTimeout(TR.wait);TR.tgt=null;TR.card.classList.add('swap');
   try{s.prep&&s.prep()}catch(e){console.warn(e)}
   const t0=performance.now();const find=()=>{if(!TR.on)return;const el=s.center?null:trTarget(s);
-    if(!s.center&&!el){if(performance.now()-t0<1500){TR.wait=setTimeout(find,80);return}trShow(Math.min(TR.steps.length-1,i+(dir<0?-1:1)),dir);return}
+    if(!s.center&&!el){if(performance.now()-t0<1500){TR.wait=setTimeout(find,80);return}if(!s.soft){trShow(Math.min(TR.steps.length-1,i+(dir<0?-1:1)),dir);return}}
     TR.tgt=el;if(el){const r=el.getBoundingClientRect();const scroller=el.closest('#main,.pn-scroll,.rail');if(scroller&&(r.top<60||r.bottom>innerHeight-40)&&r.height<innerHeight-120)el.scrollIntoView({block:'center',behavior:'smooth'})}
     trRenderCard();TR.last='';trLoop()};
   setTimeout(find,s.prep?120:0)}
 function trRenderCard(){const s=TR.steps[TR.i],n=TR.steps.length,first=TR.i===0;
-  TR.card.className='tr-card'+(s.center?' center':'')+(s.click?' clickstep':'');
+  TR.card.className='tr-card'+(s.center||(s.soft&&!TR.tgt)?' center':'')+(s.click?' clickstep':'')+(s.html?' tr-rich':'');
   TR.card.innerHTML=`${first||s.end?'':`<div class="tr-k"><span>${TR.i} of ${n-2}</span><span class="tr-prog"><i style="width:${Math.round(100*TR.i/(n-2))}%"></i></span></div>`}
    ${first?`<div class="tr-logo" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 3.5l10.8 6.25v12.5L16 28.5 5.2 22.25V9.75z" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/><path d="M9.5 19.5c1-6 6-9.5 12-8" fill="none" stroke="var(--curl)" stroke-width="2" stroke-linecap="round"/><path d="M19 8.3l3.1 3.1-3.6 2.3" fill="none" stroke="var(--curl)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>`:''}
    ${s.end?'<div class="tr-done" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>':''}
-   <h2 id="trT">${esc(s.t)}</h2><p id="trB">${esc(s.b)}</p>
+   ${s.tag?`<div class="tr-tag">${esc(s.tag)}</div>`:''}<h2 id="trT">${esc(s.t)}</h2><p id="trB">${esc(s.b)}</p>${s.html?`<div class="tr-prev">${s.html}</div>`:''}
    ${s.click?`<p class="tr-hint"><span class="tr-hand" aria-hidden="true"></span>${isMob()?'Tap':'Click'} the highlighted ${s.sel==='.h7-list .h7-row'?'note':'button'}</p>`:''}
    <div class="tr-btns">${s.end?`<button class="btn" data-tr="new">Start a blank note</button><button class="btn primary" data-tr="finish">Finish</button>`
-     :`${first?'<button class="linkbtn" data-tr="skip">Not now</button>':`<button class="linkbtn" data-tr="skip">End tour</button><span class="tr-sp"></span>${TR.i>1?'<button class="btn" data-tr="back">Back</button>':''}`}<button class="btn primary" data-tr="next">${s.click?'Do it for me':esc(s.next||'Next')}</button>`}</div>`;
+     :`${first?'<button class="linkbtn" data-tr="skip">Not now</button>':`<button class="linkbtn" data-tr="skip">End tour</button><span class="tr-sp"></span>${TR.i>1?'<button class="btn" data-tr="back">Back</button>':''}`}${s.link?`<button class="btn" data-tr="link">${esc(s.link[1])}</button>`:''}<button class="btn primary" data-tr="next">${s.click?'Do it for me':esc(s.next||'Next')}</button>`}</div>`;
   requestAnimationFrame(()=>{TR.card.classList.remove('swap');const f=TR.card.querySelector('[data-tr="next"],[data-tr="finish"]');if(f)f.focus({preventScroll:true})});
   const live=$('#trLive')||(()=>{const d=document.createElement('div');d.id='trLive';d.className='sr-only';d.setAttribute('aria-live','polite');document.body.appendChild(d);return d})();live.textContent=s.t+'. '+s.b}
 function trPlaceSoon(){TR.last=''}
@@ -7539,6 +7539,7 @@ function trPlace(r,s){const R=TR.ring,c=TR.card,W=innerWidth,H=innerHeight;
 function trNext(){const s=TR.steps[TR.i];if(s.click&&TR.tgt){TR.tgt.click();return}
   if(TR.i>=TR.steps.length-1){endTour(true);return}trShow(TR.i+1,1)}
 function trCardClick(e){const b=e.target.closest('[data-tr]');if(!b)return;e.stopPropagation();const k=b.dataset.tr;
+  if(k==='link'){const s=TR.steps[TR.i];if(s&&s.link){if(typeof s.link[0]==='function'){endTour(false);s.link[0]()}else window.open(s.link[0],'_blank','noopener')}return}
   if(k==='next')trNext();else if(k==='back')trShow(Math.max(1,TR.i-1),-1);else if(k==='skip')endTour(false);
   else if(k==='finish'){endTour(true);setMode('home')}else if(k==='new'){endTour(true);setMode('notes');newNote()}}
 function trTargetClick(e){if(!TR.on)return;const s=TR.steps[TR.i];if(e.target.closest('.tr-layer'))return;
@@ -13545,7 +13546,7 @@ CHANGELOG.unshift({v:'35',d:'20 November 2026',t:'Full syllabus checklists',item
   for(const[k,v]of Object.entries(SUP_SCHEMES)){SCHEME_NAMES[k]=v.name;SCHEME_CURL[k]=v.light.curl;SCHEME_A2[k]=v.light.a2;SCHEME_LIGHT[k]=v.light}
   try{applyAppearance(getAppearance(),false)}catch(e){}
   PRO_CFG.sheets=PRO_CFG.sheets||{price:'US$5',checkout:true};PRO_CFG.supporter=PRO_CFG.supporter||{price:'US$3',checkout:true};
-  PRO_FEATS.push(['Printable cheat sheets','Twelve double-sided A4 sheets: naming, SN1/SN2, reactions, mechanisms, tests, IR and mass spec, NMR, stereochemistry, bonding, inorganic, biochemistry and physical chemistry.']);
+  PRO_FEATS.push(['Printable cheat sheets','Fourteen double-sided A4 sheets: naming, SN1/SN2, reactions, mechanisms, tests, IR and mass spec, NMR, stereochemistry, bonding, inorganic, biochemistry, physical chemistry, physical equations and data, and inorganic colours and tests.']);
   const supActive=()=>+((PRO.ent||{}).supUntil||0)>Date.now();
   const sheetsOwned=()=>proOpen()||supActive()||!!+((PRO.ent||{}).sheets||0);
   const signInFirst=msg=>{toast(msg);openSettings('#setAcctSec')};
@@ -13577,7 +13578,7 @@ CHANGELOG.unshift({v:'35',d:'20 November 2026',t:'Full syllabus checklists',item
 
   // ----- Bondline Supporter -----
   function spRender(){const sc=v44Scrim('spScrim','v44-m sp-m','Keep Bondline free for students','Bondline Supporter'),B=sc.querySelector('.wn-body'),u=FB&&FB.user,e=PRO.ent||{},on=supActive(),P=PRO_CFG.supporter;
-    const perks=[['A supporter heart','A small ♥ next to your name in Bondline.'],['Two supporter colour schemes','Aurora and Gold Leaf, in light and dark.'],['Every printable cheat sheet','All twelve double-sided sheets, ready to print.'],['Our thanks','Your support pays for hosting and new features, and keeps notes, practice and the virtual lab free for everyone.']];
+    const perks=[['A supporter heart','A small ♥ next to your name in Bondline.'],['Two supporter colour schemes','Aurora and Gold Leaf, in light and dark.'],['Every printable cheat sheet','All fourteen double-sided sheets, ready to print.'],['Our thanks','Your support pays for hosting and new features, and keeps notes, practice and the virtual lab free for everyone.']];
     B.innerHTML=`${on?`<div class="pro-status"><span class="pro-ok sp-heart">♥</span><div><b>Thank you for supporting Bondline</b><small>${e.supStatus==='cancelled'?`Cancelled. Your perks stay on until ${v18Date(+e.supUntil)}.`:`Renews monthly. You can cancel any time.`}</small></div>${e.portal?`<a class="btn small" href="${esc(e.portal)}" target="_blank" rel="noopener">Manage</a>`:''}</div>`:`<p>Bondline is made by a small team in Malaysia, with no ads. If it helps you, you can chip in each month.</p>`}
       <ul class="pro-feats">${perks.map(([a,b])=>`<li><span class="sp-li">♥</span><span><b>${a}</b>${b}</span></li>`).join('')}</ul>
       ${on?'':`<div class="sp-buy"><div class="pro-pr"><b>${esc(P.price)}</b><span>per month</span></div><button class="btn primary" id="spGo">${u?'Become a supporter':'Sign in to support'}</button></div>`}
@@ -13642,9 +13643,210 @@ CHANGELOG.unshift({v:'35',d:'20 November 2026',t:'Full syllabus checklists',item
     else if(q.has('sheets')){used=true;const th=q.get('sheets')==='thanks';setTimeout(async()=>{if(th){toast('Thank you! Your cheat sheets are unlocking…');await proRefresh();setTimeout(proRefresh,4000)}openSheets(BL_SHEET_IDS.includes(q.get('sheets'))?q.get('sheets'):null)},600)}
     else if(q.has('supporter')){used=true;const th=q.get('supporter')==='thanks';setTimeout(async()=>{if(th){toast('Thank you for supporting Bondline ♥');await proRefresh();setTimeout(proRefresh,4000)}openSupporter()},600)}
     if(used)try{history.replaceState(null,'',location.pathname+'?app')}catch(e){}}}
-  const BL_SHEET_IDS=['groups','snse','reactions','tests','irms','nmr','stereo','physical','mechs','bonding','inorganic','biochem'];
+  const BL_SHEET_IDS=['groups','snse','reactions','tests','irms','nmr','stereo','physical','mechs','bonding','inorganic','biochem','physdata','inorgtests'];
   // A redeem code waiting from before signing in.
   {let tried=false;const _pr2=proRefresh;proRefresh=async function(){await _pr2();try{if(!tried&&FB&&FB.user&&sessionStorage.getItem('bondline.redeem')){tried=true;openRedeem()}}catch(e){}}}
+}
+
+
+/* ---------- v46: "Show me around" tour, toolkit class work, My mistakes, course tool links, progress sync ---------- */
+{
+  const TK_N=47; // tools in the chemistry toolkit (toolkit/toolkit.js TOOLS)
+  const tkLink=(id,t)=>`<button class="tr-chip" data-tr="open" data-href="/toolkit/#${id}">${esc(t)}</button>`;
+
+  // ----- the "what's new" tour (reuses the guided tour engine; steps on other pages open them or show a preview) -----
+  function wnTourSteps(){
+    const drawer=()=>{if(isMob())$('#side').classList.add('open')},noDrawer=()=>{if(isMob())$('#side').classList.remove('open')};
+    const tools=()=>{if(MENU.open!==$('#toolsMenu')){drawer();renderToolsMenu();toggleMenu($('#toolsMenu'),$('#railTools'))}};
+    const prog=()=>{closeMenus();noDrawer();if(App.mode!=='progress')setMode('progress');$('#main').scrollTop=0};
+    return[
+    {center:true,t:'What’s new in Bondline',b:'A short walk through the last two updates: every branch of chemistry, new tools, class work from the toolkit, a page of your mistakes and more. Use the arrow keys or the buttons; skip whenever you like.',next:'Show me around',prep:()=>{closeMenus();noDrawer()}},
+    {sel:'#toolsMenu [data-mi="allchem"]',soft:true,tag:'Version 45',t:'All of chemistry',b:'A hub for every branch, with a map of how the topics connect. It is always in the Tools menu and in every page footer.',prep:tools,done:closeMenus,link:['/chemistry/','Open it']},
+    {sel:'#toolsMenu [data-mi="toolkit"]',soft:true,tag:'Versions 45 and 46',t:`${TK_N} tools, grouped by branch`,b:'The chemistry toolkit now has Physical, Inorganic, Analytical, Biochemistry, Practical and Practice sections, with branch chips to narrow the list.',prep:tools,done:closeMenus,link:['/toolkit/','Open it']},
+    {center:true,tag:'Version 45',t:'Explain my mistake',b:'When a wrong answer matches a common slip, Bondline names it. It stays quiet when it isn’t sure.',html:'<div class="qz-mis tr-demo"><b>Likely slip:</b> Out by a factor of 1000: a unit conversion was probably missed (cm³ ↔ dm³).</div>',prep:()=>{closeMenus();noDrawer()}},
+    {sel:'.co-mast',soft:true,tag:'Version 45',t:'Mastery map',b:'Every unit of your course as a square, coloured by how well you know it. It is on each course home and on your Progress page (pick a course to see it here).',prep:prog},
+    {sel:'.modes [data-mode="classes"]',soft:true,tag:'Version 45',t:'Class challenges',b:'Teachers tick “Class challenge” on any assignment and the class gets a leaderboard with first names and best scores.',prep:()=>{closeMenus();drawer()}},
+    {center:true,tag:'Version 45',t:'Guess the element',b:'A new element every day from its clues, with streaks. There is a weekly hard Bondle set too.',html:'<div class="tr-tiles"><i>Li</i><i>Na</i><i class="y">K</i><i class="g">Rb</i></div>',link:['/bondle/element/','Play it'],prep:noDrawer},
+    {center:true,tag:'Version 45',t:'Weekly hard Bondle',b:'Hard prompts only, the same set for everyone all week. Your best score each week is kept.',link:['/bondle/?practice=weekly','Try it']},
+    {center:true,tag:'Version 45',t:'Share cards',b:'Drills, games, Bondle and Guess the element make an image of your result for your story or group chat.',html:'<div class="tr-card-demo"><small>Chemistry calculation drill</small><b>9/10</b><span>🟩🟩🟩🟩🟥🟩🟩🟩🟩🟩</span><em>bondline.site/drills</em></div>'},
+    {center:true,tag:'New in 46',t:'Physical chemistry tools',b:'Fill-the-gap energy cycles with a new missing value every time, a buffer designer, an electrolysis predictor with Faraday’s law, and an entropy and ΔG explorer.',html:`<div class="tr-chips">${tkLink('bhdrill','Fill the gap')}${tkLink('buffer','Buffer designer')}${tkLink('electrolysis','Electrolysis')}${tkLink('gibbs','ΔG explorer')}</div>`},
+    {center:true,tag:'New in 46',t:'Inorganic chemistry tools',b:'A Period 3 explorer, a Group 2 and Group 17 lab, a redox titration simulator with KMnO₄ and K₂Cr₂O₇, and isomers of complexes in 3D.',html:`<div class="tr-chips">${tkLink('period3','Period 3')}${tkLink('groups','Groups 2 and 17')}${tkLink('redox','Redox titration')}${tkLink('isomers','Isomers in 3D')}</div>`},
+    {center:true,tag:'New in 46',t:'Analytical and biochemistry',b:'Mass spectra of elements, a chromatography game, a DNA builder with a 3D double helix, and lipids and carbohydrates.',html:`<div class="tr-chips">${tkLink('mselem','Mass spectra')}${tkLink('chrom','Chromatography')}${tkLink('dna','DNA builder')}${tkLink('lipids','Lipids and sugars')}</div>`},
+    {center:true,tag:'New in 46',t:'A daily calculation',b:'One exam-style calculation a day, the same for everyone. One go, a streak, and a card to share.',link:['/toolkit/#daily','Try it']},
+    {sel:'.modes [data-mode="classes"]',soft:true,tag:'New in 46',t:'Set toolkit work for a class',b:'Teachers can set calculation drills (choose the topics and the number of questions), the balancing game, unknown salts, identify the compound and the experiment planner. Scores come back to Results and work with class challenges.',prep:()=>{closeMenus();drawer()}},
+    {sel:'[data-v46mis]',soft:true,tag:'New in 46',t:'My mistakes',b:'Progress has a page that groups your recent wrong answers by slip type (units, mole ratio, sign, square roots and more), with practice for each.',prep:prog},
+    {center:true,tag:'New in 46',t:'Practise from your course',b:'Physical and inorganic units in every course now end with buttons that open the matching tool: energetics opens Energy cycles, electrochemistry opens the Cell builder and the Electrolysis predictor, and so on.',html:'<div class="co-tools tr-cot"><span class="co-tool"><b>Energy cycles</b><small>Born–Haber and Hess</small></span><span class="co-tool"><b>Electrolysis predictor</b><small>Products and Faraday</small></span></div>',prep:noDrawer},
+    {sel:'#acctBtn',soft:true,tag:'New in 46',t:'Progress on every device',b:'Signed in? Flashcards, drill stats, balancing levels, the daily calculation, Guess the element and Bondle bests now follow you between devices.',prep:()=>{closeMenus();drawer()}},
+    {sel:'#toolsMenu [data-mi="sheets"]',soft:true,tag:'New in 46',t:'Two new cheat sheets',b:'Physical chemistry equations and data, and inorganic colours, tests and trends. Fourteen double-sided sheets in all.',prep:tools,done:closeMenus},
+    {center:true,end:true,t:'That’s what’s new',b:'You can take this tour again from What’s new or the account menu.',prep:()=>{closeMenus();noDrawer()}}]}
+  function startWnTour(){try{closeWhatsNew()}catch(e){}const tt=$('#toast');if(tt)tt.hidden=true;if(App.mode==='notes'&&isMob())setMode('home');startTour(wnTourSteps(),'wn')}
+  window.BLStartWnTour=startWnTour;
+  // The end card of this tour has a single Finish button, and the chips inside a card open toolkit tools in a new tab.
+  {const _rc=trRenderCard;trRenderCard=function(){_rc();if(TR.kind==='wn'){const s=TR.steps[TR.i];if(s&&s.end){const n=TR.card.querySelector('[data-tr="new"]');if(n)n.remove()}}}}
+  document.addEventListener('click',e=>{const b=e.target.closest('.tr-card [data-tr="open"]');if(!b)return;e.stopPropagation();window.open(b.dataset.href,'_blank','noopener')},true);
+
+  // Offer it once to returning users after an update, instead of the plain "updated" toast.
+  {const _ab=v17AfterBoot;v17AfterBoot=function(){const seen=v17ls('bondline.seenVer');
+    if(!seen||seen===APP_VER||v17ls('bondline.wnTour')===APP_VER||V18_Q.has('bltest'))return _ab();
+    syncAcctBtn();syncPractice();
+    setTimeout(()=>{if(TR.on||!$('#hello').hidden||document.querySelector('.scrim:not([hidden])'))return;toastAction('Bondline has been updated: new tools, class work from the toolkit and more','Show me around',startWnTour);clearTimeout(toastT);toastT=setTimeout(()=>{const t=$('#toast');if(t)t.hidden=true},12000)},1800)}}
+  {const _ow=openWhatsNew;openWhatsNew=function(){_ow();const B=$('#wnBody');if(B&&!B.querySelector('.wn-tour'))B.insertAdjacentHTML('afterbegin','<div class="wn-tour"><div><b>Show me around</b><span>A step-by-step tour of what’s new, pointing at the real buttons.</span></div><button class="btn primary" data-v46tour>Start the tour</button></div>')}}
+  document.addEventListener('click',e=>{if(e.target.closest('[data-v46tour]'))startWnTour()});
+  {const _am=renderAcctMenu;renderAcctMenu=function(){_am();const m=$('#acctMenu'),t=m&&m.querySelector('[data-mi="tour"]');if(t&&!m.querySelector('[data-mi="wntour"]'))t.insertAdjacentHTML('beforebegin',menuItem('wntour',ico('<path d="M4 18.5l5-5 3.5 3.5L20 9.5"/><path d="M15.5 9.5H20V14"/>'),'Show me around','A tour of what’s new in Bondline',v17ls('bondline.wnTour')!==APP_VER?'<i class="v7-dot" aria-label="new"></i>':''))}}
+  {const _tm=renderToolsMenu;renderToolsMenu=function(){_tm();const t=document.querySelector('#toolsMenu [data-mi="toolkit"] small');if(t)t.textContent=TK_N+' tools: physical, inorganic, analytical and more'}}
+  {const _mg=menuGo;menuGo=function(k){if(k==='wntour'){closeMenus();return startWnTour()}if(k==='mistakes'){closeMenus();return openMistakes()}return _mg(k)}}
+  {const _ci=cmdItems;cmdItems=function(){const I=_ci();I.push({label:'Show me around: what’s new',kind:'Help',fn:startWnTour,kw:'tour whats new update features'},{label:'My mistakes',kind:'Practice',fn:()=>openMistakes(),kw:'mistakes slips wrong answers review errors'},{label:'Daily calculation',kind:'Tool',fn:()=>{location.href='/toolkit/#daily'},kw:'daily calculation challenge streak'});return I}}
+
+  // ----- My mistakes: recent wrong answers grouped by slip type -----
+  const MIS_INFO={units:['Check every unit before you calculate: cm³ ÷ 1000 = dm³, kJ × 1000 = J, kPa × 1000 = Pa.','Concentration drills','/toolkit/#drills/conc'],
+    ratio:['Write the balanced equation first and use its coefficients: moles of what you want = moles you know × (its coefficient ÷ the known coefficient).','Titration drills','/toolkit/#drills/titr'],
+    sign:['Decide the sign before the number: heat released is negative, and in a cycle an arrow followed backwards changes sign.','Fill the gap: energy cycles','/toolkit/#bhdrill'],
+    reciprocal:['Say the formula in words before using it: moles = mass ÷ molar mass, not the other way round.','Moles drills','/toolkit/#drills/moles'],
+    temp:['Gas laws, ΔG = ΔH − TΔS and the Arrhenius equation need kelvin: add 273.','Ideal gas drills','/toolkit/#drills/ideal'],
+    sqrt:['For a weak acid [H⁺] = √(Ka × c), and a squared concentration in K stays squared.','Weak acid drills','/toolkit/#drills/weak'],
+    phpoh:['For a base, find pOH first, then pH = 14 − pOH at 25 °C.','pH drills','/toolkit/#drills/ph'],
+    swap:['Pairs that are easy to swap: anode and cathode, oxidation and reduction, nucleophile and electrophile.','Electrolysis predictor','/toolkit/#electrolysis'],
+    other:['These didn’t match a common pattern. Look at the worked answer and redo the question on paper.','Mixed calculation drills','/toolkit/#drills']};
+  const misList=()=>{try{const L=JSON.parse(localStorage.getItem('bondline.slips')||'[]');return Array.isArray(L)?L:[]}catch(e){return[]}};
+  const misTypes=()=>(window.BLMistake&&BLMistake.TYPES)||Object.keys(MIS_INFO).map(k=>[k,k]);
+  function misRender(){const B=$('#v46misB');if(!B)return;const L=misList().slice().reverse(),T=misTypes();
+    if(!L.length){B.innerHTML='<div class="mis-empty"><p><b>No mistakes recorded yet.</b></p><p class="hm-muted">When you get a calculation wrong in a course quiz, a mock exam, a class quiz, the toolkit drills or the daily calculation, it appears here, grouped by the kind of slip, so you can see your pattern and practise it.</p><div class="nm-actions"><a class="btn primary" href="/toolkit/#drills" target="_blank" rel="noopener">Try the calculation drills</a></div></div>';return}
+    const by={};for(const r of L){const k=MIS_INFO[r.type]?r.type:'other';(by[k]=by[k]||[]).push(r)}
+    const mx=Math.max(...Object.values(by).map(a=>a.length));
+    const bars=T.filter(([k])=>by[k]).sort((a,b)=>by[b[0]].length-by[a[0]].length).map(([k,t])=>`<a class="mis-bar" href="#mis-${k}"><span>${esc(t)}</span><i style="--w:${Math.round(100*by[k].length/mx)}%"></i><b>${by[k].length}</b></a>`).join('');
+    const when=t=>{const d=Math.round((Date.now()-t)/864e5);return d<1?'today':d===1?'yesterday':d+' days ago'};
+    const sec=([k,t])=>{const A=by[k];if(!A)return'';const I=MIS_INFO[k];
+      return`<section class="mis-sec" id="mis-${k}"><div class="mis-h"><h3>${esc(t)} <span>${A.length}</span></h3><a class="btn small" href="${I[2]}" target="_blank" rel="noopener">Practise: ${esc(I[1])}</a></div><p class="mis-tip">${esc(I[0])}</p>
+       <ul class="mis-list">${A.slice(0,6).map(r=>`<li><p>${esc(String(r.q||'').slice(0,200))}</p><small>You: <b>${esc(r.g||'–')}</b> · answer: <b>${esc(r.a||'–')}</b> · ${when(r.t||0)}${r.tool?' · '+esc(r.tool):''}</small>${r.m?`<small class="mis-m">${esc(r.m)}</small>`:''}</li>`).join('')}</ul>${A.length>6?`<p class="hm-muted">and ${A.length-6} more</p>`:''}</section>`};
+    B.innerHTML=`<p class="hm-muted">Your last ${L.length} wrong answer${L.length===1?'':'s'}, grouped by the kind of slip. Kept on this device${FB&&FB.user?' and synced with your account':''}.</p><div class="mis-bars">${bars}</div>${T.map(sec).join('')}<div class="nm-actions"><button class="btn" data-v46misclear>Clear this list</button></div>`}
+  function openMistakes(){v30Modal('v46mis','Progress','My mistakes','mis-m');misRender()}
+  window.BLOpenMistakes=openMistakes;
+  document.addEventListener('click',e=>{if(e.target.closest('[data-v46mis]')){e.preventDefault();openMistakes();return}
+    if(e.target.closest('[data-v46misclear]')){if(confirm('Clear your list of mistakes on this device?')){try{localStorage.setItem('bondline.slips','[]')}catch(x){}misRender()}return}
+    const a=e.target.closest('#v46misB a[href^="#mis-"]');if(a){e.preventDefault();const t=document.getElementById(a.getAttribute('href').slice(1));if(t)t.scrollIntoView({behavior:'smooth',block:'start'})}});
+  {const _pg=pgHome;pgHome=function(){_pg();const h=$('#progPage .pg>.nm-head');if(h&&!h.querySelector('[data-v46mis]')){const n=misList().length;h.insertAdjacentHTML('beforeend',`<div class="nm-actions pg-mis"><button class="btn" data-v46mis>My mistakes${n?` <span class="pg-misn">${n}</span>`:''}</button></div>`)}}}
+  // Record wrong multiple-choice answers wherever "Likely slip" is shown (course quizzes, mock exams).
+  const plainT=s=>String(s==null?'':s).replace(/<sup>(.*?)<\/sup>/g,'^$1').replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').trim();
+  if(window.BLMistakeHTML&&window.BLMistake){const _h=window.BLMistakeHTML;window.BLMistakeHTML=function(p,r,c){const h=_h(p,r,c);try{const k=BLMistake.classify(p,r,c);if(k.msg)BLMistake.log({src:'app',tool:App.mode==='course'?'course quiz':'mock exam',q:plainT(p).slice(0,200),a:plainT(r).slice(0,60),g:plainT(c).slice(0,60),type:k.type,m:plainT(k.msg).slice(0,240)})}catch(e){}return h}}
+  // Typed number answers in class quizzes: name the slip under the feedback, and record it.
+  {const _tr=trRender;trRender=function(){_tr();try{const R=TC.run;if(!R||R.done||R.mode==='test')return;const it=R.items[R.i],r=R.resp[it.idx];if(!R.shown[it.idx]||!r||tcMark(it,r))return;
+      const fb=$('#classPage .qz-fb');if(!fb||fb.querySelector('.qz-mis'))return;let right,given;
+      if(it.kind==='num'){right=tcFmtNum(it.num)+(it.unit?' '+it.unit:'');given=String(r.t||'')+(it.unit&&/^[-+\d.,\s×x^e]+$/i.test(String(r.t||''))?' '+it.unit:'')}else if(it.kind==='mc'&&r.k!=null){right=it.opts[it.ans];given=it.opts[r.k]}else return;
+      const k=window.BLMistake?BLMistake.classify(it.prompt||'',right,given):{type:'other',msg:''};
+      if(k.msg)fb.querySelector('.qz-verdict').insertAdjacentHTML('afterend',`<p class="qz-mis"><b>Likely slip:</b> ${k.msg}</p>`);
+      if(!R.preview&&!R._logged)R._logged={};if(!R.preview&&!R._logged[it.idx]&&window.BLMistake){R._logged[it.idx]=1;BLMistake.log({src:'app',tool:'class quiz',q:plainT(it.prompt||'').slice(0,200),a:plainT(right).slice(0,60),g:plainT(given).slice(0,60),type:k.type,m:plainT(k.msg).slice(0,240)})}}catch(e){console.warn(e)}}}
+
+  // ----- toolkit work for classes -----
+  const TK_TOOLS=[['drills','Calculation drills'],['balancegame','Balancing game'],['salt','Identify the unknown salt'],['spectra','Identify the compound (spectra)'],['planner','Experiment planner']];
+  const TK_TOPICS=[['moles','Moles from mass'],['mass','Mass from moles'],['conc','Concentration'],['gas','Gas volumes'],['titr','Titrations'],['yield','Percentage yield'],['atom','Atom economy'],['ph','pH of strong acids and bases'],['weak','pH of weak acids'],['calor','Enthalpy from calorimetry'],['ideal','Ideal gas law'],['half','Half-life'],['kc','Equilibrium constant Kc']];
+  const TK_LEVELS=['Simple','Combustion','Acids and salts','Tricky','Ionic equations','Redox half-equations'];
+  const TK_PLANS=['Temperature and the rate of the thiosulfate–acid reaction','Enthalpy change of neutralisation','Acid concentration and the rate of the magnesium reaction','Concentration of NaOH by titration'];
+  const tkName=id=>(TK_TOOLS.find(t=>t[0]===id)||[,'Toolkit'])[1];
+  function tkTotal(a){const c=a.cfg||{};return c.tool==='drills'?(c.len||10):c.tool==='balancegame'?5:c.tool==='planner'?10:(c.n||3)}
+  function tkMinSecs(a){const c=a.cfg||{},n=tkTotal(a);return c.tool==='drills'?2*n:c.tool==='balancegame'?4:c.tool==='planner'?15:5*n}
+  CL_KINDS.toolkit='Toolkit';
+  TC_FKINDS.push(['toolkit','Chemistry toolkit: drills, balancing, unknown salts, spectra, experiment planner']);
+  {const _nf=tcNewForm;tcNewForm=function(kind,extra){return Object.assign(_nf(kind),{tktool:'drills',tktopics:new Set(),tklen:10,tklevel:0,tkn:3,tkplan:0},extra||{})}}
+  {const _cc=clCfgText;clCfgText=function(a){if(a.kind!=='toolkit')return _cc(a);const c=a.cfg||{};
+    const more=c.tool==='drills'?`${tcPl(c.len||10,'question')}${(c.topics||[]).length?' · '+c.topics.map(k=>(TK_TOPICS.find(t=>t[0]===k)||[,k])[1]).slice(0,3).join(', ')+(c.topics.length>3?'…':''):' · all topics'}`:c.tool==='balancegame'?`Level ${(c.level|0)+1}: ${TK_LEVELS[c.level|0]||''}`:c.tool==='salt'?tcPl(c.n||3,'salt'):c.tool==='spectra'?tcPl(c.n||3,'compound'):c.tool==='planner'?TK_PLANS[c.plan|0]||'':'';
+    return`${tkName(c.tool)} · ${more}`}}
+  {const _tt=tcTotal;tcTotal=function(a){return a.kind==='toolkit'?tkTotal(a):_tt(a)}}
+  function tkFormOpts(F){const sel=(id,cur,opts)=>`<select id="${id}">${opts.map(([v,t])=>`<option value="${v}"${String(cur)===String(v)?' selected':''}>${esc(t)}</option>`).join('')}</select>`;
+    const tool=F.tktool||'drills';let o=`<div class="cl-inl"><label class="cl-f">Tool${sel('tfTkTool',tool,TK_TOOLS)}</label>`;
+    if(tool==='drills')o+=`<label class="cl-f">Questions${sel('tfTkLen',F.tklen||10,[5,10,15,20,25,30].map(n=>[n,n]))}</label></div><h3>Topics <small class="hm-muted">${F.tktopics.size?'':'none chosen means all 13'}</small></h3><div class="qz-chips">${TK_TOPICS.map(([id,t])=>`<button type="button" class="qz-chip${F.tktopics.has(id)?' on':''}" data-tktopic="${id}" aria-pressed="${F.tktopics.has(id)}"><span>${esc(t)}</span></button>`).join('')}</div><p class="hm-muted">Exam-style calculations with new numbers for each student. Every wrong option is a named mistake, so students see what went wrong. Their score is the number right.</p>`;
+    else if(tool==='balancegame')o+=`<label class="cl-f">Level${sel('tfTkLevel',F.tklevel|0,TK_LEVELS.map((t,i)=>[i,`Level ${i+1}: ${t}`]))}</label></div><p class="hm-muted">Five equations against a 60-second clock. Their score is how many they balance (out of 5).</p>`;
+    else if(tool==='salt')o+=`<label class="cl-f">Salts${sel('tfTkN',F.tkn||3,[1,2,3,4,5,6,8,10].map(n=>[n,n]))}</label></div><p class="hm-muted">Students run flame tests, precipitate tests and gas tests on unknown salts, then name the cation and anion. Their score is the number they identify correctly.</p>`;
+    else if(tool==='spectra')o+=`<label class="cl-f">Compounds${sel('tfTkN',F.tkn||3,[1,2,3,4,5,6,8,10].map(n=>[n,n]))}</label></div><p class="hm-muted">Students identify compounds from mass, IR, ¹H NMR and UV-vis spectra (two guesses each). Their score is the number identified.</p>`;
+    else o+=`<label class="cl-f cl-grow">Investigation${sel('tfTkPlan',F.tkplan|0,TK_PLANS.map((t,i)=>[i,t]))}</label></div><p class="hm-muted">Students choose the variables, order the method and write a risk assessment. Bondline marks the plan out of 10.</p>`;
+    return o+`<label class="tc-check"><input type="checkbox" id="tfBoard"${F.board?' checked':''}> <span><b>Class challenge</b> · students see a leaderboard for this assignment (first name and best score only).</span></label><p class="hm-muted">Students open it from this class in Bondline and their score comes back here when they finish.</p>`}
+  {const _fh=clFormHTML;clFormHTML=function(){const F=CL.form;let h=_fh();if(F&&F.kind==='toolkit'){if(!F.tktopics)Object.assign(F,{tktool:'drills',tktopics:new Set(),tklen:10,tklevel:0,tkn:3,tkplan:0});const i=h.indexOf('<div class="syn-row">');if(i>0)h=h.slice(0,i)+tkFormOpts(F)+h.slice(i)}return h}}
+  {const _fr=tcFormRead;tcFormRead=function(){_fr();const F=CL.form;if(!F||F.kind!=='toolkit')return;const v=id=>{const e=$('#'+id);return e?e.value:null};
+    if(v('tfTkTool')!=null)F.tktool=v('tfTkTool');if(v('tfTkLen')!=null)F.tklen=+v('tfTkLen');if(v('tfTkLevel')!=null)F.tklevel=+v('tfTkLevel');if(v('tfTkN')!=null)F.tkn=+v('tfTkN');if(v('tfTkPlan')!=null)F.tkplan=+v('tfTkPlan')}}
+  document.addEventListener('change',e=>{if(e.target.id==='tfTkTool'&&CL.form){tcFormRead();clRender()}});
+  document.addEventListener('click',e=>{const b=e.target.closest('[data-tktopic]');if(!b||!CL.form)return;const S=CL.form.tktopics,id=b.dataset.tktopic;S.has(id)?S.delete(id):S.add(id);b.classList.toggle('on',S.has(id));b.setAttribute('aria-pressed',S.has(id));const h=b.closest('.cl-form')&&b.closest('.cl-form').querySelector('h3 small');if(h)h.textContent=S.size?'':'none chosen means all 13'});
+  {const _sa=clSaveAsg;clSaveAsg=async function(){const F=CL.form,c=clGet(CL.cur);if(!F||!c||F.kind!=='toolkit')return _sa();tcFormRead();
+    const tool=TK_TOOLS.some(t=>t[0]===F.tktool)?F.tktool:'drills',cfg={tool};
+    if(tool==='drills'){cfg.len=Math.max(1,Math.min(50,F.tklen|0||10));const tp=[...F.tktopics].filter(k=>TK_TOPICS.some(t=>t[0]===k));if(tp.length&&tp.length<TK_TOPICS.length)cfg.topics=tp.slice(0,12)}
+    else if(tool==='balancegame')cfg.level=Math.max(0,Math.min(5,F.tklevel|0));else if(tool==='planner')cfg.plan=Math.max(0,Math.min(TK_PLANS.length-1,F.tkplan|0));else cfg.n=Math.max(1,Math.min(20,F.tkn|0||3));
+    const due=F.due?new Date(F.due+'T23:59:00').getTime():null;
+    const doc={title:(F.title.trim()||tkName(tool)).slice(0,120),kind:'toolkit',cfg,due,at:Date.now(),by:FB.user.uid,...(F.board?{opt:{board:true}}:{})};
+    try{await clRef(c.id).collection('assignments').doc(shKey(16)).set(doc);CL.form=null;clRender();toast('Assignment set.')}
+    catch(e){console.warn(e);toast('Couldn’t save the assignment. Publish the latest Firestore rules (version 46) first.')}}}
+  // Running it: the toolkit tool runs inside the notebook (no page change), with the teacher's settings fixed.
+  // The score comes back through a callback that only this launch holds, is checked against the assignment
+  // (right total, whole numbers, a believable time) and is sent once with tcSubmit, like the other drills.
+  const tkLoad=()=>{if(window.BLTK&&window.BLTK.mount)return Promise.resolve();
+    if(!document.querySelector('link[href^="/toolkit/toolkit.css"]')){const l=document.createElement('link');l.rel='stylesheet';l.href='/toolkit/toolkit.css?v=46';document.head.appendChild(l)}
+    return(window.BL_ELEMENTS?Promise.resolve():loadScript('/toolkit/elements.js')).then(()=>loadScript('/toolkit/toolkit.js?v=46'))};
+  let TKCUR=null;
+  async function tkRun(c,a){const cfg=a.cfg||{},tool=cfg.tool;TKCUR={c,a};if(!TK_TOOLS.some(t=>t[0]===tool))return toast('This assignment needs the latest version of Bondline. Reload the page.');
+    const B=v30Modal('v46tk','Class work','','tkx-m');{const h=$('#v46tkT');if(h){h.textContent=a.title;const k=h.previousElementSibling;if(k)k.textContent='Class work · '+(c.name||'')}}B.innerHTML='<p class="hm-muted">Loading…</p>';
+    const sc=$('#v46tk');sc.dataset.busy='1';
+    try{await tkLoad()}catch(e){B.innerHTML='<p>This tool didn’t load. Check your connection and try again.</p>';return}
+    B.innerHTML=`<p class="hm-muted tkx-note">${esc(clCfgText(a))}. Your score goes to your teacher when you finish${(a.opt||{}).board?' and appears on the class leaderboard':''}.</p><div class="tkx" id="v46tkRoot"></div>`;
+    const t0=Date.now(),need=tkTotal(a);let sent=false;
+    const done=(score,total,extra)=>{if(sent||!sc||sc.hidden)return;score=Math.round(+score);total=Math.round(+total);extra=extra||{};
+      const secs=Math.max(Math.round((Date.now()-t0)/1000),0);
+      if(!(total===need&&score>=0&&score<=total)){toast('That score couldn’t be checked, so it wasn’t sent.');return}
+      if(secs<tkMinSecs(a)){toast('That was too quick to count. Try it again properly.');return}
+      sent=true;delete sc.dataset.busy;const d={score,total,secs};if(Array.isArray(extra.qo))d.qo=extra.qo.slice(0,60).map(x=>x?1:0);
+      tcSubmit(c,a,d).then(()=>{const r=$('#v46tkRoot');if(r)[...r.querySelectorAll('.tk-note')].forEach(x=>{if(/^Sending/.test(x.textContent))x.remove()});if(r)r.insertAdjacentHTML('beforeend',`<div class="tkx-done"><b>Sent: ${score}/${total}</b><span>Your teacher can see it in Results.</span><div class="nm-actions">${(a.opt||{}).board?`<button class="btn" data-v46tkboard>See the leaderboard</button>`:''}<button class="btn primary" data-v30close>Back to the class</button></div></div>`);try{clRender()}catch(e){}})};
+    window.BLTK.mount($('#v46tkRoot'),tool,'',{tool,cfg:JSON.parse(JSON.stringify(cfg)),done});
+    const st=sc.querySelector('.wn-body');if(st)st.scrollTop=0}
+  document.addEventListener('click',e=>{if(e.target.closest('[data-v46tkboard]')&&TKCUR){const{c,a}=TKCUR;v30Close('v46tk');tcBoard(c,a)}},true);
+  // Leaving part-way: ask first, and stop timers inside the tool.
+  document.addEventListener('click',e=>{const sc=e.target.closest('#v46tk');if(!sc)return;if((e.target===sc||e.target.closest('[data-v30close]'))&&sc.dataset.busy&&!confirm('Leave this work? Your score is only sent when you finish.')){e.stopImmediatePropagation();e.preventDefault();return}
+    if(e.target===sc||e.target.closest('[data-v30close]')){delete sc.dataset.busy;try{const B=window.BLTK;if(B&&B.cleanup)B.cleanup();if(B)B.asg=null}catch(x){}}},true);
+  {const _go=clGo;clGo=function(aid){const c=clGet(CL.cur),a=CL.asg.get(aid);if(a&&a.kind==='toolkit'){const me=FB.user.uid,r=CL.res.get(a.id+'_'+me),o=a.opt||{};if(o.tries&&r&&r.tries>=o.tries&&!tcIsTeacher(c))return toast('You’ve used all your attempts.');return tkRun(c,a)}return _go(aid)}}
+
+  // ----- "Practise in Bondline" toolkit links in physical and inorganic course units -----
+  const TKT={moles:['Formula and moles','Molar mass and conversions'],drills:['Calculation drills','Exam-style, with named mistakes'],balance:['Equation balancer','Including ionic and redox'],gas:['Ideal gas','pV = nRT in any units'],
+    cycles:['Energy cycles','Born–Haber and Hess'],bhdrill:['Fill the gap: energy cycles','A new missing value each time'],calorimetry:['Calorimetry','q = mcΔT and ΔH'],gibbs:['Entropy and ΔG explorer','When reactions become feasible'],
+    lechatelier:['Equilibrium sandbox','Push it and watch it shift'],equilibrium:['Equilibrium solver','ICE tables from K'],ph:['pH and titrations','Titration curves and indicators'],buffer:['Buffer designer','Pick a pH, get the recipe'],
+    cellbuilder:['Cell builder','Electrons flowing, Nernst'],cells:['Electrochemical cells','E°cell, ΔG° and K'],electrolysis:['Electrolysis predictor','Products and Faraday’s law'],redox:['Redox titration simulator','KMnO₄ and K₂Cr₂O₇'],
+    ratelab:['Initial rates lab','Find the rate law'],kinetics:['Kinetics','Arrhenius and half-lives'],period3:['Period 3 explorer','Elements, oxides and chlorides'],periodic:['Periodic table','Trends you can plot'],
+    groups:['Group 2 and Group 17 lab','Solubility, stability, halides'],complexes:['Transition metal complexes','Splitting, colour and shape'],isomers:['Isomerism in complexes','Cis/trans and optical in 3D'],inorgarrows:['Inorganic mechanisms','Ligand exchange step by step'],
+    salt:['Identify the unknown salt','Flame, precipitate and gas tests'],shapes:['Molecular shapes in 3D','VSEPR and bond angles'],solids:['Crystal structures in 3D','Unit cells and density'],plant:['Run the plant','Haber and Contact processes'],
+    nuclear:['Nuclear chemistry','Decay and half-life'],mselem:['Mass spectra of elements','Isotopes and Ar'],chrom:['Chromatography game','Rf and GC'],spectra:['Identify the compound','MS, IR, NMR and UV-vis'],uvvis:['UV-vis and colour','Beer–Lambert'],
+    dna:['DNA builder','Base pairing and transcription'],lipids:['Lipids and carbohydrates','Triglycerides and glycosidic links'],peptide:['Peptide builder','Amino acids and peptide bonds'],enzyme:['Enzyme kinetics','Michaelis–Menten'],polymers:['Polymers','Repeat units'],environment:['Environmental chemistry','Ozone and acid rain']};
+  const ORGANIC=/organic|alkan|alken|alkyn|arene|benzen|aromatic|alcohol|aldehyde|ketone|carbonyl|carboxylic|ester|amine|amide|amino acid|halogenoalkane|haloalkane|nitrile|isomerism in organic|stereo|mechanism|synthes|polymer|hydrocarbon|chirality|spectroscopy of organic|nmr|grignard|substitution|elimination|addition reactions|functional group|naming|iupac|biomolecule|carbohydrate|protein/i;
+  const TK_MAP=[[/born|lattice/,['cycles','bhdrill']],[/entropy|gibbs|free energy|spontan|feasib|thermodynamic/,['gibbs','cycles']],[/energetic|enthalp|thermochem|hess|calorim/,['cycles','bhdrill','calorimetry']],
+    [/buffer|acid|base|\bph\b|solubility product|ksp/,['ph','buffer']],[/equilibri/,['lechatelier','equilibrium']],[/electrochem|electrode|electrolysis|galvanic|voltaic|\bcells?\b/,['cellbuilder','electrolysis','cells']],[/redox|oxidation number|oxidation state/,['redox','balance']],
+    [/kinetic|rate/,['ratelab','kinetics']],[/\bmoles?\b|stoichiometr|chemical calculation|quantitative|amount of substance|formulae|chemical reactions|some basic concepts/,['moles','drills','balance']],[/gas|states of matter|state of matter|gaseous/,['gas']],
+    [/period 3|periodicity|periodic table|periodic properties|classification of elements/,['period3','periodic']],[/group 2|alkaline earth|s-block|s block/,['groups','periodic']],[/group 17|group 7|halogen|p-block|p block/,['groups','period3']],
+    [/transition|d-block|d block|d- and f-|coordination|complex/,['complexes','isomers','redox']],[/nitrogen|sulfur|sulphur|industrial/,['plant']],[/nuclear|radioactiv/,['nuclear']],[/analytical|instrumental|mass spectr|chromatograph|spectroscop/,['mselem','chrom','spectra']],
+    [/bonding|structure|shape|vsepr|hybridi/,['shapes']],[/solid state|crystal|metallic lattice/,['solids']],[/atomic structure|atoms|electron configuration|isotope|structure of atom/,['mselem','periodic']],[/environment/,['environment']],[/qualitative|inorganic analysis|salt analysis/,['salt']],[/biochem|nucleic|dna|lipid/,['dna','lipids']]];
+  const TK_SPECIAL=[[/protein|enzyme/,['peptide','enzyme']],[/biomolecule|carbohydrate|nucleic|lipid|amino acids, sugars/,['dna','lipids','peptide']],[/purif/,['chrom']],[/^atoms|isotope/,['mselem','periodic']],[/orbital|configuration|ionisation energ/,['periodic']]];
+  function tkForUnit(u){const t=(u.title+' '+u.id).toLowerCase();for(const[re,ids]of TK_SPECIAL)if(re.test(u.title.toLowerCase()))return ids;
+    if((ORGANIC.test(u.title)||/nucleophil|electrophil/i.test(u.title))&&!/coordination|complex/.test(t))return[];const out=[];
+    for(const[re,ids]of TK_MAP)if(re.test(t))for(const id of ids)if(!out.includes(id))out.push(id);return out.slice(0,5)}
+  window.BLTkForUnit=tkForUnit;
+  {const _cu=coUnit;coUnit=function(id){const r=_cu(id);try{const pg=$('#coPage'),K=C(),u=K&&K.uby[id],prob=pg&&pg.querySelector('.co-prob');if(u&&prob&&!pg.querySelector('.co-tk')){const ids=tkForUnit(u);if(ids.length){
+      const html=`<section class="nm-sec co-tk"><h2>${u.tools&&u.tools.length?'More practice in the chemistry toolkit':'Practise in Bondline'}</h2><p class="hm-muted">Interactive tools for this unit open in a new tab.</p><div class="co-tools">${ids.map(k=>`<a class="co-tool" href="/toolkit/#${k}" target="_blank" rel="noopener"><b>${esc(TKT[k][0])}</b><small>${esc(TKT[k][1])}</small></a>`).join('')}</div></section>`;
+      prob.insertAdjacentHTML('beforebegin',html)}}}catch(e){console.warn(e)}return r}}
+
+  // ----- progress sync (assets/tksync.js) for signed-in users -----
+  let syncLoading=false;
+  function v46Sync(){if(!(FB&&FB.user&&FB.db)){if(window.BLTkSync)BLTkSync.stop();return}
+    if(window.BLTkSync)return BLTkSync.start(FB.db,FB.user.uid);if(syncLoading)return;syncLoading=true;
+    loadScript('/assets/tksync.js').then(()=>{syncLoading=false;BLTkSync.onChange(()=>{try{if($('#v46mis')&&!$('#v46mis').hidden)misRender()}catch(e){}});v46Sync()}).catch(()=>{syncLoading=false})}
+  setTimeout(v46Sync,4000);setInterval(v46Sync,20000);
+  window.BLV46={tkRun:(c,a)=>tkRun(c,a),tkForUnit,tkTotal,units:()=>Object.values(COURSES).flatMap(K=>(K.units||[]).map(u=>[K.short||K.id,u.id,u.title,tkForUnit(u).join(',')]))};
+
+  // ----- links: ?wntour opens the tour, ?mistakes opens My mistakes -----
+  {const _dl=v16DeepLinks;v16DeepLinks=function(){_dl();const q=new URLSearchParams(location.search);
+    if(q.has('wntour'))setTimeout(()=>{if(!TR.on)startWnTour()},900);else if(q.has('mistakes'))setTimeout(openMistakes,700);
+    if(q.has('wntour')||q.has('mistakes'))try{history.replaceState(null,'',location.pathname+'?app')}catch(e){}}}
+
+  // ----- changelog -----
+  CHANGELOG.unshift({v:'46',d:'6 December 2026',t:'New tools, class work from the toolkit, and your mistakes',items:[
+    ['Show me around','A guided tour of what’s new, from the What’s new window or the account menu. The toolkit has a short tour for first visits too.'],
+    ['13 new interactive tools','Fill-the-gap energy cycles, a buffer designer, an electrolysis predictor, an entropy and ΔG explorer, a Period 3 explorer, a Group 2 and Group 17 lab, a redox titration simulator, isomers of complexes in 3D, mass spectra of elements, a chromatography game, a DNA builder with a 3D helix, lipids and carbohydrates, and a daily calculation that is the same for everyone.'],
+    ['Toolkit work for classes','Teachers can set calculation drills (choose the topics and the number of questions), the balancing game, unknown salts, identify the compound and the experiment planner. Scores come back to Results and work with class challenges.'],
+    ['My mistakes','A page on Progress that groups your recent wrong answers by slip type, with practice for each. Typed number answers in class quizzes now say “Likely slip” too.'],
+    ['Practise from your course','Physical and inorganic units in every course link to the matching toolkit tools.'],
+    ['Progress on every device','Signed in, your flashcards, drill stats, balancing levels, daily calculation, Guess the element and Bondle bests sync between devices.'],
+    ['Two more cheat sheets','Physical chemistry equations and data, and inorganic colours, tests and trends: fourteen double-sided sheets in all.']]});
 }
 
 boot().then(()=>{try{const q=new URLSearchParams(location.search);if(q.has('papers')){const c=q.get('papers');setTimeout(()=>ppOpen(COURSES[c]?c:''),300);history.replaceState(null,'',location.pathname+'?app')}}catch(e){}v16DeepLinks();v17AfterBoot();v18AfterBoot();v19AfterBoot();v21AfterBoot();v22AfterBoot();v24AfterBoot();v25AfterBoot();v26AfterBoot();v27AfterBoot()});

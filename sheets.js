@@ -1070,5 +1070,305 @@ pages:[`
 <div class="cs-box"><h3>Buffers in the body</h3><p>Blood pH is kept at 7.35–7.45 mainly by H₂CO₃ ⇌ H⁺ + HCO₃⁻ (with CO₂ breathed out). Amino acids and proteins also buffer, because they have both acidic and basic groups.</p></div>
 `]}
 );
+
+// ---------- Two data sheets: physical chemistry data, inorganic tests and trends. Two pages each ----------
+window.BL_SHEETS.push(
+{id:'physdata',title:'Physical chemistry: equations and data',sub:'Every symbol and unit, constants, conversions and data-booklet values',tags:'A Level · STPM · IB · AP',
+pages:[`
+<div class="cs-box"><h3>Amount of substance and gases</h3>
+<table class="cs-t cs-eq"><tbody>
+<tr><td>n = m ÷ M</td><td>n mol; m g; M g mol⁻¹</td></tr>
+<tr><td>c = n ÷ V</td><td>c mol dm⁻³; V dm³ (cm³ ÷ 1000)</td></tr>
+<tr><td>mass conc. = c × M</td><td>g dm⁻³</td></tr>
+<tr><td>N = n × N<sub>A</sub></td><td>number of particles</td></tr>
+<tr><td>pV = nRT</td><td>p Pa; V m³; T K; R = 8.314 J K⁻¹ mol⁻¹</td></tr>
+<tr><td>M = mRT ÷ pV</td><td>molar mass from gas data</td></tr>
+<tr><td>p₁V₁ ÷ T₁ = p₂V₂ ÷ T₂</td><td>fixed amount of gas; T in K</td></tr>
+<tr><td>V = n × V<sub>m</sub></td><td>V<sub>m</sub> = 24.0 dm³ mol⁻¹ at RTP</td></tr>
+<tr><td>p<sub>A</sub> = x<sub>A</sub> × p<sub>total</sub></td><td>mole fraction x<sub>A</sub> = n<sub>A</sub> ÷ n<sub>total</sub></td></tr>
+</tbody></table></div>
+<div class="cs-box"><h3>Energetics</h3>
+<table class="cs-t cs-eq"><tbody>
+<tr><td>q = mcΔT</td><td>q J; m g of <i>solution</i>; c J g⁻¹ K⁻¹; ΔT K (same size as °C)</td></tr>
+<tr><td>ΔH = −q ÷ (1000 n)</td><td>kJ mol⁻¹; n of the limiting reagent</td></tr>
+<tr><td>ΔH<sub>r</sub> = ΣΔH<sub>f</sub>(prod) − ΣΔH<sub>f</sub>(react)</td><td>Hess</td></tr>
+<tr><td>ΔH<sub>r</sub> = ΣΔH<sub>c</sub>(react) − ΣΔH<sub>c</sub>(prod)</td><td>Hess (order reversed)</td></tr>
+<tr><td>ΔH = Σ(broken) − Σ(made)</td><td>bond enthalpies, gases only</td></tr>
+</tbody></table>
+<p><b>Born–Haber:</b> ΔH<sub>f</sub> = ΔH<sub>at</sub>(metal) + ΣIE + ΔH<sub>at</sub>(non-metal) + ΣEA + ΔH<sub>latt</sub>. For MgO use IE₁ + IE₂ and EA₁ + EA₂ (EA₂ is endothermic).</p>
+<p><b>Solution:</b> ΔH<sub>sol</sub> = −ΔH<sub>latt</sub> + ΣΔH<sub>hyd</sub> (ΔH<sub>latt</sub> taken as formation, negative).</p></div>
+<div class="cs-box"><h3>Entropy and free energy</h3>
+<table class="cs-t cs-eq"><tbody>
+<tr><td>ΔS = ΣS(prod) − ΣS(react)</td><td>J K⁻¹ mol⁻¹</td></tr>
+<tr><td>ΔG = ΔH − TΔS</td><td>kJ mol⁻¹: divide ΔS by 1000 first</td></tr>
+<tr><td>T = ΔH ÷ ΔS</td><td>temperature where ΔG = 0</td></tr>
+<tr><td>ΔG° = −nFE°<sub>cell</sub></td><td>J mol⁻¹; n = mol e⁻ transferred</td></tr>
+<tr><td>ΔG° = −RT ln K</td><td>J mol⁻¹; K = e<sup>−ΔG°/RT</sup></td></tr>
+</tbody></table>
+<p>ΔG° &lt; 0 ⟺ E°<sub>cell</sub> &gt; 0 ⟺ K &gt; 1.</p></div>
+<div class="cs-box"><h3>Kinetics</h3>
+<table class="cs-t cs-eq"><tbody>
+<tr><td>rate = k[A]ᵐ[B]ⁿ</td><td>rate mol dm⁻³ s⁻¹</td></tr>
+<tr><td>units of k</td><td>(mol dm⁻³)<sup>1−(m+n)</sup> s⁻¹</td></tr>
+<tr><td>t½ = ln 2 ÷ k</td><td>first order; = 0.693 ÷ k</td></tr>
+<tr><td>ln[A] = ln[A]₀ − kt</td><td>first order; [A] = [A]₀e<sup>−kt</sup></td></tr>
+<tr><td>k = A e<sup>−Eₐ/RT</sup></td><td>Eₐ J mol⁻¹; T K; A same units as k</td></tr>
+<tr><td>ln k = ln A − Eₐ ÷ RT</td><td>ln k vs 1/T: gradient −Eₐ/R</td></tr>
+<tr><td>ln(k₂ ÷ k₁) = (Eₐ ÷ R)(1/T₁ − 1/T₂)</td><td>two temperatures</td></tr>
+</tbody></table></div>
+<div class="cs-box"><h3>Equilibria</h3>
+<table class="cs-t cs-eq"><tbody>
+<tr><td>K<sub>c</sub> = [C]ᶜ[D]ᵈ ÷ [A]ᵃ[B]ᵇ</td><td>equilibrium conc., mol dm⁻³</td></tr>
+<tr><td>K<sub>p</sub> = p<sub>C</sub>ᶜp<sub>D</sub>ᵈ ÷ p<sub>A</sub>ᵃp<sub>B</sub>ᵇ</td><td>partial pressures (Pa, kPa or atm)</td></tr>
+<tr><td>K<sub>p</sub> = K<sub>c</sub>(RT)<sup>Δn</sup></td><td>Δn = mol gas products − reactants</td></tr>
+<tr><td>units of K<sub>c</sub></td><td>(mol dm⁻³)<sup>Δn</sup>; none if Δn = 0</td></tr>
+<tr><td>K<sub>sp</sub> = s² (MX); 4s³ (MX₂)</td><td>s = solubility, mol dm⁻³</td></tr>
+<tr><td>K<sub>pc</sub> = [X]<sub>org</sub> ÷ [X]<sub>aq</sub></td><td>partition coefficient</td></tr>
+</tbody></table>
+<p>Q &lt; K: net forward reaction. Q &gt; K: net backward. Only T changes K.</p></div>
+<div class="cs-box"><h3>Acids and bases (298 K)</h3>
+<table class="cs-t cs-eq"><tbody>
+<tr><td>pH = −log₁₀[H⁺]</td><td>[H⁺] = 10<sup>−pH</sup></td></tr>
+<tr><td>K<sub>w</sub> = [H⁺][OH⁻]</td><td>1.00 × 10⁻¹⁴ mol² dm⁻⁶; pK<sub>w</sub> = 14.00</td></tr>
+<tr><td>strong acid: [H⁺] = c</td><td>monoprotic (HCl, HNO₃)</td></tr>
+<tr><td>strong base: [H⁺] = K<sub>w</sub> ÷ [OH⁻]</td><td>or pH = 14 − pOH</td></tr>
+<tr><td>K<sub>a</sub> = [H⁺][A⁻] ÷ [HA]</td><td>mol dm⁻³; pK<sub>a</sub> = −log K<sub>a</sub></td></tr>
+<tr><td>weak acid: [H⁺] = √(K<sub>a</sub>c)</td><td>assumes [HA] ≈ c, [H⁺] = [A⁻]</td></tr>
+<tr><td>K<sub>a</sub> × K<sub>b</sub> = K<sub>w</sub></td><td>conjugate pair: pK<sub>a</sub> + pK<sub>b</sub> = 14</td></tr>
+<tr><td>pH = pK<sub>a</sub> + log([A⁻] ÷ [HA])</td><td>buffer; a mole ratio works too</td></tr>
+</tbody></table></div>
+<div class="cs-box"><h3>Electrochemistry</h3>
+<table class="cs-t cs-eq"><tbody>
+<tr><td>E°<sub>cell</sub> = E°<sub>cathode</sub> − E°<sub>anode</sub></td><td>V; more positive − less positive</td></tr>
+<tr><td>E = E° + (0.059 ÷ z) log([ox] ÷ [red])</td><td>Nernst, 298 K</td></tr>
+<tr><td>E = E° − (RT ÷ zF) ln Q</td><td>general form; z = e⁻ transferred</td></tr>
+<tr><td>Q = It</td><td>Q C; I A; t s</td></tr>
+<tr><td>n(e⁻) = Q ÷ F</td><td>F = 96 485 C mol⁻¹ = N<sub>A</sub>e</td></tr>
+<tr><td>m = (It ÷ zF) × M</td><td>mass deposited; z = charge on ion</td></tr>
+</tbody></table></div>
+<div class="cs-box"><h3>Light and solutions</h3>
+<table class="cs-t cs-eq"><tbody>
+<tr><td>E = hf = hc ÷ λ</td><td>J per photon (× N<sub>A</sub> per mole); λ m</td></tr>
+<tr><td>A = εcl = log₁₀(I₀ ÷ I)</td><td>ε dm³ mol⁻¹ cm⁻¹; c mol dm⁻³; l cm; A no unit</td></tr>
+<tr><td>ΔT<sub>b</sub> = iK<sub>b</sub>b; ΔT<sub>f</sub> = iK<sub>f</sub>b</td><td>b = molality, mol kg⁻¹ of solvent</td></tr>
+<tr><td>Π = icRT</td><td>osmotic pressure; c in mol m⁻³ for Pa</td></tr>
+<tr><td>p = x<sub>solvent</sub> × p°</td><td>Raoult's law (vapour pressure)</td></tr>
+</tbody></table>
+<p>Water: K<sub>b</sub> = 0.512, K<sub>f</sub> = 1.86 K kg mol⁻¹. van 't Hoff factor i: glucose 1, NaCl ≈ 2, CaCl₂ ≈ 3.</p></div>
+`,`
+<div class="cs-box"><h3>Constants</h3>
+<table class="cs-t"><tbody>
+<tr><td>N<sub>A</sub> (L)</td><td>6.022 × 10²³ mol⁻¹ (Avogadro)</td></tr>
+<tr><td>R</td><td>8.314 J K⁻¹ mol⁻¹ (0.0821 dm³ atm K⁻¹ mol⁻¹)</td></tr>
+<tr><td>F</td><td>96 485 C mol⁻¹ (9.65 × 10⁴)</td></tr>
+<tr><td>e</td><td>1.602 × 10⁻¹⁹ C</td></tr>
+<tr><td>h</td><td>6.626 × 10⁻³⁴ J s</td></tr>
+<tr><td>c</td><td>3.00 × 10⁸ m s⁻¹</td></tr>
+<tr><td>K<sub>w</sub></td><td>1.00 × 10⁻¹⁴ mol² dm⁻⁶ (298 K)</td></tr>
+<tr><td>V<sub>m</sub></td><td>24.0 dm³ mol⁻¹ at RTP (≈ 20 °C, 101 kPa)</td></tr>
+<tr><td></td><td>22.4 dm³ mol⁻¹ at STP (273 K, 101 kPa)</td></tr>
+<tr><td>c(water)</td><td>4.18 J g⁻¹ K⁻¹; density 1.00 g cm⁻³</td></tr>
+<tr><td>standard (°)</td><td>298 K, 100 kPa, 1.00 mol dm⁻³</td></tr>
+</tbody></table>
+<p>IB uses V<sub>m</sub> = 22.7 dm³ mol⁻¹ at 273 K and 100 kPa.</p></div>
+<div class="cs-box"><h3>Unit conversions</h3>
+<table class="cs-t"><tbody>
+<tr><td>cm³ → dm³ → m³</td><td>÷ 1000 at each step; 1 dm³ = 1 L</td></tr>
+<tr><td>kPa → Pa</td><td>× 1000; 1 atm = 101.3 kPa; 1 bar = 100 kPa</td></tr>
+<tr><td>°C → K</td><td>+ 273 (exactly 273.15)</td></tr>
+<tr><td>kJ → J</td><td>× 1000; J K⁻¹ → kJ K⁻¹: ÷ 1000</td></tr>
+<tr><td>g → kg; t → g</td><td>÷ 1000; × 10⁶</td></tr>
+<tr><td>mol dm⁻³</td><td>× 1000 → mol m⁻³</td></tr>
+<tr><td>nm → m; min → s</td><td>× 10⁻⁹; × 60</td></tr>
+</tbody></table>
+<p>kPa × dm³ = J, so pV = nRT also works with kPa and dm³.</p></div>
+<div class="cs-box"><h3>Standard electrode potentials, E° / V</h3>
+<table class="cs-t"><tbody>
+<tr><td>F₂ + 2e⁻ ⇌ 2F⁻</td><td>+2.87</td></tr>
+<tr><td>MnO₄⁻ + 8H⁺ + 5e⁻ ⇌ Mn²⁺ + 4H₂O</td><td>+1.51</td></tr>
+<tr><td>Cl₂ + 2e⁻ ⇌ 2Cl⁻</td><td>+1.36</td></tr>
+<tr><td>Cr₂O₇²⁻ + 14H⁺ + 6e⁻ ⇌ 2Cr³⁺ + 7H₂O</td><td>+1.33</td></tr>
+<tr><td>O₂ + 4H⁺ + 4e⁻ ⇌ 2H₂O</td><td>+1.23</td></tr>
+<tr><td>Br₂ + 2e⁻ ⇌ 2Br⁻</td><td>+1.07</td></tr>
+<tr><td>Ag⁺ + e⁻ ⇌ Ag</td><td>+0.80</td></tr>
+<tr><td>Fe³⁺ + e⁻ ⇌ Fe²⁺</td><td>+0.77</td></tr>
+<tr><td>I₂ + 2e⁻ ⇌ 2I⁻</td><td>+0.54</td></tr>
+<tr><td>Cu²⁺ + 2e⁻ ⇌ Cu</td><td>+0.34</td></tr>
+<tr><td>2H⁺ + 2e⁻ ⇌ H₂</td><td>0.00</td></tr>
+<tr><td>Pb²⁺ + 2e⁻ ⇌ Pb</td><td>−0.13</td></tr>
+<tr><td>Fe²⁺ + 2e⁻ ⇌ Fe</td><td>−0.44</td></tr>
+<tr><td>Zn²⁺ + 2e⁻ ⇌ Zn</td><td>−0.76</td></tr>
+<tr><td>Al³⁺ + 3e⁻ ⇌ Al</td><td>−1.66</td></tr>
+<tr><td>Mg²⁺ + 2e⁻ ⇌ Mg</td><td>−2.37</td></tr>
+<tr><td>Na⁺ + e⁻ ⇌ Na</td><td>−2.71</td></tr>
+<tr><td>Li⁺ + e⁻ ⇌ Li</td><td>−3.04</td></tr>
+</tbody></table></div>
+<div class="cs-box"><h3>pK<sub>a</sub> values (298 K)</h3>
+<table class="cs-t cs-c"><tbody>
+<tr><td>CCl₃COOH 0.66</td><td>HSO₄⁻ 1.99</td></tr>
+<tr><td>H₃PO₄ 2.15</td><td>CH₂ClCOOH 2.87</td></tr>
+<tr><td>HF 3.20</td><td>HCOOH 3.75</td></tr>
+<tr><td>C₆H₅COOH 4.20</td><td>CH₃COOH 4.76</td></tr>
+<tr><td>H₂CO₃ 6.35</td><td>HCN 9.21</td></tr>
+<tr><td>NH₄⁺ 9.25</td><td>C₆H₅OH 9.99</td></tr>
+</tbody></table>
+<p>Lower pK<sub>a</sub> = stronger acid. HCl, HNO₃ are fully dissociated.</p></div>
+<div class="cs-box"><h3>Standard entropies, S° / J K⁻¹ mol⁻¹</h3>
+<table class="cs-t cs-c"><tbody>
+<tr><td>C(diamond) 2.4</td><td>C(graphite) 5.7</td><td>Mg(s) 32.7</td></tr>
+<tr><td>CaO(s) 38.1</td><td>NaCl(s) 72.1</td><td>CaCO₃(s) 91.7</td></tr>
+<tr><td>H₂O(l) 70.0</td><td>H₂(g) 130.7</td><td>CH₄(g) 186.3</td></tr>
+<tr><td>H₂O(g) 188.8</td><td>N₂(g) 191.6</td><td>NH₃(g) 192.8</td></tr>
+<tr><td>O₂(g) 205.2</td><td>CO₂(g) 213.8</td><td>Cl₂(g) 223.1</td></tr>
+</tbody></table>
+<p>Elements have S° &gt; 0 even though their ΔH<sub>f</sub> = 0.</p></div>
+<div class="cs-box"><h3>Mean bond enthalpies / kJ mol⁻¹</h3>
+<table class="cs-t cs-c"><tbody>
+<tr><td>H–H 436</td><td>C–H 413</td><td>C–C 347</td><td>C=C 612</td></tr>
+<tr><td>C≡C 838</td><td>C–O 358</td><td>C=O 740*</td><td>O–H 463</td></tr>
+<tr><td>O=O 498</td><td>N≡N 945</td><td>N–H 391</td><td>C–Cl 338</td></tr>
+<tr><td>Cl–Cl 242</td><td>Br–Br 193</td><td>I–I 151</td><td>H–Cl 431</td></tr>
+</tbody></table>
+<p>*805 in CO₂. Booklets differ slightly: use yours.</p></div>
+<div class="cs-box"><h3>Enthalpy data / kJ mol⁻¹</h3>
+<table class="cs-t cs-c"><tbody>
+<tr><td>ΔH<sub>f</sub> H₂O(l) −286</td><td>H₂O(g) −242</td><td>CO₂(g) −394</td></tr>
+<tr><td>CO(g) −111</td><td>CH₄(g) −75</td><td>NH₃(g) −46</td></tr>
+<tr><td>NaCl(s) −411</td><td>CaO(s) −635</td><td>CaCO₃(s) −1207</td></tr>
+<tr><td>ΔH<sub>c</sub> H₂ −286</td><td>CH₄ −890</td><td>C₂H₅OH −1367</td></tr>
+</tbody></table></div>
+<div class="cs-box"><h3>Born–Haber in numbers: NaCl</h3>
+<p>ΔH<sub>at</sub>(Na) +107, IE₁ +496, ΔH<sub>at</sub>(Cl) +122, EA₁ −349, ΔH<sub>f</sub> −411, so ΔH<sub>latt</sub> = −411 − (107 + 496 + 122 − 349) = <b>−787 kJ mol⁻¹</b>.</p></div>
+<div class="cs-box"><h3>Common slips</h3><ul>
+<li>ΔS in J, ΔH in kJ: divide ΔS by 1000 before ΔG = ΔH − TΔS.</li>
+<li>Arrhenius: Eₐ in J mol⁻¹, T in K.</li>
+<li>pV = nRT: Pa with m³ (or kPa with dm³), never cm³.</li>
+<li>q = mcΔT: m is the solution, not the solid added.</li>
+<li>Don't multiply E° when you scale a half-equation.</li>
+<li>K uses <i>equilibrium</i> values; no solids or pure liquids.</li>
+<li>log₁₀ for pH; ln for half-life, Arrhenius and ΔG° = −RT ln K.</li></ul></div>
+`]},
+{id:'inorgtests',title:'Inorganic: colours, tests and trends',sub:'Precipitates, gases, flames, complex colours, period 3, groups 2 and 17',tags:'IGCSE · SPM · A Level · STPM · IB',
+pages:[`
+<div class="cs-box cs-wide"><h3>Cations: add NaOH(aq) or NH₃(aq) a few drops at a time, then in excess</h3>
+<table class="cs-t"><thead><tr><th>Ion</th><th>NaOH(aq): few drops → excess</th><th>NH₃(aq): few drops → excess</th></tr></thead><tbody>
+<tr><td>Al³⁺</td><td>white ppt Al(OH)₃ → dissolves, colourless [Al(OH)₄]⁻</td><td>white ppt → insoluble</td></tr>
+<tr><td>Zn²⁺</td><td>white ppt Zn(OH)₂ → dissolves, [Zn(OH)₄]²⁻</td><td>white ppt → dissolves, [Zn(NH₃)₄]²⁺</td></tr>
+<tr><td>Mg²⁺</td><td>white ppt Mg(OH)₂ → insoluble</td><td>white ppt → insoluble</td></tr>
+<tr><td>Ca²⁺ / Ba²⁺</td><td>white ppt only if concentrated / no ppt (faint white at most)</td><td>no ppt</td></tr>
+<tr><td>Cu²⁺</td><td>pale blue ppt Cu(OH)₂ → insoluble</td><td>pale blue ppt → dissolves, deep blue [Cu(NH₃)₄(H₂O)₂]²⁺</td></tr>
+<tr><td>Fe²⁺</td><td>green ppt Fe(OH)₂, browns in air → insoluble</td><td>green ppt → insoluble</td></tr>
+<tr><td>Fe³⁺</td><td>red-brown ppt Fe(OH)₃ → insoluble</td><td>red-brown ppt → insoluble</td></tr>
+<tr><td>Cr³⁺</td><td>grey-green ppt Cr(OH)₃ → dissolves, dark green [Cr(OH)₆]³⁻</td><td>grey-green ppt → insoluble</td></tr>
+<tr><td>Mn²⁺</td><td>off-white ppt, browns in air → insoluble</td><td>off-white ppt → insoluble</td></tr>
+<tr><td>Ni²⁺</td><td>green ppt Ni(OH)₂ → insoluble</td><td>green ppt → dissolves, blue-violet [Ni(NH₃)₆]²⁺</td></tr>
+<tr><td>Co²⁺</td><td>blue ppt, turns pink, browns in air → insoluble</td><td>blue-green ppt → dissolves, straw-brown [Co(NH₃)₆]²⁺</td></tr>
+<tr><td>Ag⁺</td><td>brown ppt Ag₂O → insoluble</td><td>brown ppt → dissolves, colourless [Ag(NH₃)₂]⁺</td></tr>
+<tr><td>NH₄⁺</td><td colspan="2">no ppt; warm with NaOH(aq): NH₃ given off, turns damp red litmus blue</td></tr>
+</tbody></table>
+<p>Amphoteric hydroxides (Al, Zn, Cr, Pb) dissolve in excess NaOH. Ammine complexes (Cu, Zn, Ni, Co, Ag) dissolve in excess NH₃.</p></div>
+<div class="cs-box"><h3>Anions</h3>
+<table class="cs-t"><tbody>
+<tr><td>Cl⁻ Br⁻ I⁻</td><td>dilute HNO₃, then AgNO₃(aq): white / cream / yellow ppt. Then NH₃(aq): AgCl dissolves in dilute, AgBr in conc. only, AgI in neither.</td></tr>
+<tr><td>SO₄²⁻</td><td>dilute HCl, then BaCl₂(aq): white BaSO₄, stays in acid</td></tr>
+<tr><td>SO₃²⁻</td><td>dilute acid, warm: SO₂ turns acidified K₂Cr₂O₇ orange → green. With Ba²⁺: white ppt that dissolves in acid.</td></tr>
+<tr><td>CO₃²⁻</td><td>dilute acid: fizzing; CO₂ turns limewater milky</td></tr>
+<tr><td>NO₃⁻</td><td>NaOH(aq) + Al foil or Devarda's alloy, warm: NH₃ turns damp red litmus blue (rule out NH₄⁺ first)</td></tr>
+</tbody></table>
+<p><b>Why acidify?</b> To remove CO₃²⁻ and SO₃²⁻, which also give white ppts. Use HNO₃ before AgNO₃ (HCl adds Cl⁻); never H₂SO₄ before Ba²⁺.</p></div>
+<div class="cs-box"><h3>Gases</h3>
+<table class="cs-t"><tbody>
+<tr><td>H₂</td><td>lighted splint: squeaky pop</td></tr>
+<tr><td>O₂</td><td>relights a glowing splint</td></tr>
+<tr><td>CO₂</td><td>limewater milky (CaCO₃); clears in excess CO₂</td></tr>
+<tr><td>NH₃</td><td>pungent; damp red litmus → blue; white smoke with HCl</td></tr>
+<tr><td>Cl₂</td><td>green-yellow; damp blue litmus → red → white (bleached); starch–iodide paper → blue-black</td></tr>
+<tr><td>HCl</td><td>steamy fumes; damp blue litmus → red</td></tr>
+<tr><td>SO₂</td><td>choking; acidified K₂Cr₂O₇ orange → green</td></tr>
+<tr><td>NO₂</td><td>brown; damp blue litmus → red</td></tr>
+<tr><td>H₂S</td><td>bad eggs; lead(II) ethanoate paper → black</td></tr>
+<tr><td>H₂O</td><td>anhydrous CuSO₄ white → blue; cobalt chloride paper blue → pink</td></tr>
+</tbody></table></div>
+<div class="cs-box"><h3>Flame colours</h3>
+<table class="cs-t cs-c"><tbody>
+<tr><td>Li⁺ crimson</td><td>Na⁺ yellow-orange</td><td>K⁺ lilac</td></tr>
+<tr><td>Rb⁺ red-violet</td><td>Cs⁺ blue-violet</td><td>Cu²⁺ blue-green</td></tr>
+<tr><td>Ca²⁺ brick-red</td><td>Sr²⁺ crimson-red</td><td>Ba²⁺ apple-green</td></tr>
+</tbody></table>
+<p>Nichrome wire cleaned in conc. HCl, blue flame. Excited electrons fall back, emitting set wavelengths. View K through cobalt glass (Na masks it). Mg²⁺: no colour.</p></div>
+<div class="cs-box"><h3>Transition metal colours</h3>
+<table class="cs-t"><tbody>
+<tr><td>[Cu(H₂O)₆]²⁺</td><td>pale blue</td></tr>
+<tr><td>[Cu(NH₃)₄(H₂O)₂]²⁺</td><td>deep blue (excess NH₃)</td></tr>
+<tr><td>[CuCl₄]²⁻</td><td>yellow-green (conc. HCl)</td></tr>
+<tr><td>[Co(H₂O)₆]²⁺ / [CoCl₄]²⁻</td><td>pink / blue (conc. HCl)</td></tr>
+<tr><td>[Fe(H₂O)₆]²⁺</td><td>pale green</td></tr>
+<tr><td>[Fe(H₂O)₆]³⁺</td><td>yellow-brown (violet when pure)</td></tr>
+<tr><td>Fe³⁺ + SCN⁻</td><td>blood-red [Fe(SCN)(H₂O)₅]²⁺</td></tr>
+<tr><td>[Cr(H₂O)₆]³⁺</td><td>violet; usually green in solution</td></tr>
+<tr><td>Cr₂O₇²⁻ / CrO₄²⁻</td><td>orange (acid) / yellow (alkali)</td></tr>
+<tr><td>MnO₄⁻ / Mn²⁺</td><td>purple / very pale pink</td></tr>
+<tr><td>[Ni(H₂O)₆]²⁺</td><td>green</td></tr>
+<tr><td>V(+5, +4, +3, +2)</td><td>yellow, blue, green, violet</td></tr>
+</tbody></table>
+<p>Colourless: Sc³⁺, Ti⁴⁺ (d⁰); Cu⁺, Zn²⁺ (d¹⁰).</p></div>
+`,`
+<div class="cs-box cs-wide"><h3>Period 3 at a glance</h3>
+<table class="cs-t"><thead><tr><th></th><th>Na</th><th>Mg</th><th>Al</th><th>Si</th><th>P</th><th>S</th><th>Cl</th><th>Ar</th></tr></thead><tbody>
+<tr><td>Structure</td><td colspan="3">giant metallic (1, 2, 3 delocalised e⁻)</td><td>giant covalent</td><td>P₄</td><td>S₈</td><td>Cl₂</td><td>atoms</td></tr>
+<tr><td>m.p. / °C</td><td>98</td><td>650</td><td>660</td><td>1414</td><td>44</td><td>115</td><td>−101</td><td>−189</td></tr>
+<tr><td>Burns in O₂</td><td>yellow flame</td><td>white flame</td><td>as powder</td><td>strong heat</td><td>white smoke</td><td>blue flame</td><td colspan="2">–</td></tr>
+<tr><td>Oxide</td><td>Na₂O</td><td>MgO</td><td>Al₂O₃</td><td>SiO₂</td><td>P₄O₁₀</td><td>SO₂, SO₃</td><td>Cl₂O₇</td><td>–</td></tr>
+<tr><td>Bonding</td><td colspan="2">ionic</td><td>ionic / covalent</td><td>giant covalent</td><td colspan="3">simple molecular</td><td>–</td></tr>
+<tr><td>+ water</td><td>NaOH, pH 14</td><td>pH ≈ 9</td><td>insoluble</td><td>insoluble</td><td>H₃PO₄, pH ≈ 1</td><td>pH ≈ 2 / 1</td><td>pH ≈ 1</td><td>–</td></tr>
+<tr><td>Nature</td><td colspan="2">basic</td><td>amphoteric</td><td colspan="4">acidic</td><td>–</td></tr>
+<tr><td>Chloride</td><td>NaCl</td><td>MgCl₂</td><td>Al₂Cl₆</td><td>SiCl₄</td><td>PCl₅</td><td colspan="3"></td></tr>
+<tr><td>Bonding</td><td colspan="2">ionic</td><td colspan="3">covalent</td><td colspan="3"></td></tr>
+<tr><td>+ water</td><td>pH 7</td><td>pH ≈ 6.5</td><td>pH ≈ 3</td><td>pH ≈ 1</td><td>pH ≈ 1</td><td colspan="3"></td></tr>
+</tbody></table>
+<p>Max. oxidation number rises +1 to +7. Al₂O₃ + 2NaOH + 3H₂O → 2Na[Al(OH)₄]; SiO₂ + 2NaOH → Na₂SiO₃ + H₂O (hot, conc.); SiCl₄ + 2H₂O → SiO₂ + 4HCl; PCl₅ + 4H₂O → H₃PO₄ + 5HCl.</p></div>
+<div class="cs-box"><h3>Group 2 (Mg → Ba)</h3>
+<table class="cs-t cs-c"><thead><tr><th></th><th>Mg</th><th>Ca</th><th>Sr</th><th>Ba</th></tr></thead><tbody>
+<tr><td>1st IE / kJ mol⁻¹</td><td>738</td><td>590</td><td>550</td><td>503</td></tr>
+<tr><td>M²⁺ radius / pm</td><td>72</td><td>100</td><td>118</td><td>135</td></tr>
+</tbody></table><ul>
+<li><b>Atomic radius</b> up; <b>IE</b> down (more shells, more shielding).</li>
+<li><b>Reactivity with water</b> up: M + 2H₂O → M(OH)₂ + H₂. Mg is very slow with cold water but burns in steam → MgO + H₂.</li>
+<li><b>Hydroxides</b> more soluble (more alkaline solutions); <b>sulfates</b> less soluble (BaSO₄ insoluble).</li>
+<li><b>Carbonates, nitrates</b> more stable to heat: larger M²⁺ polarises the anion less. MCO₃ → MO + CO₂; 2M(NO₃)₂ → 2MO + 4NO₂ + O₂.</li>
+<li><b>Uses:</b> Mg(OH)₂ antacid; Ca(OH)₂ for acidic soil; CaO / CaCO₃ remove SO₂ from flue gas; BaSO₄ barium meal.</li></ul></div>
+<div class="cs-box"><h3>Group 2 equations</h3>
+<table class="cs-t"><tbody>
+<tr><td>with O₂</td><td>2M + O₂ → 2MO (Mg: white flame)</td></tr>
+<tr><td>oxide + water</td><td>MO + H₂O → M(OH)₂ (CaO: slaked lime, exothermic)</td></tr>
+<tr><td>oxide + acid</td><td>MO + 2HCl → MCl₂ + H₂O</td></tr>
+<tr><td>carbonate + acid</td><td>MCO₃ + 2HCl → MCl₂ + H₂O + CO₂</td></tr>
+<tr><td>with H₂SO₄</td><td>Ca, Sr, Ba soon stop: insoluble MSO₄ coats the solid</td></tr>
+<tr><td>limewater</td><td>Ca(OH)₂ + CO₂ → CaCO₃ + H₂O</td></tr>
+</tbody></table></div>
+<div class="cs-box"><h3>Group 17 (F → I)</h3>
+<table class="cs-t cs-c"><thead><tr><th></th><th>F₂</th><th>Cl₂</th><th>Br₂</th><th>I₂</th></tr></thead><tbody>
+<tr><td>Room temp</td><td>pale yellow gas</td><td>green-yellow gas</td><td>red-brown liquid</td><td>grey-black solid</td></tr>
+<tr><td>b.p. / °C</td><td>−188</td><td>−34</td><td>59</td><td>184</td></tr>
+<tr><td>X–X / kJ mol⁻¹</td><td>158</td><td>242</td><td>193</td><td>151</td></tr>
+<tr><td>E° / V</td><td>+2.87</td><td>+1.36</td><td>+1.07</td><td>+0.54</td></tr>
+</tbody></table><ul>
+<li>Volatility falls (stronger London forces). F–F is weak: lone pairs repel in a short bond.</li>
+<li><b>Oxidising power</b> falls; <b>halide reducing power</b> rises. Cl₂ displaces Br⁻ and I⁻; Br₂ displaces I⁻ only.</li>
+<li><b>H–X</b> less stable: H–Cl 431, H–Br 366, H–I 299 kJ mol⁻¹; a hot rod splits HI (violet I₂).</li></ul></div>
+<div class="cs-box"><h3>Halides with conc. H₂SO₄</h3>
+<table class="cs-t"><tbody>
+<tr><td>NaCl</td><td>NaCl + H₂SO₄ → NaHSO₄ + HCl: steamy fumes only</td></tr>
+<tr><td>NaBr</td><td>HBr, then 2HBr + H₂SO₄ → Br₂ + SO₂ + 2H₂O: orange-brown fumes (S +6 → +4)</td></tr>
+<tr><td>NaI</td><td>HI, then I₂ with SO₂ (+4), S (0, yellow) and H₂S (−2, bad eggs): 8HI + H₂SO₄ → 4I₂ + H₂S + 4H₂O</td></tr>
+</tbody></table></div>
+<div class="cs-box"><h3>Silver halides</h3>
+<table class="cs-t cs-c"><tbody>
+<tr><td>AgCl white</td><td>AgBr cream</td><td>AgI yellow</td></tr>
+<tr><td>K<sub>sp</sub> 1.8 × 10⁻¹⁰</td><td>5.4 × 10⁻¹³</td><td>8.5 × 10⁻¹⁷</td></tr>
+</tbody></table>
+<p>AgF is soluble. NH₃ forms [Ag(NH₃)₂]⁺, lowering [Ag⁺]; only AgCl dissolves easily. All darken in light: 2AgX → 2Ag + X₂.</p></div>
+`]}
+);
 // Every original sheet gets its second page.
 window.BL_SHEETS.forEach(function (s) { if (!s.pages) s.pages = [s.body, window.BL_SHEETS_P2[s.id]].filter(Boolean); });

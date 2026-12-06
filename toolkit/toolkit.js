@@ -502,14 +502,26 @@
     ['ratelab', 'Initial rates lab', 'Run experiments, find the rate law', null, 'phys', 'physical'],
     ['calorimetry', 'Calorimetry', 'q = mcΔT and ΔH', calBuild, 'phys'],
     ['cycles', 'Energy cycles', 'Born–Haber and Hess’s law builders', null, 'phys', 'physical'],
+    ['bhdrill', 'Fill the gap: energy cycles', 'Born–Haber and Hess drills with a new missing value each time', null, 'phys', 'physical2'],
+    ['buffer', 'Buffer designer', 'Pick a pH; get the acid, the salt and the amounts', null, 'phys', 'physical2'],
+    ['electrolysis', 'Electrolysis predictor', 'Products at each electrode, half-equations and Faraday', null, 'phys', 'physical2'],
+    ['gibbs', 'Entropy and ΔG explorer', 'ΔG = ΔH − TΔS against temperature, and when reactions become feasible', null, 'phys', 'physical2'],
     ['salt', 'Identify the unknown salt', 'Flame tests, precipitates and gas tests', null, 'inorg', 'inorganic'],
     ['complexes', 'Transition metal complexes', 'd-orbital splitting, colour and shape', null, 'inorg', 'inorganic'],
     ['inorgarrows', 'Inorganic mechanisms', 'Ligand substitution and electron transfer, step by step', null, 'inorg', 'inorganic'],
+    ['period3', 'Period 3 explorer', 'Na to Ar: elements, oxides and chlorides', null, 'inorg', 'inorganic2'],
+    ['groups', 'Group 2 and Group 17 lab', 'Solubility, thermal stability, displacement and halide tests', null, 'inorg', 'inorganic2'],
+    ['redox', 'Redox titration simulator', 'KMnO₄ and K₂Cr₂O₇ titrations, then the calculation', null, 'inorg', 'inorganic2'],
+    ['isomers', 'Isomerism in complexes', 'Cis/trans and optical isomers in 3D', null, 'inorg', 'inorganic2'],
     ['shapes', 'Molecular shapes in 3D', 'VSEPR shapes, bond angles and polarity', null, 'inorg', 'shapes'],
     ['spectra', 'Identify the compound', 'Mass spec, IR, NMR and UV-vis together', null, 'anal', 'analytical'],
     ['uvvis', 'UV-vis and colour', 'Conjugation, λmax and Beer–Lambert', null, 'anal', 'analytical'],
+    ['mselem', 'Mass spectra of elements', 'Isotope peaks, relative atomic mass, Cl₂ and Br₂ patterns', null, 'anal', 'analytical2'],
+    ['chrom', 'Chromatography game', 'Rf values, standards and gas chromatography', null, 'anal', 'analytical2'],
     ['peptide', 'Peptide builder', 'Join amino acids and see the chain', null, 'bio', 'bio'],
     ['enzyme', 'Enzyme kinetics', 'Michaelis–Menten, pH, temperature and inhibitors', null, 'bio', 'bio'],
+    ['dna', 'DNA builder', 'Base pairing, antiparallel strands, transcription and a 3D helix', null, 'bio', 'bio2'],
+    ['lipids', 'Lipids and carbohydrates', 'Triglycerides, glycosidic links and hydrolysis', null, 'bio', 'bio2'],
     ['polymers', 'Polymers', 'Addition and condensation, repeat units', null, 'more', 'polymers'],
     ['nuclear', 'Nuclear chemistry', 'Decay equations, half-life and decay chains', null, 'more', 'nuclear'],
     ['environment', 'Environmental chemistry', 'Ozone, acid rain and greenhouse gases', null, 'more', 'environment'],
@@ -519,12 +531,13 @@
     ['hazards', 'Lab safety and hazard symbols', 'GHS pictograms and risk assessments', null, 'prac', 'practical'],
     ['planner', 'Experiment planner', 'Design an experiment and get feedback', null, 'prac', 'practical'],
     ['data', 'Data analysis', 'Paste results, plot, fit a line, find the gradient', null, 'prac', 'practical'],
+    ['daily', 'Daily calculation', 'One calculation a day, the same for everyone', null, 'drill', 'daily'],
     ['drills', 'Calculation drills', 'Endless exam-style calculations with worked steps', null, 'drill', 'drills'],
     ['balancegame', 'Balancing game', 'Timed levels up to redox half-equations', null, 'drill', 'drills'],
     ['booklet', 'Data booklet trainer', 'Find values fast in your exam’s data booklet', null, 'drill', 'drills'],
     ['flashcards', 'Flashcards', 'Ion colours, tests, named reactions, definitions', null, 'drill', 'flashcards']
   ];
-  var MODS = {}, LOADING = {}, VER = '45';
+  var MODS = {}, LOADING = {}, VER = '46';
   function loadMod(src, cb) {
     if (LOADING[src] === true) return cb();
     if (LOADING[src]) { LOADING[src].push(cb); return; }
@@ -557,7 +570,7 @@
     if (CUR.branch && CUR.branch !== branchOf(t)) CUR.branch = branchOf(t);
     drawNav(t[0]);
     $('#tkTitle').textContent = t[1]; $('#tkSub').textContent = t[2];
-    var B = window.BLTK; if (B.cleanup) { try { B.cleanup(); } catch (x) {} } B.cleanup = null; B.onResize = null;
+    var B = window.BLTK; if (B.cleanup) { try { B.cleanup(); } catch (x) {} } B.cleanup = null; B.onResize = null; B.asg = null;
     var root = $('#tkBody'); root.innerHTML = '';
     document.title = t[1] + ' · Bondline chemistry toolkit';
     if (t[3]) { t[3](root, arg); return; }
@@ -572,18 +585,44 @@
     addEventListener('hashchange', function () { go(); var b = $('#tkMain'); if (b && innerWidth < 900) b.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
     $('#tkNav').addEventListener('click', function (e) { var c = e.target.closest('[data-br]'); if (!c) return; CUR.branch = c.dataset.br; var id = (location.hash || '#periodic').slice(1).split('/')[0]; drawNav(id); });
     addEventListener('resize', function () { clearTimeout(boot.t); boot.t = setTimeout(function () { if (window.BLTK.onResize) { window.BLTK.onResize(); return; } var c = $('#tkBody input,#tkBody select'); if (c) c.dispatchEvent(new Event('input')); else if (location.hash === '' || location.hash === '#periodic') ptPlot(); }, 200); });
+    if (window.BLTkSync) { window.BLTkSync.auto(); var t0 = Date.now(); window.BLTkSync.onChange(function () { if (Date.now() - t0 > 15000) return; var id = (location.hash || '#periodic').slice(1).split('/')[0]; if (['drills', 'balancegame', 'salt', 'spectra', 'flashcards', 'daily', 'bhdrill', 'chrom'].indexOf(id) >= 0 && !document.querySelector('#tkBody input:focus')) go(); }); }
     var q = new URLSearchParams(location.search).get('branch'); if (q && BRANCHES.some(function (x) { return x[0] === q; })) CUR.branch = q;
     go();
+  }
+  // v46: typed-answer mistakes. slip(prompt, right, given, o) returns a "Likely slip" box (or '') and keeps a record of the
+  // wrong answer in bondline.slips, which the notebook's "My mistakes" page groups by slip type. Uses mistakes.js when loaded.
+  function slip(prompt, right, given, o) {
+    o = o || {}; var M = window.BLMistake, info = M && M.classify ? M.classify(prompt, right, given) : { type: 'other', msg: '' };
+    if (o.msg && !info.msg) info = { type: o.type || 'other', msg: o.msg };
+    if (o.type && info.type === 'other') info.type = o.type;
+    if (info.type === 'other' && o.msg) { var t = String(o.msg); info.type = /upside|wrong way round|reciprocal|inverted/i.test(t) ? 'reciprocal' : /kelvin|273|°C/i.test(t) ? 'temp' : /pOH/.test(t) ? 'phpoh' : /square/i.test(t) ? 'sqrt' : /ratio|coefficient|diprotic|×2|× 2/i.test(t) ? 'ratio' : /sign|negative|positive/i.test(t) ? 'sign' : /cm³|dm³|1000|unit|kJ|kPa/i.test(t) ? 'units' : 'other'; }
+    try {
+      var L = JSON.parse(localStorage.getItem('bondline.slips') || '[]');
+      L.push({ t: Date.now(), src: 'toolkit', tool: o.tool || (location.hash || '#').slice(1).split('/')[0], q: String(prompt).replace(/<[^>]+>/g, '').slice(0, 160), a: String(right).replace(/<[^>]+>/g, '').slice(0, 40), g: String(given).slice(0, 40), type: info.type, m: String(info.msg || '').replace(/<[^>]+>/g, '').slice(0, 240) });
+      localStorage.setItem('bondline.slips', JSON.stringify(L.slice(-200)));
+    } catch (e) {}
+    return info.msg ? '<div class="tk-mis"><b>Likely slip:</b> ' + info.msg + '</div>' : '';
+  }
+  // v46: run one tool inside another page (the notebook uses this for class work). asg = {tool, cfg, done(score, total, extra)}.
+  function mount(root, id, arg, asg) {
+    var t = TOOLS.filter(function (x) { return x[0] === id; })[0]; if (!t) return false;
+    var B = window.BLTK; B.asg = asg || null; if (B.cleanup) { try { B.cleanup(); } catch (x) {} } B.cleanup = null; B.onResize = null;
+    if (t[3]) { t[3](root, arg); return true; }
+    root.innerHTML = '<p class="tk-note">Loading…</p>';
+    loadMod(t[5], function (e) { if (e || !MODS[id]) { root.innerHTML = err('This tool didn’t load. Check your connection and try again.'); return; } root.innerHTML = ''; try { MODS[id](root, arg); } catch (x) { console.error(x); root.innerHTML = err('Something went wrong in this tool.'); } });
+    return true;
   }
   window.BondlineToolkit = { parseFormula: parseFormula, molarMass: molarMass, balance: balance, phOf: phOf };
   window.BLTK = {
     $: $, $$: $$, esc: esc, sig: sig, sup: sup, subs: subs, fmlHTML: fmlHTML, parseFormula: parseFormula, molarMass: molarMass, balance: balance, phOf: phOf,
     chem: chem, uni: uni, plotXY: plotXY, niceStep: niceStep, field: field, sel: sel, v: v, out: out, err: err, live: live, E: E, BY: BY, R: R_GAS, F: F,
-    tools: TOOLS, branches: BRANCHES, onResize: null,
+    tools: TOOLS, branches: BRANCHES, onResize: null, asg: null, slip: slip, mount: mount, embedded: !document.getElementById('tkNav'),
     def: function (id, fn) { MODS[id] = fn; },
     load: loadMod,
     share: function (o) { if (window.BLShare) return window.BLShare.card(o); var s = document.createElement('script'); s.src = '/assets/share.js?v=' + VER; s.onload = function () { window.BLShare.card(o); }; document.head.appendChild(s); },
     store: function (k, v) { try { if (v === undefined) return JSON.parse(localStorage.getItem('bondline.' + k) || 'null'); localStorage.setItem('bondline.' + k, JSON.stringify(v)); } catch (e) { return null; } }
   };
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+  // Embedded in the notebook (no toolkit page around it): don't take over the page.
+  function bootIfPage() { if (document.getElementById('tkNav')) boot(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootIfPage); else bootIfPage();
 })();
