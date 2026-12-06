@@ -539,3 +539,9 @@ All of these are in the Firebase console for your project.
 ## Updating the app later
 
 If you change any files, edit the version near the top of `sw.js` (for example `bondline-v16` to `bondline-v17`) before uploading. Installed copies then pick up the update the next time they're opened.
+
+## v43 (December 2026): UI and Christmas
+- Home leads with a **Continue learning** card (current unit, mastery bar, Resume) and a **Retry missed questions** button. One primary action; the rest stays secondary.
+- Lessons show a reading-progress bar and reading time.
+- **Holly & Berry** colour scheme (`data-scheme="xmas"`, CSS in `extras.css`).
+- `season.js`: festive touches (`html[data-season="xmas"]`), on automatically 1 Dec to 6 Jan, with Auto/On/Off in Appearance (`bondline.season`). Snow only in elements marked `data-snow` (landing hero, Bondle header) and the Home greeting. Never in lessons or quizzes. Respects reduced motion; pauses off-screen and in background tabs.

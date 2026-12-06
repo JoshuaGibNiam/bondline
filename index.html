@@ -32,6 +32,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <script src="firebase-config.js"></script>
 <script src="boot.js"></script>
+<script src="season.js"></script>
 <script src="/assets/track.js" defer></script>
 <style>
 *,*::before,*::after{box-sizing:border-box}
@@ -2574,7 +2575,7 @@ button.sd-card{cursor:pointer}button.sd-card:hover{border-color:var(--accent)}
   </header>
 
   <main>
-    <section class="lp-hero" id="top">
+    <section class="lp-hero" id="top" data-snow>
       <svg class="lp-mol" viewBox="0 0 600 600" aria-hidden="true">
         <g class="lp-mol-r">
           <path pathLength="1" d="M300 170l86.6 50v100L300 370l-86.6-50V220z"/>
@@ -2930,7 +2931,10 @@ button.sd-card{cursor:pointer}button.sd-card:hover{border-color:var(--accent)}
         <div class="ap-h">Mode</div>
         <div class="ap-seg" role="radiogroup" aria-label="Mode"><button data-mode="light" role="radio">☀ Light</button><button data-mode="dark" role="radio">☾ Dark</button><button data-mode="auto" role="radio">Auto</button></div>
         <div class="ap-h">Colour scheme</div>
-        <div class="ap-schemes" role="radiogroup" aria-label="Colour scheme"><button class="ap-sch" data-scheme="copper" role="radio" aria-checked="false"><span class="ap-sw"><i style="background:#1f5fd1"></i><i style="background:#0b7d72"></i><i style="background:#d33f49"></i></span><span class="ap-nm">Copper Sulfate</span></button><button class="ap-sch" data-scheme="malachite" role="radio" aria-checked="false"><span class="ap-sw"><i style="background:#0b7a57"></i><i style="background:#3b5bdb"></i><i style="background:#d9480f"></i></span><span class="ap-nm">Malachite</span></button><button class="ap-sch" data-scheme="potassium" role="radio" aria-checked="false"><span class="ap-sw"><i style="background:#6941c6"></i><i style="background:#9a5b00"></i><i style="background:#e03e52"></i></span><span class="ap-nm">Potassium Flame</span></button><button class="ap-sch" data-scheme="sodium" role="radio" aria-checked="false"><span class="ap-sw"><i style="background:#a35a06"></i><i style="background:#1c6e8c"></i><i style="background:#c2255c"></i></span><span class="ap-nm">Sodium Lamp</span></button></div>
+        <div class="ap-schemes" role="radiogroup" aria-label="Colour scheme"><button class="ap-sch" data-scheme="copper" role="radio" aria-checked="false"><span class="ap-sw"><i style="background:#1f5fd1"></i><i style="background:#0b7d72"></i><i style="background:#d33f49"></i></span><span class="ap-nm">Copper Sulfate</span></button><button class="ap-sch" data-scheme="malachite" role="radio" aria-checked="false"><span class="ap-sw"><i style="background:#0b7a57"></i><i style="background:#3b5bdb"></i><i style="background:#d9480f"></i></span><span class="ap-nm">Malachite</span></button><button class="ap-sch" data-scheme="potassium" role="radio" aria-checked="false"><span class="ap-sw"><i style="background:#6941c6"></i><i style="background:#9a5b00"></i><i style="background:#e03e52"></i></span><span class="ap-nm">Potassium Flame</span></button><button class="ap-sch" data-scheme="sodium" role="radio" aria-checked="false"><span class="ap-sw"><i style="background:#a35a06"></i><i style="background:#1c6e8c"></i><i style="background:#c2255c"></i></span><span class="ap-nm">Sodium Lamp</span></button><button class="ap-sch" data-scheme="xmas" role="radio" aria-checked="false"><span class="ap-sw"><i style="background:#1b6b3a"></i><i style="background:#8a6100"></i><i style="background:#c8102e"></i></span><span class="ap-nm">Holly &amp; Berry</span></button></div>
+        <div class="ap-h">Festive touches</div>
+        <div class="ap-seg" role="radiogroup" aria-label="Festive touches"><button data-seapref="auto" role="radio" title="On from 1 December to 6 January">Auto</button><button data-seapref="on" role="radio">On</button><button data-seapref="off" role="radio">Off</button></div>
+        <p class="ap-note">Snow and a Santa hat on Home and Bondle only. Lessons and quizzes stay plain so nothing distracts you.</p>
       </div>
     </div>
   </section>

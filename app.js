@@ -13401,6 +13401,13 @@ CHANGELOG.unshift({v:'38',d:'20 November 2026',t:'Physical and inorganic chemist
   ['17 new units','Moles and calculations, states of matter, energetics, lattice energy and Gibbs energy, redox, electrochemistry, equilibrium, acids and bases (with buffers and K<sub>sp</sub>), kinetics, solutions and colligative properties, periodicity, Group 2, Group 17, nitrogen and sulfur, the p-block, transition elements and coordination compounds.'.replace(/<\/?sub>/g,'')],
   ['In every course that needs them','A Level now has 36 units, STPM 36, IB 29, and JEE and NEET 33 each, covering their physical and inorganic syllabus points. Each new unit has full lessons, worked examples and an exam-style question with answers.'],
   ['Practice questions later','The new units are notes for now. Quizzes for them will follow in a later update.']]});
+CHANGELOG.unshift({v:'43',d:'6 December 2026',t:'A clearer Home, and Christmas',items:[
+  ['Continue learning','Home now opens with one clear next step: the unit you were on (or the next one once you have mastered it), a progress bar, and a button straight back in.'],
+  ['Retry what you missed','If you got questions wrong, Home offers to retry them. Answering again with feedback is one of the best-tested ways to remember.'],
+  ['Reading progress in lessons','A thin bar at the top shows how far through a lesson you are, with an estimate of the reading time.'],
+  ['Holly & Berry','A new Christmas colour scheme in Settings → Appearance, in light and dark.'],
+  ['Festive touches','From 1 December to 6 January: gentle snow on Home and Bondle and a Santa hat on the logo. Lessons and quizzes stay plain. Turn it on, off or leave it on Auto in Appearance.']]});
+
 CHANGELOG.unshift({v:'42',d:'6 December 2026',t:'Four more lab benches, free play and lab reports',items:[
   ['Make aspirin','In the fume cupboard: choose the reagent, catalyst, temperature and time, cool, filter and recrystallise, then find your yield, take a melting point, do the FeCl₃ test and send your product to the NMR suite.'],
   ['Chromatography and colorimetry','Find the food colourings in two sweets by paper chromatography (pencil or pen? which solvent?), and find an unknown copper(II) sulfate concentration with a colorimeter and a calibration curve.'],
@@ -13430,5 +13437,70 @@ CHANGELOG.unshift({v:'35',d:'20 November 2026',t:'Full syllabus checklists',item
   ['Every point in your syllabus','Each course page now has a full checklist of the official syllabus, in its own order: 415 points for Cambridge A Level 9701, every AP topic, IB understandings marked SL or HL, all 20 JEE Main and NEET units, and IChO Appendix C including the advanced topics. Tick points off as you learn them.'],
   ['Printable PDFs','Download any checklist as a PDF with tick boxes you can fill in on screen or print.'],
   ['STPM next','The checklist for the new STPM syllabus (from 2026) is on its way.']]});
+/* ---------- v43: Continue learning, reading progress, Christmas ---------- */
+{
+  // Christmas colour scheme, available all year in Appearance.
+  SCHEME_NAMES.xmas='Holly & Berry';SCHEME_CURL.xmas='#c8102e';SCHEME_A2.xmas='#8a6100';
+  SCHEME_LIGHT.xmas={accent:'#1b6b3a',soft:'#e0f0e5',a2:'#8a6100',a2soft:'#f8eccc',curl:'#c8102e'};
+  const SEA=()=>window.BondlineSeason||null;
+  try{applyAppearance(getAppearance(),false)}catch(e){}
+  const _aa=applyAppearance;applyAppearance=function(a,save){_aa(a,save);try{window.dispatchEvent(new Event('bondline:appearance'))}catch(e){}};
+  function v43SeasonUI(){const p=SEA()?SEA().pref():'auto';document.querySelectorAll('[data-seapref]').forEach(b=>{const on=b.dataset.seapref===p;b.classList.toggle('on',on);b.setAttribute('aria-checked',on)})}
+  document.addEventListener('click',e=>{const b=e.target.closest('[data-seapref]');if(!b||!SEA())return;SEA().setPref(b.dataset.seapref);v43SeasonUI();if(App.mode==='home')renderHome()});
+  document.addEventListener('click',e=>{if(e.target.closest('#appearBtn,.appear-btn'))setTimeout(v43SeasonUI,0)});
+
+  // Festive greeting on the right days only.
+  const _gr=greet;greet=function(){const S=SEA();if(S&&S.on()){const d=new Date(),m=d.getMonth(),n=d.getDate();if(m===11&&(n===24||n===25))return'Merry Christmas';if((m===11&&n===31)||(m===0&&n===1))return'Happy New Year'}return _gr()};
+
+  // Home: one clear next step. "Continue learning" with a progress bar (the goal-gradient effect),
+  // plus a nudge to retry questions you got wrong (retrieval practice with feedback).
+  function v43Wrong(){try{return insTopics().reduce((s,x)=>s+x.wrong.length,0)}catch(e){return 0}}
+  function v43Card(){
+    const hp=$('#homePage');if(!hp||!hp.querySelector('.h7'))return;const old=hp.querySelector('.cl-home');if(old)old.remove();
+    const c=v18get('bondline.course','');const K=COURSES[c];const wrong=v43Wrong();
+    const card=document.createElement('section');card.className='cl-home';card.setAttribute('aria-label','Continue learning');
+    const rev=wrong?`<button class="cl-rev" data-clrev>Retry ${Math.min(wrong,15)} missed question${wrong===1?'':'s'}</button>`:'';
+    if(!K){
+      card.innerHTML=`<div class="cl-k">Start here</div><b class="cl-t">Pick your course</b><small class="cl-s">IChO, A Level, STPM, AP, IB, JEE and NEET. Each unit has lessons, worked problems and a quiz.</small><div class="cl-act"><button class="cl-go" data-clcourse>Choose a course</button>${rev}</div>`;
+    }else{
+      let u=K.uby[v18get(K.lastKey,'')]||K.units[0];let s=coStats(u.id,c),lbl='Continue learning';
+      if(s.n&&s.m>=Math.ceil(.8*s.n)&&K.units[u.n]){u=K.units[u.n];s=coStats(u.id,c);lbl='Up next'}
+      const all=coAll(c),pct=all.n?Math.round(100*all.m/all.n):0,up=s.n?Math.round(100*s.m/s.n):0;
+      const note=s.n?(s.m?`${s.m} of ${s.n} questions mastered`:s.seen?'Quiz started':'Not started yet'):'Lessons';
+      card.innerHTML=`<div class="cl-k">${lbl} · ${esc(K.short||K.h1||'')}</div><b class="cl-t">${esc(u.title)}</b>
+<div class="cl-bar" role="progressbar" aria-label="Unit mastery" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${up}"><i style="width:${Math.max(up,2)}%"></i></div>
+<small class="cl-s">${note} · ${all.m?`course ${pct}% mastered, ${all.done} of ${K.units.length} units done`:`unit ${u.n} of ${K.units.length}`}</small>
+<div class="cl-act"><button class="cl-go" data-clgo="${esc(u.id)}" data-clc="${esc(c)}">${s.seen||lbl==='Up next'?'Resume':'Start'} unit</button>${rev}<button class="cl-alt" data-clcourse>All units</button></div>`;
+    }
+    const hero=hp.querySelector('.h7-hero');if(hero)hero.after(card);else hp.querySelector('.h7').prepend(card);
+  }
+  document.addEventListener('click',e=>{
+    const g=e.target.closest('[data-clgo]');if(g){setMode('course');coSet(g.dataset.clc);coUnit(g.dataset.clgo);return}
+    if(e.target.closest('[data-clcourse]')){const c=v18get('bondline.course','');if(COURSES[c])coGoCourse(c);else{setMode('course');try{coPick()}catch(err){}}return}
+    if(e.target.closest('[data-clrev]')){if(proOpen())return exFix();setMode('progress')}
+  });
+
+  // Home decorations in season: light snow in the greeting area only.
+  function v43Snow(){const S=SEA();const hero=$('#homePage .h7-hero');if(S&&hero)S.snow(hero,{density:.8})}
+  {const _rh=renderHome;renderHome=function(){_rh();try{v43Card()}catch(e){console.warn(e)}try{v43Snow()}catch(e){}}}
+
+  // Lessons: a thin reading-progress bar and an estimated reading time. Nothing festive in here.
+  function v43Read(){
+    const m=$('#main');if(!m)return;let bar=$('#readBar');
+    if(!bar){bar=document.createElement('div');bar.id='readBar';bar.setAttribute('aria-hidden','true');bar.innerHTML='<i></i>';document.body.appendChild(bar)}
+    const on=App.mode==='course'&&CO.view==='unit';bar.hidden=!on;if(!on)return;
+    const max=m.scrollHeight-m.clientHeight,p=max>40?Math.min(1,m.scrollTop/max):0;bar.firstChild.style.transform=`scaleX(${p})`;
+    const r=m.getBoundingClientRect();bar.style.left=r.left+'px';bar.style.width=r.width+'px';bar.style.top=r.top+'px';
+  }
+  function v43ReadTime(){const pg=$('#coPage');if(!pg||pg.querySelector('.cl-rt'))return;const h=pg.querySelector('.nm-head');if(!h)return;
+    const words=(pg.innerText||'').split(/\s+/).length,min=Math.max(1,Math.round(words/200));
+    const t=document.createElement('div');t.className='cl-rt';t.textContent=`About ${min} min of reading, then the quiz`;h.appendChild(t)}
+  const _cu=coUnit;coUnit=function(id){const r=_cu(id);try{v43ReadTime();v43Read()}catch(e){}return r};
+  const _sm2=setMode;setMode=function(m){_sm2(m);try{v43Read()}catch(e){}};
+  document.addEventListener('scroll',e=>{if(e.target&&e.target.id==='main')v43Read()},true);
+  window.addEventListener('resize',()=>{try{v43Read()}catch(e){}});
+  window.addEventListener('bondline:season',()=>{try{const hero=$('#homePage .h7-hero');if(SEA()&&!SEA().on()&&hero){const c=hero.querySelector('.season-snow');if(c&&c._stop)c._stop()}}catch(e){}});
+}
+
 boot().then(()=>{try{const q=new URLSearchParams(location.search);if(q.has('papers')){const c=q.get('papers');setTimeout(()=>ppOpen(COURSES[c]?c:''),300);history.replaceState(null,'',location.pathname+'?app')}}catch(e){}v16DeepLinks();v17AfterBoot();v18AfterBoot();v19AfterBoot();v21AfterBoot();v22AfterBoot();v24AfterBoot();v25AfterBoot();v26AfterBoot();v27AfterBoot()});
 })();
