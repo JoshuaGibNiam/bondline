@@ -1,4 +1,4 @@
-# Bondline: chemistry notebook (version 41)
+# Bondline: chemistry notebook (version 42)
 
 An installable web app for organic chemistry:
 
@@ -23,6 +23,19 @@ Version 12 needs **new Firestore security rules** for shared notebooks and your 
 To check the rules, use the **Rules Playground** button on the Rules page:
 - Signed in as any user, a `get` of `/users/<that user's id>/notes/test` is **allowed**, and of `/users/someone-else/notes/test` is **denied**.
 - A `create` of `/notebooks/abc` is **allowed** when the data has `owner` and `memberIds` set to your own id, and **denied** when `owner` is someone else.
+
+## New in version 42: four more lab benches, free play, lab reports, a daily lab challenge
+
+No Firebase changes. Service worker version is `bondline-v42-1`.
+
+- **New benches** (`lab/sim/synth.js`, `chrom.js`, `color.js`, `distil.js`; benches and signs in `room.js`, missions in `engine.js`, 15 in all):
+  - *Make aspirin* in the fume cupboard: reagent, catalyst, bath temperature and time, cooling, filtration and recrystallisation all change the yield and purity; then melting point, FeCl₃ test and a link to `/lab/nmr/?mol=aspirin`.
+  - *Paper chromatography* of five food dyes and two unknown mixtures in three solvents, with pencil/pen and solvent-depth mistakes; click spots to measure Rf.
+  - *Colorimetry*: dilute 0.100 mol dm⁻³ CuSO₄ to standards, zero on a blank, pick a filter (ε red 12, green 2.6, blue 0.4 dm³ mol⁻¹ cm⁻¹), fit a calibration line and find the unknown.
+  - *Fractional distillation* of 50:50 ethanol–water using tabulated VLE data (azeotrope included); the column counts as 3 plates.
+- **Free play** (button on the intro): PPE on, safety penalties off. **Quick travel**: the notebook (Tab) lists every bench. **Lab report**: printable page of missions and notes, with a certificate when all missions are done.
+- **Daily lab challenge** on the inorganic bench: the same mystery salt for everyone each day (`bondline.labDaily` keeps your result).
+- **Security**: the Stripe webhook no longer puts debugging details in its response (they go to the function log on non-production deploys only).
 
 ## New in version 41: the big one (lab, NMR, Bondle, chemistry toolkit)
 

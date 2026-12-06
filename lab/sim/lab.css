@@ -114,3 +114,13 @@ body.cobalt #lab3d{filter:sepia(1) hue-rotate(180deg) saturate(3) brightness(.7)
 body.carrying #cross{width:16px;height:16px;margin:-8px 0 0 -8px;background:none;border:2px solid #ff9e8f}
 .pb .stepline{margin:0 0 4px;font-size:15px;color:#fff}.pb .stepline b{color:#ff9e8f}
 .pb details summary{cursor:pointer;font-size:13px;color:#8d98b3;margin-bottom:4px}
+
+/* v42 */
+#intro .go.free{background:transparent;color:#fff;box-shadow:none;border:2px solid rgba(255,255,255,.5);margin-left:8px}
+.jump{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}
+.jump button{font:inherit;font-size:13px;font-weight:600;padding:6px 11px;border-radius:999px;border:1px solid #2e3a60;background:#1a2446;color:#e9edf6;cursor:pointer}
+.jump button:hover{border-color:#ff9e8f}
+.rep{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.rep input{flex:1;min-width:140px;font:inherit;font-size:14px;padding:7px 10px;border-radius:9px;border:1px solid #2e3a60;background:#0e1530;color:#fff}
+.rep .b{font:inherit;font-size:13.5px;font-weight:700;padding:7px 12px;border-radius:9px;border:0;background:#ff9e8f;color:#0b1020;cursor:pointer}
+.daily{padding:10px 12px;border-radius:12px;background:#1a2550;border:1px solid #2e3a60;margin-bottom:8px;font-size:14px}

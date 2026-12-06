@@ -94,6 +94,9 @@
   // v41: two more islands nearer the door: inorganic analysis (west), rates of reaction + electrochemistry (east)
   bench(-5.4, 2.6, -1.2, 3.7, { faces: ['s', 'n'], tag: 'qual' });
   bench(1.2, 2.6, 5.4, 3.7, { faces: ['s', 'n'], tag: 'rates' });
+  // v42: west wall (chromatography, colorimetry) and east wall (distillation) benches
+  bench(-8, 2.0, -7.25, 5.2, { faces: ['e'], tag: 'westlab' });
+  bench(7.25, -1.9, 8, 0.4, { faces: ['w'], tag: 'distil' });
   // spine shelves on the islands with bottles
   [[-3.3], [3.3]].forEach(function (p) {
     var x = p[0], post = M(0x9aa3ad, { metalness: 0.8, roughness: 0.3 });
@@ -324,6 +327,10 @@
   sign('Inorganic analysis', 'cation and anion tests', '#0e7490', -3.3, 2.15, 3.15);
   sign('Rates', 'gas syringe · stopwatch', '#7e22ce', 2.25, 2.15, 3.15);
   sign('Electrochemistry', 'cells · electrolysis', '#a16207', 4.4, 2.15, 3.15);
+  sign('Chromatography', 'paper · Rf values', '#be185d', -7.0, 2.5, 2.75);
+  sign('Colorimetry', 'Beer–Lambert', '#1d4ed8', -7.0, 2.5, 4.4);
+  sign('Distillation', 'fractional · ethanol', '#4d7c0f', 7.0, 2.55, -0.75);
+  sign('Organic synthesis', 'make aspirin', '#7c2d12', -5.2, 2.75, -5.0);
   sign('Test-tube reactions', 'organic unknowns', '#15803d', -7.0, 2.45, -1.5);
   sign('Spectroscopy', 'IR · mass spec · NMR', '#6d28d9', 4.6, 2.3, -5.3);
   sign('PPE', 'coat · goggles · gloves', '#1d4ed8', -3.1, 2.55, 5.5);

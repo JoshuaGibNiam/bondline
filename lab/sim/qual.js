@@ -54,6 +54,12 @@
   var RK = Object.keys(RG);
   var pool = SALTS.slice().sort(function () { return Math.random() - 0.5; });
   var UNK = { A: pool[0], B: pool[1], C: pool[2], D: pool[3] };
+  // v42 daily challenge: the same mystery salt for everyone on a given day
+  var now = new Date(), dayNum = Math.floor((Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) - Date.UTC(2026, 11, 6)) / 864e5);
+  UNK.T = SALTS[((dayNum * 7919 + 13) % SALTS.length + SALTS.length) % SALTS.length];
+  var DAILY_NO = dayNum + 1;
+  function units() { return ['A', 'B', 'C', 'D'].concat(E.dOn ? ['T'] : []); }
+  function dstore() { try { return JSON.parse(localStorage.getItem('bondline.labDaily') || '{}'); } catch (e) { return {}; } }
 
   // ---------- 3D ----------
   var rack = PR.rack(6); rack.position.set(0.02, 0, 0.1); g.add(rack);
@@ -68,15 +74,17 @@
   LAB.benchZone('qual', X, H + 0.3, 3.15, 2.2, 0.7, 0.9, 'the inorganic analysis bench');
   LAB.mapMarks.push({ x: X, z: 3.6, c: '#7fd1ff' });
 
-  var E = { sel: 'A', obs: {}, ids: {}, next: 0, last: null, lit: 0, limeT: 0 };
+  var E = { sel: 'A', obs: {}, ids: {}, next: 0, last: null, lit: 0, limeT: 0, dOn: false, dTests: 0, dDone: false };
   var slots = [null, null, null, null, null, null];
   var root = null; function q(s) { return root && root.querySelector(s); }
   LAB.station({ id: 'qual', name: 'Inorganic analysis', ppe: ['coat', 'goggles', 'gloves'], view: { pos: [X + 0.05, H + 0.42, Z + 0.58], at: [X - 0.02, H + 0.08, Z - 0.02] }, mview: { pos: [X - 0.05, H + 0.55, Z + 0.78], at: [X - 0.05, H - 0.1, Z + 0.05] }, build: build });
   function fb(t, k) { var f = q('#qfb'); if (f) { f.innerHTML = t; f.className = 'fb ' + (k || ''); } }
   function build(el) {
     root = el;
-    el.innerHTML = '<p class="mut">Four unknown salt solutions. Find the <b>cation</b> and the <b>anion</b> in each. Pick an unknown, then a test.</p>' +
-      '<h3>Unknown</h3><div class="row" id="qu">' + ['A', 'B', 'C', 'D'].map(function (k) { return '<button class="b" data-u="' + k + '">' + k + '</button>'; }).join('') + '</div>' +
+    var dd = dstore()[DAILY_NO];
+    el.innerHTML = '<div class="daily"><b>Daily challenge #' + DAILY_NO + '</b> <span class="mut">One mystery salt, the same for everyone today. Fewest tests wins.</span>' + (dd ? '<p class="mut">You solved today’s in <b>' + dd + '</b> test' + (dd === 1 ? '' : 's') + '. Come back tomorrow!</p>' : '<div class="row"><button class="b" id="qdaily">' + (E.dOn ? 'Today’s unknown is “T” below' : 'Start today’s challenge') + '</button></div>') + '</div>' +
+      '<p class="mut">Four unknown salt solutions. Find the <b>cation</b> and the <b>anion</b> in each. Pick an unknown, then a test.</p>' +
+      '<h3>Unknown</h3><div class="row" id="qu">' + units().map(function (k) { return '<button class="b" data-u="' + k + '">' + (k === 'T' ? 'T (today)' : k) + '</button>'; }).join('') + '</div>' +
       '<h3>Cation tests</h3><div class="row">' + ['naoh', 'nh3', 'amm'].map(btn).join('') + '</div><div class="row"><button class="b" id="qex" disabled>Add excess to the last tube</button></div>' +
       '<h3>Anion tests</h3><div class="row">' + ['ag', 'ba', 'acid', 'al'].map(btn).join('') + '</div>' +
       '<p class="fb" id="qfb"></p><h3>Results</h3><div style="overflow-x:auto"><table id="qtab"></table></div><h3>Identify</h3><div id="qid"></div>' +
@@ -84,12 +92,14 @@
     q('#qu').querySelectorAll('[data-u]').forEach(function (b) { b.onclick = function () { E.sel = b.dataset.u; sel(); }; });
     el.querySelectorAll('[data-r]').forEach(function (b) { b.onclick = function () { test(b.dataset.r); }; });
     q('#qex').onclick = excess;
+    var dq = q('#qdaily'); if (dq) dq.onclick = function () { if (E.dOn) return; E.dOn = true; E.sel = 'T'; build(root); fb('Today’s mystery salt is unknown <b>T</b>. Every test you run on it counts.'); };
     sel(); table();
   }
   function btn(k) { return '<button class="b" data-r="' + k + '" title="' + RG[k].sub + '">' + RG[k].name + '</button>'; }
   function sel() { q('#qu').querySelectorAll('[data-u]').forEach(function (b) { b.classList.toggle('on', b.dataset.u === E.sel); }); }
   function test(rk) {
     var u = E.sel, s = UNK[u], slot = E.next % 6; E.next++;
+    if (u === 'T' && !E.dDone) E.dTests++;
     if (slots[slot]) g.remove(slots[slot]);
     var t = PR.testTube(CAT[s[1]].sol); t.position.set(-0.08 + slot * 0.04, 0.008, 0.1); g.add(t); slots[slot] = t;
     t.setFill(0.4); t.setColor(CAT[s[1]].sol, 0.55);
@@ -121,13 +131,14 @@
     var tb = q('#qtab'); if (!tb) return;
     var short = { naoh: 'NaOH', nh3: 'NH₃', amm: 'NH₄⁺?', ag: 'AgNO₃', ba: 'BaCl₂', acid: 'H⁺', al: 'Al/OH⁻' };
     tb.innerHTML = '<thead><tr><th></th>' + RK.map(function (k) { return '<th title="' + RG[k].name + '">' + short[k] + '</th>'; }).join('') + '</tr></thead><tbody>' +
-      ['A', 'B', 'C', 'D'].map(function (u) { return '<tr><td><b>' + u + '</b></td>' + RK.map(function (k) { var o = E.obs[u] && E.obs[u][k]; return '<td title="' + (o || '') + '" style="font-size:11.5px;line-height:1.25">' + (o ? abbrev(o) : '') + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody>';
+      units().map(function (u) { return '<tr><td><b>' + u + '</b></td>' + RK.map(function (k) { var o = E.obs[u] && E.obs[u][k]; return '<td title="' + (o || '') + '" style="font-size:11.5px;line-height:1.25">' + (o ? abbrev(o) : '') + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody>';
     var idd = q('#qid');
-    idd.innerHTML = ['A', 'B', 'C', 'D'].map(function (u) {
+    idd.innerHTML = units().map(function (u) {
       var cur = E.ids[u] || {};
       return '<div class="row" style="align-items:center"><b style="width:22px">' + u + '</b><select data-c="' + u + '" aria-label="Cation in ' + u + '"><option value="">cation?</option>' + Object.keys(CAT).map(function (k) { return '<option value="' + k + '"' + (cur.c === k ? ' selected' : '') + '>' + CAT[k].ion + '</option>'; }).join('') + '</select>' +
         '<select data-a="' + u + '" aria-label="Anion in ' + u + '"><option value="">anion?</option>' + Object.keys(AN).map(function (k) { return '<option value="' + k + '"' + (cur.a === k ? ' selected' : '') + '>' + AN[k] + '</option>'; }).join('') + '</select></div>';
-    }).join('') + '<button class="b pri" id="qcheck">Check my answers</button><p class="mut">Hover a result to read it in full.</p>';
+    }).join('') + '<button class="b pri" id="qcheck">Check A–D</button>' + (E.dOn && !E.dDone ? ' <button class="b pri" id="qdchk">Check today’s (T)</button>' : '') + '<p class="mut">Hover a result to read it in full.</p>';
+    var dc = q('#qdchk'); if (dc) dc.onclick = checkDaily;
     idd.querySelectorAll('select').forEach(function (s) { s.onchange = function () { var u = s.dataset.c || s.dataset.a; E.ids[u] = E.ids[u] || {}; E.ids[u][s.dataset.c ? 'c' : 'a'] = s.value; }; });
     q('#qcheck').onclick = check;
   }
@@ -137,6 +148,19 @@
   }
   // Na⁺ and K⁺ can't be told apart here (flame test), so either counts when the anion is right
   function okCat(u) { var c = (E.ids[u] || {}).c, real = UNK[u][1]; return c === real || ((real === 'Na' || real === 'K') && (c === 'Na' || c === 'K')); }
+  function checkDaily() {
+    var id = E.ids.T || {}, s = UNK.T;
+    if (!E.dTests) { fb('Run at least one test on T first.', 'bad'); return; }
+    var okC = id.c === s[1] || ((s[1] === 'Na' || s[1] === 'K') && (id.c === 'Na' || id.c === 'K'));
+    if (okC && id.a === s[2]) {
+      E.dDone = true; var st = dstore(); st[DAILY_NO] = E.dTests; try { localStorage.setItem('bondline.labDaily', JSON.stringify(st)); } catch (e) {}
+      var txt = 'Bondline Lab Daily #' + DAILY_NO + ': I identified today’s mystery salt in ' + E.dTests + ' test' + (E.dTests === 1 ? '' : 's') + ' 🧪\nbondline.site/lab';
+      fb('✓ It’s <b>' + s[0] + '</b>, found in ' + E.dTests + ' test' + (E.dTests === 1 ? '' : 's') + '. <button class="b" id="qshare">Share</button>', 'good');
+      LAB.note('Daily challenge', 'Lab Daily #' + DAILY_NO + ': <b>' + s[0] + '</b> in ' + E.dTests + ' tests.');
+      var sh = q('#qshare'); if (sh) sh.onclick = function () { if (navigator.share && /Mobi|Android|iPhone/.test(navigator.userAgent)) navigator.share({ text: txt }).catch(function () {}); else if (navigator.clipboard) navigator.clipboard.writeText(txt).then(function () { LAB.toast('Copied! Paste it anywhere.', 'sup'); }); };
+      table();
+    } else fb('Not quite. Keep testing T (each test counts).', 'bad');
+  }
   function check() {
     var tested = ['A', 'B', 'C', 'D'].filter(function (u) { return E.obs[u] && Object.keys(E.obs[u]).length >= 2; }).length;
     if (tested < 4) { fb('Run at least two tests on every unknown first.', 'bad'); return; }

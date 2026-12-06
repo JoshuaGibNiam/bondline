@@ -7361,7 +7361,7 @@ function renderToolsMenu(){$('#toolsMenu').innerHTML=`<div class="v7-mh">Tools</
   menuItem('ref',ico('<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9.5h16M9.5 4v16"/>'),'Quick reference','Periodic table, pKa, IR and NMR tables')+
   `<div class="v7-msep"></div>`+
   menuItem('learn',ico('<path d="M4 6.5l8-3.5 8 3.5-8 3.5z"/><path d="M7 8.2v5c0 1.6 2.2 3 5 3s5-1.4 5-3v-5M20 6.5v6"/>'),'Interactive lessons','Spectroscopy, stereo, biochemistry, SN1/SN2')+
-  menuItem('vlab',ico('<path d="M9 3h6M10 3v6l-5 9a2 2 0 001.8 3h10.4a2 2 0 001.8-3l-5-9V3"/><path d="M7.5 15h9"/>'),'Virtual chemistry lab','Titrations, ion tests, rates, cells, safety')+
+  menuItem('vlab',ico('<path d="M9 3h6M10 3v6l-5 9a2 2 0 001.8 3h10.4a2 2 0 001.8-3l-5-9V3"/><path d="M7.5 15h9"/>'),'Virtual chemistry lab','15 practicals: synthesis, distillation, cells…')+
   menuItem('nmrlab',ico('<rect x="7" y="7" width="10" height="13" rx="5"/><path d="M12 3v6M10 3h4"/>'),'Virtual NMR lab','Any molecule, ¹H, ¹³C and DEPT')+
   menuItem('toolkit',ico('<rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M3.5 10h17M9 5v14M14.5 5v14"/>'),'Chemistry toolkit','Periodic table, balancer, pH, equilibrium')+
   menuItem('aa',ico('<rect x="4" y="5" width="12" height="15" rx="2"/><path d="M8 3h11a1 1 0 011 1v13"/>'),'Amino acid flashcards','All 20, with structures and codes')+
@@ -13401,6 +13401,12 @@ CHANGELOG.unshift({v:'38',d:'20 November 2026',t:'Physical and inorganic chemist
   ['17 new units','Moles and calculations, states of matter, energetics, lattice energy and Gibbs energy, redox, electrochemistry, equilibrium, acids and bases (with buffers and K<sub>sp</sub>), kinetics, solutions and colligative properties, periodicity, Group 2, Group 17, nitrogen and sulfur, the p-block, transition elements and coordination compounds.'.replace(/<\/?sub>/g,'')],
   ['In every course that needs them','A Level now has 36 units, STPM 36, IB 29, and JEE and NEET 33 each, covering their physical and inorganic syllabus points. Each new unit has full lessons, worked examples and an exam-style question with answers.'],
   ['Practice questions later','The new units are notes for now. Quizzes for them will follow in a later update.']]});
+CHANGELOG.unshift({v:'42',d:'6 December 2026',t:'Four more lab benches, free play and lab reports',items:[
+  ['Make aspirin','In the fume cupboard: choose the reagent, catalyst, temperature and time, cool, filter and recrystallise, then find your yield, take a melting point, do the FeCl₃ test and send your product to the NMR suite.'],
+  ['Chromatography and colorimetry','Find the food colourings in two sweets by paper chromatography (pencil or pen? which solvent?), and find an unknown copper(II) sulfate concentration with a colorimeter and a calibration curve.'],
+  ['Fractional distillation','Separate ethanol from water. Set up the apparatus yourself (granules, thermometer, condenser, column), watch the still-head temperature and collect fractions. Real ethanol–water data, azeotrope included.'],
+  ['Free play, quick travel and lab reports','Free play puts your PPE on and turns off safety penalties. Jump to any bench from the notebook (Tab), and print or save a lab report of everything you recorded, with a certificate when all 15 missions are done.'],
+  ['Daily lab challenge','One mystery salt a day, the same for everyone. Identify it in as few tests as you can and share your result.']]});
 CHANGELOG.unshift({v:'41',d:'6 December 2026',t:'The big one: lab, NMR, Bondle and a chemistry toolkit',items:[
   ['Three new lab benches','The virtual lab has an inorganic analysis bench (test four unknown salts for their cation and anion), a rates bench (magnesium and acid with a gas syringe, a stopwatch and a live graph) and an electrochemistry bench (build voltaic cells from six metals, then electrolyse six solutions). Four new missions, so 11 in all.'],
   ['Any molecule in the NMR lab','Type a name or SMILES, or pick from a 52-molecule library, and Bondline predicts its spectrum and puts the tube in the rack. Mystery mode can now draw unknowns from the whole library.'],

@@ -102,6 +102,7 @@
     while (hud.toasts.children.length > 4) hud.toasts.firstChild.remove();
   };
   LAB.safetyHit = function (key, pts, html) {
+    if (S.free) { LAB.toast(html + ' <span class="pen">free play: no penalty</span>', 'warn', 5000); return; }
     if (S.warned[key]) { LAB.toast(html, 'warn', 4000); return; }
     S.warned[key] = 1; S.safety = Math.max(0, S.safety - pts); LAB.sfx('bad'); LAB.toast(html + ' <span class="pen">−' + pts + ' safety</span>', 'warn'); LAB.updateHud();
   };
@@ -124,6 +125,10 @@
     ['rates', 'Show how acid concentration changes the rate of reaction', 'Rates bench (south-east island)'],
     ['cells', 'Measure the e.m.f. of three different voltaic cells', 'Electrochemistry bench (south-east island)'],
     ['electrolysis', 'Work out the electrolysis products of three solutions', 'Electrochemistry bench (south-east island)'],
+    ['synth', 'Make pure aspirin with at least a 50% yield', 'Fume cupboard (north-west)'],
+    ['chrom', 'Identify the food colourings in two sweets', 'Chromatography bench (west wall)'],
+    ['color', 'Find an unknown concentration with a colorimeter', 'Colorimeter (west wall)'],
+    ['distil', 'Distil an ethanol-rich fraction from ethanol and water', 'Distillation (east wall)'],
   ];
   LAB.renderMissions = function () {
     var el = $('#missions'); if (!el) return;
@@ -307,6 +312,7 @@
     b.hidden = !open; if (open) { LAB.renderMissions(); LAB.renderNotebook(); if (document.pointerLockElement) document.exitPointerLock(); }
   }
   LAB.toggleBook = toggleBook;
+  var _tb = toggleBook; toggleBook = function (f) { _tb(f); if (!$('#book').hidden) renderJump(); }; LAB.toggleBook = toggleBook;
   $('#bookbtn').addEventListener('click', function () { toggleBook(); });
   $('#book .close').addEventListener('click', function () { toggleBook(false); if (mode === 'walk') lock(); });
 
@@ -348,7 +354,39 @@
     LAB.updateHud(); LAB.renderMissions(); LAB.renderNotebook();
     requestAnimationFrame(loop);
   };
-  $('#intro .go').addEventListener('click', function () {
+  // v42: free play, quick travel between benches and a printable lab report
+  var NAMES = { titration: 'Titration', flame: 'Flame tests', tests: 'Organic tests', spectra: 'Spectroscopy', qual: 'Inorganic analysis', rates: 'Rates', cells: 'Electrochemistry', synth: 'Make aspirin', chrom: 'Chromatography', color: 'Colorimetry', distil: 'Distillation' };
+  function renderJump() { var el = $('#jump'); if (!el) return; el.innerHTML = Object.keys(LAB.stations).map(function (k) { return '<button type="button" data-jump="' + k + '">' + (NAMES[k] || LAB.stations[k].name) + '</button>'; }).join(''); }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-jump]'); if (!b) return;
+    toggleBook(false); $('#paused').hidden = true; if (cur) LAB.exitStation(); var id = b.dataset.jump; setTimeout(function () { LAB.enterStation(id); }, cur ? 700 : 50);
+  });
+  function esc(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function report() {
+    var name = ($('#repName').value || '').trim(); try { localStorage.setItem('bondline.labName', name); } catch (e) {}
+    var w = window.open('', '_blank'); if (!w) { LAB.toast('Allow pop-ups to open the report.', 'sup'); return; }
+    var done = LAB.MISSIONS.filter(function (m) { return S.done[m[0]]; }), d = new Date();
+    var byS = {}; S.notes.forEach(function (n) { (byS[n.s] = byS[n.s] || []).push(n); });
+    // Notes are Bondline's own text with simple <b> tags; anything else is escaped.
+    var safe = function (h) { return esc(String(h).replace(/<\/?b>/g, '\u0001')).replace(/\u0001/g, function () { safe.o = !safe.o; return safe.o ? '<b>' : '</b>'; }); };
+    var html = '<!doctype html><html><head><meta charset="utf-8"><title>Bondline lab report' + (name ? ' · ' + esc(name) : '') + '</title><style>body{font:15px/1.55 "Bricolage Grotesque",system-ui,sans-serif;color:#121a24;max-width:780px;margin:32px auto;padding:0 20px}h1{font-size:30px;margin:0}h2{font-size:18px;border-bottom:2px solid #1f5fd1;padding-bottom:4px;margin-top:28px}.m{color:#5a6878}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #d8dfe8;padding:6px 8px;text-align:left;vertical-align:top}.cert{border:3px double #1f5fd1;border-radius:14px;padding:22px;text-align:center;margin:24px 0}.cert b{font-size:22px}@media print{button{display:none}}</style></head><body>' +
+      '<button id="pr" style="float:right;font:inherit;padding:8px 14px;border-radius:10px;border:1px solid #1f5fd1;background:#1f5fd1;color:#fff">Print or save as PDF</button>' +
+      '<h1>Lab report</h1><p class="m">' + (name ? esc(name) + ' · ' : '') + d.toLocaleDateString([], { day: 'numeric', month: 'long', year: 'numeric' }) + ' · Bondline virtual chemistry lab' + (S.free ? ' · free play' : ' · safety score ' + S.safety + '/100') + '</p>' +
+      (done.length === LAB.MISSIONS.length ? '<div class="cert"><b>Certificate of completion</b><p>' + (name ? esc(name) + ' has' : 'This student has') + ' completed all ' + LAB.MISSIONS.length + ' practical missions in the Bondline virtual chemistry lab' + (S.free ? '' : ', with a safety score of ' + S.safety + '/100') + '.</p></div>' : '') +
+      '<h2>Missions</h2><table>' + LAB.MISSIONS.map(function (m) { return '<tr><td>' + (S.done[m[0]] ? '✓' : '·') + '</td><td>' + esc(m[1]) + '</td><td class="m">' + (S.done[m[0]] ? new Date(S.done[m[0]]).toLocaleDateString() : 'not yet') + '</td></tr>'; }).join('') + '</table>' +
+      Object.keys(byS).map(function (k) { return '<h2>' + esc(k) + '</h2>' + byS[k].map(function (n) { safe.o = false; return '<p><span class="m">' + new Date(n.t).toLocaleString([], { hour: '2-digit', minute: '2-digit', day: 'numeric', month: 'short' }) + '</span><br>' + safe(n.h) + '</p>'; }).join(''); }).join('') +
+      (S.notes.length ? '' : '<p class="m">No results recorded yet. Results you record at each bench appear here.</p>') +
+      '<h2>Evaluation</h2><p class="m">Write about sources of error and how you would improve each experiment:</p><div style="height:160px;border:1px dashed #c4cbd4;border-radius:10px"></div></body></html>';
+    w.document.open(); w.document.write(html); w.document.close();
+    var pb = w.document.getElementById('pr'); if (pb) pb.addEventListener('click', function () { w.print(); });
+  }
+  var rb = $('#repBtn'); if (rb) { rb.addEventListener('click', report); try { $('#repName').value = localStorage.getItem('bondline.labName') || ''; } catch (e) {} }
+  $('#intro .free').addEventListener('click', function () {
+    S.free = true; S.ppe = { coat: true, goggles: true, gloves: true }; LAB.updateHud();
+    $('#intro .go:not(.free)').click();
+    LAB.toast('<b>Free play.</b> PPE is on and mistakes cost nothing. Press <kbd>Tab</kbd> to jump straight to any bench.', 'sup', 8000);
+  });
+  $('#intro .go:not(.free)').addEventListener('click', function () {
     ac(); if (AC && AC.state === 'suspended') AC.resume();
     $('#intro').hidden = true; setMode('walk'); lock();
     LAB.toast('Welcome to the lab. Start at the <b>PPE rack</b> by the door: coat, goggles and gloves. Press <kbd>Tab</kbd> for your missions and notebook.', 'sup', 9000);
