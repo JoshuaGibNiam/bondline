@@ -28,6 +28,20 @@
     return esc(body).replace(/([A-Za-z)\]])(\d+)/g, '$1<sub>$2</sub>').replace(/·/g, '·') + (ch ? '<sup>' + esc(ch.replace('-', '−')) + '</sup>' : '');
   }
 
+
+  // v45: formula → HTML with a smarter charge rule. Cu2+ → Cu²⁺, MnO4- → MnO₄⁻, SO42- → SO₄²⁻, [Co(H2O)6]2+ → [Co(H₂O)₆]²⁺, Fe(OH)3 → Fe(OH)₃
+  function chem(f) {
+    f = String(f || '').trim(); var body = f, ch = '', m;
+    if ((m = /^(.*\])(\d*)([+\-])$/.exec(f))) { body = m[1]; ch = (m[2] || '') + m[3]; }
+    else if ((m = /^([A-Z][a-z]?)(\d)([+\-])$/.exec(f))) { body = m[1]; ch = m[2] + m[3]; }
+    else if ((m = /^(.*?)(\d*)([+\-])$/.exec(f)) && /[A-Za-z)\d]/.test(m[1].slice(-1) || m[2])) {
+      var d = m[2]; body = m[1];
+      if (d.length >= 2) { body += d.slice(0, -1); ch = d.slice(-1) + m[3]; } else { body += d; ch = m[3]; }
+    }
+    return esc(body).replace(/([A-Za-z)\]])(\d+)/g, '$1<sub>$2</sub>') + (ch ? '<sup>' + esc(ch.replace('-', '−')) + '</sup>' : '');
+  }
+  // plain-text version of chem() for <option> labels and canvas
+  function uni(f) { var h = chem(f); return h.replace(/<sub>(.*?)<\/sub>/g, function (m, d) { return subs(d); }).replace(/<sup>(.*?)<\/sup>/g, function (m, d) { return d.replace('−', '-').split('').map(function (c) { return '⁰¹²³⁴⁵⁶⁷⁸⁹'['0123456789'.indexOf(c)] || (c === '-' ? '⁻' : c === '+' ? '⁺' : c); }).join(''); }).replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>'); }
   // ---------- formula parser ----------
   var SUBMAP = { '₀': '0', '₁': '1', '₂': '2', '₃': '3', '₄': '4', '₅': '5', '₆': '6', '₇': '7', '₈': '8', '₉': '9' };
   var SUPMAP = { '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9', '⁺': '+', '⁻': '-' };
@@ -468,30 +482,108 @@
   }
 
   // ======================= router =======================
-  var TOOLS = [
-    ['periodic', 'Periodic table', 'Trends, states, discovery dates', ptBuild],
-    ['moles', 'Formula and moles', 'Molar mass, % composition, conversions', molesBuild],
-    ['balance', 'Equation balancer', 'Including ionic and redox equations', balBuild],
-    ['ph', 'pH and titrations', 'Strong, weak and buffer pH; titration curves', phBuild],
-    ['equilibrium', 'Equilibrium solver', 'ICE tables from K', eqBuild],
-    ['gas', 'Ideal gas', 'pV = nRT in any units', gasBuild],
-    ['cells', 'Electrochemical cells', 'E°cell, ΔG° and K', cellBuild],
-    ['kinetics', 'Kinetics', 'Arrhenius, rate laws, half-lives', kinBuild],
-    ['calorimetry', 'Calorimetry', 'q = mcΔT and ΔH', calBuild]
+  // v45: tools are grouped into branches. Tools with a src live in /toolkit/m/*.js and load the first time they are opened;
+  // each file calls BLTK.def(id, build) for every tool it holds.
+  var BRANCHES = [
+    ['phys', 'Physical'], ['inorg', 'Inorganic'], ['anal', 'Analytical'], ['bio', 'Biochemistry'],
+    ['more', 'Nuclear, environment, industry, materials'], ['prac', 'Practical skills'], ['drill', 'Practice']
   ];
+  var TOOLS = [
+    ['periodic', 'Periodic table', 'Trends, states, discovery dates', ptBuild, 'inorg'],
+    ['moles', 'Formula and moles', 'Molar mass, % composition, conversions', molesBuild, 'phys'],
+    ['balance', 'Equation balancer', 'Including ionic and redox equations', balBuild, 'phys'],
+    ['ph', 'pH and titrations', 'Strong, weak and buffer pH; titration curves', phBuild, 'phys'],
+    ['equilibrium', 'Equilibrium solver', 'ICE tables from K', eqBuild, 'phys'],
+    ['lechatelier', 'Equilibrium sandbox', 'Push an equilibrium and watch it shift', null, 'phys', 'physical'],
+    ['gas', 'Ideal gas', 'pV = nRT in any units', gasBuild, 'phys'],
+    ['cells', 'Electrochemical cells', 'E°cell, ΔG° and K', cellBuild, 'phys'],
+    ['cellbuilder', 'Cell builder', 'Pick two half-cells and see electrons flow', null, 'phys', 'physical'],
+    ['kinetics', 'Kinetics', 'Arrhenius, rate laws, half-lives', kinBuild, 'phys'],
+    ['ratelab', 'Initial rates lab', 'Run experiments, find the rate law', null, 'phys', 'physical'],
+    ['calorimetry', 'Calorimetry', 'q = mcΔT and ΔH', calBuild, 'phys'],
+    ['cycles', 'Energy cycles', 'Born–Haber and Hess’s law builders', null, 'phys', 'physical'],
+    ['salt', 'Identify the unknown salt', 'Flame tests, precipitates and gas tests', null, 'inorg', 'inorganic'],
+    ['complexes', 'Transition metal complexes', 'd-orbital splitting, colour and shape', null, 'inorg', 'inorganic'],
+    ['inorgarrows', 'Inorganic mechanisms', 'Ligand substitution and electron transfer, step by step', null, 'inorg', 'inorganic'],
+    ['shapes', 'Molecular shapes in 3D', 'VSEPR shapes, bond angles and polarity', null, 'inorg', 'shapes'],
+    ['spectra', 'Identify the compound', 'Mass spec, IR, NMR and UV-vis together', null, 'anal', 'analytical'],
+    ['uvvis', 'UV-vis and colour', 'Conjugation, λmax and Beer–Lambert', null, 'anal', 'analytical'],
+    ['peptide', 'Peptide builder', 'Join amino acids and see the chain', null, 'bio', 'bio'],
+    ['enzyme', 'Enzyme kinetics', 'Michaelis–Menten, pH, temperature and inhibitors', null, 'bio', 'bio'],
+    ['polymers', 'Polymers', 'Addition and condensation, repeat units', null, 'more', 'polymers'],
+    ['nuclear', 'Nuclear chemistry', 'Decay equations, half-life and decay chains', null, 'more', 'nuclear'],
+    ['environment', 'Environmental chemistry', 'Ozone, acid rain and greenhouse gases', null, 'more', 'environment'],
+    ['plant', 'Run the plant', 'Haber, Contact and chlor-alkali: yield, rate and cost', null, 'more', 'industrial'],
+    ['solids', 'Crystal structures in 3D', 'Unit cells, coordination number and density', null, 'more', 'shapes'],
+    ['uncertainty', 'Uncertainties and sig figs', 'Glassware, percentage error, significant figures', null, 'prac', 'practical'],
+    ['hazards', 'Lab safety and hazard symbols', 'GHS pictograms and risk assessments', null, 'prac', 'practical'],
+    ['planner', 'Experiment planner', 'Design an experiment and get feedback', null, 'prac', 'practical'],
+    ['data', 'Data analysis', 'Paste results, plot, fit a line, find the gradient', null, 'prac', 'practical'],
+    ['drills', 'Calculation drills', 'Endless exam-style calculations with worked steps', null, 'drill', 'drills'],
+    ['balancegame', 'Balancing game', 'Timed levels up to redox half-equations', null, 'drill', 'drills'],
+    ['booklet', 'Data booklet trainer', 'Find values fast in your exam’s data booklet', null, 'drill', 'drills'],
+    ['flashcards', 'Flashcards', 'Ion colours, tests, named reactions, definitions', null, 'drill', 'flashcards']
+  ];
+  var MODS = {}, LOADING = {}, VER = '45';
+  function loadMod(src, cb) {
+    if (LOADING[src] === true) return cb();
+    if (LOADING[src]) { LOADING[src].push(cb); return; }
+    LOADING[src] = [cb];
+    var s = document.createElement('script'); s.src = '/toolkit/m/' + src + '.js?v=' + VER;
+    s.onload = function () { var q = LOADING[src]; LOADING[src] = true; q.forEach(function (f) { f(); }); };
+    s.onerror = function () { var q = LOADING[src]; LOADING[src] = null; q.forEach(function (f) { f(new Error('load')); }); };
+    document.head.appendChild(s);
+  }
+  function branchOf(t) { return t[4]; }
+  var CUR = { branch: '' };
+  function navHTML() {
+    var b = CUR.branch;
+    var chips = '<div class="tk-br" role="tablist" aria-label="Branches"><button role="tab" data-br=""' + (b ? '' : ' class="on"') + '>All</button>' + BRANCHES.map(function (x) { return '<button role="tab" data-br="' + x[0] + '"' + (b === x[0] ? ' class="on"' : '') + '>' + x[1].split(',')[0] + '</button>'; }).join('') + '<a href="/chemistry/#organic" class="tk-org">Organic ↗</a></div>';
+    var groups = BRANCHES.filter(function (x) { return !b || x[0] === b; }).map(function (x) {
+      return '<div class="tk-gh">' + x[1] + '</div>' + TOOLS.filter(function (t) { return branchOf(t) === x[0]; }).map(function (t) { return '<a href="#' + t[0] + '"><b>' + t[1] + '</b><small>' + t[2] + '</small></a>'; }).join('');
+    }).join('');
+    return chips + '<div class="tk-list">' + groups + '</div>';
+  }
+  function drawNav(id) {
+    $('#tkNav').innerHTML = navHTML();
+    $$('.tk-nav a[href^="#"]').forEach(function (a) { var on = a.getAttribute('href') === '#' + id; a.classList.toggle('on', on); a.setAttribute('aria-current', on ? 'page' : 'false'); });
+    var nav = $('#tkNav'), act = $('.tk-nav a.on');
+    if (act && innerWidth >= 900) nav.scrollTop = Math.max(0, act.offsetTop - nav.offsetTop - 160);
+    else if (act) { var l = act.parentNode; l.scrollLeft = act.offsetLeft - l.offsetLeft - 20; }
+  }
   function go() {
-    var id = (location.hash || '#periodic').slice(1), t = TOOLS.filter(function (x) { return x[0] === id; })[0] || TOOLS[0];
-    $$('.tk-nav a').forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + t[0]); a.setAttribute('aria-current', a.getAttribute('href') === '#' + t[0] ? 'page' : 'false'); });
+    var raw = (location.hash || '#periodic').slice(1), id = raw.split('/')[0], arg = raw.slice(id.length + 1);
+    var t = TOOLS.filter(function (x) { return x[0] === id; })[0] || TOOLS[0];
+    if (CUR.branch && CUR.branch !== branchOf(t)) CUR.branch = branchOf(t);
+    drawNav(t[0]);
     $('#tkTitle').textContent = t[1]; $('#tkSub').textContent = t[2];
-    var root = $('#tkBody'); root.innerHTML = ''; t[3](root);
+    var B = window.BLTK; if (B.cleanup) { try { B.cleanup(); } catch (x) {} } B.cleanup = null; B.onResize = null;
+    var root = $('#tkBody'); root.innerHTML = '';
     document.title = t[1] + ' · Bondline chemistry toolkit';
+    if (t[3]) { t[3](root, arg); return; }
+    root.innerHTML = '<p class="tk-note">Loading…</p>';
+    loadMod(t[5], function (e) {
+      if ((location.hash || '#periodic').slice(1).split('/')[0] !== t[0]) return;
+      if (e || !MODS[t[0]]) { root.innerHTML = err('This tool didn’t load. Check your connection and refresh the page.'); return; }
+      root.innerHTML = ''; try { MODS[t[0]](root, arg); } catch (x) { console.error(x); root.innerHTML = err('Something went wrong in this tool. Refresh the page to try again.'); }
+    });
   }
   function boot() {
-    $('#tkNav').innerHTML = TOOLS.map(function (t) { return '<a href="#' + t[0] + '"><b>' + t[1] + '</b><small>' + t[2] + '</small></a>'; }).join('');
     addEventListener('hashchange', function () { go(); var b = $('#tkMain'); if (b && innerWidth < 900) b.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
-    addEventListener('resize', function () { clearTimeout(boot.t); boot.t = setTimeout(function () { var c = $('#tkBody input,#tkBody select'); if (c) c.dispatchEvent(new Event('input')); else if (location.hash === '' || location.hash === '#periodic') ptPlot(); }, 200); });
+    $('#tkNav').addEventListener('click', function (e) { var c = e.target.closest('[data-br]'); if (!c) return; CUR.branch = c.dataset.br; var id = (location.hash || '#periodic').slice(1).split('/')[0]; drawNav(id); });
+    addEventListener('resize', function () { clearTimeout(boot.t); boot.t = setTimeout(function () { if (window.BLTK.onResize) { window.BLTK.onResize(); return; } var c = $('#tkBody input,#tkBody select'); if (c) c.dispatchEvent(new Event('input')); else if (location.hash === '' || location.hash === '#periodic') ptPlot(); }, 200); });
+    var q = new URLSearchParams(location.search).get('branch'); if (q && BRANCHES.some(function (x) { return x[0] === q; })) CUR.branch = q;
     go();
   }
   window.BondlineToolkit = { parseFormula: parseFormula, molarMass: molarMass, balance: balance, phOf: phOf };
+  window.BLTK = {
+    $: $, $$: $$, esc: esc, sig: sig, sup: sup, subs: subs, fmlHTML: fmlHTML, parseFormula: parseFormula, molarMass: molarMass, balance: balance, phOf: phOf,
+    chem: chem, uni: uni, plotXY: plotXY, niceStep: niceStep, field: field, sel: sel, v: v, out: out, err: err, live: live, E: E, BY: BY, R: R_GAS, F: F,
+    tools: TOOLS, branches: BRANCHES, onResize: null,
+    def: function (id, fn) { MODS[id] = fn; },
+    load: loadMod,
+    share: function (o) { if (window.BLShare) return window.BLShare.card(o); var s = document.createElement('script'); s.src = '/assets/share.js?v=' + VER; s.onload = function () { window.BLShare.card(o); }; document.head.appendChild(s); },
+    store: function (k, v) { try { if (v === undefined) return JSON.parse(localStorage.getItem('bondline.' + k) || 'null'); localStorage.setItem('bondline.' + k, JSON.stringify(v)); } catch (e) { return null; } }
+  };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();

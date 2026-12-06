@@ -80,15 +80,15 @@ async function intro(){
    <ol class="lineup" aria-label="Today’s rounds">${day.rounds.map((p,i)=>{const t=C.topic(p);return`<li class="t-${t}"><span class="lu-i">${svgI(TOPIC_IC[t]||'lens')}</span><b>${esc(C.TOPICS[t]||'Science')}</b><small>Round ${i+1}</small></li>`}).join('')}</ol>
    <ul class="tiers compact">${tierList()}</ul>
    <div class="rules-strip"><span>${svgI('clock')} <b>${LIMIT} s</b> per round, same clock for everyone</span><span>${svgI('trophy')} Ties broken by <b>answer time</b></span></div>
-   <div class="go"><button class="btn primary huge" data-go="start">Play today’s Bondle</button><label class="chk hard"><input type="checkbox" data-hard${hardPref()?' checked':''}> <span>${svgI('star')} <b>Hard mode</b> <small>one try per round, ★ on your share</small></span></label></div>
+   <div class="go"><button class="btn primary huge" data-go="start">Play today’s Bondle</button><span class="go2" style="display:flex;flex-wrap:wrap;gap:8px;margin:10px 0"><button class="btn" data-practice="weekly">${svgI('star')} This week’s hard set${weekBest()!=null?' · best '+weekBest():''}</button><a class="btn" href="/bondle/element/">Guess the element</a></span><label class="chk hard"><input type="checkbox" data-hard${hardPref()?' checked':''}> <span>${svgI('star')} <b>Hard mode</b> <small>one try per round, ★ on your share</small></span></label></div>
    ${s.played?`<div class="mini"><span><b>${streak}</b> day streak</span><span><b>${s.played}</b> played</span><span><b>${s.best}</b> best</span>${y&&y.done&&!y.past?`<span>Yesterday <b>${y.tot}</b> <span class="brow">${badges(y)}</span></span>`:''}</div>`:''}
    <p class="fine">One go per day. The clock keeps running if you leave the page mid-round.</p></div>`;
 }
 const tierList=()=>C.TIERS.slice(1).map(T=>`<li style="--c:${COLORS[T.n]}">${badge(T.n)}<b>${esc(T.name)}</b><small>${T.pts} kJ/mol</small></li>`).join('');
 async function begin(kind,k,opt){
   clearInterval(G.timer);
-  if(kind==='practice'){const seed=opt&&opt.seed!=null?opt.seed>>>0:((Date.now()^Math.floor(Math.random()*1e9))>>>0),pk=PKIND[k]?k:'mix',rounds=C.practice(BANK,seed,pk);
-    G.run={rec:{ids:rounds.map(p=>p.id),r:[],tot:0,done:false,began:Date.now(),hard:opt&&opt.ch?!!opt.ch.hard:hardPref()},mode:'practice',kind:pk,k:'practice',num:0,rounds,seed,ch:opt&&opt.ch||null};return round()}
+  if(kind==='practice'){const pk=PKIND[k]?k:'mix',seed=opt&&opt.seed!=null?opt.seed>>>0:pk==='weekly'?weekNo()*7919+13:((Date.now()^Math.floor(Math.random()*1e9))>>>0),rounds=C.practice(BANK,seed,pk);
+    G.run={rec:{ids:rounds.map(p=>p.id),r:[],tot:0,done:false,began:Date.now(),hard:pk==='weekly'?true:opt&&opt.ch?!!opt.ch.hard:hardPref()},mode:'practice',kind:pk,k:'practice',num:0,rounds,seed,ch:opt&&opt.ch||null};return round()}
   k=k||todayKey();const s=store(),past=k!==todayKey();
   if(s.days[k]){G.run=mk(s.days[k],k);return s.days[k].done?results():round()}
   const ov=await override(k),day=C.daily(BANK,C.keyToIndex(k),ov||null),ids=new Set(BANK.map(p=>p.id));
@@ -96,8 +96,14 @@ async function begin(kind,k,opt){
   if(past)rec.past=true;s.days[k]=rec;save(s);G.run=mk(rec,k);round();
 }
 const mk=(rec,k)=>({rec,mode:rec.past?'past':'daily',k,num:C.keyToIndex(k)+1,rounds:roundsFor(rec)});
+// v45: weeks start on Monday (1 Jan 1970 was a Thursday)
+function weekNo(){return Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5/7+3/7)}
+function weekBest(tot){let w={};try{w=JSON.parse(localStorage.getItem('bondline.bondleWeekly')||'{}')}catch(e){}const k=String(weekNo());if(tot!=null&&(!(k in w)||tot>w[k])){w[k]=tot;try{localStorage.setItem('bondline.bondleWeekly',JSON.stringify(w))}catch(e){}}return w[k]}
+function card(){const R=G.run;if(!R||!R.rec.done)return;const rec=R.rec,b=C.bondFor(rec.tot),cols=['#3a4a60','#3b9ae1','#22a06b','#f0663c','#9b5de5','#e6b400'];
+  const go=()=>BLShare.card({kicker:R.mode==='practice'?(R.kind==='weekly'?'Bondle · weekly hard set':'Bondle practice'):'Bondle #'+R.num+(rec.hard?' ★ hard':''),title:rec.tot>=600?'Perfect bond!':'Stronger than '+b[2],big:rec.tot+' kJ/mol',sub:'Answer time '+fmtT(ansMs(rec)),tiles:[rec.r.map(r=>cols[r.t||0])],url:'bondline.site/bondle',file:'bondle',text:shareText(R).split('\n').slice(0,2).join('\n')+'\nCan you beat it?',accent:'#e6b400'});
+  if(window.BLShare)go();else{const s=document.createElement('script');s.src='/assets/share.js';s.onload=go;document.head.appendChild(s)}}
 function persist(){const R=G.run;if(!R||R.mode==='practice')return;const s=store();s.days[R.k]=R.rec;save(s)}
-const PKIND={mix:'General science',sci:'No chemistry',chem:'Chemistry only',phys:'Physics',bio:'Biology',earth:'Earth science',space:'Space',gensci:'General science only'};
+const PKIND={weekly:'Weekly hard set',mix:'General science',sci:'No chemistry',chem:'Chemistry only',phys:'Physics',bio:'Biology',earth:'Earth science',space:'Space',gensci:'General science only'};
 const label=R=>(R.rec&&R.rec.hard?'★ ':'')+(R.mode==='practice'?`${R.ch?'Challenge':'Practice'} · ${PKIND[R.kind]||'General science'}`:R.mode==='past'?`Bondle #${R.num} · past puzzle`:`Bondle #${R.num}`);
 function head(R,i,cur){return`<div class="rtop">${hex('prog',R.rec.r.map(r=>r.t),cur)}<div><div class="kick">${esc(label(R))} · Round ${i+1} of ${R.rounds.length}</div><div class="run"><b>${R.rec.tot}</b> kJ/mol</div></div>${cur>=0?`<div class="ring" role="timer" aria-label="Time left"><svg viewBox="0 0 44 44" aria-hidden="true"><circle class="rg-bg" cx="22" cy="22" r="19"/><circle class="rg-fg" id="rg" cx="22" cy="22" r="19" pathLength="100"/></svg><span id="sec">${LIMIT}</span></div>`:''}<button class="quit" data-go="leave" aria-label="Leave this puzzle" title="Leave">×</button></div>`}
 function round(){
@@ -141,7 +147,7 @@ function burst(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)retur
   for(let i=0;i<24;i++){const s=document.createElement('span');s.className='p';s.textContent=['⬡','⚛','✦','⬢'][i%4];const a=Math.random()*Math.PI*2,d=90+Math.random()*160;
     s.style.cssText=`--x:${Math.cos(a)*d}px;--y:${Math.sin(a)*d-40}px;--r:${Math.random()*360}deg;color:${COLORS[1+(i%5)]};animation-delay:${Math.random()*80}ms`;g.appendChild(s);setTimeout(()=>s.remove(),1300)}}
 function finish(){
-  const R=G.run,rec=R.rec;if(rec.done)return results();rec.done=true;rec.end=Date.now();
+  const R=G.run,rec=R.rec;if(rec.done)return results();rec.done=true;rec.end=Date.now();if(R.mode==='practice'&&R.kind==='weekly'&&!R.ch)weekBest(rec.tot);
   if(R.mode==='daily'){const s=store(),y=dayKey(Date.now()-DAY);R.pb=s.played>0&&rec.tot>s.best;s.days[R.k]=rec;s.played++;s.sum+=rec.tot;s.best=Math.max(s.best,rec.tot);
     s.streak=(s.last===y?s.streak:0)+1;s.last=R.k;s.maxStreak=Math.max(s.maxStreak||0,s.streak);const b=Math.min(6,Math.floor(rec.tot/100));s.hist[b]=(s.hist[b]||0)+1;save(s);
     if(statsOn())report(R).catch(()=>{})}
@@ -173,7 +179,7 @@ function results(){
    ${R.pb?`<div class="pb">${svgI('trophy')} New personal best</div>`:''}<p class="bond">${bond}</p><div class="brow big" role="img" aria-label="Your rounds: ${esc(rec.r.map(r=>C.TIERS[r.t].name).join(', '))}">${badges(rec,'m')}</div>
    <div class="chips">${rec.hard?`<span class="chip hard">${svgI('star')} Hard mode</span>`:''}<span class="chip">${svgI('clock')} ${fmtT(ansMs(rec))} answer time</span></div>
    ${R.mode==='practice'&&R.ch?vsHTML(R):''}
-   <div class="acts">${R.mode==='practice'?`<button class="btn primary" data-go="challenge">${R.ch?'Challenge someone else':'Challenge a friend'}</button><button class="btn" data-practice="${R.kind}">Another practice round</button>`:`<button class="btn primary" data-go="share">Share</button>`}${s.days[todayKey()]?'':'<button class="btn" data-go="today">Play today’s Bondle</button>'}${R.mode!=='practice'?'<button class="btn" data-practice="mix">Practice round</button>':''}</div>
+   <div class="acts">${R.mode==='practice'?`<button class="btn primary" data-go="challenge">${R.ch?'Challenge someone else':'Challenge a friend'}</button><button class="btn" data-practice="${R.kind}">${R.kind==='weekly'?'Play the weekly set again':'Another practice round'}</button>`:`<button class="btn primary" data-go="share">Share</button>`}<button class="btn" data-go="card">Share as image</button>${s.days[todayKey()]?'':'<button class="btn" data-go="today">Play today’s Bondle</button>'}${R.mode!=='practice'?'<button class="btn" data-practice="mix">Practice round</button>':''}</div>
    ${isDaily?`<p class="pct" id="pct"></p><div class="stats4">${stat4(s)}</div><div class="next">Next Bondle in <b id="cd2">${countdown()}</b></div>`:''}
    <h3 class="rh">Your rounds</h3><ol class="rl">${rec.r.map(row).join('')}</ol>
    ${R.mode!=='practice'?'<p class="fine">Think an answer should have counted? <button class="link" data-go="suggest">Suggest an answer we missed</button></p>':''}</div>`;
@@ -244,7 +250,7 @@ function topicStats(s){
 /* ---------- events ---------- */
 document.addEventListener('click',e=>{
   const go=e.target.closest('[data-go]');
-  if(go){const a=go.dataset.go;({start:()=>begin('daily'),next:round,share,suggest:suggestDialog,challenge,archive,accept:()=>{const ch=G.pending;G.pending=null;if(ch)begin('practice',ch.kind,{seed:ch.seed,ch})},today:()=>{G.run=null;start()},leave:()=>{if(G.run&&G.run.mode==='practice'){G.run=null;clearInterval(G.timer);start();return}clearInterval(G.timer);G.run=null;start()}}[a]||(()=>{}))();return}
+  if(go){const a=go.dataset.go;({start:()=>begin('daily'),next:round,share,card,suggest:suggestDialog,challenge,archive,accept:()=>{const ch=G.pending;G.pending=null;if(ch)begin('practice',ch.kind,{seed:ch.seed,ch})},today:()=>{G.run=null;start()},leave:()=>{if(G.run&&G.run.mode==='practice'){G.run=null;clearInterval(G.timer);start();return}clearInterval(G.timer);G.run=null;start()}}[a]||(()=>{}))();return}
   const pr=e.target.closest('[data-practice]');if(pr){begin('practice',pr.dataset.practice);game().scrollIntoView({behavior:'smooth',block:'start'});return}
   const pa=e.target.closest('[data-past]');if(pa){begin('past',pa.dataset.past);game().scrollIntoView({behavior:'smooth',block:'start'});return}
   const op=e.target.closest('[data-open]');if(op){op.dataset.open==='stats'?statsDialog():$('#'+op.dataset.open).showModal()}

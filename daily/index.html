@@ -33,6 +33,8 @@ aside.side .dy-arch a:hover,aside.side .dy-arch a.on{background:rgba(31,95,209,.
 .dy-arch time{flex:none;width:64px;color:var(--mut,#5a6878);font-size:13px}
 .dy-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#111a27;color:#fff;padding:10px 16px;border-radius:999px;font:600 14px system-ui;opacity:0;transition:opacity .2s;pointer-events:none}
 .dy-toast.show{opacity:1}
+.dy-el{display:flex;gap:14px;align-items:flex-start}.dy-el ol{margin:0;padding-left:18px;font-size:15px}.dy-el li{margin:0 0 6px}
+.dy-elt{flex:none;width:96px;height:110px;border-radius:14px;background:#0a0f17;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}.dy-elt b{font-size:40px}.dy-elt span{font-size:12px}.dy-elt i{font-style:normal;font-size:11px;opacity:.75}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Blog","name":"Bondline Daily","url":"https://bondline.site/daily/","description":"A short chemistry story every day.","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"Bondline","url":"https://bondline.site/"}}</script>
 </head>
@@ -51,6 +53,7 @@ aside.side .dy-arch a:hover,aside.side .dy-arch a.on{background:rgba(31,95,209,.
     <div class="cta"><p>Every story links to something on your syllabus. Learn it properly with Bondline’s courses for IChO, A Level, STPM, AP, IB, JEE and NEET.</p><a href="/?app&amp;course">Open the courses</a></div>
   </div>
   <aside class="side" aria-labelledby="dyArchH">
+    <section id="dyEl" aria-live="polite"></section>
     <h2 id="dyArchH">Earlier stories</h2>
     <ul class="dy-arch" id="dyArch"></ul>
     <h2>More from Bondline</h2><ul><li><a href="/bondle/">Bondle: the daily science puzzle</a></li><li><a href="/guides/">Organic chemistry guides</a></li><li><a href="/reactions/">Reaction library</a></li></ul>
@@ -59,12 +62,14 @@ aside.side .dy-arch a:hover,aside.side .dy-arch a.on{background:rgba(31,95,209,.
 <footer class="bf">
   <div class="bf-in">
     <div class="bf-brand"><a class="bf-logo" href="/?about"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.5l10.8 6.25v12.5L16 28.5 5.2 22.25V9.75z"/><path class="c" d="M9.5 19.5c1-6 6-9.5 12-8"/><path class="c" d="M19 8.3l3.1 3.1-3.6 2.3"/></svg>Bondline</a><p>A free notebook for organic chemistry: notes, curly-arrow mechanisms, spectra and naming practice.</p><a class="bf-mail" href="mailto:bondlinenotes@gmail.com">bondlinenotes@gmail.com</a></div>
-    <nav class="bf-cols" aria-label="Footer"><div class="bf-col"><h2>Product</h2><ul><li><a href="/?app">Open the notebook</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/?app&whatsnew">What’s new</a></li><li><a href="/guides/">Guides</a></li><li><a href="/past-papers/">Past paper finder</a></li><li><a href="/reactions/">Reaction library</a></li></ul></div><div class="bf-col"><h2>Learn</h2><ul><li><a href="/guides/organic-functional-groups/">Functional groups</a></li><li><a href="/guides/how-to-name-organic-compounds/">How to name compounds</a></li><li><a href="/guides/sn1-sn2-e1-e2/">SN1 vs SN2</a></li><li><a href="/guides/r-and-s-configuration/">R and S</a></li><li><a href="/guides/how-to-study-organic-chemistry/">How to study organic chemistry</a></li></ul></div><div class="bf-col"><h2>Bondline</h2><ul><li><a href="/about/">About</a></li><li><a href="/about/#lecturers">For lecturers</a></li><li><a href="/contact/">Contact us</a></li></ul></div><div class="bf-col"><h2>Legal</h2><ul><li><a href="/privacy/">Privacy policy</a></li><li><a href="/terms/">Terms of service</a></li><li><a href="/terms/#refunds">Refund policy</a></li></ul></div></nav>
+    <nav class="bf-cols" aria-label="Footer"><div class="bf-col"><h2>Product</h2><ul><li><a href="/?app">Open the notebook</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/?app&whatsnew">What’s new</a></li><li><a href="/guides/">Guides</a></li><li><a href="/past-papers/">Past paper finder</a></li><li><a href="/chemistry/">All of chemistry</a></li><li><a href="/reactions/">Reaction library</a></li></ul></div><div class="bf-col"><h2>Learn</h2><ul><li><a href="/guides/organic-functional-groups/">Functional groups</a></li><li><a href="/guides/how-to-name-organic-compounds/">How to name compounds</a></li><li><a href="/guides/sn1-sn2-e1-e2/">SN1 vs SN2</a></li><li><a href="/guides/r-and-s-configuration/">R and S</a></li><li><a href="/guides/how-to-study-organic-chemistry/">How to study organic chemistry</a></li></ul></div><div class="bf-col"><h2>Bondline</h2><ul><li><a href="/about/">About</a></li><li><a href="/about/#lecturers">For lecturers</a></li><li><a href="/contact/">Contact us</a></li></ul></div><div class="bf-col"><h2>Legal</h2><ul><li><a href="/privacy/">Privacy policy</a></li><li><a href="/terms/">Terms of service</a></li><li><a href="/terms/#refunds">Refund policy</a></li></ul></div></nav>
   </div>
   <div class="bf-base"><span>© 2026 Bondline · Made in Malaysia</span><a href="/contact/">Questions? Get in touch</a></div>
 </footer>
 <div class="dy-toast" id="dyToast" role="status" aria-live="polite"></div>
 <script src="/daily/articles.js"></script>
 <script src="/daily/daily.js"></script>
+<script src="/toolkit/elements.js"></script>
+<script src="/daily/element.js"></script>
 </body>
 </html>

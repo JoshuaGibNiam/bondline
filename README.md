@@ -1,4 +1,4 @@
-# Bondline: chemistry notebook (version 42)
+# Bondline: chemistry notebook (version 45)
 
 An installable web app for organic chemistry:
 
@@ -23,6 +23,29 @@ Version 12 needs **new Firestore security rules** for shared notebooks and your 
 To check the rules, use the **Rules Playground** button on the Rules page:
 - Signed in as any user, a `get` of `/users/<that user's id>/notes/test` is **allowed**, and of `/users/someone-else/notes/test` is **denied**.
 - A `create` of `/notebooks/abc` is **allowed** when the data has `owner` and `memberIds` set to your own id, and **denied** when `owner` is someone else.
+
+## New in version 45: all of chemistry
+
+Service worker version is `bondline-v45-1`. **One Firebase step** (for class challenges): publish the new `firestore.rules` (Firestore Database → Rules → paste → Publish). Everything else works without it.
+
+- **All of chemistry hub** at `/chemistry/` (generated page, map hover script in `chemistry/chemistry.js`): every branch with its tools, and a clickable map of how topics connect. Linked from every footer and from Tools → All of chemistry.
+- **Toolkit grouped by branch** (`toolkit/toolkit.js`): Physical, Inorganic, Analytical, Biochemistry, Nuclear/environment/industry, Practical skills, Practice, with branch chips (`/toolkit/?branch=inorg`). New tools live in `toolkit/m/*.js` and load the first time they’re opened; each calls `BLTK.def(id, build)`. To add a tool, add a row to `TOOLS` with its module name.
+  - `physical.js`: equilibrium sandbox (real ΔH, Le Chatelier with Q vs K), cell builder (animated electrons, Nernst), initial-rates lab (hidden rate laws), Born–Haber and Hess cycles (ΔfH table).
+  - `inorganic.js`: identify the unknown salt (12 cations × 6 anions), transition metal complexes (splitting diagrams, spin, colour), inorganic mechanisms (ligand exchange, chelate effect, Fe³⁺ acidity, Taube electron transfer, Fe²⁺ catalysis).
+  - `shapes.js` (three.js): VSEPR shapes with lone pairs, build-your-own; crystal structures (SC, BCC, FCC, NaCl, CsCl, diamond) with a density calculator.
+  - `analytical.js`: identify the compound from MS, IR, ¹H NMR and UV-vis (19 compounds; points drop as you reveal spectra); UV-vis conjugation and Beer–Lambert.
+  - `bio.js`: peptide builder (charge, pI, hydrolysis), enzyme kinetics (inhibitors, Lineweaver–Burk, pH and temperature).
+  - `polymers.js`, `nuclear.js` (decay equations, half-life simulation and dating, U-238 chain), `environment.js` (ozone, acid rain from Henry’s law, GWP calculator), `industrial.js` (Haber equilibrium from the Gillespie–Beattie Kp fit, Contact, chlor-alkali by Faraday; the money is a teaching model).
+  - `practical.js`: uncertainties, sig figs, apparatus quiz, GHS hazard pictograms, experiment planner, data analysis (paste, transform, fit, R²).
+  - `drills.js`: calculation drills (13 topics; every wrong option is a named mistake), balancing game (6 levels to redox half-equations, all checked with the balancer), data booklet trainer. `flashcards.js`: 5 decks with spaced repetition (`bondline.fc`).
+- **Share cards** (`assets/share.js`, `BLShare.card({...})`): a 1080×1350 PNG drawn in the browser, shared with the Web Share API or saved. Used by the drills, games, Bondle and Guess the element.
+- **Guess the element** at `/bondle/element/` (`bondle/element/element.js`): daily element (1–92, from 6 December 2026), practice mode, streaks in `bondline.elementle`.
+- **Bondle weekly hard set**: practice kind `weekly` in `bondle-core.js` (hard prompts only, seeded by the week, hard mode forced; `/bondle/?practice=weekly`). Best score per week in `bondline.bondleWeekly`. Results have “Share as image”.
+- **Element of the day** on `/daily/` (`daily/element.js`).
+- **Explain my mistake** (`mistakes.js`, loaded before `app.js`): course quizzes and mock exams show a “Likely slip” line when a wrong option matches a known slip (factor of 1000, mole ratio, sign, reciprocal, K vs °C, missed square root, pH vs pOH, swapped anode/cathode and similar pairs). It stays silent when unsure (fires on about 8% of wrong options).
+- **Mastery map** on each course home and on the Progress page (`coMastery` in `app.js`).
+- **Class challenges**: tick “Class challenge” on an assignment (`opt.board`). Students’ best scores go to `classes/{class}/board/{assignment}_{uid}` (first name only) and everyone in the class sees a 🏆 leaderboard. Needs the new rules (`validBoard`, and `board` allowed in `opt`).
+- **Short links** for reels: `/chem`, `/salt`, `/element`, `/whatisit`, `/drills`, `/balancegame`, `/plant`, `/cell`, `/shapes`, `/crystal`, `/complex`, `/nuclear`, `/ozone`, `/flash`, `/sandbox`, `/weekly`.
 
 ## New in version 42: four more lab benches, free play, lab reports, a daily lab challenge
 

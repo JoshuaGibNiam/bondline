@@ -230,6 +230,12 @@ function daily(bank,idx,override){
 function practice(bank,seed,kind){var r=rng(seed>>>0),shuf=function(L){L=L.slice();for(var i=L.length-1;i>0;i--){var j=Math.floor(r()*(i+1)),t=L[i];L[i]=L[j];L[j]=t}return L};
   var chem=shuf(bank.filter(isChem)),sci=shuf(bank.filter(function(p){return!isChem(p)})),out;
   var one={phys:'phys',bio:'bio',earth:'earth',space:'space',gensci:'sci'}[kind];
+  if(kind==='weekly'){ // v45: the weekly hard set: the hardest general-science prompts, same for everyone that week
+    var hard=shuf(bank.filter(function(p){return isGeneral(p)&&(p.lv||2)>=3})),pickW=[],seen={};
+    hard.forEach(function(p){var t=topic(p);if(pickW.length<ROUNDS&&!seen[t]){seen[t]=1;pickW.push(p)}});
+    hard.forEach(function(p){if(pickW.length<ROUNDS&&pickW.indexOf(p)<0)pickW.push(p)});
+    if(pickW.length<ROUNDS)pickW=pickW.concat(shuf(bank.filter(function(p){return isGeneral(p)&&pickW.indexOf(p)<0})).slice(0,ROUNDS-pickW.length));
+    return pickW.sort(function(x,y){return (x.lv||2)-(y.lv||2)})}
   if(one){var L=shuf(bank.filter(function(p){return topic(p)===one}));if(L.length>=ROUNDS)return L.slice(0,ROUNDS).sort(function(x,y){return (x.lv||2)-(y.lv||2)})}
   if(kind==='chem'||!sci.length)out=chem.slice(0,ROUNDS);else if(kind==='sci')out=sci.slice(0,ROUNDS);
   else{out=[];DAY_TOPICS.forEach(function(t){var L=shuf(bank.filter(function(p){return topic(p)===t&&isGeneral(p)}));if(L.length)out.push(L[0])});

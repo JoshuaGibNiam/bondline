@@ -7363,7 +7363,8 @@ function renderToolsMenu(){$('#toolsMenu').innerHTML=`<div class="v7-mh">Tools</
   menuItem('learn',ico('<path d="M4 6.5l8-3.5 8 3.5-8 3.5z"/><path d="M7 8.2v5c0 1.6 2.2 3 5 3s5-1.4 5-3v-5M20 6.5v6"/>'),'Interactive lessons','Spectroscopy, stereo, biochemistry, SN1/SN2')+
   menuItem('vlab',ico('<path d="M9 3h6M10 3v6l-5 9a2 2 0 001.8 3h10.4a2 2 0 001.8-3l-5-9V3"/><path d="M7.5 15h9"/>'),'Virtual chemistry lab','15 practicals: synthesis, distillation, cells…')+
   menuItem('nmrlab',ico('<rect x="7" y="7" width="10" height="13" rx="5"/><path d="M12 3v6M10 3h4"/>'),'Virtual NMR lab','Any molecule, ¹H, ¹³C and DEPT')+
-  menuItem('toolkit',ico('<rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M3.5 10h17M9 5v14M14.5 5v14"/>'),'Chemistry toolkit','Periodic table, balancer, pH, equilibrium')+
+  menuItem('allchem',ico('<circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="7" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8.3 7l7.3.4M7.2 8.2l3.8 7.6M16.9 9.3l-3.6 6.6"/>'),'All of chemistry','Every branch, and how the topics connect')+
+  menuItem('toolkit',ico('<rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M3.5 10h17M9 5v14M14.5 5v14"/>'),'Chemistry toolkit','34 tools: physical, inorganic, analytical and more')+
   menuItem('aa',ico('<rect x="4" y="5" width="12" height="15" rx="2"/><path d="M8 3h11a1 1 0 011 1v13"/>'),'Amino acid flashcards','All 20, with structures and codes')+
   `<div class="v7-msep"></div>`+menuItem('cmd',ico('<path d="M8 4.5a2.5 2.5 0 100 5h8a2.5 2.5 0 100-5 2.5 2.5 0 00-2.5 2.5v10a2.5 2.5 0 102.5-2.5H8a2.5 2.5 0 102.5 2.5V7A2.5 2.5 0 008 4.5z"/>'),'Search everything',`<kbd>${/Mac|iP/.test(navigator.platform)?'⌘':'Ctrl'} K</kbd>`)}
 function renderAcctMenu(){const u=FB&&FB.user,name=u?(u.displayName||u.email||'Your account'):'',tn=App.trash.length;
@@ -7377,7 +7378,7 @@ function renderAcctMenu(){const u=FB&&FB.user,name=u?(u.displayName||u.email||'Y
   menuItem('settings',ico('<circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.4M12 18.8v2.4M21.2 12h-2.4M5.2 12H2.8M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7M18.5 18.5l-1.7-1.7M7.2 7.2L5.5 5.5"/>'),'Settings','Appearance, account, backups')}
 function menuGo(k){closeMenus();if(isMob())$('#side').classList.remove('open');
   ({predict:openPredictor,rxn:()=>openLibrary(),prac:()=>openPractice(),gloss:()=>openGlossary(),ref:()=>openRef(),cmd:openCmd,
-    learn:()=>{location.href='/learn/'},vlab:()=>{location.href='/lab/'},nmrlab:()=>{location.href='/lab/nmr/'},toolkit:()=>{location.href='/toolkit/'},aa:()=>{location.href='/guides/amino-acids/'},
+    learn:()=>{location.href='/learn/'},vlab:()=>{location.href='/lab/'},nmrlab:()=>{location.href='/lab/nmr/'},toolkit:()=>{location.href='/toolkit/'},allchem:()=>{location.href='/chemistry/'},aa:()=>{location.href='/guides/amino-acids/'},
     new:openWhatsNew,tour:startTour,guide:()=>openGuide(),trash:openTrash,settings:()=>openSettings(),signin:()=>openSettings('#setAcctSec')}[k]||(()=>{}))()}
 function syncAcctBtn(){const b=$('#acctBtn');if(!b)return;const u=FB&&FB.user,name=u?(u.displayName||u.email||''):'';
   b.querySelector('.ab-av').innerHTML=u?`<span class="acct-av sm">${esc((name.trim()[0]||'?').toUpperCase())}</span>`:ico('<circle cx="12" cy="8.5" r="3.6"/><path d="M4.8 20c.8-3.9 3.6-6 7.2-6s6.4 2.1 7.2 6"/>');
@@ -7665,6 +7666,7 @@ function pgHome(){
     <button class="pg-big" data-pg="setup"><span class="pg-bi">${ico('<circle cx="12" cy="13" r="7.5"/><path d="M12 9v4l2.5 2M9.5 3.5h5"/>')}</span><span><b>Take a mock exam</b><small>Mixed questions against the clock, marked at the end</small></span></button>
     <button class="pg-big" data-pg="fix"${wrongN?'':' disabled'}><span class="pg-bi">${ico('<path d="M5 12.5l4.2 4.2L19 7"/>')}</span><span><b>Fix my weak spots</b><small>${wrongN?`${Math.min(wrongN,15)} questions you got wrong last time, with explanations`:'Nothing to fix yet. Questions you get wrong will appear here.'}</small></span></button>
    </div>
+   ${(()=>{const c=v18get('bondline.course','');return c&&typeof COURSES!=='undefined'&&COURSES[c]?coMastery(COURSES[c],'data-pgunit'):''})()}
    <h2 class="qz-h">Last 14 days</h2>${bars}
    <h2 class="qz-h">Weak spots</h2>
    ${rated.length?`<p class="pg-note">Topics with at least three answers, weakest first.</p><div class="pg-rows">${weak.map(row).join('')}</div>${!open&&rated.length>1?`<div class="pg-lock"><b>See every topic ranked</b><span>Pro shows all ${rated.length} topics, weakest first, with one-click retries.</span><button class="btn primary" data-pro="weak">See Pro plans</button></div>`:''}`
@@ -7677,6 +7679,7 @@ function pgTopic(v){const[area,t]=v.split(':'),x=insTopics().find(y=>y.area===ar
   AREAS[area].go(t,x.wrong)}
 function pgClick(e){
   const g=e.target.closest('[data-pg]');if(g){const v=g.dataset.pg;if(v==='home')return pgHome();if(v==='setup')return MX.run&&!MX.run.done?exRender():exSetup();if(v==='fix')return exFix();return}
+  const pu=e.target.closest('[data-pgunit]');if(pu){setMode('course');return coUnit(pu.dataset.pgunit)}
   const tp=e.target.closest('[data-pgtopic]');if(tp)return pgTopic(tp.dataset.pgtopic);
   const pe=e.target.closest('[data-pgex]');if(pe){const H=v18get('bondline.exams',[]),r=H[+pe.dataset.pgex];if(r)exPast(r);return}
   const go=e.target.closest('[data-go]');if(go&&$('#progPage').contains(go)){setMode(go.dataset.go);return}
@@ -7736,7 +7739,7 @@ function exRender(){
   const answered=R.pick.filter(x=>x!=null).length;
   const opts=it.kind==='struct'?`<div class="qz-sopts" role="group" aria-label="Structures">${it.opts.map((o,k)=>`<button class="qz-sopt${exCls(R,k)}" data-exo="${k}" aria-pressed="${p===k}" aria-label="Option ${k+1}"${shown?' disabled':''}><span class="qz-key">${k+1}</span>${o}</button>`).join('')}</div>`
     :`<div class="qz-opts" role="group" aria-label="Answers">${it.opts.map((o,k)=>`<button class="qz-opt${exCls(R,k)}" data-exo="${k}" aria-pressed="${p===k}"${shown?' disabled':''}><span class="qz-key">${k+1}</span><span>${o}</span></button>`).join('')}</div>`;
-  const fb=!ex&&shown?`<div class="qz-fb ${p===it.ans?'ok':'bad'}"><p class="qz-verdict">${p===it.ans?'Correct.':`Not quite. The answer is <b>${it.answer}</b>.`}</p><p class="qz-why">${it.why}</p></div>`:'';
+  const fb=!ex&&shown?`<div class="qz-fb ${p===it.ans?'ok':'bad'}"><p class="qz-verdict">${p===it.ans?'Correct.':`Not quite. The answer is <b>${it.answer}</b>.`}</p>${p!==it.ans&&p!=null&&it.kind==='text'&&window.BLMistakeHTML?BLMistakeHTML(it.prompt,it.opts[it.ans],it.opts[p]):''}<p class="qz-why">${it.why}</p></div>`:'';
   const grid=ex?`<div class="ex-grid" aria-label="Questions">${R.items.map((_,k)=>`<button class="ex-cell${k===R.i?' cur':''}${R.pick[k]!=null?' done':''}${R.flag[k]?' flag':''}" data-exn="${k}" aria-label="Question ${k+1}${R.pick[k]!=null?', answered':''}${R.flag[k]?', flagged':''}">${k+1}</button>`).join('')}</div>`:'';
   $('#progPage').innerHTML=`<section class="qz ex">
    <div class="qz-top"><span><b>Question ${R.i+1}</b> of ${n}</span><span class="qz-topic">${esc(exTopicTitle(it))}</span>${ex?`<span class="ex-clock" id="exClock" aria-live="off">${fmtClock(exLeft())}</span><span class="qz-score">${answered} answered</span>`:`<span class="qz-score">Weak-spot practice</span>`}<button class="linkbtn" id="exQuit">${ex?'Hand in':'Finish'}</button></div>
@@ -10291,6 +10294,14 @@ function coPick(){
    ${!PRO_CFG.enforce?`<p class="co-foot">The first three units of every course are free. The rest are part of Bondline Pro, and free for everyone while Pro is in preview.</p>`:proActive()?'':`<p class="co-foot">The first three units of every course are free. <button class="linkbtn" data-copro="1">Unlock every unit with Pro</button></p>`}</article>`;
   coDone()}
 
+/* v45: syllabus mastery map: one square per unit, coloured by accuracy on that unit's questions */
+function coMastery(K,attr){attr=attr||'data-counit';
+  const cell=u=>{const qs=u.qs||[];if(!qs.length)return`<button class="co-mc nq" ${attr}="${u.id}" title="Unit ${u.n}: ${esc(u.title)} (notes only)">${u.n}</button>`;
+    let c=0,w=0,m=0;for(const q of qs){const r=App.quiz.q[q.id];if(!r)continue;c+=r.c||0;w+=r.w||0;if(r.last===1)m++}
+    const t=c+w,acc=t?c/t:null,lv=acc==null?0:m>=Math.ceil(.8*qs.length)?4:acc<.5?1:acc<.75?2:3;
+    return`<button class="co-mc l${lv}" ${attr}="${u.id}" title="Unit ${u.n}: ${esc(u.title)}${t?` · ${Math.round(100*acc)}% right · ${m}/${qs.length} mastered`:' · not started'}">${u.n}</button>`};
+  return`<section class="co-mast"><h2>Mastery map</h2><p>Every unit of the ${esc(K.short)} course. Darker green means stronger; tap a square to open the unit.</p><div class="co-mgrid">${K.units.map(cell).join('')}</div>
+   <div class="co-mkey"><span><i style="background:#eef1f5"></i>not started</span><span><i style="background:#fbd5cf"></i>under 50%</span><span><i style="background:#fde7b0"></i>50–75%</span><span><i style="background:#cdeccd"></i>over 75%</span><span><i style="background:#38a169"></i>mastered</span></div></section>`}
 function coHome(){
   if(!CO.c)return coPick();
   const K=C();CO.view='home';const A=coAll(),last=v18get(K.lastKey,null),lu=last&&K.uby[last],u1=K.units[0];
@@ -10298,6 +10309,7 @@ function coHome(){
   $('#coPage').innerHTML=`<article class="nm-lesson co-home">${coCrumb(K,false)}<header class="nm-head"><div class="nm-kicker">Course</div><h1>${esc(K.h1)}</h1>
    <p class="nm-lede">${esc(K.lede(K.units.length))}</p></header>
    <div class="co-stats"><div><b>${A.done}</b><span>of ${K.units.filter(u=>u.qs.length).length} units complete</span></div><div><b>${A.m}</b><span>of ${A.n} questions mastered</span></div></div>
+   ${coMastery(K)}
    <div class="nm-actions">${lu?`<button class="btn primary" data-counit="${lu.id}">Continue: Unit ${lu.n}</button><button class="btn" data-counit="${u1.id}">Start from Unit 1</button>`:`<button class="btn primary" data-counit="${u1.id}">Start Unit 1</button>`}<button class="linkbtn" data-copick="1">Other courses</button></div>
    ${coNote(K.note[0],K.note[1])}
    ${coSylCard(K)}
@@ -10378,7 +10390,7 @@ function coAnswer(k){
   document.querySelectorAll('#coPage [data-cok]').forEach((el,j)=>{el.disabled=true;if(b.opts[j]===b.ans)el.classList.add('right');else if(j===k)el.classList.add('wrong')});
   const r=App.quiz.q[it.q.id]||{c:0,w:0};ok?r.c++:r.w++;r.last=ok?1:0;r.at=Date.now();App.quiz.q[it.q.id]=r;if(ok)Z.score++;Z.results.push({q:it.q,ok});Z.answered=true;saveQuiz();logAns(ok);
   const last=Z.i===Z.items.length-1,fb=$('#coFb');fb.className='qz-fb '+(ok?'ok':'bad');fb.hidden=false;
-  fb.innerHTML=`<p class="qz-verdict">${ok?'Correct.':`Not quite. The answer is <b>${b.ans}</b>.`}</p><p class="qz-why">${b.why}</p><div class="qz-next"><button class="btn primary" id="coNext">${last?'See results':'Next question'}</button><span class="qz-hint">or press Enter</span></div>`;
+  fb.innerHTML=`<p class="qz-verdict">${ok?'Correct.':`Not quite. The answer is <b>${b.ans}</b>.`}</p>${!ok&&window.BLMistakeHTML?BLMistakeHTML(b.prompt,b.ans,b.opts[k]):''}<p class="qz-why">${b.why}</p><div class="qz-next"><button class="btn primary" id="coNext">${last?'See results':'Next question'}</button><span class="qz-hint">or press Enter</span></div>`;
   $('#coNext').onclick=coNext;$('.co-qz .qz-score').textContent='Score '+Z.score;fb.scrollIntoView({block:'nearest',behavior:'smooth'});setTimeout(()=>{const x=$('#coNext');if(x)x.focus({preventScroll:true})},50)}
 function coNext(){const Z=CO.qz;if(!Z||!Z.answered)return;if(Z.i>=Z.items.length-1)return coFinish(false);Z.i++;coRenderQ()}
 function coFinish(early){
@@ -11590,7 +11602,7 @@ function tcWorkTab(c,asg){
   const row=a=>{const S=tcAsgStats(c,a),quiz=a.kind==='quiz';
     return`<div class="cl-asg tc-asg"><div><b>${esc(a.title)}</b><span class="hm-muted">${esc(CL_KINDS[a.kind]||'')} · ${esc(clCfgText(a))}${a.due?` · due ${clDue(a)}`:''}</span>
       <span class="tc-asgm"><span>${S.done}/${S.n} done</span>${S.avg!=null?`<span>average ${S.avg}%</span>`:''}</span></div>
-     <div class="tc-asgb">${['quiz','naming','spectra','cards'].includes(a.kind)?`<button class="btn small" data-t="ins" data-id="${a.id}">Insights</button>`:''}${quiz||a.kind==='cards'?`<button class="btn small" data-t="preview" data-id="${a.id}">Preview</button>`:''}${quiz?`<button class="btn small" data-t="wsasg" data-id="${a.id}">Worksheet</button>`:''}<button class="btn small" data-cldel="${a.id}">Delete</button></div></div>`};
+     <div class="tc-asgb">${['quiz','naming','spectra','cards'].includes(a.kind)?`<button class="btn small" data-t="ins" data-id="${a.id}">Insights</button>`:''}${quiz||a.kind==='cards'?`<button class="btn small" data-t="preview" data-id="${a.id}">Preview</button>`:''}${quiz?`<button class="btn small" data-t="wsasg" data-id="${a.id}">Worksheet</button>`:''}${(a.opt||{}).board?`<button class="btn small" data-t="board" data-id="${a.id}">🏆 Leaderboard</button>`:''}<button class="btn small" data-cldel="${a.id}">Delete</button></div></div>`};
   return`<div class="cl-sec-h"><h2 class="qz-h">Assignments</h2><span class="tc-acts"><button class="btn" data-t="asgquiz">Set one of my quizzes</button><button class="btn primary" data-t="newasg">New assignment</button></span></div>
    ${CL.form?clFormHTML():''}
    ${asg.length?`<div class="cl-asgs">${asg.map(row).join('')}</div>`:`<div class="tc-empty"><p>No assignments yet.</p><p class="hm-muted">Set one of your own quizzes, a paper of Bondline’s questions from any topic or course unit, a drill or a flashcard deck. Scores come back here automatically.</p></div>`}`}
@@ -11601,7 +11613,7 @@ function tcStudentRender(c){const pg=$('#classPage'),me=FB.user.uid,asg=[...CL.a
   const row=a=>{const r=CL.res.get(a.id+'_'+me),o=a.opt||{},left=o.tries?Math.max(0,o.tries-(r?r.tries:0)):null,late=a.due&&now>a.due;
     const status=r?`<span class="cl-avg" title="Your best score">${r.best}/${r.total}${r.v?' <span class="tc-v" title="Marked on the server">✓</span>':''}</span>`:`<span class="cl-avg cl-todo">${late?'Overdue':'To do'}</span>`;
     const btn=left===0?`<button class="btn small" data-t="review" data-id="${a.id}"${tcCanReveal(a)?'':' disabled'}>${tcCanReveal(a)?'Review':'No attempts left'}</button>`:`<button class="btn small${r?'':' primary'}" data-clgo="${a.id}">${r?'Try again':'Start'}</button>`;
-    return`<div class="cl-asg"><div><b>${esc(a.title)}</b><span class="hm-muted">${esc(CL_KINDS[a.kind]||'')} · ${esc(clCfgText(a))}${a.due?` · due ${clDue(a)}`:''}${left!=null&&left>0?` · ${tcPl(left,'attempt')} left`:''}</span></div>${status}${btn}</div>`};
+    return`<div class="cl-asg"><div><b>${o.board?'🏆 ':''}${esc(a.title)}</b><span class="hm-muted">${esc(CL_KINDS[a.kind]||'')} · ${esc(clCfgText(a))}${a.due?` · due ${clDue(a)}`:''}${left!=null&&left>0?` · ${tcPl(left,'attempt')} left`:''}</span></div>${status}${o.board?`<button class="btn small" data-t="board" data-id="${a.id}">Leaderboard</button>`:''}${btn}</div>`};
   pg.innerHTML=`<section class="cl tc"><header class="nm-head"><div class="nm-kicker"><button class="linkbtn" data-cla="back">← Classes</button></div><h1>${esc(c.name)}</h1><p class="nm-lede">Teacher: ${esc(c.ownerName||'')}${TC.pass[c.owner]&&TC.passUntil>now?' · your class gives you Bondline Pro':''}</p></header>
    <h2 class="qz-h">Work set</h2>${asg.length?`<div class="cl-asgs">${asg.map(row).join('')}</div>`:'<p class="hm-muted">Nothing set yet.</p>'}
    ${nbs.length?`<h2 class="qz-h">Class notebooks</h2><div class="cl-grid">${nbs.map(n=>`<button class="cl-tile" data-t="opennb" data-id="${esc(n.id)}"><b>${esc(n.name)}</b><span>${(n.roles||{})[me]==='editor'?'You can edit':'Read only'} · open in Notes</span></button>`).join('')}</div>`:''}
@@ -11612,13 +11624,14 @@ function tcCanReveal(a){const o=a.opt||{},r=o.reveal||'now';return r==='now'||(r
 
 /* ---------- assignment form ---------- */
 const TC_FKINDS=[['bank','Questions from Bondline (any topic or course unit)'],['myquiz','One of my quizzes'],['naming','Naming quiz (new questions each try)'],['spectra','Spectra practice (new questions each try)'],['mech','Mechanism practice'],['synth','Synthesis problems'],['drill','Drill'],['cards','Flashcard deck from my notes']];
-function tcNewForm(kind,extra){return Object.assign({title:'',kind:kind||'bank',sel:new Set(),len:10,style:'mix',due:'',src:'naming',bsel:new Set(),blen:10,qid:'',drill:'mech',rounds:10,deck:'',mode:'practice',mins:0,tries:0,reveal:'now',secure:false},extra||{})}
+function tcNewForm(kind,extra){return Object.assign({title:'',kind:kind||'bank',sel:new Set(),len:10,style:'mix',due:'',src:'naming',bsel:new Set(),blen:10,qid:'',drill:'mech',rounds:10,deck:'',mode:'practice',mins:0,tries:0,reveal:'now',secure:false,board:false},extra||{})}
 function tcOptsHTML(F,canSecure){const sel=(id,cur,opts)=>`<select id="${id}">${opts.map(([v,t])=>`<option value="${v}"${String(cur)===String(v)?' selected':''}>${t}</option>`).join('')}</select>`;
   return`<h3>How it runs</h3><div class="cl-inl"><label class="cl-f">Mode${sel('tfMode',F.secure?'test':F.mode,[['practice','Practice: feedback after each question'],['test','Test: marked when handed in']])}</label>
    <label class="cl-f">Time limit${sel('tfMins',F.mins,[[0,'None'],[5,'5 min'],[10,'10 min'],[15,'15 min'],[20,'20 min'],[30,'30 min'],[45,'45 min'],[60,'1 hour'],[90,'1½ hours']])}</label>
    <label class="cl-f">Attempts${sel('tfTries',F.tries,[[0,'Unlimited'],[1,'1'],[2,'2'],[3,'3']])}</label>
    <label class="cl-f">Show answers${sel('tfReveal',F.reveal,[['now','After handing in'],['due','After the due date'],['never','Never (score only)']])}</label></div>
-   <label class="tc-check${canSecure?'':' off'}"><input type="checkbox" id="tfSecure"${F.secure&&canSecure?' checked':''}${canSecure?'':' disabled'}> <span><b>Mark on the server</b> · answers stay hidden from students’ browsers, so scores can’t be faked. ${canSecure?'Runs as a test.':TC.fnOK===false?'Not available: the site isn’t deployed from GitHub, so its server functions aren’t running (see the README).':'Only for quizzes made entirely of your own questions, because Bondline’s own questions ship inside the app.'}</span></label>`}
+   <label class="tc-check${canSecure?'':' off'}"><input type="checkbox" id="tfSecure"${F.secure&&canSecure?' checked':''}${canSecure?'':' disabled'}> <span><b>Mark on the server</b> · answers stay hidden from students’ browsers, so scores can’t be faked. ${canSecure?'Runs as a test.':TC.fnOK===false?'Not available: the site isn’t deployed from GitHub, so its server functions aren’t running (see the README).':'Only for quizzes made entirely of your own questions, because Bondline’s own questions ship inside the app.'}</span></label>
+   <label class="tc-check"><input type="checkbox" id="tfBoard"${F.board?' checked':''}> <span><b>Class challenge</b> · students see a leaderboard for this assignment (first name and best score only). Good for a weekly topic challenge.</span></label>`}
 clFormHTML=function(){const F=CL.form;if(!F.src)Object.assign(F,tcNewForm(F.kind,{title:F.title,sel:F.sel,len:F.len,style:F.style,due:F.due}));
   const chips=(list,sel,attr)=>`<div class="qz-chips">${list.map(([id,t])=>`<button type="button" class="qz-chip${sel.has(id)?' on':''}" data-${attr}="${esc(id)}" aria-pressed="${sel.has(id)}"><span>${esc(t)}</span></button>`).join('')}</div>`;
   let opts='';
@@ -11644,8 +11657,9 @@ function tcFormRead(){const F=CL.form;if(!F)return;const v=id=>{const e=$('#'+id
   const t=v('clTitle');if(t!=null)F.title=t;const d=v('clDueIn');if(d!=null)F.due=d;
   if(v('tfMode')!=null)F.mode=v('tfMode');if(v('tfMins')!=null)F.mins=+v('tfMins');if(v('tfTries')!=null)F.tries=+v('tfTries');if(v('tfReveal')!=null)F.reveal=v('tfReveal');
   const s=$('#tfSecure');if(s)F.secure=s.checked&&!s.disabled;if(F.secure)F.mode='test';
+  const bd=$('#tfBoard');if(bd)F.board=bd.checked;
   if(v('tfBlen')!=null)F.blen=+v('tfBlen');if(v('tfQid')!=null)F.qid=v('tfQid');if(v('tfDrill')!=null)F.drill=v('tfDrill');if(v('tfRounds')!=null)F.rounds=+v('tfRounds');if(v('tfDeck')!=null)F.deck=v('tfDeck')}
-function tcOpt(F){const o={mode:F.secure?'test':F.mode,mins:F.mins|0,tries:F.tries|0,reveal:F.reveal};if(F.secure)o.secure=true;return o}
+function tcOpt(F){const o={mode:F.secure?'test':F.mode,mins:F.mins|0,tries:F.tries|0,reveal:F.reveal};if(F.secure)o.secure=true;if(F.board)o.board=true;return o}
 const _clSaveAsg=clSaveAsg;
 clSaveAsg=async function(){const F=CL.form,c=clGet(CL.cur);if(!F||!c)return;tcFormRead();
   if(['naming','spectra','mech','synth'].includes(F.kind))return _clSaveAsg();
@@ -11657,7 +11671,7 @@ clSaveAsg=async function(){const F=CL.form,c=clGet(CL.cur);if(!F||!c)return;tcFo
     let qs=q.qs.map(x=>({...x}));const bad=qs.findIndex(x=>!x.b&&!tcQReady(x));if(bad>=0)return toast(`Question ${bad+1} isn’t finished. Open the quiz to fix it.`);
     if(F.secure){key={a:qs.map(tcKeyOf),w:qs.map(x=>String(x.w||'').slice(0,1000)),at:Date.now()};qs=qs.map(x=>{const y={...x};delete y.a;delete y.w;delete y.tol;return y})}
     doc={...base,title:(F.title.trim()||q.title).slice(0,120),kind:'quiz',qs,opt:tcOpt(F),nq:qs.length,qid:q.id}}
-  else if(F.kind==='drill')doc={...base,title:(F.title.trim()||TC_DRILLS[F.drill]).slice(0,120),kind:'drill',cfg:{drill:F.drill,rounds:F.rounds}};
+  else if(F.kind==='drill')doc={...base,title:(F.title.trim()||TC_DRILLS[F.drill]).slice(0,120),kind:'drill',cfg:{drill:F.drill,rounds:F.rounds},...(F.board?{opt:{board:true}}:{})};
   else if(F.kind==='cards'){const[nid,bid]=String(F.deck).split('/'),n=App.notes.find(x=>x.id===nid),b=n&&n.blocks.find(x=>x.id===bid);if(!b)return toast('Choose a deck.');
     const cards=b.data.cards.filter(k=>k.f.trim()&&k.b.trim()).slice(0,200).map(k=>({f:k.f.slice(0,600),b:k.b.slice(0,600),ft:k.ft,bt:k.bt}));
     doc={...base,title:(F.title.trim()||b.data.title||n.title||'Flashcards').slice(0,120),kind:'cards',deck:{title:String(b.data.title||n.title||'').slice(0,120),cards}}}
@@ -11693,7 +11707,15 @@ async function tcSubmit(c,a,d){if(!clOn()||!c||!a)return;const me=FB.user.uid,id
   doc.first=same&&prev.first!=null?prev.first:same?prev.score:score;
   if(d.secs!=null)doc.secs=Math.max(0,Math.round(d.secs));else if(prev&&prev.secs!=null)doc.secs=prev.secs;
   if(d.sw!=null)doc.sw=Math.max(0,d.sw|0);if(a.due&&now>a.due)doc.late=true;
-  try{await clRef(c.id).collection('results').doc(id).set(doc);toast(`Score sent to your teacher: ${score}/${total}.`)}catch(e){console.warn(e);toast('Couldn’t send your score. Check your connection.')}}
+  try{await clRef(c.id).collection('results').doc(id).set(doc);toast(`Score sent to your teacher: ${score}/${total}.`)}catch(e){console.warn(e);toast('Couldn’t send your score. Check your connection.')}
+  if((a.opt||{}).board){try{await clRef(c.id).collection('board').doc(id).set({aid:a.id,uid:me,n:String(mine.n).split(/\s+/)[0].slice(0,30),best:doc.best,total,secs:doc.secs!=null?doc.secs:null,at:now})}catch(e){console.warn('board',e)}}}
+/* v45: class challenge leaderboards (opt.board). Entries live in classes/{class}/board/{assignment}_{uid}; every member can read them. */
+async function tcBoard(c,a){const B=v30Modal('tcBoard','Class challenge',esc(a.title));B.innerHTML='<p class="hm-muted">Loading the leaderboard…</p>';
+  try{const snap=await clRef(c.id).collection('board').where('aid','==',a.id).get(),me=FB.user&&FB.user.uid;
+    const L=snap.docs.map(d=>d.data()).sort((x,y)=>(y.best/y.total)-(x.best/x.total)||(x.secs==null?1e9:x.secs)-(y.secs==null?1e9:y.secs)||x.at-y.at);
+    const medal=i=>['🥇','🥈','🥉'][i]||'';
+    B.innerHTML=L.length?`<div class="tc-board"><h3>${L.length} ${L.length===1?'entry':'entries'} · best score, then fastest</h3><ol>${L.slice(0,50).map((r,i)=>`<li class="${r.uid===me?'me':''}"><span>${medal(i)} ${esc(r.n||'Student')}${r.uid===me?' (you)':''}</span><span>${r.best}/${r.total}${r.secs!=null?` · ${Math.floor(r.secs/60)}:${String(Math.round(r.secs%60)).padStart(2,'0')}`:''}</span></li>`).join('')}</ol></div><p class="hm-muted">Only first names and scores are shown. Your best attempt counts.</p>`:'<p>No scores yet. Be the first!</p>'}
+  catch(e){console.warn(e);B.innerHTML='<p>The leaderboard couldn’t load. If you’re the teacher, check that the latest Firestore rules are published (see the README).</p>'}}
 
 /* ---------- the quiz runner (practice and test modes) ---------- */
 function trStart(o){tcEnsure();const items=o.items.map((it,idx)=>it?Object.assign(it,{idx}):null).filter(Boolean);if(!items.length)return toast('This quiz has no questions that can be shown.');
@@ -12296,6 +12318,7 @@ function tcClick(e){const t=e.target;
     case'nbunlink':if(!b.classList.contains('armed')){b.classList.add('armed');b.textContent='Click again';return}return tcNbUnlink(c,id);
     case'nbrole':return tcNbRole(c,id);
     case'review':{const a=CL.asg.get(id);if(a)tcReview(a);return}
+    case'board':{const a=CL.asg.get(id);if(a)tcBoard(c,a);return}
     case'again':{const R=TC.run;if(R&&R.a){TC.run=null;CL.view='class';clGo(R.a.id)}return}
     case'retrymark':{const R=TC.run;if(R){R.done=false;trFinish(true)}return}
     case'newquiz':TC.paste=null;return qeOpen(null);
@@ -13401,6 +13424,13 @@ CHANGELOG.unshift({v:'38',d:'20 November 2026',t:'Physical and inorganic chemist
   ['17 new units','Moles and calculations, states of matter, energetics, lattice energy and Gibbs energy, redox, electrochemistry, equilibrium, acids and bases (with buffers and K<sub>sp</sub>), kinetics, solutions and colligative properties, periodicity, Group 2, Group 17, nitrogen and sulfur, the p-block, transition elements and coordination compounds.'.replace(/<\/?sub>/g,'')],
   ['In every course that needs them','A Level now has 36 units, STPM 36, IB 29, and JEE and NEET 33 each, covering their physical and inorganic syllabus points. Each new unit has full lessons, worked examples and an exam-style question with answers.'],
   ['Practice questions later','The new units are notes for now. Quizzes for them will follow in a later update.']]});
+CHANGELOG.unshift({v:'45',d:'6 December 2026',t:'All of chemistry',items:[
+  ['Every branch of chemistry','A new hub at bondline.site/chemistry with tools for physical, inorganic, analytical, biochemistry, nuclear, environmental and industrial chemistry, practical skills and practice, plus a map of how the topics connect.'],
+  ['25 new interactive tools','An equilibrium sandbox, a cell builder with moving electrons, an initial-rates lab, Born–Haber and Hess cycles, an unknown-salt game, transition metal complexes, inorganic mechanisms, 3D molecular shapes and crystal structures, “identify the compound” spectra puzzles, UV-vis, a peptide builder, enzyme kinetics, polymers, nuclear decay, ozone and acid rain, and a run-the-plant simulator for the Haber, Contact and chlor-alkali processes. All in the Chemistry toolkit.'],
+  ['Practice that explains your mistakes','Calculation drills where every wrong option is a real mistake, so a wrong answer tells you exactly what went wrong. Course quizzes and mock exams now say “Likely slip” when Bondline can tell (a missed unit conversion, a mole ratio, a sign, swapped anode and cathode…).'],
+  ['Mastery map','Each course page and your Progress page show every unit as a square, coloured by how well you know it.'],
+  ['Class challenges','Teachers can tick “Class challenge” on any assignment to give students a leaderboard with first names and best scores.'],
+  ['Games and sharing','Guess the element (a new element every day), a weekly hard Bondle set, a balancing game up to redox half-equations, flashcards with spaced repetition, a data booklet trainer, and an element of the day on Bondline Daily. Results can be shared as images for your story.']]});
 CHANGELOG.unshift({v:'44',d:'6 December 2026',t:'Gift codes, cheat sheets and supporters',items:[
   ['Give Pro as a gift','Buy a semester or exam pass as a code at bondline.site/gifts, with no account needed. Send it on WhatsApp or print a gift card. They add it at bondline.site/redeem.'],
   ['Printable cheat sheets','Twelve double-sided A4 sheets (24 pages) to print or save as PDFs: naming, SN1/SN2/E1/E2, reactions and conditions, organic mechanisms, chemical tests, IR and mass spec, NMR, stereochemistry, bonding and shapes, the periodic table and inorganic chemistry, biochemistry, and physical chemistry. The first is free; all twelve come with Pro, for supporters, or as a one-off pack. Tools → Printable cheat sheets.'],

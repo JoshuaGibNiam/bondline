@@ -37,6 +37,14 @@
   Cache-Control: no-cache
 /syllabus-data.js
   Cache-Control: no-cache
+/mistakes.js
+  Cache-Control: no-cache
+/toolkit/*
+  Cache-Control: no-cache
+/chemistry/*
+  Cache-Control: no-cache
+/loader.js
+  Cache-Control: no-cache
 /extras.css
   Cache-Control: no-cache
 /assets/track.js

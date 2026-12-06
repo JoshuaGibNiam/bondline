@@ -309,6 +309,13 @@ service cloud.firestore {
         // Results marked on the server ("v") can be cleared by a teacher, not by the student.
         allow delete: if isClassTeacher(cid) || (signedIn() && resource.data.uid == request.auth.uid && resource.data.get('v', false) == false);
       }
+      // v45: class challenge leaderboards. Members can read every entry (first name and best score only) and write only their own,
+      // and only for an assignment the teacher marked as a challenge (opt.board).
+      match /board/{rid} {
+        allow read: if isClassMember(cid) || isClassTeacher(cid);
+        allow create, update: if isClassMember(cid) && validBoard(cid, rid, request.resource.data);
+        allow delete: if isClassTeacher(cid) || (signedIn() && resource.data.uid == request.auth.uid);
+      }
     }
 
     // Class codes point to a class. Anyone signed in can look up one code they already know, but nobody can list them.
@@ -459,7 +466,7 @@ service cloud.firestore {
           && (!('drill' in d.cfg) || d.cfg.drill in ['mech', 'rs', 'ir'])
           && (!('rounds' in d.cfg) || (d.cfg.rounds is int && d.cfg.rounds > 0 && d.cfg.rounds <= 50))
           && (!('qs' in d) || (d.qs is list && d.qs.size() > 0 && d.qs.size() <= 60))
-          && (!('opt' in d) || (d.opt is map && d.opt.keys().hasOnly(['mode', 'mins', 'tries', 'shuffle', 'reveal', 'secure'])))
+          && (!('opt' in d) || (d.opt is map && d.opt.keys().hasOnly(['mode', 'mins', 'tries', 'shuffle', 'reveal', 'secure', 'board'])))
           && (!('deck' in d) || (d.deck is map && d.deck.cards is list && d.deck.cards.size() <= 200))
           && (!('nq' in d) || (d.nq is int && d.nq >= 0 && d.nq <= 200))
           && (!('qid' in d) || (d.qid is string && d.qid.size() <= 40))
@@ -475,6 +482,18 @@ service cloud.firestore {
 
     // Results the student's browser writes. "v" (marked on the server) is never allowed here, quizzes
     // marked on the server can't be written from the browser at all, and the attempt limit is enforced.
+    function validBoard(cid, rid, d) {
+      return d.keys().hasOnly(['aid', 'uid', 'n', 'best', 'total', 'secs', 'at'])
+          && d.uid == request.auth.uid
+          && d.aid is string && d.aid.size() <= 40
+          && rid == d.aid + '_' + request.auth.uid
+          && asgData(cid, d.aid).get('opt', {}).get('board', false) == true
+          && d.n is string && d.n.size() <= 30
+          && d.best is int && d.total is int && d.best >= 0 && d.total > 0 && d.total <= 500 && d.best <= d.total
+          && (d.secs == null || d.secs is number)
+          && d.at is number;
+    }
+
     function validResult(cid, rid, d) {
       let a = asgData(cid, d.aid);
       let opt = a.get('opt', {});

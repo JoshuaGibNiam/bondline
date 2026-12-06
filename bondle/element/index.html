@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Guess the element: a daily periodic table puzzle | Bondle</title>
+<meta name="description" content="A free daily chemistry game: guess the mystery element in six tries. Each guess tells you if you’re in the right group, period and block, and whether the atomic number is higher or lower.">
+<link rel="canonical" href="https://bondline.site/bondle/element/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bondline">
+<meta property="og:title" content="Guess the element: the daily periodic table puzzle">
+<meta property="og:description" content="Six tries to find today’s element. Group, period, block, type and atomic number clues.">
+<meta property="og:image" content="https://bondline.site/og-image.png">
+<meta property="og:url" content="https://bondline.site/bondle/element/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0d1424">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/icon-32.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+:root{--surface:#fff;--muted:#5a6878;--accent-soft:#e4ecfb;--night:#0d1424}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:12px;padding:10px 16px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none}
+.btn.primary{background:#1f5fd1;color:#fff;border-color:#1f5fd1}.btn.on{background:#121a24;color:#fff;border-color:#121a24}.muted{color:var(--muted)}
+.el-wrap{max-width:760px;margin:0 auto;padding:24px 16px 60px}
+.el-h{font-size:clamp(28px,5vw,40px);margin:6px 0 4px;letter-spacing:-.02em}
+.el-sub{color:var(--muted);margin:0 0 16px}
+.el-form{display:flex;gap:8px;margin:14px 0}
+.el-form input{flex:1;font:inherit;font-size:18px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.el-grid{display:grid;grid-template-columns:1.5fr repeat(6,1fr);gap:5px;font-size:13px}
+.el-grid .hd{color:var(--muted);font-weight:700;font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;text-align:center;padding:4px 0}
+.el-c{border-radius:10px;padding:9px 4px;text-align:center;font-weight:700;background:var(--surface);border:1px solid var(--line);min-height:46px;display:flex;flex-direction:column;justify-content:center;line-height:1.15;animation:elf .35s both}
+.el-c small{font-weight:500;font-size:11px;opacity:.85}
+.el-c.ok{background:#22a06b;color:#fff;border-color:#22a06b}.el-c.near{background:#e6b400;color:#1a1300;border-color:#e6b400}.el-c.no{background:#3a4a60;color:#fff;border-color:#3a4a60}
+.el-c.name{background:var(--surface);color:var(--ink);align-items:flex-start;padding-left:10px;text-align:left}
+@keyframes elf{from{transform:rotateX(90deg);opacity:0}to{transform:none;opacity:1}}
+.el-keys{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:13px;color:var(--muted);margin:14px 0}.el-keys i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.el-res{margin-top:18px;padding:18px;border-radius:16px;background:var(--surface);border:1px solid var(--line)}
+.el-tile{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;width:110px;height:110px;border-radius:16px;background:var(--night,#0d1424);color:#fff;margin-right:14px;float:left}
+.el-tile b{font-size:44px;line-height:1}.el-tile i{font-style:normal;font-size:12px;opacity:.8}
+.el-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;clear:both}
+.el-hint{margin:10px 0;padding:10px 12px;border-radius:12px;background:var(--accent-soft);font-size:14.5px}
+.el-tabs{display:flex;gap:6px;margin:6px 0}
+@media (max-width:560px){.el-grid{grid-template-columns:1.3fr repeat(6,1fr);font-size:11.5px}.el-c{min-height:40px;padding:6px 2px}.el-grid .hd{font-size:9.5px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <nav class="nav" aria-label="Site"><a class="brand" href="/?about"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.5l10.8 6.25v12.5L16 28.5 5.2 22.25V9.75z"/><path class="c" d="M9.5 19.5c1-6 6-9.5 12-8"/><path class="c" d="M19 8.3l3.1 3.1-3.6 2.3"/></svg>Bondline</a><a class="l" href="/daily/">Daily</a><a class="l" href="/bondle/">Bondle</a><a class="l" href="/lab/">Virtual lab</a><a class="l" href="/guides/">Guides</a><a class="open" href="/?app">Open the notebook</a></nav>
+  <p class="crumb"><a href="/bondle/">Bondle</a> / <a href="/bondle/element/">Guess the element</a></p>
+  <h1>Guess the element</h1>
+  <p class="lede">Six guesses to find today’s mystery element. Each guess shows whether you’re in the right group, period, block and type, and whether the atomic number is higher or lower. Elements 1–92.</p>
+</header>
+<main class="el-wrap" id="game">
+  <p class="muted" id="elKick" style="font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:13px">Guess the element</p>
+  <div class="el-tabs"><button class="btn" data-m="daily">Today’s element</button><button class="btn" data-m="practice">Practice</button></div>
+  <div id="elBox"><noscript>Turn on JavaScript to play.</noscript></div>
+</main>
+<footer class="bf">
+  <div class="bf-in">
+    <div class="bf-brand"><a class="bf-logo" href="/?about"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.5l10.8 6.25v12.5L16 28.5 5.2 22.25V9.75z"/><path class="c" d="M9.5 19.5c1-6 6-9.5 12-8"/><path class="c" d="M19 8.3l3.1 3.1-3.6 2.3"/></svg>Bondline</a><p>A free chemistry notebook: notes, curly-arrow mechanisms, spectra, courses and a virtual lab.</p><a class="bf-mail" href="mailto:bondlinenotes@gmail.com">bondlinenotes@gmail.com</a></div>
+    <nav class="bf-cols" aria-label="Footer"><div class="bf-col"><h2>Product</h2><ul><li><a href="/?app">Open the notebook</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/?app&whatsnew">What’s new</a></li><li><a href="/guides/">Guides</a></li><li><a href="/past-papers/">Past paper finder</a></li><li><a href="/chemistry/">All of chemistry</a></li><li><a href="/reactions/">Reaction library</a></li></ul></div><div class="bf-col"><h2>Explore</h2><ul><li><a href="/lab/">Virtual chemistry lab</a></li><li><a href="/lab/nmr/">Virtual NMR spectrometer</a></li><li><a href="/toolkit/">Chemistry toolkit</a></li><li><a href="/learn/">Interactive lessons</a></li><li><a href="/bondle/">Bondle</a></li></ul></div><div class="bf-col"><h2>Bondline</h2><ul><li><a href="/about/">About</a></li><li><a href="/about/#lecturers">For lecturers</a></li><li><a href="/contact/">Contact us</a></li></ul></div><div class="bf-col"><h2>Legal</h2><ul><li><a href="/privacy/">Privacy policy</a></li><li><a href="/terms/">Terms of service</a></li><li><a href="/terms/#refunds">Refund policy</a></li></ul></div></nav>
+  </div>
+  <div class="bf-base"><span>© 2026 Bondline · Made in Malaysia</span><a href="/contact/">Questions? Get in touch</a></div>
+</footer>
+<script src="/toolkit/elements.js"></script>
+<script src="/bondle/element/element.js"></script>
+<script src="/assets/track.js" defer></script>
+</body>
+</html>

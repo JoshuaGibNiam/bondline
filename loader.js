@@ -3,7 +3,7 @@
    app scripts wait until the landing page has loaded and the browser is idle, or until the visitor opens the app.
    Scripts are added with async=false, so they still run in this order. Add new data files to the list below. */
 (function(){
-  var L=['pro-config.js', 'guide-data.js', 'course-x1.js', 'course-x2.js', 'course-x3.js', 'course-x4.js', 'course-x5.js', 'course-x6.js', 'course-x7.js', 'course-x8.js', 'course-x9.js', 'course-x10.js', 'course-x11.js', 'course-x12.js', 'diagrams.js', 'course-deep-1.js', 'course-deep-2.js', 'course-deep-3.js', 'course-deep-4.js', 'course-deep-5.js', 'course-deep-6.js', 'course-new-1.js', 'course-new-2.js', 'course-new-3.js', 'course-qn-1.js', 'course-qn-2.js', 'course-qn-3.js', 'course-qn-4.js', 'course-qn-5.js', 'course-qn-6.js', 'syllabus-data.js', 'app.js'];
+  var L=['pro-config.js', 'guide-data.js', 'course-x1.js', 'course-x2.js', 'course-x3.js', 'course-x4.js', 'course-x5.js', 'course-x6.js', 'course-x7.js', 'course-x8.js', 'course-x9.js', 'course-x10.js', 'course-x11.js', 'course-x12.js', 'diagrams.js', 'course-deep-1.js', 'course-deep-2.js', 'course-deep-3.js', 'course-deep-4.js', 'course-deep-5.js', 'course-deep-6.js', 'course-new-1.js', 'course-new-2.js', 'course-new-3.js', 'course-qn-1.js', 'course-qn-2.js', 'course-qn-3.js', 'course-qn-4.js', 'course-qn-5.js', 'course-qn-6.js', 'syllabus-data.js', 'mistakes.js', 'app.js'];
   var root=document.documentElement,started=false;
   function go(){
     if(started)return;started=true;root.classList.add('app-loading');

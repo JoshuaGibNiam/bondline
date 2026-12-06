@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Chemistry toolkit: periodic table, equation balancer, pH, equilibrium and more | Bondline</title>
-<meta name="description" content="Free chemistry calculators that show their working: an interactive periodic table with trends, molar mass and moles, an equation balancer for ionic and redox equations, pH and titration curves, equilibrium ICE tables, the ideal gas law, cell potentials, kinetics and calorimetry.">
+<title>Chemistry toolkit: physical, inorganic, analytical, biochemistry, nuclear and more | Bondline</title>
+<meta name="description" content="Free interactive chemistry tools for every branch: periodic table, equation balancer, pH and titrations, equilibrium sandbox, cell builder, energy cycles, unknown salt game, transition metal complexes, 3D molecular shapes and crystal structures, spectroscopy puzzles, polymers, nuclear decay, environmental and industrial chemistry, practical skills, calculation drills and flashcards.">
 <link rel="canonical" href="https://bondline.site/toolkit/">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta property="og:type" content="website">
@@ -65,6 +65,32 @@ main.tk{display:grid;grid-template-columns:250px minmax(0,1fr);gap:clamp(20px,3v
 .tk-sp2{border:1px solid var(--line);border-radius:12px;padding:8px 10px;background:#fbfcfe}.tk-sp2>span{font-weight:800;font-size:18px}
 .tk-sp2 .tk-f{min-width:0}
 .tk-split{display:grid;grid-template-columns:minmax(260px,340px) minmax(0,1fr);gap:18px;margin-top:14px;align-items:start}
+.tk-br{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 8px}
+.tk-br button,.tk-br a{font:inherit;font-size:12.5px;font-weight:600;padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:#fff;cursor:pointer;color:inherit;text-decoration:none;white-space:nowrap}
+.tk-br button.on{background:#121a24;color:#fff;border-color:#121a24}
+.tk-br a.tk-org{border-style:dashed}
+.tk-list{display:flex;flex-direction:column;gap:4px}
+.tk-gh{font-size:11.5px;text-transform:uppercase;letter-spacing:.09em;color:var(--mut);font-weight:700;margin:12px 12px 2px}
+.tk-nav{max-height:calc(100vh - 32px);overflow-y:auto;padding-right:4px}
+.tk-btn{font:inherit;font-size:15px;font-weight:600;padding:9px 16px;border-radius:12px;border:1px solid var(--line);background:#fff;cursor:pointer;color:inherit}
+.tk-btn.pri{background:#1f5fd1;color:#fff;border-color:#1f5fd1}
+.tk-btn:disabled{opacity:.5;cursor:default}
+.tk-btn.ok{background:#e8f6ee;border-color:#1f8a5b;color:#14653f}.tk-btn.bad{background:#fdecec;border-color:#c62828;color:#8e1c1c}
+.tk-good{color:#1f8a5b;font-weight:700}.tk-bad{color:#c62828;font-weight:700}
+.tk-box{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:#fbfcfe;margin:10px 0}
+.tk-grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.tk-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin:10px 0}
+.tk-opts button{font:inherit;text-align:left;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.tk-opts button:hover:not(:disabled){border-color:#1f5fd1}
+.tk-opts button.right{background:#e8f6ee;border-color:#1f8a5b}.tk-opts button.wrong{background:#fdecec;border-color:#c62828}
+.tk-steps{margin:8px 0;padding-left:20px}.tk-steps li{margin:4px 0}
+.tk-mis{border-left:4px solid #f0a500;background:#fff8e6;padding:8px 12px;border-radius:0 10px 10px 0;margin:8px 0;font-size:15px}
+.tk-kpi{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}.tk-kpi>div{flex:1 1 120px;border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:#fbfcfe}.tk-kpi small{display:block;color:var(--mut);font-size:12px}.tk-kpi b{font-size:22px}
+.tk-svg{width:100%;height:auto;display:block;background:#fbfcfe;border:1px solid var(--line);border-radius:14px}
+.tk-3d{width:100%;height:360px;border-radius:14px;border:1px solid var(--line);background:#0f1722;display:block;touch-action:none}
+.tk-tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;background:#eef4ff;color:#1f5fd1;font-weight:600;margin-right:4px}
+textarea.tk-ta{font:14px/1.5 "JetBrains Mono",ui-monospace,monospace;width:100%;min-height:140px;padding:10px;border:1px solid var(--line);border-radius:10px;background:#fbfcfe}
+@media (max-width:900px){.tk-nav{display:block!important;max-height:none;overflow:visible}.tk-br{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.tk-list{flex-direction:row;overflow-x:auto;gap:6px;padding-bottom:4px}.tk-gh{display:none}.tk-list a{flex:none;background:#fff;border-color:var(--line)}}
 /* periodic table */
 .pt-wrap{overflow-x:auto;margin:10px -4px 0;padding:4px}
 .pt{display:grid;grid-template-columns:repeat(18,minmax(40px,1fr));grid-template-rows:repeat(7,auto) 10px auto auto;gap:3px;min-width:760px}
@@ -92,7 +118,7 @@ main.tk{display:grid;grid-template-columns:250px minmax(0,1fr);gap:clamp(20px,3v
   <nav class="nav" aria-label="Site"><a class="brand" href="/?about"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.5l10.8 6.25v12.5L16 28.5 5.2 22.25V9.75z"/><path class="c" d="M9.5 19.5c1-6 6-9.5 12-8"/><path class="c" d="M19 8.3l3.1 3.1-3.6 2.3"/></svg>Bondline</a><a class="l" href="/daily/">Daily</a><a class="l" href="/bondle/">Bondle</a><a class="l" href="/lab/">Virtual lab</a><a class="l" href="/guides/">Guides</a><a class="open" href="/?app">Open the notebook</a></nav>
   <p class="crumb"><a href="/?about">Bondline</a> / <a href="/toolkit/">Toolkit</a></p>
   <h1>Chemistry toolkit</h1>
-  <p class="lede">Beyond organic: an interactive periodic table and calculators for physical and inorganic chemistry. Each one shows its working.</p>
+  <p class="lede">Every branch of chemistry in one place: calculators that show their working, simulations, 3D models, puzzles and practice. Pick a branch below, or see <a href="/chemistry/" style="color:#9cc2ff">the map of all chemistry</a>.</p>
 </header>
 <main class="tk">
   <nav class="tk-nav" id="tkNav" aria-label="Tools"></nav>
@@ -105,7 +131,7 @@ main.tk{display:grid;grid-template-columns:250px minmax(0,1fr);gap:clamp(20px,3v
 <footer class="bf">
   <div class="bf-in">
     <div class="bf-brand"><a class="bf-logo" href="/?about"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.5l10.8 6.25v12.5L16 28.5 5.2 22.25V9.75z"/><path class="c" d="M9.5 19.5c1-6 6-9.5 12-8"/><path class="c" d="M19 8.3l3.1 3.1-3.6 2.3"/></svg>Bondline</a><p>A free chemistry notebook: notes, curly-arrow mechanisms, spectra, courses and a virtual lab.</p><a class="bf-mail" href="mailto:bondlinenotes@gmail.com">bondlinenotes@gmail.com</a></div>
-    <nav class="bf-cols" aria-label="Footer"><div class="bf-col"><h2>Product</h2><ul><li><a href="/?app">Open the notebook</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/?app&whatsnew">What’s new</a></li><li><a href="/guides/">Guides</a></li><li><a href="/past-papers/">Past paper finder</a></li><li><a href="/reactions/">Reaction library</a></li></ul></div><div class="bf-col"><h2>Explore</h2><ul><li><a href="/lab/">Virtual chemistry lab</a></li><li><a href="/lab/nmr/">Virtual NMR spectrometer</a></li><li><a href="/toolkit/">Chemistry toolkit</a></li><li><a href="/learn/">Interactive lessons</a></li><li><a href="/bondle/">Bondle</a></li></ul></div><div class="bf-col"><h2>Bondline</h2><ul><li><a href="/about/">About</a></li><li><a href="/about/#lecturers">For lecturers</a></li><li><a href="/contact/">Contact us</a></li></ul></div><div class="bf-col"><h2>Legal</h2><ul><li><a href="/privacy/">Privacy policy</a></li><li><a href="/terms/">Terms of service</a></li><li><a href="/terms/#refunds">Refund policy</a></li></ul></div></nav>
+    <nav class="bf-cols" aria-label="Footer"><div class="bf-col"><h2>Product</h2><ul><li><a href="/?app">Open the notebook</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/?app&whatsnew">What’s new</a></li><li><a href="/guides/">Guides</a></li><li><a href="/past-papers/">Past paper finder</a></li><li><a href="/reactions/">Reaction library</a></li></ul></div><div class="bf-col"><h2>Explore</h2><ul><li><a href="/lab/">Virtual chemistry lab</a></li><li><a href="/lab/nmr/">Virtual NMR spectrometer</a></li><li><a href="/chemistry/">All of chemistry</a></li><li><a href="/toolkit/">Chemistry toolkit</a></li><li><a href="/learn/">Interactive lessons</a></li><li><a href="/bondle/">Bondle</a></li></ul></div><div class="bf-col"><h2>Bondline</h2><ul><li><a href="/about/">About</a></li><li><a href="/about/#lecturers">For lecturers</a></li><li><a href="/contact/">Contact us</a></li></ul></div><div class="bf-col"><h2>Legal</h2><ul><li><a href="/privacy/">Privacy policy</a></li><li><a href="/terms/">Terms of service</a></li><li><a href="/terms/#refunds">Refund policy</a></li></ul></div></nav>
   </div>
   <div class="bf-base"><span>© 2026 Bondline · Made in Malaysia</span><a href="/contact/">Questions? Get in touch</a></div>
 </footer>
