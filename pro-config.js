@@ -38,6 +38,10 @@ window.BONDLINE_PRO = {
   passDays: 150,
   examDays: 60,
   centre: { checkout: true, price: 'US$3', minSeats: 10, days: 150 },
+  // v44: the printable cheat sheet pack (one-off, STRIPE_PRICE_SHEETS on Netlify) and the Bondline Supporter
+  // monthly subscription (STRIPE_PRICE_SUPPORTER). checkout: false shows "opens soon" instead of a Buy button.
+  sheets: { price: 'US$5', checkout: true },
+  supporter: { price: 'US$3', checkout: true },
   streak: { freeLessons: 3, freeFreezes: 1, proFreezes: 3, repairDays: 30 }
 };
 // Works out which prices apply right now. Nothing to edit below.

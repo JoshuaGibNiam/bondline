@@ -6,4 +6,5 @@ var d=c.passDays||150;document.querySelectorAll('[data-days]').forEach(function(
 var x=c.examDays||60;document.querySelectorAll('[data-xweeks]').forEach(function(e){e.textContent=Math.round(x/7)+' weeks'});
 var ce=c.centre||{};document.querySelectorAll('[data-cprice]').forEach(function(e){if(ce.price)e.textContent=ce.price;was(e,'centre')});
 document.querySelectorAll('[data-cmonths]').forEach(function(e){e.textContent=Math.round((ce.days||150)/30)+' months'});
+document.querySelectorAll('[data-sprice]').forEach(function(e){if(c.sheets&&c.sheets.price)e.textContent=c.sheets.price});document.querySelectorAll('[data-supprice]').forEach(function(e){if(c.supporter&&c.supporter.price)e.textContent=c.supporter.price});
 var pv=document.getElementById('pv');if(pv&&!c.enforce)pv.hidden=false;})();

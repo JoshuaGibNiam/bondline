@@ -41,7 +41,7 @@
       var dark = getComputedStyle(root).colorScheme === 'dark';
       return dark ? '255,255,255' : '150,175,200';
     }
-    var rgb = colour();
+    var rgb = opts.rgb || colour();
 
     function size() {
       var r = host.getBoundingClientRect();
@@ -81,7 +81,7 @@
     var io = window.IntersectionObserver ? new IntersectionObserver(function (e) { visible = e[0].isIntersecting; kick(); }) : null;
     if (io) io.observe(host);
     var onVis = function () { kick(); };
-    var onScheme = function () { rgb = colour(); };
+    var onScheme = function () { rgb = opts.rgb || colour(); };
     document.addEventListener('visibilitychange', onVis);
     window.addEventListener('bondline:appearance', onScheme);
     kick();
@@ -97,7 +97,7 @@
     return stop;
   }
 
-  function auto() { var els = document.querySelectorAll('[data-snow]'); for (var i = 0; i < els.length; i++) snow(els[i], { density: 0.7 }); }
+  function auto() { var els = document.querySelectorAll('[data-snow]'); for (var i = 0; i < els.length; i++) snow(els[i], { density: 0.7, rgb: els[i].getAttribute('data-snow') === 'white' ? '255,255,255' : '' }); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', auto); else auto();
 
   window.BondlineSeason = { inSeason: inSeason, pref: pref, setPref: setPref, on: on, apply: apply, snow: snow };

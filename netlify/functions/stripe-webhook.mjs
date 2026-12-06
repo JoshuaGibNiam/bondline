@@ -14,6 +14,7 @@
 // Every checkout carries metadata: uid (the Bondline account that gets Pro; for a purchase from the
 // "ask a parent" page this is the student's account, not the buyer's), plan and seats.
 import crypto from 'node:crypto';
+import { ensureGift, voidGift } from '../shared/store.mjs';
 
 const DAY = 864e5;
 const env = k => (process.env[k] || '').trim();
@@ -43,11 +44,16 @@ export default async (req) => {
     const m = o.metadata || {}, uid = String(m.uid || o.client_reference_id || ''), plan = String(m.plan || '');
     if (o.mode !== 'payment') return ok('Subscription: handled by its own events');
     if (o.payment_status !== 'paid') return ok('Not paid yet');
+    // A gift code: no account yet. Make the code now so it exists even if the buyer closes the page.
+    if (m.kind === 'giftcode') { await ensureGift(o); return ok('Gift code ready'); }
     if (!validUid(uid)) return ok('No Bondline account on this order');
     const id = String(o.payment_intent || o.id);
     const email = String(o.customer_details?.email || o.customer_email || '');
     if (plan === 'semester' || plan === 'exam') {
       return ok((await once(id, () => grantPass(uid, plan, id, email, m.from === 'gift', now))) ? 'OK' : 'Already recorded');
+    }
+    if (plan === 'sheets') {
+      return ok((await once(id, async () => { await fsPatch(`entitlements/${uid}`, { sheets: 1, sheetsOrder: id, updated: now }); })) ? 'OK' : 'Already recorded');
     }
     if (plan === 'centre') {
       // A centre licence: Pro for the students in this teacher's classes, up to `seats` students in each class.
@@ -82,11 +88,13 @@ export default async (req) => {
   if (type.startsWith('customer.subscription.')) {
     const uid = String(o.metadata?.uid || '');
     if (!validUid(uid)) return ok('No Bondline account on this subscription');
+    // Bondline Supporter (version 44) is its own subscription with its own fields, so it never touches Pro.
+    const P = o.metadata?.plan === 'supporter' ? { until: 'supUntil', status: 'supStatus', id: 'supId', at: 'supAt' } : { until: 'subUntil', status: 'subStatus', id: 'subId', at: 'subAt' };
     const id = String(o.id || ''), at = (+ev.created || 0) * 1000 || now;
     // Stripe can deliver events out of order (or retry an old one). Skip any event older than the one
     // already recorded, so a late "past_due" can't overwrite a newer "active".
     const cur = await fsGet(`entitlements/${uid}`);
-    if (cur && cur.subId === id && +(cur.subAt || 0) > at) return ok('Older event ignored');
+    if (cur && cur[P.id] === id && +(cur[P.at] || 0) > at) return ok('Older event ignored');
     const end = (+o.current_period_end || +o.items?.data?.[0]?.current_period_end || 0) * 1000;
     const st = String(o.status || '');
     let until = null, status = st;
@@ -95,7 +103,7 @@ export default async (req) => {
     else if (st === 'active' || st === 'trialing' || st === 'past_due') until = end + 3 * DAY; // 3 days' grace for late renewals
     else if (st === 'unpaid' || st === 'incomplete_expired' || st === 'paused') until = 0;
     if (until == null) return ok('Ignored status ' + st); // "incomplete": the first payment hasn't gone through yet
-    const fields = { subUntil: until, subStatus: status, subId: id, subAt: at, updated: now };
+    const fields = { [P.until]: until, [P.status]: status, [P.id]: id, [P.at]: at, updated: now };
     if (env('STRIPE_PORTAL_URL')) fields.portal = env('STRIPE_PORTAL_URL');
     await fsPatch(`entitlements/${uid}`, fields);
     return ok();
@@ -165,12 +173,18 @@ async function grantCentre(uid, seats, id, email, now) {
   await fsPatch(`passes/${uid}`, { ...next, order: id, seatsBefore: curSeats, untilBefore: curUntil, at: now, ...(email ? { email } : {}) });
 }
 async function undoPayment(id, m, now) {
-  if (!m.uid && id && env('STRIPE_SECRET_KEY')) {
+  if (!m.uid && !m.kind && id && env('STRIPE_SECRET_KEY')) {
     const r = await fetch('https://api.stripe.com/v1/payment_intents/' + encodeURIComponent(id), { headers: { authorization: 'Bearer ' + env('STRIPE_SECRET_KEY') } });
     if (r.ok) m = (await r.json()).metadata || {};
   }
   const uid = String(m.uid || ''), plan = String(m.plan || '');
+  if (m.kind === 'giftcode' && id) return voidGift(id, now);
   if (!/^[A-Za-z0-9_-]{6,128}$/.test(uid) || !id) return 'Nothing to undo';
+  if (plan === 'sheets') {
+    const cur = await fsGet(`entitlements/${uid}`);
+    if (cur?.sheetsOrder === id) await fsPatch(`entitlements/${uid}`, { sheets: 0, updated: now });
+    return 'OK';
+  }
   if (plan === 'semester' || plan === 'exam') {
     const cur = await fsGet(`entitlements/${uid}`);
     if (cur?.passOrder === id) await fsPatch(`entitlements/${uid}`, { passUntil: +(cur.passFrom || 0), updated: now }); // back to what they had before
