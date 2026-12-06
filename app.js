@@ -13447,7 +13447,8 @@ CHANGELOG.unshift({v:'35',d:'20 November 2026',t:'Full syllabus checklists',item
   const _aa=applyAppearance;applyAppearance=function(a,save){_aa(a,save);try{window.dispatchEvent(new Event('bondline:appearance'))}catch(e){}};
   function v43SeasonUI(){const p=SEA()?SEA().pref():'auto';document.querySelectorAll('[data-seapref]').forEach(b=>{const on=b.dataset.seapref===p;b.classList.toggle('on',on);b.setAttribute('aria-checked',on)})}
   document.addEventListener('click',e=>{const b=e.target.closest('[data-seapref]');if(!b||!SEA())return;SEA().setPref(b.dataset.seapref);v43SeasonUI();if(App.mode==='home')renderHome()});
-  document.addEventListener('click',e=>{if(e.target.closest('#appearBtn,.appear-btn'))setTimeout(v43SeasonUI,0)});
+  document.addEventListener('click',e=>{if(e.target.closest('#appearBtn,.appear-btn,#openSettings,[data-open-settings]'))setTimeout(v43SeasonUI,0)});
+  try{v43SeasonUI()}catch(e){}
 
   // Festive greeting on the right days only.
   const _gr=greet;greet=function(){const S=SEA();if(S&&S.on()){const d=new Date(),m=d.getMonth(),n=d.getDate();if(m===11&&(n===24||n===25))return'Merry Christmas';if((m===11&&n===31)||(m===0&&n===1))return'Happy New Year'}return _gr()};
