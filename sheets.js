@@ -374,3 +374,701 @@ body:`
 <p>A reaction is feasible when E°<sub>cell</sub> &gt; 0. The more positive E°, the stronger the oxidising agent.</p></div>
 `}
 ];
+
+// ---------- Page 2 of each sheet (version 44.1: every sheet is double-sided) ----------
+window.BL_SHEETS_P2 = {
+groups:`
+<div class="cs-box"><h3>Types of formula</h3>
+<table class="cs-t"><tbody>
+<tr><td>Molecular</td><td>actual atoms: C₄H₁₀O</td></tr>
+<tr><td>Empirical</td><td>simplest whole-number ratio: C₂H₆O → C₂H₆O; C₄H₈ → CH₂</td></tr>
+<tr><td>Structural</td><td>CH₃CH₂CH₂CH₂OH</td></tr>
+<tr><td>Displayed</td><td>every atom and every bond drawn</td></tr>
+<tr><td>Skeletal</td><td>zig-zag lines; each corner or end is a C; H on C not shown; heteroatoms and their H shown <i data-smi="CCCCO"></i></td></tr>
+</tbody></table></div>
+<div class="cs-box"><h3>Homologous series</h3>
+<table class="cs-t"><thead><tr><th>Series</th><th>General formula</th></tr></thead><tbody>
+<tr><td>Alkanes</td><td>CₙH₂ₙ₊₂</td></tr><tr><td>Alkenes, cycloalkanes</td><td>CₙH₂ₙ</td></tr><tr><td>Alkynes</td><td>CₙH₂ₙ₋₂</td></tr>
+<tr><td>Alcohols, ethers</td><td>CₙH₂ₙ₊₁OH (CₙH₂ₙ₊₂O)</td></tr><tr><td>Aldehydes, ketones</td><td>CₙH₂ₙO</td></tr>
+<tr><td>Carboxylic acids, esters</td><td>CₙH₂ₙO₂</td></tr><tr><td>Halogenoalkanes</td><td>CₙH₂ₙ₊₁X</td></tr><tr><td>Amines</td><td>CₙH₂ₙ₊₁NH₂</td></tr>
+</tbody></table>
+<p>Each member differs by CH₂. Same functional group means similar chemistry; physical properties change gradually.</p></div>
+<div class="cs-box"><h3>Substituent names</h3>
+<table class="cs-t"><tbody>
+<tr><td>isopropyl (propan-2-yl)</td><td>(CH₃)₂CH–</td></tr>
+<tr><td>isobutyl (2-methylpropyl)</td><td>(CH₃)₂CHCH₂–</td></tr>
+<tr><td>sec-butyl (butan-2-yl)</td><td>CH₃CH₂CH(CH₃)–</td></tr>
+<tr><td>tert-butyl (2-methylpropan-2-yl)</td><td>(CH₃)₃C–</td></tr>
+<tr><td>vinyl (ethenyl)</td><td>CH₂=CH–</td></tr>
+<tr><td>allyl (prop-2-en-1-yl)</td><td>CH₂=CHCH₂–</td></tr>
+<tr><td>phenyl / benzyl</td><td>C₆H₅– / C₆H₅CH₂–</td></tr>
+<tr><td>acetyl (ethanoyl)</td><td>CH₃CO–</td></tr>
+</tbody></table></div>
+<div class="cs-box"><h3>Benzene rings</h3>
+<p>Number the ring to give the lowest locants; with a named parent (phenol, benzoic acid, phenylamine) the group in the name is C1.</p>
+<p><b>ortho</b> = 1,2 · <b>meta</b> = 1,3 · <b>para</b> = 1,4.</p>
+<p><i data-smi="Cc1ccc(O)cc1"></i> 4-methylphenol (p-cresol) &nbsp; <i data-smi="OC(=O)c1ccccc1O"></i> 2-hydroxybenzoic acid</p></div>
+<div class="cs-box"><h3>Esters, amides and amines</h3>
+<p><b>Esters:</b> alkyl part (from the alcohol) first, then the acid part as -oate. CH₃COOCH₂CH₃ = ethyl ethanoate; HCOOCH₃ = methyl methanoate.</p>
+<p><b>Amides:</b> groups on N get the locant N: CH₃CONHCH₃ = N-methylethanamide.</p>
+<p><b>Amines:</b> longest chain on N is the parent; other groups get N-: CH₃CH₂NHCH₃ = N-methylethanamine. (CH₃)₃N = N,N-dimethylmethanamine (trimethylamine).</p></div>
+<div class="cs-box"><h3>More naming rules</h3><ul>
+<li>Two or more of the same group: di-, tri-, tetra- with a locant for each: 2,2-dimethylbutane.</li>
+<li>Commas between numbers, hyphens between numbers and words.</li>
+<li>Aldehydes and acids are always C1, so no locant is needed: butanal, not butan-1-al.</li>
+<li>Ring carbons carrying the principal group are C1: 3-methylcyclohexanol.</li>
+<li>Choose the parent chain by the principal group first, length second.</li></ul></div>
+<div class="cs-box"><h3>Boiling points</h3><ul>
+<li><b>Longer chain</b> → more London forces → higher bp.</li>
+<li><b>Branching</b> → less surface contact → lower bp (pentane 36 °C, 2,2-dimethylpropane 10 °C).</li>
+<li><b>Hydrogen bonding</b> (O–H, N–H) raises bp a lot: ethanol 78 °C vs methoxymethane −24 °C.</li>
+<li>Carboxylic acids form hydrogen-bonded <b>dimers</b>, so they boil higher than alcohols of similar mass.</li>
+<li>Small alcohols, acids and amines dissolve in water (hydrogen bonds); solubility falls as the chain grows.</li></ul></div>
+<div class="cs-box"><h3>Common mistakes</h3><ul>
+<li>"2-ethylpropane" is really 2-methylbutane: always find the longest chain.</li>
+<li>Locants: 1,1,2 beats 1,2,2 at the first point of difference.</li>
+<li>Ketone or alcohol in a ring with a substituent: number from the principal group.</li>
+<li>Don't put the alkyl group of an ester at the end: it's methyl propanoate, not propanoate methyl.</li></ul></div>
+`,
+snse:`
+<div class="cs-box"><h3>Worked decisions</h3>
+<table class="cs-t"><thead><tr><th>Substrate + reagent</th><th>Main outcome</th></tr></thead><tbody>
+<tr><td>CH₃CH₂Br + NaOH(aq), warm</td><td>SN2 → ethanol</td></tr>
+<tr><td>CH₃CH₂Br + KOtBu</td><td>E2 → ethene (bulky base)</td></tr>
+<tr><td>(CH₃)₃CBr + H₂O / ethanol</td><td>SN1 → 2-methylpropan-2-ol (some E1)</td></tr>
+<tr><td>(CH₃)₃CBr + NaOEt in ethanol, heat</td><td>E2 → 2-methylpropene</td></tr>
+<tr><td>2-bromobutane + NaOEt, heat</td><td>E2 → but-2-ene (trans major) + but-1-ene</td></tr>
+<tr><td>2-bromobutane + KOtBu</td><td>E2 → but-1-ene (Hofmann)</td></tr>
+<tr><td>2-bromobutane + NaCN in DMSO</td><td>SN2 → 2-methylbutanenitrile, inverted</td></tr>
+<tr><td>(R)-2-bromobutane + H₂O</td><td>SN1 (slow) → racemic butan-2-ol</td></tr>
+<tr><td>Butan-2-ol + conc. H₂SO₄, 170 °C</td><td>E1 → mostly but-2-ene</td></tr>
+<tr><td>2-methylpropan-2-ol + HCl(conc.)</td><td>SN1 → 2-chloro-2-methylpropane</td></tr>
+</tbody></table></div>
+<div class="cs-box"><h3>Energy profiles</h3>
+<p><b>SN2 / E2:</b> one hump; the top is the transition state, with partial bonds to both nucleophile (or base) and leaving group.</p>
+<p><b>SN1 / E1:</b> two humps with the carbocation in the dip. The first step (forming the cation) has the higher barrier, so it is rate-determining.</p>
+<p>Anything that stabilises the cation (alkyl groups, resonance, a polar protic solvent) lowers that barrier.</p></div>
+<div class="cs-box"><h3>Telling them apart by experiment</h3><ul>
+<li><b>Order:</b> double [Nu⁻]. Rate doubles → SN2; no change → SN1.</li>
+<li><b>Stereochemistry:</b> an optically active substrate gives an inverted product (SN2) or a racemate (SN1).</li>
+<li><b>Rearranged products</b> mean a carbocation, so SN1 or E1.</li>
+<li><b>Rate vs halogen:</b> RI &gt; RBr &gt; RCl for both, because C–X bond strength controls it.</li></ul></div>
+<div class="cs-box"><h3>SN2 in detail</h3><p>The nucleophile attacks the σ* orbital of C–X from the back, 180° from the leaving group. The three other groups flip like an umbrella in the wind.</p>
+<p>Relative SN2 rate: CH₃X ≫ 1° &gt; 2° ≫ 3° (no reaction). Neopentyl halides are very slow despite being 1°.</p>
+<p>Allylic and benzylic halides react fast by both SN1 and SN2.</p></div>
+<div class="cs-box"><h3>Alcohols as substrates</h3><p>OH⁻ is a poor leaving group. Options:</p><ul>
+<li><b>Protonate</b> with strong acid: R–OH₂⁺ loses water (3°, 2° via SN1/E1; 1° via SN2).</li>
+<li><b>Tosylate</b> (TsCl, pyridine): keeps configuration at C, then SN2 inverts.</li>
+<li><b>SOCl₂ or PBr₃</b>: R–OH → R–Cl or R–Br (PBr₃ inverts at the carbon).</li></ul></div>
+<div class="cs-box"><h3>Vinyl and aryl halides</h3><p>Halogens on C=C or a benzene ring don't do SN1 or SN2 under normal conditions: the C–X bond is stronger (partial double-bond character) and backside attack is blocked.</p></div>
+<div class="cs-box"><h3>Common exam mistakes</h3><ul>
+<li>Drawing SN2 at a tertiary carbon.</li>
+<li>Curly arrow from the minus sign instead of a lone pair.</li>
+<li>Forgetting the δ+ and δ− on C–X, or the lone pair on the nucleophile.</li>
+<li>For E2, forgetting that the base removes an H on the carbon <i>next to</i> C–X.</li>
+<li>Writing "OH⁻ attacks" in SN1; the nucleophile there is usually water.</li></ul></div>
+<div class="cs-box"><h3>Quick checklist</h3><ol>
+<li>What kind of carbon carries the leaving group?</li>
+<li>Is the reagent a strong base, a good nucleophile, both, or neither?</li>
+<li>Protic or aprotic solvent? Heat?</li>
+<li>Any stereocentre to invert or racemise?</li>
+<li>Any cation that could rearrange?</li></ol></div>
+`,
+reactions:`
+<div class="cs-box"><h3>Oxidising and reducing agents compared</h3>
+<table class="cs-t"><thead><tr><th>Reagent</th><th>Does</th><th>Leaves alone</th></tr></thead><tbody>
+<tr><td>K₂Cr₂O₇ / H⁺</td><td>1° → aldehyde → acid; 2° → ketone</td><td>3° alcohols, ketones</td></tr>
+<tr><td>KMnO₄ / H⁺</td><td>as above (stronger); alkenes → diols or cleavage; alkylbenzene → benzoic acid</td><td>benzene ring</td></tr>
+<tr><td>PCC (university)</td><td>1° → aldehyde, stops there</td><td>–</td></tr>
+<tr><td>NaBH₄</td><td>aldehydes, ketones → alcohols</td><td>C=C, esters, acids, amides</td></tr>
+<tr><td>LiAlH₄ (dry ether)</td><td>aldehydes, ketones, acids, esters → alcohols; amides, nitriles → amines</td><td>isolated C=C</td></tr>
+<tr><td>H₂ / Ni or Pt</td><td>C=C, C≡C, C=O, C≡N</td><td>benzene (needs harsh conditions)</td></tr>
+<tr><td>Sn / conc. HCl</td><td>Ar–NO₂ → Ar–NH₂</td><td>–</td></tr>
+</tbody></table></div>
+<div class="cs-box"><h3>Making C–C bonds</h3>
+<table class="cs-t"><tbody>
+<tr><td>R–X + KCN (ethanol)</td><td>R–CN: chain +1 C, then hydrolyse or reduce</td></tr>
+<tr><td>Aldehyde/ketone + HCN</td><td>2-hydroxynitrile, +1 C</td></tr>
+<tr><td>Friedel–Crafts</td><td>benzene + RCl or RCOCl, AlCl₃</td></tr>
+<tr><td>Grignard (RMgBr, dry ether)</td><td>+ HCHO → 1° alcohol; + RCHO → 2°; + ketone → 3°; + CO₂ → acid</td></tr>
+<tr><td>Aldol (university)</td><td>enolate + aldehyde → β-hydroxy carbonyl</td></tr>
+</tbody></table></div>
+<div class="cs-box"><h3>Directing effects on benzene</h3>
+<table class="cs-t"><thead><tr><th>Group on ring</th><th>Effect</th><th>Directs to</th></tr></thead><tbody>
+<tr><td>–OH, –NH₂, –OR</td><td>strongly activating</td><td>2,4 (ortho, para)</td></tr>
+<tr><td>–CH₃, alkyl</td><td>activating</td><td>2,4</td></tr>
+<tr><td>–Cl, –Br, –I</td><td>deactivating</td><td>2,4</td></tr>
+<tr><td>–NO₂, –CN, –COOH, –CHO, –COR</td><td>deactivating</td><td>3 (meta)</td></tr>
+</tbody></table>
+<p>Phenol and phenylamine react with bromine water without a catalyst, because O and N lone pairs feed electron density into the ring.</p></div>
+<div class="cs-box"><h3>Polymers</h3>
+<table class="cs-t"><tbody>
+<tr><td><b>Addition</b></td><td>C=C monomers, no by-product: poly(ethene), poly(propene), PVC (chloroethene), PTFE. Repeat unit has 2 C in the main chain. Not biodegradable.</td></tr>
+<tr><td><b>Polyester</b></td><td>diacid (or diacyl chloride) + diol, loses H₂O (or HCl): PET (Terylene). Ester links hydrolyse.</td></tr>
+<tr><td><b>Polyamide</b></td><td>diacid + diamine: nylon-6,6 (hexanedioic acid + 1,6-diaminohexane); Kevlar (aromatic). Proteins are polyamides of amino acids.</td></tr>
+</tbody></table></div>
+<div class="cs-box"><h3>Acidity and basicity</h3>
+<p><b>Acid strength:</b> carboxylic acid &gt; phenol &gt; water &gt; alcohol. Only acids fizz with Na₂CO₃; phenol reacts with NaOH but not Na₂CO₃.</p>
+<p><b>Base strength:</b> alkylamines &gt; ammonia &gt; phenylamine &gt; amides (not basic). Alkyl groups push electrons onto N; in phenylamine the lone pair is delocalised into the ring.</p></div>
+<div class="cs-box"><h3>Planning a synthesis</h3><ol>
+<li>Compare start and target: count carbons and note functional groups.</li>
+<li>Extra C? Use KCN, HCN, Grignard or Friedel–Crafts.</li>
+<li>Work backwards from the target (retrosynthesis).</li>
+<li>Give reagents <b>and</b> conditions for every step, and name any intermediate.</li>
+<li>Fewer steps means a higher overall yield: 3 steps at 70% each gives 34%.</li></ol></div>
+<div class="cs-box"><h3>Key routes</h3>
+<p>alkane → (Cl₂, UV) halogenoalkane → (NaOH aq) alcohol → (Cr₂O₇²⁻, distil) aldehyde → (Cr₂O₇²⁻, reflux) acid → (ROH, H₂SO₄) ester</p>
+<p>halogenoalkane → (KCN) nitrile → (H₃O⁺) acid, or → (LiAlH₄) amine</p>
+<p>alkene → (H₂O, H₃PO₄) alcohol; alcohol → (conc. H₂SO₄) alkene</p>
+<p>benzene → (HNO₃/H₂SO₄) nitrobenzene → (Sn/HCl) phenylamine → (HNO₂, &lt;10 °C) diazonium → azo dye</p></div>
+`,
+tests:`
+<div class="cs-box"><h3>Transition metal ion colours</h3>
+<table class="cs-t"><tbody>
+<tr><td>[Cu(H₂O)₆]²⁺</td><td>blue</td></tr>
+<tr><td>[Cu(NH₃)₄(H₂O)₂]²⁺</td><td>deep blue</td></tr>
+<tr><td>[CuCl₄]²⁻</td><td>yellow-green</td></tr>
+<tr><td>[Fe(H₂O)₆]²⁺</td><td>pale green</td></tr>
+<tr><td>[Fe(H₂O)₆]³⁺</td><td>yellow-brown (pale violet when pure)</td></tr>
+<tr><td>[Co(H₂O)₆]²⁺ / [CoCl₄]²⁻</td><td>pink / blue</td></tr>
+<tr><td>[Cr(H₂O)₆]³⁺</td><td>green (violet when pure)</td></tr>
+<tr><td>CrO₄²⁻ / Cr₂O₇²⁻</td><td>yellow / orange</td></tr>
+<tr><td>MnO₄⁻ / Mn²⁺</td><td>purple / very pale pink</td></tr>
+<tr><td>[Ni(H₂O)₆]²⁺</td><td>green</td></tr>
+<tr><td>V: +5, +4, +3, +2</td><td>yellow, blue, green, violet (Zn + acid)</td></tr>
+</tbody></table></div>
+<div class="cs-box"><h3>Halogens</h3>
+<table class="cs-t"><thead><tr><th></th><th>In water</th><th>In hexane</th></tr></thead><tbody>
+<tr><td>Cl₂</td><td>pale green / colourless</td><td>pale green</td></tr>
+<tr><td>Br₂</td><td>orange / yellow</td><td>orange-red</td></tr>
+<tr><td>I₂</td><td>brown</td><td>violet</td></tr></tbody></table>
+<p><b>Displacement:</b> a more reactive halogen displaces a less reactive halide: Cl₂ + 2Br⁻ → 2Cl⁻ + Br₂. Iodine + starch → blue-black.</p></div>
+<div class="cs-box"><h3>Precipitate colours</h3>
+<table class="cs-t cs-c"><tbody>
+<tr><td>AgCl white</td><td>AgBr cream</td><td>AgI yellow</td></tr>
+<tr><td>BaSO₄ white</td><td>PbI₂ bright yellow</td><td>PbCl₂ white</td></tr>
+<tr><td>CuCO₃ green</td><td>Cu(OH)₂ blue</td><td>Fe(OH)₃ red-brown</td></tr>
+<tr><td>CaCO₃ white</td><td>Ag₂CO₃ pale yellow</td><td>MnO₂ brown-black</td></tr></tbody></table></div>
+<div class="cs-box"><h3>Indicators</h3>
+<table class="cs-t"><thead><tr><th>Indicator</th><th>Acid</th><th>Alkali</th><th>pH range</th></tr></thead><tbody>
+<tr><td>Methyl orange</td><td>red</td><td>yellow</td><td>3.1–4.4</td></tr>
+<tr><td>Bromothymol blue</td><td>yellow</td><td>blue</td><td>6.0–7.6</td></tr>
+<tr><td>Phenolphthalein</td><td>colourless</td><td>pink</td><td>8.3–10.0</td></tr>
+<tr><td>Litmus</td><td>red</td><td>blue</td><td>5–8</td></tr>
+<tr><td>Universal indicator</td><td>red → orange → yellow</td><td>green (7) → blue → purple</td><td>1–14</td></tr></tbody></table>
+<table class="cs-t"><thead><tr><th>Titration</th><th>Use</th></tr></thead><tbody>
+<tr><td>strong acid + strong base</td><td>either</td></tr>
+<tr><td>weak acid + strong base</td><td>phenolphthalein</td></tr>
+<tr><td>strong acid + weak base</td><td>methyl orange</td></tr>
+<tr><td>weak acid + weak base</td><td>no sharp end point: use a pH meter</td></tr>
+<tr><td>KMnO₄ redox</td><td>self-indicating: first permanent pink</td></tr>
+<tr><td>iodine–thiosulfate</td><td>starch near the end: blue-black → colourless</td></tr></tbody></table></div>
+<div class="cs-box"><h3>Practical techniques</h3>
+<table class="cs-t"><tbody>
+<tr><td>Reflux</td><td>heat for a long time without losing volatile liquid</td></tr>
+<tr><td>Simple / fractional distillation</td><td>separate liquids by boiling point; collect at the right temperature</td></tr>
+<tr><td>Separating funnel</td><td>immiscible layers; wash with NaHCO₃(aq) to remove acid, dry with anhydrous MgSO₄ or CaCl₂</td></tr>
+<tr><td>Recrystallisation</td><td>dissolve in the minimum hot solvent, filter hot, cool slowly, filter under reduced pressure, wash with cold solvent, dry</td></tr>
+<tr><td>Melting point</td><td>pure: sharp, matches the data value; impure: lower and over a range</td></tr>
+<tr><td>Chromatography</td><td>R<sub>f</sub> = distance moved by spot ÷ distance moved by solvent front</td></tr>
+<tr><td>Titration</td><td>concordant titres within 0.10 cm³; read the bottom of the meniscus</td></tr>
+</tbody></table></div>
+<div class="cs-box"><h3>Safety in one line each</h3><ul>
+<li>Concentrated acids and alkalis: corrosive. Wear goggles and gloves.</li>
+<li>Organic solvents: flammable. No naked flames; use a water bath or heating mantle.</li>
+<li>Toxic gases (Cl₂, SO₂, NO₂, HCN): fume cupboard.</li>
+<li>Never heat a sealed system; add anti-bumping granules before heating.</li></ul></div>
+`,
+irms:`
+<div class="cs-box"><h3>Worked example: C₃H₆O</h3>
+<table class="cs-t"><thead><tr><th></th><th>Propanal</th><th>Propanone</th></tr></thead><tbody>
+<tr><td>IR</td><td>1730 + 2720 and 2820</td><td>1715, no aldehyde C–H</td></tr>
+<tr><td>MS</td><td>m/z 29 (CHO⁺, C₂H₅⁺) strong</td><td>m/z 43 (CH₃CO⁺) base peak</td></tr>
+<tr><td>Tollens'</td><td>silver mirror</td><td>no change</td></tr>
+<tr><td>¹H NMR</td><td>3 signals; δ 9.8 (t, 1H)</td><td>1 signal; δ 2.2 (s, 6H)</td></tr>
+</tbody></table>
+<p>Prop-2-en-1-ol (also C₃H₆O) would show broad O–H at 3300 and C=C at 1650, with no C=O.</p></div>
+<div class="cs-box"><h3>Fragmentation patterns</h3><ul>
+<li><b>α-cleavage:</b> ketones, amines, alcohols and ethers break at the C–C bond next to the heteroatom, giving a resonance-stabilised cation (RC≡O⁺, CH₂=NH₂⁺, CH₂=OH⁺).</li>
+<li><b>Alcohols:</b> weak M⁺, strong M−18 (loss of water), m/z 31 for 1° alcohols.</li>
+<li><b>Benzylic cleavage:</b> alkylbenzenes give m/z 91.</li>
+<li><b>McLafferty rearrangement:</b> carbonyls with a γ-H lose an alkene, giving an even-mass fragment (m/z 44 for aldehydes, 58 for methyl ketones, 60 for acids).</li>
+<li>The more stable the cation (3° &gt; 2° &gt; 1°, acylium, benzyl), the taller its peak.</li></ul></div>
+<div class="cs-box"><h3>High-resolution mass spec</h3>
+<table class="cs-t cs-c"><tbody><tr><td>¹²C 12.0000</td><td>¹H 1.0078</td><td>¹⁶O 15.9949</td><td>¹⁴N 14.0031</td></tr></tbody></table>
+<p>Exact mass separates formulae with the same nominal mass: CO 27.9949, N₂ 28.0062, C₂H₄ 28.0313.</p>
+<p><b>Nitrogen rule:</b> an odd M⁺ means an odd number of N atoms.</p></div>
+<div class="cs-box"><h3>Elemental analysis</h3><ol>
+<li>Divide each % by the A<sub>r</sub>.</li>
+<li>Divide by the smallest answer.</li>
+<li>Scale to whole numbers: the empirical formula.</li>
+<li>M<sub>r</sub> (from M⁺) ÷ empirical mass = multiplier.</li></ol>
+<p>Example: C 40.0%, H 6.7%, O 53.3% → CH₂O; M⁺ = 60 → C₂H₄O₂ (ethanoic acid or methyl methanoate).</p>
+<p><b>Combustion:</b> mass of C = mass CO₂ × 12/44; mass of H = mass H₂O × 2/18.</p></div>
+<div class="cs-box"><h3>UV–visible spectroscopy</h3>
+<p>Absorption comes from electrons moving to higher orbitals (π → π*, n → π*). More <b>conjugation</b> → smaller energy gap → longer λ<sub>max</sub>; enough conjugation puts it in the visible, so the compound is coloured (β-carotene, azo dyes).</p>
+<p><b>Beer–Lambert law:</b> A = εcl (A absorbance, ε molar absorptivity, c concentration, l path length in cm). A = log(I₀/I).</p></div>
+<div class="cs-box"><h3>IR: extra details</h3><ul>
+<li>C–H stretches: just <b>above 3000</b> means sp² or sp; just <b>below 3000</b> means sp³.</li>
+<li>Hydrogen bonding broadens O–H; a sharp O–H near 3600 is a "free" O–H (gas phase or dilute).</li>
+<li>Aromatic rings show weak overtone bumps at 1650–2000 and C–H bends at 690–900.</li>
+<li>Greenhouse gases absorb IR because their bonds change dipole as they vibrate (CO₂, H₂O, CH₄).</li></ul></div>
+<div class="cs-box"><h3>Solving a structure, step by step</h3><ol>
+<li><b>Formula</b> from MS or elemental analysis; work out the degree of unsaturation.</li>
+<li><b>IR:</b> which functional groups are there (and which are definitely not)?</li>
+<li><b>¹³C NMR:</b> how many carbon environments, and any C=O?</li>
+<li><b>¹H NMR:</b> environments, integration, splitting, shift.</li>
+<li><b>Build</b> fragments, join them, and check the structure against every spectrum.</li></ol></div>
+`,
+nmr:`
+<div class="cs-box"><h3>Counting environments</h3>
+<table class="cs-t"><thead><tr><th>Compound</th><th>¹H signals</th><th>¹³C signals</th></tr></thead><tbody>
+<tr><td>Ethanol, CH₃CH₂OH</td><td>3</td><td>2</td></tr>
+<tr><td>Propan-2-ol, (CH₃)₂CHOH</td><td>3</td><td>2</td></tr>
+<tr><td>Propanone</td><td>1</td><td>2</td></tr>
+<tr><td>Methyl propanoate</td><td>3</td><td>4</td></tr>
+<tr><td>Benzene</td><td>1</td><td>1</td></tr>
+<tr><td>Methylbenzene</td><td>4 (ring H often overlap)</td><td>5</td></tr>
+<tr><td>1,4-dimethylbenzene</td><td>2</td><td>3</td></tr>
+<tr><td>2-methylpropan-2-ol</td><td>2</td><td>2</td></tr>
+</tbody></table>
+<p>Look for symmetry: a mirror plane or rotation axis makes atoms equivalent.</p></div>
+<div class="cs-box"><h3>Worked example: ethyl ethanoate</h3>
+<p><i data-smi="CCOC(C)=O"></i> CH₃COOCH₂CH₃</p>
+<table class="cs-t"><thead><tr><th>δ</th><th>Split</th><th>H</th><th>Assignment</th></tr></thead><tbody>
+<tr><td>1.26</td><td>triplet</td><td>3</td><td>O–CH₂–<b>CH₃</b> (next to CH₂)</td></tr>
+<tr><td>2.05</td><td>singlet</td><td>3</td><td><b>CH₃</b>–C=O (no H neighbours)</td></tr>
+<tr><td>4.12</td><td>quartet</td><td>2</td><td>O–<b>CH₂</b> (next to CH₃, next to O)</td></tr></tbody></table>
+<p>¹³C: δ 14 (CH₃), 21 (CH₃C=O), 60 (OCH₂), 171 (C=O).</p></div>
+<div class="cs-box"><h3>Benzene ring patterns</h3>
+<table class="cs-t"><tbody>
+<tr><td>Monosubstituted</td><td>5H; one multiplet, or 2H + 2H + 1H</td></tr>
+<tr><td>1,4- (para), different groups</td><td>two doublets, 2H each: a "roofed" AA′BB′ pattern</td></tr>
+<tr><td>1,2- (ortho)</td><td>4H, complex multiplets</td></tr>
+<tr><td>1,3- (meta)</td><td>4H; often a singlet-like H between the groups</td></tr>
+</tbody></table>
+<p>Electron-donating groups (OH, OCH₃, NH₂) shift ring H upfield (lower δ); withdrawing groups (NO₂, C=O) shift them downfield.</p></div>
+<div class="cs-box"><h3>More on splitting</h3><ul>
+<li>Equivalent protons don't split each other (CH₃ in ethane is a singlet).</li>
+<li>Splitting usually reaches only H on <b>adjacent</b> carbons (3 bonds away).</li>
+<li>Two different neighbour sets: (n + 1)(m + 1) peaks, e.g. a doublet of triplets. With similar J it simplifies to n + m + 1.</li>
+<li>"Roofing": coupled multiplets lean towards each other.</li>
+<li>O–H and N–H rarely split or get split in normal samples (fast exchange).</li></ul></div>
+<div class="cs-box"><h3>Practical points</h3>
+<table class="cs-t"><tbody>
+<tr><td>Solvent</td><td>CDCl₃ (no ¹H signal; residual CHCl₃ at δ 7.26; ¹³C triplet at δ 77)</td></tr>
+<tr><td>Reference</td><td>TMS, Si(CH₃)₄: δ 0, one sharp signal, inert, volatile</td></tr>
+<tr><td>D₂O shake</td><td>O–H and N–H exchange to O–D and disappear</td></tr>
+<tr><td>Field strength</td><td>higher field (e.g. 600 MHz) spreads signals out; J in Hz stays the same</td></tr>
+<tr><td>Integration</td><td>gives a ratio, so scale it to the molecular formula</td></tr></tbody></table></div>
+<div class="cs-box"><h3>2D NMR (university)</h3>
+<table class="cs-t"><tbody>
+<tr><td>COSY</td><td>¹H–¹H coupling: which H are neighbours</td></tr>
+<tr><td>HSQC</td><td>each C with the H directly on it</td></tr>
+<tr><td>HMBC</td><td>C and H two or three bonds apart: joins fragments across C=O and heteroatoms</td></tr>
+<tr><td>NOESY</td><td>H close in space: stereochemistry</td></tr></tbody></table></div>
+<div class="cs-box"><h3>Useful ¹³C values</h3>
+<table class="cs-t cs-c"><tbody>
+<tr><td>CH₃–C 10–25</td><td>CH₃–O 50–60</td><td>CH₃–N 30–45</td></tr>
+<tr><td>R–CH₂–OH 60–65</td><td>Ar C–O 150–160</td><td>Ar C–H 125–130</td></tr>
+<tr><td>Ketone 205–220</td><td>Aldehyde 190–205</td><td>Ester/acid 165–180</td></tr></tbody></table></div>
+`,
+stereo:`
+<div class="cs-box"><h3>Worked R/S example</h3>
+<p>(R)-butan-2-ol <i data-smi="C[C@@H](O)CC"></i></p><ol>
+<li>Priorities: OH (1) &gt; CH₂CH₃ (2) &gt; CH₃ (3) &gt; H (4). Ethyl beats methyl because its next atom set is (C,H,H) vs (H,H,H).</li>
+<li>Put H at the back; trace 1 → 2 → 3.</li>
+<li>Clockwise → <b>R</b>.</li></ol></div>
+<div class="cs-box"><h3>Worked E/Z example</h3>
+<p>1-bromo-2-chloroprop-1-ene, BrCH=C(Cl)CH₃.</p>
+<p>Left carbon: Br &gt; H. Right carbon: Cl &gt; CH₃. Br and Cl on the same side → <b>Z</b>; opposite → <b>E</b>.</p>
+<p>Note: E/Z does not always match trans/cis. (Z)-but-2-ene is cis-but-2-ene, but halogens can flip the correspondence.</p></div>
+<div class="cs-box"><h3>Enantiomeric excess and rotation</h3>
+<table class="cs-t cs-eq"><tbody>
+<tr><td>ee = (major − minor) ÷ total × 100%</td><td>racemate: 0%; single enantiomer: 100%</td></tr>
+<tr><td>[α] = α ÷ (l × c)</td><td>l in dm, c in g cm⁻³ (or g/100 cm³, by convention)</td></tr>
+<tr><td>ee = observed [α] ÷ [α] of pure enantiomer</td><td>optical purity</td></tr></tbody></table>
+<p>Example: 80% R + 20% S → ee = 60% R.</p></div>
+<div class="cs-box"><h3>Disubstituted cyclohexanes</h3>
+<table class="cs-t"><thead><tr><th></th><th>cis</th><th>trans</th></tr></thead><tbody>
+<tr><td>1,2</td><td>axial + equatorial</td><td>both equatorial (or both axial)</td></tr>
+<tr><td>1,3</td><td>both equatorial (or both axial)</td><td>axial + equatorial</td></tr>
+<tr><td>1,4</td><td>axial + equatorial</td><td>both equatorial (or both axial)</td></tr></tbody></table>
+<p>The isomer that can put both groups equatorial is the more stable one. tert-Butyl locks the ring with itself equatorial.</p></div>
+<div class="cs-box"><h3>Conformation energies</h3>
+<table class="cs-t"><tbody>
+<tr><td>Ethane, eclipsed vs staggered</td><td>about 12 kJ mol⁻¹</td></tr>
+<tr><td>Butane, gauche vs anti</td><td>about 3.8 kJ mol⁻¹</td></tr>
+<tr><td>Butane, fully eclipsed vs anti</td><td>about 19 kJ mol⁻¹</td></tr>
+<tr><td>Methylcyclohexane, axial vs equatorial</td><td>about 7 kJ mol⁻¹ (≈ 95% equatorial)</td></tr></tbody></table></div>
+<div class="cs-box"><h3>Fischer projections and sugars</h3>
+<p>Vertical bonds go back, horizontal bonds come forward. The carbon chain runs vertically with C1 (most oxidised) at the top.</p>
+<p><b>D/L:</b> OH on the right of the lowest stereocentre = D (most natural sugars); amino acids in proteins are L (NH₂ on the left). D/L is not the same as R/S or +/−.</p>
+<p>Rotating a Fischer projection by 180° keeps it the same molecule; 90° turns it into its enantiomer.</p></div>
+<div class="cs-box"><h3>Chirality without a stereocentre</h3><ul>
+<li><b>Allenes</b> R(H)C=C=C(H)R: the end groups sit in perpendicular planes.</li>
+<li><b>Atropisomers:</b> hindered rotation about a single bond (some biaryls, like BINAP).</li>
+<li>Any molecule with a mirror plane or a centre of inversion is achiral.</li></ul></div>
+<div class="cs-box"><h3>Why it matters</h3>
+<p>Enzymes and receptors are chiral, so enantiomers can act very differently. Thalidomide: one enantiomer treated morning sickness, the other caused birth defects (and the two interconvert in the body). Many drugs are now sold as single enantiomers, made by <b>resolution</b>, chiral catalysts or starting from natural chiral compounds.</p></div>
+<div class="cs-box"><h3>Spotting a chiral carbon</h3><p>Four <b>different</b> groups on an sp³ carbon. Not chiral: CH₂, CH₃, C=C, C=O carbons, or a carbon with two identical groups. Ring carbons can be chiral if the two ways round the ring differ.</p></div>
+`,
+physical:`
+<div class="cs-box"><h3>Enthalpy definitions (standard conditions)</h3>
+<table class="cs-t"><tbody>
+<tr><td>ΔH<sub>f</sub></td><td>1 mol of compound from its elements in standard states</td></tr>
+<tr><td>ΔH<sub>c</sub></td><td>1 mol burned completely in oxygen</td></tr>
+<tr><td>ΔH<sub>neut</sub></td><td>1 mol of water from acid + alkali (≈ −57 kJ mol⁻¹ for strong)</td></tr>
+<tr><td>ΔH<sub>at</sub></td><td>1 mol of gaseous atoms from the element</td></tr>
+<tr><td>1st ionisation energy</td><td>1 mol of e⁻ removed from 1 mol of gaseous atoms</td></tr>
+<tr><td>1st electron affinity</td><td>1 mol of e⁻ added to 1 mol of gaseous atoms (exothermic)</td></tr>
+<tr><td>Lattice enthalpy</td><td>1 mol of ionic solid from gaseous ions (formation, exothermic)</td></tr>
+<tr><td>ΔH<sub>hyd</sub> / ΔH<sub>sol</sub></td><td>gaseous ions → aqueous ions / solid → aqueous solution</td></tr>
+</tbody></table>
+<p>Standard: 298 K, 100 kPa, 1 mol dm⁻³ solutions.</p></div>
+<div class="cs-box"><h3>Born–Haber cycle (NaCl)</h3>
+<p>ΔH<sub>f</sub> = ΔH<sub>at</sub>(Na) + IE₁(Na) + ΔH<sub>at</sub>(Cl) + EA₁(Cl) + ΔH<sub>latt</sub></p>
+<p>Lattice enthalpy is more exothermic for <b>smaller ions</b> and <b>higher charges</b>. ΔH<sub>sol</sub> = −ΔH<sub>latt</sub>(formation) + ΣΔH<sub>hyd</sub>.</p></div>
+<div class="cs-box"><h3>When is a reaction feasible?</h3>
+<table class="cs-t"><thead><tr><th>ΔH</th><th>ΔS</th><th>ΔG = ΔH − TΔS</th></tr></thead><tbody>
+<tr><td>−</td><td>+</td><td>always negative: feasible at any T</td></tr>
+<tr><td>+</td><td>−</td><td>always positive: never feasible</td></tr>
+<tr><td>−</td><td>−</td><td>feasible at low T</td></tr>
+<tr><td>+</td><td>+</td><td>feasible at high T (above T = ΔH/ΔS)</td></tr></tbody></table>
+<p>Entropy rises: solid → liquid → gas, more moles of gas, dissolving, higher T. Feasible doesn't mean fast.</p></div>
+<div class="cs-box"><h3>Rates: graphs and mechanisms</h3>
+<table class="cs-t"><thead><tr><th>Order</th><th>[A]–time</th><th>rate–[A]</th></tr></thead><tbody>
+<tr><td>0</td><td>straight line down</td><td>horizontal line</td></tr>
+<tr><td>1</td><td>curve, constant half-life</td><td>straight line through origin</td></tr>
+<tr><td>2</td><td>steeper curve, half-life grows</td><td>upward curve (rate ∝ [A]²)</td></tr></tbody></table>
+<p>Species in the rate equation appear in the <b>rate-determining step</b> (the slowest). A catalyst gives a lower-Eₐ route; more particles then exceed Eₐ (Maxwell–Boltzmann). A 10 °C rise often roughly doubles the rate.</p></div>
+<div class="cs-box"><h3>Equilibrium calculations (ICE)</h3><ol>
+<li><b>I</b>nitial moles.</li><li><b>C</b>hange, using the equation's ratios.</li><li><b>E</b>quilibrium moles, then divide by volume (or find partial pressures).</li><li>Substitute into K and work out its units.</li></ol>
+<p>Example: H₂ + I₂ ⇌ 2HI has K<sub>c</sub> with no units (moles of gas equal on both sides).</p></div>
+<div class="cs-box"><h3>Titration curves</h3>
+<table class="cs-t"><thead><tr><th>Acid + base</th><th>pH at equivalence</th><th>Vertical section</th></tr></thead><tbody>
+<tr><td>strong + strong</td><td>7</td><td>about 3–11</td></tr>
+<tr><td>weak + strong</td><td>above 7 (8–9)</td><td>about 7–11</td></tr>
+<tr><td>strong + weak</td><td>below 7 (5–6)</td><td>about 3–7</td></tr>
+<tr><td>weak + weak</td><td>about 7</td><td>no steep section</td></tr></tbody></table>
+<p>Strong base pH: [H⁺] = K<sub>w</sub> ÷ [OH⁻]. Example: 0.10 mol dm⁻³ NaOH → pH 13.0.</p></div>
+<div class="cs-box"><h3>Electrochemistry details</h3><ul>
+<li><b>Standard hydrogen electrode:</b> H₂ at 100 kPa, 1.00 mol dm⁻³ H⁺, Pt electrode, 298 K. E° = 0.00 V.</li>
+<li><b>Cell notation:</b> Zn | Zn²⁺ ‖ Cu²⁺ | Cu (oxidation on the left; ‖ is the salt bridge).</li>
+<li><b>Electrolysis of solutions:</b> at the cathode, the less reactive of the metal and H₂ forms; at the anode, halogens form from concentrated halides, otherwise O₂.</li>
+<li>Oxidation happens at the <b>anode</b>, reduction at the <b>cathode</b> ("An Ox, Red Cat").</li></ul></div>
+<div class="cs-box"><h3>Constants</h3>
+<table class="cs-t cs-c"><tbody>
+<tr><td>R = 8.314 J K⁻¹ mol⁻¹</td><td>F = 96 500 C mol⁻¹</td></tr>
+<tr><td>Lₐ = 6.022 × 10²³ mol⁻¹</td><td>e = 1.60 × 10⁻¹⁹ C</td></tr>
+<tr><td>h = 6.63 × 10⁻³⁴ J s</td><td>c = 3.00 × 10⁸ m s⁻¹</td></tr>
+<tr><td>K<sub>w</sub> = 1.00 × 10⁻¹⁴ (298 K)</td><td>V<sub>m</sub> = 24.0 dm³ mol⁻¹ (RTP)</td></tr></tbody></table>
+<p>E = hν = hc ÷ λ for one photon.</p></div>
+`
+};
+
+// ---------- Four more sheets (version 44.1), two pages each ----------
+window.BL_SHEETS.push(
+{id:'mechs',title:'Organic mechanisms',sub:'The curly-arrow mechanisms exams ask for',tags:'A Level · STPM · IB · university',
+pages:[`
+<div class="cs-box cs-wide"><h3>Curly-arrow rules</h3><p>An arrow shows a <b>pair of electrons</b> moving: it starts at a lone pair or a bond and ends at an atom (new lone pair) or between two atoms (new bond). A half-headed (fishhook) arrow moves one electron, for radicals. Show charges, δ+/δ−, and lone pairs on nucleophiles. Atoms never exceed their octet (C, N, O).</p></div>
+<div class="cs-box"><h3>1 · Free-radical substitution</h3><p><b>CH₄ + Cl₂ → CH₃Cl + HCl</b> (UV light)</p>
+<table class="cs-t"><tbody>
+<tr><td>Initiation</td><td>Cl₂ → 2Cl• (homolytic fission by UV)</td></tr>
+<tr><td>Propagation</td><td>Cl• + CH₄ → HCl + •CH₃<br>•CH₃ + Cl₂ → CH₃Cl + Cl•</td></tr>
+<tr><td>Termination</td><td>Cl• + Cl• → Cl₂; •CH₃ + Cl• → CH₃Cl; •CH₃ + •CH₃ → C₂H₆</td></tr></tbody></table>
+<p>Gives a mixture: further substitution (CH₂Cl₂, CHCl₃, CCl₄) and different positions on longer chains. Ethane in the products is evidence for the mechanism.</p></div>
+<div class="cs-box"><h3>2 · Electrophilic addition: HBr + alkene</h3><ol>
+<li>π bond attacks H of H–Br (Hδ+); H–Br bond breaks, electrons to Br.</li>
+<li>Carbocation + Br⁻.</li>
+<li>Br⁻ lone pair attacks C⁺.</li></ol>
+<p><b>Markovnikov:</b> H adds to the carbon that already has more H, because that gives the more stable (more substituted) carbocation. Propene + HBr → mainly 2-bromopropane.</p></div>
+<div class="cs-box"><h3>3 · Electrophilic addition: Br₂ + alkene</h3><ol>
+<li>The π bond's electron cloud induces a dipole in Br–Br.</li>
+<li>π bond attacks Brδ+; Br–Br breaks, giving Br⁻.</li>
+<li>A carbocation (A Level) or cyclic bromonium ion (university) forms.</li>
+<li>Br⁻ attacks from the opposite face: <b>anti addition</b>.</li></ol>
+<p>In bromine water, H₂O competes with Br⁻, so a bromoalcohol forms as well.</p></div>
+<div class="cs-box"><h3>4 · Nucleophilic substitution (SN2 and SN1)</h3>
+<p><b>SN2:</b> Nu⁻ lone pair → Cδ+ while C–X bond → X; one step, transition state [Nu···C···X]⁻.</p>
+<p><b>SN1:</b> C–X → X⁻ to give a carbocation (slow), then Nu⁻ → C⁺ (fast).</p>
+<p>Ammonia: two equivalents; the second removes H⁺ from R–NH₃⁺. Excess halogenoalkane gives 2°, 3° amines and quaternary salts.</p></div>
+<div class="cs-box"><h3>5 · Elimination (E2)</h3><p>OH⁻ (in ethanol) lone pair → H on the β-carbon; C–H bond → C=C; C–X bond → X⁻. All in one step.</p></div>
+<div class="cs-box"><h3>6 · Nucleophilic addition: HCN + carbonyl</h3><ol>
+<li>CN⁻ lone pair (on C) attacks Cδ+ of C=O; π bond → O.</li>
+<li>Alkoxide O⁻ takes H⁺ from HCN (regenerating CN⁻) or from H₂O.</li></ol>
+<p>KCN supplies CN⁻; HCN alone is a weak acid. A planar C=O can be attacked from either face → <b>racemic</b> product from unsymmetrical aldehydes and ketones.</p></div>
+<div class="cs-box"><h3>7 · Nucleophilic addition: NaBH₄ reduction</h3><p>H⁻ (hydride from BH₄⁻) attacks Cδ+; π bond → O; O⁻ then takes H⁺ from water. Aldehyde → 1° alcohol, ketone → 2° alcohol. C=C is not attacked (not electrophilic).</p></div>
+`,`
+<div class="cs-box"><h3>8 · Addition–elimination: acyl chlorides</h3><ol>
+<li><b>Addition:</b> Nu (H₂O, ROH, NH₃, RNH₂) lone pair attacks C of C=O; π bond → O⁻. Tetrahedral intermediate.</li>
+<li><b>Elimination:</b> O⁻ lone pair re-forms C=O; C–Cl bond → Cl⁻.</li>
+<li>Cl⁻ (or a second NH₃) removes H⁺ from the nucleophile's atom.</li></ol>
+<table class="cs-t"><tbody>
+<tr><td>+ H₂O</td><td>carboxylic acid + HCl</td></tr><tr><td>+ ROH</td><td>ester + HCl (faster, not reversible, unlike esterification)</td></tr>
+<tr><td>+ NH₃ (2 mol)</td><td>amide + NH₄Cl</td></tr><tr><td>+ RNH₂</td><td>N-substituted amide</td></tr></tbody></table>
+<p><b>Reactivity:</b> acyl chloride &gt; acid anhydride &gt; ester &gt; amide. The better the leaving group, the faster.</p></div>
+<div class="cs-box"><h3>9 · Electrophilic substitution: nitration of benzene</h3><ol>
+<li>Make the electrophile: HNO₃ + 2H₂SO₄ → NO₂⁺ + H₃O⁺ + 2HSO₄⁻.</li>
+<li>Delocalised π electrons attack NO₂⁺: a positively charged intermediate with the ring's delocalisation partly broken (horseshoe drawn over 5 carbons).</li>
+<li>C–H bond electrons return to the ring; H⁺ is lost (to HSO₄⁻), restoring aromaticity.</li></ol>
+<p>Substitution, not addition, keeps the stability of the delocalised ring (≈ 150 kJ mol⁻¹ more stable than "cyclohexatriene").</p></div>
+<div class="cs-box"><h3>10 · Halogenation and Friedel–Crafts</h3>
+<table class="cs-t"><tbody>
+<tr><td>Halogen carrier</td><td>Cl₂ + AlCl₃ → Cl⁺ + AlCl₄⁻ (or FeBr₃ for Br₂)</td></tr>
+<tr><td>Alkylation</td><td>RCl + AlCl₃ → R⁺ + AlCl₄⁻</td></tr>
+<tr><td>Acylation</td><td>RCOCl + AlCl₃ → RCO⁺ (acylium) + AlCl₄⁻</td></tr>
+<tr><td>Regeneration</td><td>H⁺ + AlCl₄⁻ → AlCl₃ + HCl</td></tr></tbody></table>
+<p>Then the same two steps as nitration: attack by the ring, then loss of H⁺.</p></div>
+<div class="cs-box"><h3>11 · Esterification and ester hydrolysis</h3>
+<p><b>Acid-catalysed esterification:</b> H⁺ protonates C=O, making C more electrophilic; ROH adds; proton transfer; water leaves; H⁺ is lost. Every step is reversible, so remove water or use excess alcohol.</p>
+<p><b>Base hydrolysis (saponification):</b> OH⁻ adds to C=O, the tetrahedral intermediate expels RO⁻, then RO⁻ takes H⁺ from the acid → carboxylate + alcohol. Not reversible.</p></div>
+<div class="cs-box"><h3>12 · Dehydration of alcohols</h3><p>H⁺ protonates –OH; water leaves (giving a carbocation for 2°/3°); a neighbouring C–H bond breaks to form C=C, losing H⁺. The catalyst (H⁺) is regenerated. More substituted alkene is major; E and Z both form.</p></div>
+<div class="cs-box"><h3>Which mechanism? At a glance</h3>
+<table class="cs-t"><thead><tr><th>Substrate</th><th>Reagent type</th><th>Mechanism</th></tr></thead><tbody>
+<tr><td>Alkane</td><td>halogen + UV</td><td>free-radical substitution</td></tr>
+<tr><td>Alkene</td><td>electrophile (HBr, Br₂, H₂SO₄)</td><td>electrophilic addition</td></tr>
+<tr><td>Halogenoalkane</td><td>nucleophile / base</td><td>nucleophilic substitution / elimination</td></tr>
+<tr><td>Aldehyde, ketone</td><td>nucleophile (CN⁻, H⁻)</td><td>nucleophilic addition</td></tr>
+<tr><td>Acyl chloride, anhydride</td><td>nucleophile</td><td>addition–elimination</td></tr>
+<tr><td>Benzene</td><td>electrophile (NO₂⁺, Cl⁺, R⁺, RCO⁺)</td><td>electrophilic substitution</td></tr></tbody></table></div>
+<div class="cs-box"><h3>Electrophile or nucleophile?</h3>
+<p><b>Nucleophiles</b> donate an electron pair: OH⁻, CN⁻, NH₃, H₂O, ROH, H⁻, RO⁻, halide ions.</p>
+<p><b>Electrophiles</b> accept an electron pair: H⁺, NO₂⁺, Br₂ (polarised), carbocations, the δ+ carbon of C=O or C–X.</p>
+<p>Alkenes and benzene are electron-rich, so they react with electrophiles. Carbonyl carbons are electron-poor, so they react with nucleophiles.</p></div>
+`]},
+{id:'bonding',title:'Bonding, structure and shapes',sub:'VSEPR, hybridisation, forces and electron configurations',tags:'SPM · A Level · STPM · IB · AP',
+pages:[`
+<div class="cs-box cs-wide"><h3>VSEPR shapes</h3>
+<table class="cs-t"><thead><tr><th>Electron pairs</th><th>Bonding</th><th>Lone</th><th>Shape</th><th>Angle</th><th>Example</th></tr></thead><tbody>
+<tr><td>2</td><td>2</td><td>0</td><td>linear</td><td>180°</td><td>CO₂, BeCl₂, HCN</td></tr>
+<tr><td>3</td><td>3</td><td>0</td><td>trigonal planar</td><td>120°</td><td>BF₃, SO₃, CO₃²⁻</td></tr>
+<tr><td>3</td><td>2</td><td>1</td><td>bent (V-shaped)</td><td>≈ 118°</td><td>SO₂, O₃</td></tr>
+<tr><td>4</td><td>4</td><td>0</td><td>tetrahedral</td><td>109.5°</td><td>CH₄, NH₄⁺, SO₄²⁻</td></tr>
+<tr><td>4</td><td>3</td><td>1</td><td>trigonal pyramidal</td><td>107°</td><td>NH₃, H₃O⁺, PCl₃</td></tr>
+<tr><td>4</td><td>2</td><td>2</td><td>bent</td><td>104.5°</td><td>H₂O, H₂S</td></tr>
+<tr><td>5</td><td>5</td><td>0</td><td>trigonal bipyramidal</td><td>90°, 120°</td><td>PCl₅</td></tr>
+<tr><td>5</td><td>4</td><td>1</td><td>seesaw</td><td>≈ 90°, &lt;120°</td><td>SF₄</td></tr>
+<tr><td>5</td><td>3</td><td>2</td><td>T-shaped</td><td>≈ 90°</td><td>ClF₃</td></tr>
+<tr><td>5</td><td>2</td><td>3</td><td>linear</td><td>180°</td><td>XeF₂, I₃⁻</td></tr>
+<tr><td>6</td><td>6</td><td>0</td><td>octahedral</td><td>90°</td><td>SF₆, [Fe(H₂O)₆]³⁺</td></tr>
+<tr><td>6</td><td>5</td><td>1</td><td>square pyramidal</td><td>≈ 90°</td><td>BrF₅</td></tr>
+<tr><td>6</td><td>4</td><td>2</td><td>square planar</td><td>90°</td><td>XeF₄</td></tr>
+</tbody></table>
+<p>Repulsion: lone–lone &gt; lone–bond &gt; bond–bond, so each lone pair closes the bond angle by about 2.5°. A double bond counts as one region.</p></div>
+<div class="cs-box"><h3>Hybridisation</h3>
+<table class="cs-t"><thead><tr><th>Regions</th><th>Hybrid</th><th>Geometry</th><th>Example C</th></tr></thead><tbody>
+<tr><td>4</td><td>sp³</td><td>tetrahedral, 109.5°</td><td>CH₄, C–C single</td></tr>
+<tr><td>3</td><td>sp²</td><td>trigonal planar, 120°</td><td>C=C, C=O, benzene</td></tr>
+<tr><td>2</td><td>sp</td><td>linear, 180°</td><td>C≡C, C≡N, CO₂</td></tr></tbody></table>
+<p>A single bond is σ; a double bond is σ + π; a triple bond is σ + 2π. π bonds come from sideways overlap of p orbitals and stop rotation.</p></div>
+<div class="cs-box"><h3>Electronegativity (Pauling)</h3>
+<table class="cs-t cs-c"><tbody><tr><td>H 2.2</td><td>C 2.5</td><td>N 3.0</td><td>O 3.5</td><td>F 4.0</td></tr><tr><td>Cl 3.2</td><td>Br 3.0</td><td>I 2.7</td><td>S 2.6</td><td>P 2.2</td></tr></tbody></table>
+<p>Increases across a period and up a group. Bigger difference → more polar bond. Symmetrical molecules (CO₂, CCl₄, BF₃) are non-polar overall because the dipoles cancel.</p></div>
+<div class="cs-box"><h3>Bond types</h3><ul>
+<li><b>Ionic:</b> electrostatic attraction between oppositely charged ions in a lattice.</li>
+<li><b>Covalent:</b> a shared pair of electrons attracted to both nuclei.</li>
+<li><b>Dative (coordinate):</b> both electrons from one atom: NH₄⁺, H₃O⁺, Al₂Cl₆, complex ions, CO.</li>
+<li><b>Metallic:</b> cations in a sea of delocalised electrons.</li></ul></div>
+<div class="cs-box"><h3>Intermolecular forces</h3>
+<table class="cs-t"><tbody>
+<tr><td>London (dispersion)</td><td>all molecules; stronger with more electrons and more surface contact</td></tr>
+<tr><td>Permanent dipole–dipole</td><td>polar molecules (HCl, CH₃Cl, propanone)</td></tr>
+<tr><td>Hydrogen bonding</td><td>H on N, O or F, to a lone pair on N, O or F; strongest</td></tr></tbody></table>
+<p>H₂O boils far higher than H₂S because of hydrogen bonding; ice is less dense than water because hydrogen bonds hold the molecules in an open lattice.</p></div>
+`,`
+<div class="cs-box cs-wide"><h3>Structures and properties</h3>
+<table class="cs-t"><thead><tr><th>Structure</th><th>Example</th><th>Melting point</th><th>Conducts?</th><th>Why</th></tr></thead><tbody>
+<tr><td>Giant ionic</td><td>NaCl, MgO</td><td>high</td><td>molten or dissolved only</td><td>strong ionic bonds; ions free to move when liquid</td></tr>
+<tr><td>Giant covalent</td><td>diamond, SiO₂</td><td>very high</td><td>no</td><td>many strong covalent bonds to break</td></tr>
+<tr><td>Graphite / graphene</td><td>C layers</td><td>very high</td><td>yes</td><td>one delocalised electron per C; layers slide (weak forces between)</td></tr>
+<tr><td>Giant metallic</td><td>Cu, Fe</td><td>usually high</td><td>yes (solid and liquid)</td><td>delocalised electrons; layers slide, so malleable</td></tr>
+<tr><td>Simple molecular</td><td>I₂, H₂O, CO₂</td><td>low</td><td>no</td><td>only weak intermolecular forces broken on melting</td></tr></tbody></table></div>
+<div class="cs-box"><h3>Electron configurations</h3><ul>
+<li><b>Aufbau:</b> fill lowest energy first: 1s 2s 2p 3s 3p 4s 3d 4p.</li>
+<li><b>Hund:</b> fill orbitals of a subshell singly before pairing.</li>
+<li><b>Pauli:</b> two electrons per orbital, opposite spins.</li>
+<li><b>Exceptions:</b> Cr [Ar]3d⁵4s¹, Cu [Ar]3d¹⁰4s¹.</li>
+<li>Transition metal ions lose 4s electrons first: Fe²⁺ is [Ar]3d⁶.</li></ul>
+<p>s orbitals are spherical; p orbitals are dumbbells along x, y, z. Capacity: s 2, p 6, d 10, f 14.</p></div>
+<div class="cs-box"><h3>Ionisation energy trends</h3><ul>
+<li><b>Across a period:</b> generally increases (more protons, same shielding, smaller radius).</li>
+<li><b>Dips:</b> group 13 (Al: new p subshell, higher energy) and group 16 (S: pairing repulsion in a p orbital).</li>
+<li><b>Down a group:</b> decreases (more shells, more shielding, further from nucleus).</li>
+<li><b>Successive IEs</b> rise; a big jump shows a new, inner shell. The jump after the 2nd IE means group 2.</li></ul></div>
+<div class="cs-box"><h3>Delocalisation and resonance</h3>
+<p>When electrons spread over several atoms, the real structure is a hybrid of the resonance forms, and it's more stable than any one of them.</p><ul>
+<li>Benzene: all C–C bonds 0.139 nm, between single (0.154) and double (0.134).</li>
+<li>Carboxylate ion: both C–O bonds equal; the negative charge is shared, so carboxylic acids are more acidic than alcohols.</li>
+<li>Amides: N lone pair delocalised onto C=O, so amides are not basic and the C–N bond is planar.</li></ul></div>
+<div class="cs-box"><h3>Molecular orbitals (IB, university)</h3>
+<p>Combining atomic orbitals gives bonding (lower energy) and antibonding (higher) MOs.</p>
+<p><b>Bond order</b> = (bonding e⁻ − antibonding e⁻) ÷ 2. H₂ 1, He₂ 0 (doesn't exist), N₂ 3, O₂ 2.</p>
+<p>O₂ has two unpaired electrons in π* orbitals, so it is paramagnetic (a simple Lewis structure can't show this).</p></div>
+<div class="cs-box"><h3>Formal charge</h3><p>Formal charge = valence electrons − lone-pair electrons − (bonding electrons ÷ 2). The best Lewis structure keeps formal charges small and puts negative charge on the more electronegative atom.</p>
+<p>Expanded octets are possible from period 3 down (P, S, Cl, Xe) because d orbitals (or more space) are available: PCl₅, SF₆.</p></div>
+<div class="cs-box"><h3>Bond length and strength</h3>
+<table class="cs-t"><thead><tr><th>Bond</th><th>Length / nm</th><th>Enthalpy / kJ mol⁻¹</th></tr></thead><tbody>
+<tr><td>C–C</td><td>0.154</td><td>347</td></tr><tr><td>C=C</td><td>0.134</td><td>612</td></tr><tr><td>C≡C</td><td>0.120</td><td>838</td></tr>
+<tr><td>C–O / C=O</td><td>0.143 / 0.122</td><td>358 / 740 (in CO₂: 805)</td></tr></tbody></table>
+<p>More shared pairs → shorter, stronger bond. A π bond is weaker than a σ bond, so alkenes react by breaking the π bond.</p></div>
+`]},
+{id:'inorganic',title:'Periodic table and inorganic chemistry',sub:'Trends, period 3, groups 2 and 17, transition metals',tags:'SPM · A Level · STPM · IB',
+pages:[`
+<div class="cs-box"><h3>Periodic trends</h3>
+<table class="cs-t"><thead><tr><th>Property</th><th>Across a period →</th><th>Down a group ↓</th></tr></thead><tbody>
+<tr><td>Atomic radius</td><td>decreases</td><td>increases</td></tr>
+<tr><td>1st ionisation energy</td><td>increases (dips at groups 13, 16)</td><td>decreases</td></tr>
+<tr><td>Electronegativity</td><td>increases</td><td>decreases</td></tr>
+<tr><td>Metallic character</td><td>decreases</td><td>increases</td></tr></tbody></table>
+<p>Across a period: more protons, same shielding → stronger pull. Down a group: extra shells shield the outer electrons.</p>
+<p><b>Ionic radius:</b> cations are smaller than their atoms, anions larger. Isoelectronic ions shrink with nuclear charge: N³⁻ &gt; O²⁻ &gt; F⁻ &gt; Na⁺ &gt; Mg²⁺ &gt; Al³⁺.</p></div>
+<div class="cs-box"><h3>Period 3 melting points</h3>
+<table class="cs-t"><tbody>
+<tr><td>Na, Mg, Al</td><td>metallic; mp rises with more delocalised electrons and smaller, more charged ions</td></tr>
+<tr><td>Si</td><td>giant covalent; highest mp</td></tr>
+<tr><td>P₄, S₈, Cl₂, Ar</td><td>simple molecular; low mp, S₈ highest of these (most electrons)</td></tr></tbody></table></div>
+<div class="cs-box"><h3>Period 3 oxides</h3>
+<table class="cs-t"><thead><tr><th>Oxide</th><th>Bonding</th><th>With water</th><th>Nature</th></tr></thead><tbody>
+<tr><td>Na₂O</td><td>ionic</td><td>NaOH, pH 13–14</td><td>basic</td></tr>
+<tr><td>MgO</td><td>ionic</td><td>Mg(OH)₂, pH ≈ 9</td><td>basic</td></tr>
+<tr><td>Al₂O₃</td><td>ionic (some covalent)</td><td>insoluble</td><td>amphoteric</td></tr>
+<tr><td>SiO₂</td><td>giant covalent</td><td>insoluble</td><td>acidic (reacts with hot NaOH)</td></tr>
+<tr><td>P₄O₁₀</td><td>molecular</td><td>H₃PO₄, pH ≈ 1</td><td>acidic</td></tr>
+<tr><td>SO₂ / SO₃</td><td>molecular</td><td>H₂SO₃ / H₂SO₄</td><td>acidic</td></tr></tbody></table></div>
+<div class="cs-box"><h3>Period 3 chlorides</h3>
+<table class="cs-t"><thead><tr><th>Chloride</th><th>Bonding</th><th>With water</th></tr></thead><tbody>
+<tr><td>NaCl</td><td>ionic</td><td>dissolves, pH 7</td></tr>
+<tr><td>MgCl₂</td><td>ionic</td><td>dissolves, pH ≈ 6.5</td></tr>
+<tr><td>AlCl₃ (Al₂Cl₆)</td><td>covalent</td><td>hydrolyses, pH ≈ 3; HCl fumes</td></tr>
+<tr><td>SiCl₄</td><td>covalent</td><td>hydrolyses → SiO₂ + HCl, pH ≈ 1</td></tr>
+<tr><td>PCl₅</td><td>covalent</td><td>hydrolyses → H₃PO₄ + HCl, pH ≈ 1</td></tr></tbody></table></div>
+<div class="cs-box"><h3>Group 2</h3><ul>
+<li>Reactivity with water <b>increases</b> down the group: Mg reacts with steam (→ MgO + H₂), Ca–Ba with cold water (→ M(OH)₂ + H₂).</li>
+<li><b>Hydroxides</b> become <b>more soluble</b> down the group (Mg(OH)₂ is milk of magnesia; Ca(OH)₂ is limewater).</li>
+<li><b>Sulfates</b> become <b>less soluble</b> down the group (BaSO₄ is insoluble: barium meals, sulfate test).</li>
+<li><b>Thermal stability</b> of carbonates and nitrates <b>increases</b> down the group: larger cations polarise the anion less.</li>
+<li>MCO₃ → MO + CO₂; 2M(NO₃)₂ → 2MO + 4NO₂ + O₂ (brown gas).</li></ul></div>
+<div class="cs-box"><h3>Group 17 (halogens)</h3>
+<table class="cs-t"><thead><tr><th></th><th>State (RT)</th><th>Colour</th></tr></thead><tbody>
+<tr><td>F₂</td><td>gas</td><td>pale yellow</td></tr><tr><td>Cl₂</td><td>gas</td><td>green-yellow</td></tr><tr><td>Br₂</td><td>liquid</td><td>red-brown</td></tr><tr><td>I₂</td><td>solid</td><td>grey-black (violet vapour)</td></tr></tbody></table>
+<p>Boiling point rises down the group (more electrons, stronger London forces). <b>Oxidising power falls</b> down the group; <b>halide reducing power rises</b>.</p></div>
+`,`
+<div class="cs-box"><h3>Halides with concentrated H₂SO₄</h3>
+<table class="cs-t"><thead><tr><th>Halide</th><th>Products</th><th>Observations</th></tr></thead><tbody>
+<tr><td>NaCl</td><td>HCl only</td><td>steamy fumes</td></tr>
+<tr><td>NaBr</td><td>HBr, then Br₂ + SO₂</td><td>steamy fumes, orange-brown vapour</td></tr>
+<tr><td>NaI</td><td>HI, then I₂ + SO₂, S, H₂S</td><td>purple vapour, black solid, yellow solid, bad-egg smell</td></tr></tbody></table>
+<p>I⁻ is the strongest reducing agent, reducing S from +6 down to −2.</p></div>
+<div class="cs-box"><h3>Chlorine chemistry</h3><ul>
+<li><b>Water:</b> Cl₂ + H₂O ⇌ HCl + HClO (disproportionation; kills bacteria).</li>
+<li><b>Cold dilute NaOH:</b> Cl₂ + 2NaOH → NaCl + NaClO + H₂O (bleach).</li>
+<li><b>Hot concentrated NaOH:</b> 3Cl₂ + 6NaOH → 5NaCl + NaClO₃ + 3H₂O.</li></ul></div>
+<div class="cs-box"><h3>Transition metals</h3><ul>
+<li>Form at least one ion with a partly filled d subshell (so Sc and Zn are d-block but not transition metals).</li>
+<li><b>Variable oxidation states</b> (4s and 3d energies are close).</li>
+<li><b>Coloured ions:</b> ligands split the d orbitals; an electron absorbs visible light to jump the gap (ΔE = hν); we see the complementary colour. Changing the ligand, oxidation state or coordination number changes the colour.</li>
+<li><b>Catalysts:</b> variable oxidation states and surfaces for adsorption.</li></ul></div>
+<div class="cs-box"><h3>Complex ions</h3>
+<table class="cs-t"><thead><tr><th>Coordination no.</th><th>Shape</th><th>Example</th></tr></thead><tbody>
+<tr><td>6</td><td>octahedral</td><td>[Cu(H₂O)₆]²⁺, [Fe(CN)₆]³⁻</td></tr>
+<tr><td>4</td><td>tetrahedral</td><td>[CuCl₄]²⁻, [CoCl₄]²⁻</td></tr>
+<tr><td>4</td><td>square planar</td><td>cisplatin [Pt(NH₃)₂Cl₂]</td></tr>
+<tr><td>2</td><td>linear</td><td>[Ag(NH₃)₂]⁺ (Tollens')</td></tr></tbody></table>
+<p><b>Ligands:</b> monodentate (H₂O, NH₃, Cl⁻, CN⁻), bidentate (en, ethanedioate C₂O₄²⁻), hexadentate (EDTA⁴⁻). Replacing monodentate ligands with multidentate ones is favoured by entropy (the chelate effect).</p>
+<p>Cl⁻ is larger than H₂O, so only four fit: [Cu(H₂O)₆]²⁺ + 4Cl⁻ ⇌ [CuCl₄]²⁻ + 6H₂O (blue → yellow-green).</p></div>
+<div class="cs-box"><h3>Industrial catalysts</h3>
+<table class="cs-t"><tbody>
+<tr><td>Haber process</td><td>N₂ + 3H₂ ⇌ 2NH₃; Fe, 450 °C, 200 atm</td></tr>
+<tr><td>Contact process</td><td>2SO₂ + O₂ ⇌ 2SO₃; V₂O₅, 450 °C, 1–2 atm</td></tr>
+<tr><td>Hydrogenation</td><td>alkenes + H₂; Ni</td></tr>
+<tr><td>Catalytic converter</td><td>2CO + 2NO → 2CO₂ + N₂; Pt, Pd, Rh</td></tr>
+<tr><td>Decomposing H₂O₂</td><td>MnO₂</td></tr>
+<tr><td>Ostwald process</td><td>NH₃ → NO; Pt/Rh gauze</td></tr></tbody></table>
+<p>Temperatures and pressures are compromises between rate, yield and cost.</p></div>
+<div class="cs-box"><h3>Redox titrations</h3>
+<p><b>Manganate(VII):</b> MnO₄⁻ + 8H⁺ + 5e⁻ → Mn²⁺ + 4H₂O. With Fe²⁺: ratio 1 MnO₄⁻ : 5 Fe²⁺. Acidify with dilute H₂SO₄ (not HCl, which MnO₄⁻ would oxidise).</p>
+<p><b>Dichromate(VI):</b> Cr₂O₇²⁻ + 14H⁺ + 6e⁻ → 2Cr³⁺ + 7H₂O (1 : 6 with Fe²⁺).</p>
+<p><b>Iodine–thiosulfate:</b> I₂ + 2S₂O₃²⁻ → 2I⁻ + S₄O₆²⁻.</p></div>
+<div class="cs-box"><h3>Oxidation numbers</h3><ul>
+<li>Elements 0; simple ions = their charge; sum = overall charge.</li>
+<li>O is −2 (−1 in peroxides, +2 in OF₂); H is +1 (−1 in metal hydrides); F is always −1.</li>
+<li><b>OIL RIG:</b> oxidation is loss of electrons (oxidation number up); reduction is gain.</li>
+<li>Disproportionation: the same element is oxidised and reduced.</li></ul></div>
+`]},
+{id:'biochem',title:'Biochemistry essentials',sub:'Amino acids, proteins, sugars, lipids, nucleic acids, enzymes',tags:'IChO · IB · AP · NEET · university',
+pages:[`
+<div class="cs-box"><h3>Amino acids</h3>
+<p>General structure: H₂N–CH(R)–COOH <i data-smi="NC(C)C(=O)O"></i> (alanine, R = CH₃). All except glycine (R = H) are chiral; proteins use L-amino acids (mostly S).</p>
+<p><b>Zwitterion:</b> in water and in the solid, H₃N⁺–CH(R)–COO⁻. High melting points; soluble in water.</p>
+<table class="cs-t"><thead><tr><th>pH</th><th>Main form</th></tr></thead><tbody>
+<tr><td>low (acid)</td><td>H₃N⁺–CHR–COOH (positive)</td></tr>
+<tr><td>= pI (isoelectric point)</td><td>zwitterion (no net charge; doesn't move in electrophoresis)</td></tr>
+<tr><td>high (alkali)</td><td>H₂N–CHR–COO⁻ (negative)</td></tr></tbody></table>
+<p>For a neutral amino acid, pI ≈ (pKa₁ + pKa₂) ÷ 2.</p></div>
+<div class="cs-box"><h3>Side-chain groups</h3>
+<table class="cs-t"><tbody>
+<tr><td>Non-polar</td><td>Gly, Ala, Val, Leu, Ile, Pro, Phe, Met, Trp</td></tr>
+<tr><td>Polar, uncharged</td><td>Ser, Thr, Cys, Asn, Gln, Tyr</td></tr>
+<tr><td>Acidic (−)</td><td>Asp, Glu</td></tr>
+<tr><td>Basic (+)</td><td>Lys, Arg, His</td></tr></tbody></table>
+<p>Cys forms disulfide bridges (–S–S–); Pro has a ring that kinks chains.</p></div>
+<div class="cs-box"><h3>Peptides and proteins</h3>
+<p><b>Peptide (amide) bond:</b> –CO–NH–, formed by condensation (loses H₂O), broken by hydrolysis (6 mol dm⁻³ HCl, reflux, or enzymes). It is planar because of delocalisation.</p>
+<table class="cs-t"><tbody>
+<tr><td>Primary</td><td>sequence of amino acids (peptide bonds)</td></tr>
+<tr><td>Secondary</td><td>α-helix and β-pleated sheet: hydrogen bonds between C=O and N–H of the backbone</td></tr>
+<tr><td>Tertiary</td><td>3D folding: side-chain interactions (disulfide bridges, ionic, hydrogen bonds, hydrophobic, London)</td></tr>
+<tr><td>Quaternary</td><td>several polypeptide chains together (haemoglobin: 4)</td></tr></tbody></table>
+<p><b>Denaturing</b> (heat, pH change, heavy metal ions) breaks tertiary and secondary structure but not peptide bonds.</p></div>
+<div class="cs-box"><h3>Separating amino acids</h3><ul>
+<li><b>Paper / thin-layer chromatography:</b> compare R<sub>f</sub> values; develop with ninhydrin (purple spots).</li>
+<li><b>Electrophoresis:</b> at a buffer pH, positive forms move to the cathode, negative to the anode; at pI, no movement.</li></ul></div>
+<div class="cs-box"><h3>Carbohydrates</h3>
+<p><b>Glucose</b> C₆H₁₂O₆: an aldohexose; in water mostly a six-membered ring. <b>α</b>: OH on C1 below the ring (opposite side to CH₂OH); <b>β</b>: OH on C1 above. <b>Fructose</b>: a ketohexose (five-membered ring).</p>
+<table class="cs-t"><thead><tr><th>Sugar</th><th>Made of</th><th>Link</th></tr></thead><tbody>
+<tr><td>Maltose</td><td>glucose + glucose</td><td>α(1→4)</td></tr>
+<tr><td>Lactose</td><td>galactose + glucose</td><td>β(1→4)</td></tr>
+<tr><td>Sucrose</td><td>glucose + fructose</td><td>α1→β2 (non-reducing)</td></tr>
+<tr><td>Starch (amylose)</td><td>α-glucose</td><td>α(1→4), helical</td></tr>
+<tr><td>Amylopectin, glycogen</td><td>α-glucose</td><td>α(1→4) + α(1→6) branches</td></tr>
+<tr><td>Cellulose</td><td>β-glucose</td><td>β(1→4), straight chains, H-bonded fibres</td></tr></tbody></table>
+<p><b>Reducing sugars</b> (free C1 aldehyde in equilibrium) give a positive Benedict's or Fehling's test: glucose, maltose, lactose, but not sucrose. Iodine turns starch blue-black.</p></div>
+`,`
+<div class="cs-box"><h3>Lipids</h3>
+<p><b>Triglyceride:</b> glycerol (propane-1,2,3-triol) + 3 fatty acids, joined by ester links.</p>
+<ul><li><b>Saturated</b> (no C=C): straight chains pack closely; solid fats (animal).</li>
+<li><b>Unsaturated</b> (C=C, usually cis): kinked chains; liquid oils (plant). <b>Iodine number</b> measures C=C content: grams of I₂ that add to 100 g of fat.</li>
+<li><b>Hydrogenation</b> (H₂, Ni) hardens oils into margarine; partial hydrogenation can make trans fats.</li>
+<li><b>Saponification:</b> fat + NaOH → glycerol + sodium salts of fatty acids (soap).</li></ul>
+<p><b>Phospholipids</b> have two fatty acids and a phosphate head: hydrophilic head, hydrophobic tails, so they form bilayers (cell membranes). <b>Steroids</b> (cholesterol) have four fused rings.</p></div>
+<div class="cs-box"><h3>Nucleic acids</h3>
+<p><b>Nucleotide</b> = phosphate + pentose sugar + nitrogenous base. Nucleotides join by phosphodiester bonds (sugar 3′-OH to the next phosphate on 5′), giving a sugar–phosphate backbone.</p>
+<table class="cs-t"><thead><tr><th></th><th>DNA</th><th>RNA</th></tr></thead><tbody>
+<tr><td>Sugar</td><td>deoxyribose (no 2′-OH)</td><td>ribose</td></tr>
+<tr><td>Bases</td><td>A, T, G, C</td><td>A, U, G, C</td></tr>
+<tr><td>Structure</td><td>double helix, antiparallel strands</td><td>usually single strand</td></tr></tbody></table>
+<p><b>Base pairing:</b> A=T (2 hydrogen bonds), G≡C (3 hydrogen bonds), so GC-rich DNA melts at a higher temperature. A and G are purines (two rings); C, T, U are pyrimidines (one ring).</p>
+<p>The negative phosphate groups make DNA move to the anode in gel electrophoresis; smaller fragments move faster.</p></div>
+<div class="cs-box"><h3>Enzymes</h3><ul>
+<li>Protein catalysts with an <b>active site</b> complementary to the substrate (induced fit).</li>
+<li>Lower the activation energy; don't change ΔH or the equilibrium position.</li>
+<li><b>Optimum temperature and pH</b>; too hot or the wrong pH denatures the active site.</li>
+<li>Stereospecific: usually act on one enantiomer only.</li></ul>
+<p><b>Michaelis–Menten:</b> v = V<sub>max</sub>[S] ÷ (K<sub>m</sub> + [S]). K<sub>m</sub> = [S] at ½V<sub>max</sub>; small K<sub>m</sub> means high affinity.</p>
+<table class="cs-t"><thead><tr><th>Inhibitor</th><th>Binds</th><th>V<sub>max</sub></th><th>K<sub>m</sub></th></tr></thead><tbody>
+<tr><td>Competitive</td><td>active site; overcome by more substrate</td><td>same</td><td>increases</td></tr>
+<tr><td>Non-competitive</td><td>elsewhere (allosteric site), changes shape</td><td>decreases</td><td>same</td></tr></tbody></table></div>
+<div class="cs-box"><h3>Energy in cells</h3><p><b>ATP</b> → ADP + Pᵢ releases energy (ΔG ≈ −30 kJ mol⁻¹) used to drive reactions. <b>Respiration:</b> C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O (ΔH ≈ −2800 kJ mol⁻¹). <b>Photosynthesis</b> is the reverse, powered by light.</p></div>
+<div class="cs-box"><h3>Metal ions in biology</h3>
+<table class="cs-t"><tbody>
+<tr><td>Fe²⁺ in haem</td><td>carries O₂ in haemoglobin; CO binds more strongly (poisoning)</td></tr>
+<tr><td>Mg²⁺</td><td>centre of chlorophyll; with ATP</td></tr>
+<tr><td>Zn²⁺</td><td>in many enzymes (carbonic anhydrase)</td></tr>
+<tr><td>Na⁺/K⁺</td><td>nerve impulses (ion pumps)</td></tr>
+<tr><td>Pt (cisplatin)</td><td>binds guanine in DNA: an anticancer drug</td></tr></tbody></table></div>
+<div class="cs-box"><h3>Buffers in the body</h3><p>Blood pH is kept at 7.35–7.45 mainly by H₂CO₃ ⇌ H⁺ + HCO₃⁻ (with CO₂ breathed out). Amino acids and proteins also buffer, because they have both acidic and basic groups.</p></div>
+`]}
+);
+// Every original sheet gets its second page.
+window.BL_SHEETS.forEach(function (s) { if (!s.pages) s.pages = [s.body, window.BL_SHEETS_P2[s.id]].filter(Boolean); });

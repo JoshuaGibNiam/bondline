@@ -954,6 +954,7 @@ body:not(.is-sup) .ap-sch[data-sup]{opacity:.85}
 .sh-card b{font-size:15px;line-height:1.3}
 .sh-card small{color:var(--muted);font-size:12.5px;line-height:1.4}
 .sh-n{font:700 12px/1 "JetBrains Mono",monospace;color:var(--accent)}
+.sh-pp{position:absolute;right:14px;bottom:13px;font-size:11.5px;color:var(--muted)}
 .sh-tag{position:absolute;left:14px;bottom:12px;font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:99px;background:var(--line);color:var(--muted)}
 .sh-tag.ok{background:var(--ok-soft);color:var(--ok)}
 .sh-unlock{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--accent-soft)}
@@ -977,7 +978,7 @@ body:not(.is-sup) .ap-sch[data-sup]{opacity:.85}
 .cs-body{columns:2;column-gap:16px;flex:1}
 .cs-box{break-inside:avoid;margin:0 0 9px;padding:7px 9px;border:1px solid #d6d9de;border-radius:6px}
 .cs-wide{column-span:all}
-.cs-box h3{margin:0 0 4px;font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;color:#0f3d8a}
+.cs-box h3{margin:0 0 4px;font-size:12.5px;letter-spacing:0;color:#0f3d8a}
 .cs-box p{margin:3px 0}
 .cs-box ol,.cs-box ul{margin:2px 0;padding-left:16px}
 .cs-box li{margin:1px 0}
@@ -989,7 +990,10 @@ body:not(.is-sup) .ap-sch[data-sup]{opacity:.85}
 .cs-eq td:first-child{font-weight:600;white-space:nowrap}
 .cs-mol{display:inline-block;vertical-align:middle;max-height:44px}
 .cs-mol svg{height:44px;width:auto;max-width:140px}
-.cs-f{border-top:1px solid #d6d9de;margin-top:6px;padding-top:4px;color:#6b7280;font-size:8.8px}
+.cs-f{display:flex;justify-content:space-between;gap:10px;border-top:1px solid #d6d9de;margin-top:6px;padding-top:4px;color:#6b7280;font-size:8.8px}
+.cs-h2{padding-bottom:4px;margin-bottom:8px;border-bottom-width:1.5px}
+.cs-h2 h1{font-size:15px}
+.sh-scale .cs-page+.cs-page{margin-top:14px}
 .cs-note p{font-size:10px;color:#374151}
 @media print{
   #printArea .cs-page{page:cheat;width:auto;min-height:0;padding:0;page-break-after:always;break-after:page}

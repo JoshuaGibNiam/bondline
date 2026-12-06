@@ -13403,7 +13403,7 @@ CHANGELOG.unshift({v:'38',d:'20 November 2026',t:'Physical and inorganic chemist
   ['Practice questions later','The new units are notes for now. Quizzes for them will follow in a later update.']]});
 CHANGELOG.unshift({v:'44',d:'6 December 2026',t:'Gift codes, cheat sheets and supporters',items:[
   ['Give Pro as a gift','Buy a semester or exam pass as a code at bondline.site/gifts, with no account needed. Send it on WhatsApp or print a gift card. They add it at bondline.site/redeem.'],
-  ['Printable cheat sheets','Eight one-page summaries to print or save as PDFs: naming, SN1/SN2/E1/E2, reactions and conditions, chemical tests, IR and mass spec, NMR, stereochemistry and physical chemistry equations. The first is free; all eight come with Pro, for supporters, or as a one-off pack. Tools → Printable cheat sheets.'],
+  ['Printable cheat sheets','Twelve double-sided A4 sheets (24 pages) to print or save as PDFs: naming, SN1/SN2/E1/E2, reactions and conditions, organic mechanisms, chemical tests, IR and mass spec, NMR, stereochemistry, bonding and shapes, the periodic table and inorganic chemistry, biochemistry, and physical chemistry. The first is free; all twelve come with Pro, for supporters, or as a one-off pack. Tools → Printable cheat sheets.'],
   ['Bondline Supporter','A small monthly subscription that keeps Bondline free, with a supporter heart, the Aurora and Gold Leaf colour schemes and all the cheat sheets. Account menu → Support Bondline.']]});
 
 CHANGELOG.unshift({v:'43',d:'6 December 2026',t:'A clearer Home, and Christmas',items:[
@@ -13515,7 +13515,7 @@ CHANGELOG.unshift({v:'35',d:'20 November 2026',t:'Full syllabus checklists',item
   for(const[k,v]of Object.entries(SUP_SCHEMES)){SCHEME_NAMES[k]=v.name;SCHEME_CURL[k]=v.light.curl;SCHEME_A2[k]=v.light.a2;SCHEME_LIGHT[k]=v.light}
   try{applyAppearance(getAppearance(),false)}catch(e){}
   PRO_CFG.sheets=PRO_CFG.sheets||{price:'US$5',checkout:true};PRO_CFG.supporter=PRO_CFG.supporter||{price:'US$3',checkout:true};
-  PRO_FEATS.push(['Printable cheat sheets','Eight one-page summaries: naming, SN1/SN2, reactions, tests, IR, mass spec, NMR, stereochemistry and physical chemistry.']);
+  PRO_FEATS.push(['Printable cheat sheets','Twelve double-sided A4 sheets: naming, SN1/SN2, reactions, mechanisms, tests, IR and mass spec, NMR, stereochemistry, bonding, inorganic, biochemistry and physical chemistry.']);
   const supActive=()=>+((PRO.ent||{}).supUntil||0)>Date.now();
   const sheetsOwned=()=>proOpen()||supActive()||!!+((PRO.ent||{}).sheets||0);
   const signInFirst=msg=>{toast(msg);openSettings('#setAcctSec')};
@@ -13547,7 +13547,7 @@ CHANGELOG.unshift({v:'35',d:'20 November 2026',t:'Full syllabus checklists',item
 
   // ----- Bondline Supporter -----
   function spRender(){const sc=v44Scrim('spScrim','v44-m sp-m','Keep Bondline free for students','Bondline Supporter'),B=sc.querySelector('.wn-body'),u=FB&&FB.user,e=PRO.ent||{},on=supActive(),P=PRO_CFG.supporter;
-    const perks=[['A supporter heart','A small ♥ next to your name in Bondline.'],['Two supporter colour schemes','Aurora and Gold Leaf, in light and dark.'],['Every printable cheat sheet','All eight one-page summaries, ready to print.'],['Our thanks','Your support pays for hosting and new features, and keeps notes, practice and the virtual lab free for everyone.']];
+    const perks=[['A supporter heart','A small ♥ next to your name in Bondline.'],['Two supporter colour schemes','Aurora and Gold Leaf, in light and dark.'],['Every printable cheat sheet','All twelve double-sided sheets, ready to print.'],['Our thanks','Your support pays for hosting and new features, and keeps notes, practice and the virtual lab free for everyone.']];
     B.innerHTML=`${on?`<div class="pro-status"><span class="pro-ok sp-heart">♥</span><div><b>Thank you for supporting Bondline</b><small>${e.supStatus==='cancelled'?`Cancelled. Your perks stay on until ${v18Date(+e.supUntil)}.`:`Renews monthly. You can cancel any time.`}</small></div>${e.portal?`<a class="btn small" href="${esc(e.portal)}" target="_blank" rel="noopener">Manage</a>`:''}</div>`:`<p>Bondline is made by a small team in Malaysia, with no ads. If it helps you, you can chip in each month.</p>`}
       <ul class="pro-feats">${perks.map(([a,b])=>`<li><span class="sp-li">♥</span><span><b>${a}</b>${b}</span></li>`).join('')}</ul>
       ${on?'':`<div class="sp-buy"><div class="pro-pr"><b>${esc(P.price)}</b><span>per month</span></div><button class="btn primary" id="spGo">${u?'Become a supporter':'Sign in to support'}</button></div>`}
@@ -13560,19 +13560,20 @@ CHANGELOG.unshift({v:'35',d:'20 November 2026',t:'Full syllabus checklists',item
   let SHV={view:'list',id:null};
   const shReady=()=>window.BL_SHEETS?Promise.resolve():loadScript('sheets.js');
   const shRender_=html=>html.replace(/<i data-smi="([^"]+)"><\/i>/g,(m,s)=>{try{return`<span class="cs-mol">${smilesSVG(s,.42)}</span>`}catch(e){return esc(s)}});
-  const shPage=x=>`<section class="cs-page"><header class="cs-h"><div><h1>${esc(x.title)}</h1><p>${esc(x.sub)}</p></div><div class="cs-brand"><b>Bondline</b><small>${esc(x.tags)}</small></div></header><div class="cs-body">${shRender_(x.body)}</div><footer class="cs-f">bondline.site · Cheat sheets · Check your own syllabus for the exact wording your exam board expects.</footer></section>`;
+  const shPages=x=>x.pages||[x.body];
+  const shPage=(x,only1)=>shPages(x).slice(0,only1?1:9).map((b,i,a)=>`<section class="cs-page">${i===0?`<header class="cs-h"><div><h1>${esc(x.title)}</h1><p>${esc(x.sub)}</p></div><div class="cs-brand"><b>Bondline</b><small>${esc(x.tags)}</small></div></header>`:`<header class="cs-h cs-h2"><div><h1>${esc(x.title)}</h1></div><div class="cs-brand"><b>Bondline</b><small>continued</small></div></header>`}<div class="cs-body">${shRender_(b)}</div><footer class="cs-f"><span>bondline.site · Cheat sheets · Check your own syllabus for the exact wording your exam board expects.</span>${a.length>1?`<span>Page ${i+1} of ${a.length}</span>`:''}</footer></section>`).join('');
   function shRender(){const sc=v44Scrim('shScrim','v44-m sh-m','Printable cheat sheets','Bondline'),B=sc.querySelector('.wn-body'),own=sheetsOwned(),L=window.BL_SHEETS||[],P=PRO_CFG.sheets,u=FB&&FB.user;
     const unlock=`<div class="sh-unlock"><div><b>Unlock all ${L.length} sheets</b><small>${esc(P.price)} once, yours to keep. Included with Bondline Pro and for supporters.</small></div><button class="btn primary" data-sh="buy">${u?'Unlock for '+esc(P.price):'Sign in to unlock'}</button><button class="btn" data-sh="pro">See Pro</button></div>`;
     if(SHV.view==='list'){
-      B.innerHTML=`<p>One A4 page each, designed to print in black and white or save as a PDF.${own?'':' The first sheet is free.'}</p>
-        <div class="sh-grid">${L.map((x,i)=>`<button class="sh-card" data-shopen="${x.id}"><span class="sh-n">${i+1}</span><b>${esc(x.title)}</b><small>${esc(x.sub)}</small><span class="sh-tag${x.free||own?' ok':''}">${x.free?'Free':own?'Unlocked':'Locked'}</span></button>`).join('')}</div>
+      B.innerHTML=`<p>${L.length} double-sided A4 sheets (${L.reduce((n,x)=>n+shPages(x).length,0)} pages), designed to print in black and white or save as a PDF.${own?'':' The first sheet is free.'}</p>
+        <div class="sh-grid">${L.map((x,i)=>`<button class="sh-card" data-shopen="${x.id}"><span class="sh-n">${i+1}</span><b>${esc(x.title)}</b><small>${esc(x.sub)}</small><span class="sh-pp">${shPages(x).length} pages</span><span class="sh-tag${x.free||own?' ok':''}">${x.free?'Free':own?'Unlocked':'Locked'}</span></button>`).join('')}</div>
         ${own?`<div class="nm-actions"><button class="btn primary" data-sh="all">Print all ${L.length} sheets</button></div>`:unlock}`;
     }else{const x=L.find(y=>y.id===SHV.id);if(!x){SHV.view='list';return shRender()}const can=own||x.free;
       B.innerHTML=`<div class="sh-bar"><button class="btn small" data-sh="back">← All sheets</button>${can?`<button class="btn primary small" data-sh="print">Print or save as PDF</button>`:''}</div>
-        <div class="sh-prev${can?'':' locked'}"><div class="sh-scale">${shPage(x)}</div>${can?'':`<div class="sh-lock">${unlock}</div>`}</div>`;
+        <div class="sh-prev${can?'':' locked'}"><div class="sh-scale">${shPage(x,!can)}</div>${can?'':`<div class="sh-lock">${unlock}</div>`}</div>`;
       requestAnimationFrame(shFit)}
   }
-  function shFit(){const w=document.querySelector('#shScrim .sh-prev'),s=document.querySelector('#shScrim .sh-scale');if(!w||!s)return;const k=Math.min(1,(w.clientWidth-2)/794);s.style.transform=`scale(${k})`;s.style.height=(s.firstElementChild.offsetHeight*k)+'px';w.style.height=''}
+  function shFit(){const w=document.querySelector('#shScrim .sh-prev'),s=document.querySelector('#shScrim .sh-scale');if(!w||!s)return;const k=Math.min(1,(w.clientWidth-2)/794);s.style.transform=`scale(${k})`;s.style.height=(s.scrollHeight*k)+'px';w.style.height=''}
   window.addEventListener('resize',()=>{if(SHV.view==='sheet')shFit()});
   document.addEventListener('click',e=>{const sc=e.target.closest('#shScrim');if(!sc)return;const o=e.target.closest('[data-shopen]');if(o){SHV={view:'sheet',id:o.dataset.shopen};shRender();sc.querySelector('.wn-body').scrollTop=0;return}
     const a=e.target.closest('[data-sh]');if(!a)return;const k=a.dataset.sh,L=window.BL_SHEETS||[];
@@ -13611,7 +13612,7 @@ CHANGELOG.unshift({v:'35',d:'20 November 2026',t:'Full syllabus checklists',item
     else if(q.has('sheets')){used=true;const th=q.get('sheets')==='thanks';setTimeout(async()=>{if(th){toast('Thank you! Your cheat sheets are unlocking…');await proRefresh();setTimeout(proRefresh,4000)}openSheets(BL_SHEET_IDS.includes(q.get('sheets'))?q.get('sheets'):null)},600)}
     else if(q.has('supporter')){used=true;const th=q.get('supporter')==='thanks';setTimeout(async()=>{if(th){toast('Thank you for supporting Bondline ♥');await proRefresh();setTimeout(proRefresh,4000)}openSupporter()},600)}
     if(used)try{history.replaceState(null,'',location.pathname+'?app')}catch(e){}}}
-  const BL_SHEET_IDS=['groups','snse','reactions','tests','irms','nmr','stereo','physical'];
+  const BL_SHEET_IDS=['groups','snse','reactions','tests','irms','nmr','stereo','physical','mechs','bonding','inorganic','biochem'];
   // A redeem code waiting from before signing in.
   {let tried=false;const _pr2=proRefresh;proRefresh=async function(){await _pr2();try{if(!tried&&FB&&FB.user&&sessionStorage.getItem('bondline.redeem')){tried=true;openRedeem()}}catch(e){}}}
 }
