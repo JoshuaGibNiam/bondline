@@ -7691,13 +7691,22 @@ function pgClick(e){
 }
 
 /* ---------- mock exams and weak-spot sessions ---------- */
-const MX={run:null,last:null,tick:null,setup:{len:20,areas:['naming','spectra']}};
+const MX={run:null,last:null,tick:null,setup:{len:20,areas:['naming','spectra'],fmt:'paper'}};
+// v47: exam-paper format. Section A is multiple choice; Section B is structured questions from the course units (sq.js).
+const EX_SQN={10:1,20:2,40:3};
+function exSQCourse(){const c=v18get('bondline.course','');return COURSES[c]&&c!=='icho'?c:'cie'}
+function exSQItems(areas,n){if(!window.BLSQ||!n)return[];const L=[];
+  if(areas.includes('icho'))COURSES.icho.units.forEach(u=>BLSQ.newOnly(u,'icho').forEach(q=>L.push({u,q})));
+  if(areas.includes('pu')){const c=exSQCourse();COURSES[c].units.forEach(u=>BLSQ.newOnly(u,c).forEach(q=>L.push({u,q})))}
+  const seen=new Set(),out=[];for(const x of shuffle(L)){if(out.length>=n)break;if(seen.has(x.u.id))continue;seen.add(x.u.id);out.push(x)}
+  return out.map(({u,q})=>({area:'sq',kind:'sq',id:'sq-'+q.id,t:u.id,u,sq:q,st:BLSQ.newState(q),prompt:esc(q.title),fig:'',opts:[],ans:-1,answer:'',why:''}))}
+const exHasSQ=areas=>areas.includes('icho')||areas.includes('pu');
 function exItemNm(q){const type=Math.random()<.65?'name':'struct';
   if(type==='struct'){const o=structOptions(q);return{area:'naming',id:q.id,t:q.t,kind:'struct',prompt:`Which structure is <b class="nm-name">${esc(q.n)}</b>?`,fig:'',opts:o.map(s=>smilesSVG(s,.9)),ans:o.indexOf(q.s),answer:esc(q.n),why:esc(q.why||'')}}
   const o=shuffle([q.n,...(q.d||[])]);return{area:'naming',id:q.id,t:q.t,kind:'text',prompt:'What is the IUPAC name of this compound?',fig:`<div class="qz-struct">${smilesSVG(q.s,1.2)}</div>`,opts:o.map(x=>`<span class="nm-name">${esc(x)}</span>`),ans:o.indexOf(q.n),answer:esc(q.n),why:esc(q.why||'')}}
 function exItemSp(q){const b=spBuild(q);if(!b)return null;const st=b.kind==='struct';
   return{area:'spectra',id:q.id,t:q.t,kind:st?'struct':'text',prompt:b.prompt,fig:(b.struct?`<div class="qz-struct">${smilesSVG(b.struct.s,1.1)}</div>`:'')+(b.figs?`<div class="sp-qfig">${b.figs}</div>`:''),opts:b.opts.map(o=>st?smilesSVG(o.s,.9):esc(o)),ans:b.opts.indexOf(b.ans),answer:st?esc(b.ans.n):esc(b.ans),why:b.why}}
-function exTopicTitle(it){const A=AREAS[it.area],T=A?A.topics():[];return(T.find(x=>x.id===it.t)||{}).title||it.t}
+function exTopicTitle(it){if(it.sq)return'Section B · '+(it.u?it.u.title:'Structured question');const A=AREAS[it.area],T=A?A.topics():[];return(T.find(x=>x.id===it.t)||{}).title||it.t}
 function exPool(areas){const P=[];for(const a of areas)if(AREAS[a])AREAS[a].bank().forEach(q=>P.push({area:a,q}));return P}
 function exSample(areas,len){
   const groups={};for(const p of exPool(areas)){const k=p.area+':'+p.q.t;(groups[k]=groups[k]||[]).push(p)}
@@ -7710,12 +7719,18 @@ function exSetup(){
   PG.view='setup';const S=MX.setup,open=proOpen();
   $('#progPage').innerHTML=`<section class="qz-setup"><header class="nm-head"><div class="nm-kicker">Mock exam ${PRO_BADGE}</div><h1>Mock exam</h1><p class="nm-lede">A timed paper of mixed questions. There’s no feedback until you hand it in, then you see your mark, a breakdown by topic and every answer explained.</p></header>
    <h2 class="qz-h">Sections</h2><div class="qz-chips" id="exAreas">${Object.keys(AREAS).map(a=>`<button class="qz-chip${S.areas.includes(a)?' on':''}" data-exa="${a}" aria-pressed="${S.areas.includes(a)}"><span>${AREAS[a].full}</span><small>${AREAS[a].bank().length} questions</small></button>`).join('')}</div>
-   <h2 class="qz-h">Length</h2><div class="qz-len">${[[10,15],[20,30],[40,60]].map(([n,m])=>`<label class="qz-lenopt"><input type="radio" name="exlen" value="${n}"${S.len===n?' checked':''}><span>${n} questions · ${m} min</span></label>`).join('')}</div>
+   <div id="exFmtBox"><h2 class="qz-h">Format</h2><div class="qz-len">${[['paper','Exam paper','Section A multiple choice, then Section B structured questions with follow-up parts'],['mcq','Multiple choice only','Every question has four options']].map(([k,t,d])=>`<label class="qz-lenopt"><input type="radio" name="exfmt" value="${k}"${S.fmt===k?' checked':''}><span><b>${t}</b><br><small>${d}</small></span></label>`).join('')}</div><p class="co-sylh" id="exFmtNote"></p></div>
+   <h2 class="qz-h">Length</h2><div class="qz-len">${[[10,15],[20,30],[40,60]].map(([n,m])=>`<label class="qz-lenopt"><input type="radio" name="exlen" value="${n}"${S.len===n?' checked':''}><span>${n} questions · ${m} min<small class="ex-plus" data-n="${n}"></small></span></label>`).join('')}</div>
    <ul class="ex-rules"><li>You can skip questions, flag them and come back.</li><li>When time runs out, the paper is handed in automatically.</li><li>Keys: <kbd>1</kbd>–<kbd>4</kbd> to answer, <kbd>←</kbd> <kbd>→</kbd> to move, <kbd>F</kbd> to flag.</li></ul>
    <div class="nm-actions">${open?`<button class="btn primary" id="exStart">Start the exam</button>`:`<button class="btn primary" data-pro="exam">Unlock mock exams with Pro</button>`}<button class="btn" data-pg="home">Back to progress</button></div></section>`;
-  const sync=()=>{document.querySelectorAll('#exAreas [data-exa]').forEach(b=>{const on=S.areas.includes(b.dataset.exa);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});const s=$('#exStart');if(s)s.disabled=!S.areas.length};
+  const sync=()=>{document.querySelectorAll('#exAreas [data-exa]').forEach(b=>{const on=S.areas.includes(b.dataset.exa);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});const s=$('#exStart');if(s)s.disabled=!S.areas.length;
+    const hs=exHasSQ(S.areas),fb=$('#exFmtBox');if(fb)fb.hidden=!hs;const paper=hs&&(document.querySelector('input[name="exfmt"]:checked')||{}).value!=='mcq';
+    document.querySelectorAll('.ex-plus').forEach(x=>{const k=EX_SQN[x.dataset.n];x.textContent=paper?` + ${k} structured question${k>1?'s':''} (+${k*15} min)`:''});
+    const nt=$('#exFmtNote');if(nt)nt.textContent=paper?`Section B uses ${S.areas.includes('pu')?COURSES[exSQCourse()].name:'IChO'}${S.areas.includes('pu')&&S.areas.includes('icho')?' and IChO':''} questions. You mark your written answers against the mark scheme after you hand in.`:''};
+  document.querySelectorAll('input[name="exfmt"]').forEach(r=>r.onchange=()=>{S.fmt=r.value;sync()});
   $('#exAreas').onclick=e=>{const b=e.target.closest('[data-exa]');if(!b)return;const a=b.dataset.exa;S.areas=S.areas.includes(a)?S.areas.filter(x=>x!==a):[...S.areas,a];sync()};
-  const s=$('#exStart');if(s)s.onclick=()=>{S.len=+document.querySelector('input[name="exlen"]:checked').value;exStart('exam',exBuild(exSample(S.areas,S.len)),S.len*90)};
+  const s=$('#exStart');if(s)s.onclick=()=>{S.len=+document.querySelector('input[name="exlen"]:checked').value;
+    const sq=exHasSQ(S.areas)&&S.fmt!=='mcq'?exSQItems(S.areas,EX_SQN[S.len]):[];exStart('exam',exBuild(exSample(S.areas,S.len)).concat(sq),S.len*90+sq.length*900)};
   sync();pgSide();$('#main').scrollTop=0;$('#side').classList.remove('open');
 }
 function exFix(){if(!proOpen())return openPro('fix');
@@ -7749,11 +7764,14 @@ function exRender(){
     <div class="ex-nav">${ex?`<button class="btn small" data-exn="prev"${R.i?'':' disabled'}>← Previous</button><button class="btn small ex-flag${R.flag[R.i]?' on':''}" data-exn="flag" aria-pressed="${R.flag[R.i]}">${R.flag[R.i]?'Flagged':'Flag for review'}</button>${R.i<n-1?`<button class="btn primary small" data-exn="next">Next →</button>`:`<button class="btn primary small" data-exn="submit">Hand in</button>`}`
      :shown?`<button class="btn primary" data-exn="${R.i<n-1?'next':'submit'}" id="exNext">${R.i<n-1?'Next question':'See results'}</button><span class="qz-hint">or press Enter</span>`:''}</div>
    </div>${grid}</section>`;
+  if(it.kind==='sq'){const card=document.querySelector('#progPage .qz-card');const box=document.createElement('div');card.querySelector('.qz-prompt').replaceWith(box);
+    BLSQ.paper(box,it.sq,it.st,{kicker:'Section B · structured question',onChange:()=>{const a=BLSQ.answered(it.sq,it.st)?1:null;if(R.pick[R.i]===a)return;R.pick[R.i]=a;
+      const cell=document.querySelector(`.ex-cell[data-exn="${R.i}"]`);if(cell)cell.classList.toggle('done',a!=null);const sc=document.querySelector('#progPage .qz-score');if(sc)sc.textContent=R.pick.filter(x=>x!=null).length+' answered'}})}
   $('#exQuit').onclick=()=>exSubmit(false);pgSide();$('#main').scrollTop=0;
   if(!ex&&shown)setTimeout(()=>{const x=$('#exNext');if(x)x.focus({preventScroll:true})},40);
 }
 function exCls(R,k){const it=R.items[R.i];if(R.mode==='exam')return R.pick[R.i]===k?' sel':'';if(!R.shown[R.i])return'';return k===it.ans?' right':R.pick[R.i]===k?' wrong':''}
-function exPick(k){const R=MX.run;if(!R||R.done||R.shown[R.i])return;const it=R.items[R.i];if(k<0||k>=it.opts.length)return;R.pick[R.i]=k;
+function exPick(k){const R=MX.run;if(!R||R.done||R.shown[R.i])return;const it=R.items[R.i];if(it.kind==='sq')return;if(k<0||k>=it.opts.length)return;R.pick[R.i]=k;
   if(R.mode!=='exam'){R.shown[R.i]=true;exRecord(it,k===it.ans)}
   exRender()}
 function exGo(v){const R=MX.run;if(!R)return;const n=R.items.length;
@@ -7763,27 +7781,32 @@ function exSubmit(auto){const R=MX.run;if(!R||R.done)return;
   const left=R.pick.filter(x=>x==null).length;
   if(!auto&&R.mode==='exam'&&left&&!confirmInline(left))return;
   clearInterval(MX.tick);R.done=true;
-  if(R.mode==='exam')R.items.forEach((it,k)=>{if(R.pick[k]!=null)exRecord(it,R.pick[k]===it.ans)});
-  const graded=R.mode==='exam'?R.items.map((it,k)=>({it,p:R.pick[k]})):R.items.map((it,k)=>({it,p:R.pick[k]})).filter(x=>x.p!=null);
+  const sqs=R.items.filter(it=>it.kind==='sq');sqs.forEach(it=>BLSQ.markAll(it.sq,it.st));
+  if(R.mode==='exam')R.items.forEach((it,k)=>{if(R.pick[k]!=null&&it.kind!=='sq')exRecord(it,R.pick[k]===it.ans)});
+  const graded=(R.mode==='exam'?R.items.map((it,k)=>({it,p:R.pick[k]})):R.items.map((it,k)=>({it,p:R.pick[k]})).filter(x=>x.p!=null)).filter(x=>x.it.kind!=='sq');
   const res={t:Date.now(),mode:R.mode,len:graded.length,score:graded.filter(x=>x.p===x.it.ans).length,secs:Math.round((Date.now()-R.t0)/1000),limit:R.secs,auto,areas:R.areas,
     items:graded.map(x=>({area:x.it.area,id:x.it.id,t:x.it.t,ok:x.p===x.it.ans,p:x.p}))};
+  res.areas=res.areas.filter(a=>a!=='sq');if(sqs.length)res.sqs=sqs;
   MX.last={res,graded};
-  if(R.mode==='exam'&&res.len){const H=v18get('bondline.exams',[]);H.unshift({t:res.t,len:res.len,score:res.score,secs:res.secs,areas:res.areas,items:res.items.map(x=>[x.area,x.id,x.ok?1:0])});v18set('bondline.exams',H.slice(0,30))}
+  if(R.mode==='exam'&&res.len){const H=v18get('bondline.exams',[]);H.unshift({t:res.t,len:res.len,score:res.score,secs:res.secs,areas:res.areas,items:res.items.map(x=>[x.area,x.id,x.ok?1:0]),...(sqs.length&&{secB:exSecB(sqs)})});v18set('bondline.exams',H.slice(0,30));res.hi=0}
   MX.run=null;if(!res.len)return pgHome();
   exResult(MX.last);if(auto)toast('Time’s up. Your paper has been handed in.');
 }
 let exConfirmAt=0;
 function confirmInline(left){if(Date.now()-exConfirmAt<4000){exConfirmAt=0;return true}exConfirmAt=Date.now();toast(`${left} question${left>1?'s are':' is'} unanswered. Press Hand in again to finish.`);return false}
+function exSecB(sqs){return[sqs.reduce((s,it)=>s+BLSQ.score(it.sq,it.st),0),sqs.reduce((s,it)=>s+it.sq.max,0)]}
 function exResult({res,graded}){
   PG.view='result';const pct=res.len?Math.round(100*res.score/res.len):0,ex=res.mode==='exam';
   const byT={};graded.forEach(({it,p})=>{const k=it.area+':'+it.t,b=byT[k]=byT[k]||{it,ok:0,n:0};b.n++;if(p===it.ans)b.ok++});
   const msg=pct>=90?'Excellent. You’re exam-ready on these topics.':pct>=70?'A solid paper. Review the ones you missed below.':pct>=50?'A pass, with clear topics to work on.':'Tough paper. Work through the explanations, then try again.';
   const wrong=graded.filter(x=>x.p!==x.it.ans);
-  $('#progPage').innerHTML=`<section class="qz-sum ex-sum"><header class="nm-head"><div class="nm-kicker">${ex?'Mock exam results':'Weak-spot practice'}</div><h1>${res.score} out of ${res.len} <span class="ex-pct">${pct}%</span></h1><p class="nm-lede">${msg}${ex?` Time taken ${fmtClock(res.secs)}${res.limit?` of ${fmtClock(res.limit)}`:''}.`:''}</p></header>
+  $('#progPage').innerHTML=`<section class="qz-sum ex-sum"><header class="nm-head"><div class="nm-kicker">${ex?'Mock exam results':'Weak-spot practice'}</div><h1>${res.score} out of ${res.len} <span class="ex-pct">${pct}%</span></h1>${res.sqs?'<p class="co-sylh">That is Section A. Your Section B marks are below.</p>':''}<p class="nm-lede">${msg}${ex?` Time taken ${fmtClock(res.secs)}${res.limit?` of ${fmtClock(res.limit)}`:''}.`:''}</p></header>
    <div class="qz-break">${Object.values(byT).sort((a,b)=>a.ok/a.n-b.ok/b.n).map(b=>`<div class="qz-brow"><span>${esc(exTopicTitle(b.it))} <small class="ex-area">${AREA_LABEL[b.it.area]}</small></span><span class="nm-meter"><i style="width:${Math.round(100*b.ok/b.n)}%"></i></span><b>${b.ok}/${b.n}</b></div>`).join('')}</div>
    <div class="nm-actions">${wrong.length?`<button class="btn primary" id="exRetry">Practise the ${wrong.length} I missed</button>`:''}<button class="btn${wrong.length?'':' primary'}" data-pg="setup">New mock exam</button><button class="btn" data-pg="home">Back to progress</button></div>
-   <h2 class="qz-h">Review</h2><div class="ex-review">${graded.map(({it,p},k)=>{const ok=p===it.ans;return`<details class="ex-rv ${ok?'ok':'bad'}"${!ok&&k<3?' open':''}><summary><span class="ex-rk">${ok?'✓':'✗'}</span><span><b>Q${k+1}</b> ${esc(exTopicTitle(it))}</span><small>${p==null?'Not answered':ok?'Correct':'Wrong'}</small></summary>
+   ${res.sqs?`<h2 class="qz-h">Section B: structured questions <span class="sq-best" id="exSecB">${exSecB(res.sqs).join(' / ')} marks</span></h2><p class="co-sylh">Numbers, short answers and multiple-choice parts are marked for you. For written parts, tick each marking point your answer makes; your Section B total updates as you go.</p>${res.sqs.map((_,k)=>`<div class="ex-sqmark" id="exSQ${k}"></div>`).join('')}<h2 class="qz-h">Section A: review</h2>`:`<h2 class="qz-h">Review</h2>`}<div class="ex-review">${graded.map(({it,p},k)=>{const ok=p===it.ans;return`<details class="ex-rv ${ok?'ok':'bad'}"${!ok&&k<3?' open':''}><summary><span class="ex-rk">${ok?'✓':'✗'}</span><span><b>Q${k+1}</b> ${esc(exTopicTitle(it))}</span><small>${p==null?'Not answered':ok?'Correct':'Wrong'}</small></summary>
      <div class="ex-rb"><p class="qz-prompt">${it.prompt}</p>${it.fig}<p><b>Answer:</b> ${it.answer}</p>${p!=null&&!ok&&it.kind==='text'?`<p><b>You chose:</b> ${it.opts[p]}</p>`:''}<p class="qz-why">${it.why}</p></div></details>`}).join('')}</div></section>`;
+  if(res.sqs)res.sqs.forEach((it,k)=>BLSQ.markView($('#exSQ'+k),it.sq,it.st,{kicker:'Section B · '+(it.u?it.u.title:''),onChange:()=>{const b=exSecB(res.sqs),el=$('#exSecB');if(el)el.textContent=b.join(' / ')+' marks';
+    const H=v18get('bondline.exams',[]);if(H[0]&&H[0].t===res.t){H[0].secB=b;v18set('bondline.exams',H)}}}));
   const r=$('#exRetry');if(r)r.onclick=()=>exStart('fix',exBuild(wrong.map(x=>({area:x.it.area,q:areaQ(x.it.area,x.it.id)})).filter(p=>p.q)),0);
   pgSide();$('#main').scrollTop=0;$('#side').classList.remove('open');
 }
@@ -7816,15 +7839,15 @@ function proRender(){const B=$('#proBody');if(!B)return;const u=FB&&FB.user,act=
   const why={icho:'The full IChO course is part of Bondline Pro.',cie:'The full Cambridge A Level course is part of Bondline Pro.',stpm:'The full STPM course is part of Bondline Pro.',ap:'The full AP Chemistry course is part of Bondline Pro.',ib:'The full IB Chemistry course is part of Bondline Pro.',jee:'The full JEE Main course is part of Bondline Pro.',neet:'The full NEET UG course is part of Bondline Pro.',exam:'Mock exams are part of Bondline Pro.',fix:'Weak-spot practice is part of Bondline Pro.',weak:'The full weak-spot ranking is part of Bondline Pro.'}[proWhy];
   let status='';
   if(act){const sub=+e.subUntil>Date.now(),cancelled=e.subStatus==='cancelled';
-    status=`<div class="pro-status"><span class="pro-ok">${ico('<path d="M5 12.5l4.2 4.2L19 7"/>')}</span><div><b>You have Bondline Pro</b><small>${sub?(cancelled?`Cancelled. Pro stays on until ${v18Date(+e.subUntil)}.`:`Monthly plan, renews around ${v18Date(+e.subUntil-3*DAY)}.`):+e.passUntil>Date.now()?`Semester pass, runs until ${v18Date(+e.passUntil)}.`:`Until ${v18Date(proUntil())}.`}</small></div>${e.portal?`<a class="btn small" href="${esc(e.portal)}" target="_blank" rel="noopener">Manage subscription</a>`:''}</div>`}
+    status=`<div class="pro-status"><span class="pro-ok">${ico('<path d="M5 12.5l4.2 4.2L19 7"/>')}</span><div><b>You have Bondline Pro</b><small>${sub?(cancelled?`Cancelled. Pro stays on until ${v18Date(+e.subUntil)}.`:e.subStatus==='trialing'?`Free trial. Your first payment is around ${v18Date(+e.subUntil-DAY)} unless you cancel before then.`:`Monthly plan, renews around ${v18Date(+e.subUntil-3*DAY)}.`):+e.passUntil>Date.now()?`Semester pass, runs until ${v18Date(+e.passUntil)}.`:`Until ${v18Date(proUntil())}.`}</small></div>${e.portal?`<a class="btn small" href="${esc(e.portal)}" target="_blank" rel="noopener">Manage subscription</a>`:''}</div>`}
   else if(!PRO_CFG.enforce)status=`<div class="pro-status prev"><span class="pro-ok">${ico('<path d="M12 3.5l2.2 5.1 5.3.5-4 3.6 1.2 5.3L12 15.3 7.3 18l1.2-5.3-4-3.6 5.3-.5z"/>')}</span><div><b>Free while Pro is in preview</b><small>Every Pro feature is unlocked for everyone right now. ${sells?'You can still subscribe early to support Bondline.':'Join the list and we’ll email you before anything changes.'}</small></div></div>`;
   else if(why)status=`<p class="pro-why">${why}</p>`;
   const plan=(k,name,price,per,sub,tag)=>`<div class="pro-plan${k==='semester'?' best':''}">${tag?`<span class="pro-tag">${tag}</span>`:''}<b class="pro-pn">${name}</b><div class="pro-pr">${proWas(k)}<b>${esc(price)}</b><span>${per}</span></div><small>${sub}</small>
-    ${act?'':sells&&PRO_CFG.checkout[k]?`<button class="btn${k==='semester'?' primary':''}" data-proact="buy:${k}">${u?'Continue to checkout':'Sign in to buy'}</button>`:`<button class="btn${k==='semester'?' primary':''}" data-proact="wait:${k}"${wl?' disabled':''}>${wl?'You’re on the list':'Notify me'}</button>`}</div>`;
+    ${act?'':sells&&PRO_CFG.checkout[k]?`<button class="btn${k==='semester'?' primary':''}" data-proact="buy:${k}">${u?(k==='monthly'&&PRO_CFG.trialDays&&!e.trialUsed&&!e.subId?`Start ${PRO_CFG.trialDays}-day free trial`:'Continue to checkout'):'Sign in to buy'}</button>`:`<button class="btn${k==='semester'?' primary':''}" data-proact="wait:${k}"${wl?' disabled':''}>${wl?'You’re on the list':'Notify me'}</button>`}</div>`;
   B.innerHTML=`${status}
    <ul class="pro-feats">${PRO_FEATS.map(([a,b])=>`<li>${ico('<path d="M5 12.5l4.2 4.2L19 7"/>')}<span><b>${a}</b>${b}</span></li>`).join('')}</ul>
    ${PRO_CFG.saleOn&&!act?`<p class="pro-sale"><b>${esc(PRO_CFG.saleText)}.</b> Every plan is half price. Subscribe monthly before then and you keep ${esc(PRO_CFG.price.monthly)} a month.</p>`:''}
-   <div class="pro-plans">${plan('monthly','Monthly',PRO_CFG.price.monthly,'per month','Cancel any time. Pro stays on until the end of the month you paid for.','')}${plan('semester','Semester pass',PRO_CFG.price.semester,'once',`${Math.round(PRO_CFG.passDays/30)} months of Pro. No subscription, nothing renews.`,'Best for exam season')}</div>
+   <div class="pro-plans">${plan('monthly','Monthly',PRO_CFG.price.monthly,'per month',(PRO_CFG.trialDays&&!e.trialUsed&&!e.subId?`${PRO_CFG.trialDays} days free, then ${esc(PRO_CFG.price.monthly)} a month. Cancel before the trial ends and you pay nothing. `:'')+'Cancel any time. Pro stays on until the end of the month you paid for.','')}${plan('semester','Semester pass',PRO_CFG.price.semester,'once',`${Math.round(PRO_CFG.passDays/30)} months of Pro. No subscription, nothing renews.`,'Best for exam season')}</div>
    <p class="pro-free"><b>Everything else stays free.</b> Notes, drawing, the reaction library, flashcards, naming, spectra and synthesis practice, sync and classes are free and always will be.</p>
    ${!u&&FB&&FB.cfg&&(sells||!act)?`<p class="hm-muted">Pro is linked to your Bondline account, so sign in first. <button class="linkbtn" data-proact="signin">Sign in</button></p>`:''}
    <p class="hm-muted pro-legal">Payments are handled securely by Stripe, which sends your receipt. We never see your card details. See the <a href="/terms/#pro" target="_blank" rel="noopener">terms and refund policy</a>. If you’re under 18, ask a parent or guardian before you buy. Questions: <a href="mailto:bondlinenotes@gmail.com">bondlinenotes@gmail.com</a>.</p>`;
@@ -10198,6 +10221,7 @@ for(const[id,x]of Object.entries(PU_EXT)){const u=PU_UNITS.find(v=>v.id===id);if
 (()=>{const D=window.BL_DEEP;if(!D)return;const by=Object.fromEntries([...PU_UNITS,...CO_UNITS].map(u=>[u.id,u]));
   for(const id of Object.keys(D)){const u=by[id];if(!u)continue;const last={};
     for(const s of D[id]){if(u.sections.some(x=>x.h===s.h))continue;const sec={h:s.h,html:s.html};if(s.only!=null)sec.only=s.only;
+      if(s.first){const k=u.sections.filter(x=>x._first).length;sec._first=1;u.sections.splice(k,0,sec);continue} // v47: plain-words introductions go first
       const i=s.after?u.sections.findIndex(x=>x.h===s.after):-1;
       if(i<0){u.sections.push(sec);continue}
       let j=i+1;if(last[s.after]){const k=u.sections.indexOf(last[s.after]);if(k>=0)j=k+1}
@@ -10354,7 +10378,7 @@ function coUnit(id){
    ${u.sections.map(s=>`<section class="nm-sec"><h2>${esc(s.h)}</h2>${s.html}</section>`).join('')}
    ${u.tools&&u.tools.length?`<section class="nm-sec"><h2>Practise in Bondline</h2><div class="co-tools">${u.tools.map(coTool).join('')}</div></section>`:''}
    <section class="nm-sec co-prob"><div class="co-pk">${esc(K.probK)}</div><h2>${esc(u.prob.title)}</h2><p>${u.prob.stem}</p><ol class="co-parts">${u.prob.parts.map(([q,a])=>`<li><p>${q}</p><details><summary>Show answer</summary><div class="co-ans">${a}</div></details></li>`).join('')}</ol><p class="co-tip">Try each part on paper before opening its answer.</p></section>
-   ${coXp(u,K)}
+   ${coSQ(u,K)}
    <div class="nm-actions">${coQuizBtn(u)}${next?`<button class="btn" data-counit="${next.id}">Next: Unit ${next.n}</button>`:`<button class="btn" data-cohome="1">Back to the course</button>`}${prev?`<button class="linkbtn" data-counit="${prev.id}">Previous unit</button>`:''}</div></article>`;
   stMount($('#coPage'));coDone()}
 
@@ -10366,9 +10390,19 @@ function coStart(cfg){
   let pool=cfg.ids?cfg.ids.map(id=>CO_ALLQ[id]).filter(Boolean):cfg.draw?dq.slice():u.qs.slice();if(!proOpen())pool=pool.filter(q=>q.fr);if(!pool.length)return openPro(CO.c||'icho');
   if(cfg.draw)pool=shuffle(pool);else if(!cfg.ids){const w=q=>{const r=App.quiz.q[q.id];return!r?0:r.last===0?1:2};pool=[0,1,2].flatMap(k=>shuffle(pool.filter(q=>w(q)===k)))}else pool=shuffle(pool);
   if(!cfg.ids&&!cfg.draw&&dq.length){/* two or three drawing questions, spread through the quiz */const k=Math.min(dq.length,pool.length>=20?3:2),pick=shuffle(dq.slice()).slice(0,k);pick.forEach((q,i)=>pool.splice(Math.min(pool.length,Math.round((i+1)*pool.length/(k+1))+i),0,q))}
-  stDisposeViews();CO.unit=u.id;CO.qz={cfg,items:pool.map(q=>({q,b:coBuild(q)})),i:0,score:0,answered:false,results:[]};CO.view='quiz';coRenderQ()}
+  const items=pool.map(q=>({q,b:coBuild(q)}));
+  if(!cfg.ids&&!cfg.draw&&window.BLSQ){/* v47: finish with a structured question, as in Section B of a real paper */
+    const L=BLSQ.newOnly(u,C().id),open=proOpen()?L:L.slice(0,u.free?1:0);if(open.length){const by=q=>{const b=BLSQ.best(q.id);return b?b.at:0};const sq=open.slice().sort((a,b)=>by(a)-by(b))[0];
+      items.push({q:{id:'sq-'+sq.id,t:u.id,sq},sq,st:BLSQ.newState(sq)})}}
+  stDisposeViews();CO.unit=u.id;CO.qz={cfg,items,i:0,score:0,answered:false,results:[]};CO.view='quiz';coRenderQ()}
 function coRenderQ(){
   const Z=CO.qz,it=Z.items[Z.i],b=it.b,n=Z.items.length,u=coU(it.q.t);
+  if(it.sq){$('#coPage').innerHTML=`<section class="qz co-qz"><div class="qz-top"><span><b>Final question</b> · Section B</span><span class="qz-topic">Unit ${u.n?u.n+': ':''}${esc(u.title)}</span><span class="qz-score">Score ${Z.score}</span><button class="linkbtn" id="coQuit">End quiz</button></div>
+     <div class="qz-bar" aria-hidden="true"><i style="width:${Math.round(100*Z.i/n)}%"></i></div><div class="qz-card"><div id="coSQ"></div><div id="coSQNext"></div></div></section>`;
+    Z.answered=false;$('#coQuit').onclick=()=>coFinish(true);
+    BLSQ.practice($('#coSQ'),it.sq,{state:it.st,kicker:'Section B · structured question',onDone:(g,m)=>{Z.answered=true;Z.results.push({q:it.q,ok:g/m>=.5,sq:{g,m}});logAns(g/m>=.5);$('#coSQNext').innerHTML=coNextBtn();coWireNext()},
+      onChange:(g,m)=>{const r=Z.results.find(x=>x.q===it.q);if(r){r.sq={g,m};r.ok=g/m>=.5}}});
+    return coDone()}
   $('#coPage').innerHTML=`<section class="qz co-qz"><div class="qz-top"><span><b>Question ${Z.i+1}</b> of ${n}</span><span class="qz-topic">Unit ${u.n?u.n+': ':''}${esc(u.title)}</span><span class="qz-score">Score ${Z.score}</span><button class="linkbtn" id="coQuit">End quiz</button></div>
    <div class="qz-bar" aria-hidden="true"><i style="width:${Math.round(100*Z.i/n)}%"></i></div><div class="qz-card"><p class="qz-prompt">${b.draw?`<span class="co-dtag">${esc(BL_DIAG.label(coDrawKind(it.q)))}</span> `:''}${b.prompt}</p>${b.fig}${b.draw?`<div class="co-draw" id="coDraw"></div><div class="qz-next"><button class="btn primary" id="coCheck">Check my answer</button><button class="linkbtn" id="coShow">Show the answer</button></div>`:`<div class="qz-opts${b.opts.length===2?' two':''}" role="group" aria-label="Answers">${b.opts.map((o,k)=>`<button class="qz-opt" data-cok="${k}"><span class="qz-key">${k+1}</span><span>${o}</span></button>`).join('')}</div>`}<div class="qz-fb" id="coFb" hidden></div></div></section>`;
   Z.answered=false;$('#coQuit').onclick=()=>coFinish(true);if(b.draw)coDrawMount(it);coDone()}
@@ -10396,16 +10430,16 @@ function coAnswer(k){
 function coNext(){const Z=CO.qz;if(!Z||!Z.answered)return;if(Z.i>=Z.items.length-1)return coFinish(false);Z.i++;coRenderQ()}
 function coFinish(early){
   const Z=CO.qz;if(!Z)return;const uid=Z.cfg.unit;if(early&&!Z.results.length){CO.qz=null;return coUnit(uid)}
-  const K=C();CO.view='summary';const res=Z.results,n=res.length,sc=res.filter(r=>r.ok).length,missed=res.filter(r=>!r.ok),u=K.uby[uid],s=coStats(uid),next=K.units[u.n];
+  const K=C();CO.view='summary';const sqr=Z.results.find(r=>r.sq),res=Z.results.filter(r=>!r.sq),n=res.length,sc=res.filter(r=>r.ok).length,missed=res.filter(r=>!r.ok),u=K.uby[uid],s=coStats(uid),next=K.units[u.n];
   const pct=n?Math.round(100*sc/n):0,msg=pct===100?'Perfect score.':pct>=80?'Strong work.':pct>=50?'Good progress. Reread the sections behind the questions you missed, then try again.':'Keep going. Work through the unit’s problem, then try the quiz again.';
   $('#coPage').innerHTML=`<section class="qz-sum"><header class="nm-head"><div class="nm-kicker">Unit ${u.n} quiz</div><h1>${sc} out of ${n}</h1><p class="nm-lede">${msg}</p></header>
-   <div class="qz-break"><div class="qz-brow"><span>Unit ${u.n} mastered</span><span class="nm-meter"><i style="width:${Math.round(100*s.m/s.n)}%"></i></span><b>${s.m}/${s.n}</b></div></div>
+   <div class="qz-break">${sqr?`<div class="qz-brow"><span>Section A: multiple choice</span><span class="nm-meter"><i style="width:${n?Math.round(100*sc/n):0}%"></i></span><b>${sc}/${n}</b></div><div class="qz-brow"><span>Section B: ${esc(sqr.q.sq.title)}</span><span class="nm-meter"><i style="width:${Math.round(100*sqr.sq.g/sqr.sq.m)}%"></i></span><b>${sqr.sq.g}/${sqr.sq.m} marks</b></div>`:''}<div class="qz-brow"><span>Unit ${u.n} mastered</span><span class="nm-meter"><i style="width:${Math.round(100*s.m/s.n)}%"></i></span><b>${s.m}/${s.n}</b></div></div>
    ${missed.length?`<div class="co-missed"><h2>To review</h2>${missed.map(r=>r.q.draw?`<div class="co-mi"><p>${r.q.prompt}</p>${(Array.isArray(r.q.model)?r.q.model:[r.q.model]).map(m=>BL_DIAG.html(m)).join('')}<p class="co-mia">${r.q.why}</p></div>`:`<div class="co-mi"><p>${r.q.prompt}</p><p class="co-mia"><b>${r.q.opts[0]}</b>. ${r.q.why}</p></div>`).join('')}</div>`:''}
    <div class="nm-actions">${missed.length?`<button class="btn primary" id="coRetry">Retry the ${missed.length} I missed</button>`:''}${next?`<button class="btn${missed.length?'':' primary'}" data-counit="${next.id}">Next: Unit ${next.n}</button>`:''}<button class="btn" data-counit="${uid}">Back to the unit</button></div></section>`;
   if(missed.length)$('#coRetry').onclick=()=>coStart({unit:uid,ids:missed.map(r=>r.q.id)});
   CO.qz=null;coDone()}
 function coKey(e){if(App.mode!=='course'||!CO.qz||CO.view!=='quiz')return;if(e.target.closest('input,textarea,select,[contenteditable="true"]')||e.metaKey||e.ctrlKey||e.altKey)return;if(document.querySelector('.scrim:not([hidden])'))return;
-  if(/^[1-4]$/.test(e.key)&&!CO.qz.answered&&!CO.qz.items[CO.qz.i].b.draw){e.preventDefault();coAnswer(+e.key-1)}else if(e.key==='Enter'&&CO.qz.answered&&!e.target.closest('button')){e.preventDefault();coNext()}}
+  if(/^[1-4]$/.test(e.key)&&!CO.qz.answered&&CO.qz.items[CO.qz.i].b&&!CO.qz.items[CO.qz.i].b.draw){e.preventDefault();coAnswer(+e.key-1)}else if(e.key==='Enter'&&CO.qz.answered&&!e.target.closest('button')){e.preventDefault();coNext()}}
 
 function exItemCo(q,area){const b=coBuild(q);return{area:area||'icho',id:q.id,t:q.t,kind:'text',prompt:b.prompt,fig:b.fig,opts:b.opts,ans:b.opts.indexOf(b.ans),answer:b.ans,why:b.why}}
 function coGo(spec){const i=spec.indexOf('|'),k=spec.slice(0,i),a=spec.slice(i+1);
@@ -10431,7 +10465,7 @@ function wireV21(){
     if(t.closest('[data-cohome]'))return coHome();
     if(t.closest('[data-cosylall]'))return coSylAll();
     if(t.closest('[data-cosylopen]')){document.querySelectorAll('#coPage details.co-sylsec').forEach(d=>d.open=true);return}
-    const q=t.closest('[data-coquiz]');if(q)return coStart({unit:q.dataset.coquiz});
+    const q=t.closest('[data-coquiz]');if(q)return coStart({unit:q.dataset.coquiz});const sqb=t.closest('[data-cosq]');if(sqb)return coSQRun(sqb.dataset.cosq);
     const dr=t.closest('[data-codraw]');if(dr)return coStart({unit:dr.dataset.codraw,draw:true});
     const k=t.closest('[data-cok]');if(k)return coAnswer(+k.dataset.cok);
     const g=t.closest('[data-cgo]');if(g)return coGo(g.dataset.cgo);
@@ -13014,6 +13048,25 @@ function coXp(u,K){const L=u.xp||[];if(!L.length)return'';
   const shown=proOpen()?L:(u.free?L.slice(0,1):[]),hid=L.length-shown.length;
   return`<h2 class="co-gh co-xph">Exam-style questions</h2>${shown.map(card).join('')}${hid?`<section class="co-gate co-xplock"><h2>${hid} ${shown.length?'more ':''}exam-style question${hid>1?'s':''} with Pro</h2><p>Written in the format of the ${esc(K.name)} exam, with full mark schemes.</p><button class="btn primary" data-copro="1">See Bondline Pro</button></section>`:''}`}
 
+// v47: structured exam questions (sq.js). The unit page lists them; each opens as a paper-style question
+// with parts (a), (b), (c)… marked as you go.
+if(window.BLSQ){BLSQ.H.fig=f=>stFig(f)}
+function coSQList(u,K){return window.BLSQ?BLSQ.forUnit(u,K.id):[]}
+function coSQ(u,K){const L=coSQList(u,K);if(!L.length)return coXp(u,K);
+  const shown=proOpen()?L:(u.free?L.slice(0,1):[]),hid=L.length-shown.length;
+  const card=(q,i)=>{const b=BLSQ.best(q.id);return`<div class="sq-card"><div><b>${esc(q.title)}</b><small>${q.legacy?esc(coXpLabel(q.fmt,K.id)):`Structured question`} · ${q.parts.length} parts · ${q.max} marks</small></div><div class="nm-actions" style="margin:0">${b?`<span class="sq-best">Best ${Math.round(100*b.b)}%</span>`:''}<button class="btn small${i?'':' primary'}" data-cosq="${u.id}|${q.id}">${b?'Try again':'Start'}</button></div></div>`};
+  return`<h2 class="co-gh co-xph">Exam-style questions</h2><p class="co-sylh">Long questions in the style of the ${esc(K.name)} papers: a stem with data, then parts that build on each other. Each part is marked as you answer it, and written answers are marked against the mark scheme.</p>
+   <div class="sq-list">${shown.map(card).join('')}</div>${hid?`<section class="co-gate co-xplock"><h2>${hid} ${shown.length?'more ':''}exam-style question${hid>1?'s':''} with Pro</h2><p>Written in the format of the ${esc(K.name)} exam, with full mark schemes.</p><button class="btn primary" data-copro="1">See Bondline Pro</button></section>`:''}`}
+function coSQRun(spec){const i=spec.indexOf('|'),uid=spec.slice(0,i),qid=spec.slice(i+1);const c=coFind(uid);if(c)coSet(c);const K=C(),u=K.uby[uid];if(!u)return coHome();
+  const L=coSQList(u,K),k=L.findIndex(q=>q.id===qid),q=L[k];if(!q)return coUnit(uid);
+  if(!proOpen()&&!(u.free&&k===0))return openPro(K.id);
+  stDisposeViews();CO.view='sq';CO.unit=uid;const nx=L[k+1]&&(proOpen()||u.free&&k+1===0)?L[k+1]:null;
+  $('#coPage').innerHTML=`<article class="nm-lesson co-unit co-sqrun">${coCrumb(K,true)}<p class="co-sylh"><button class="linkbtn" data-counit="${uid}">← Unit ${u.n}: ${esc(u.title)}</button></p><div id="coSQ"></div></article>`;
+  BLSQ.practice($('#coSQ'),q,{kicker:q.legacy?coXpLabel(q.fmt,K.id):`${K.short} · Structured question`,
+    endHTML:`<div class="nm-actions">${nx?`<button class="btn primary" data-cosq="${uid}|${nx.id}">Next question</button>`:''}<button class="btn" data-cosq="${uid}|${q.id}">Try it again</button><button class="btn" data-counit="${uid}">Back to the unit</button></div>`,
+    onDone:(g,m)=>{logAns(g/m>=.5)}});
+  coDone()}
+
 // Reactions as a Progress area, so they appear in mock exams, weak spots and daily practice.
 function rxBank(){if(RX.bank)return RX.bank;const cats=rxCats();RX.bank=rxE().flatMap(e=>['name','prod','reag'].map(k=>({id:'rx-'+e.id.replace(':','-')+'-'+k,t:'rxc'+cats.indexOf(e.cat),e,k})));return RX.bank}
 function rxItem(q){const e=q.e,key={name:'name',reag:'r',prod:'p'}[q.k],same={name:x=>x.cat===e.cat,reag:x=>x.f===e.f||x.t===e.t,prod:x=>x.f===e.f}[q.k];
@@ -13839,6 +13892,14 @@ CHANGELOG.unshift({v:'35',d:'20 November 2026',t:'Full syllabus checklists',item
     if(q.has('wntour')||q.has('mistakes'))try{history.replaceState(null,'',location.pathname+'?app')}catch(e){}}}
 
   // ----- changelog -----
+  CHANGELOG.unshift({v:'47',d:'7 December 2026',t:'Exam-style questions, clearer lessons and a bigger Bondle',items:[
+    ['Long exam-style questions','Every unit in every course now has structured questions like the real papers: a stem with data, then parts (a), (b), (c)… that build on each other. Numbers, short answers and multiple-choice parts are marked as you go, and written answers are marked against the mark scheme.'],
+    ['Quizzes end with Section B','Each unit quiz now finishes with a structured question, and the results show Section A and Section B separately.'],
+    ['Mock exams as real papers','Choose the Exam paper format for a timed paper with Section A multiple choice and Section B structured questions. Mark your written answers against the mark scheme after you hand in.'],
+    ['Lessons in plain words','Every unit starts with “The big idea, in plain words”: the topic explained simply, with an everyday comparison and the key ideas to remember. Each unit ends with “Check your understanding” questions you can reveal one at a time.'],
+    ['Bondle: far more answers','Hundreds more accepted answers for lakes, rivers, mountains, volcanoes, deserts, seas, trees, insects, dinosaurs, moons, stars, astronauts and more, and any correctly named alkane, alkene, alcohol, amine, aldehyde or ketone.'],
+    ['3-day free trial','New monthly Pro subscribers can try Pro free for 3 days. Cancel before the trial ends and you pay nothing.'],
+    ['Bondle: a little celebration','Every accepted answer now snaps into place with a burst, a bond forming and the points counting up. Rarer answers get a bigger burst.']]});
   CHANGELOG.unshift({v:'46',d:'6 December 2026',t:'New tools, class work from the toolkit, and your mistakes',items:[
     ['Show me around','A guided tour of what’s new, from the What’s new window or the account menu. The toolkit has a short tour for first visits too.'],
     ['13 new interactive tools','Fill-the-gap energy cycles, a buffer designer, an electrolysis predictor, an entropy and ΔG explorer, a Period 3 explorer, a Group 2 and Group 17 lab, a redox titration simulator, isomers of complexes in 3D, mass spectra of elements, a chromatography game, a DNA builder with a 3D helix, lipids and carbohydrates, and a daily calculation that is the same for everyone.'],

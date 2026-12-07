@@ -14,10 +14,13 @@
 //   STRIPE_PRICE_MONTHLY_LATER, STRIPE_PRICE_SEMESTER_LATER, STRIPE_PRICE_EXAM_LATER, STRIPE_PRICE_CENTRE_LATER
 //                            price IDs of the full prices (US$8, US$38, US$18, US$6). A plan without one keeps its
 //                            launch price after the sale ends.
+//   TRIAL_DAYS               optional, free trial on the monthly plan for accounts that have never subscribed
+//                            (default 3; 0 turns trials off). Keep trialDays in pro-config.js the same.
 //   CENTRE_MIN_SEATS         optional, smallest centre licence (default 10)
 //   STRIPE_API_VERSION       optional, the Stripe API version to use (default 2026-10-28.endive, so checkout behaves the same on every account)
 // Checkout settings (ui_mode, address collection, tax, promotion codes and so on) come from Stripe Checkout Studio.
 // See STRIPE_INTEGRATION_TODO.md.
+import { fsGet } from '../shared/store.mjs';
 const SALE_ENDS = '2026-11-29T23:59:59+08:00';
 const env = k => (process.env[k] || '').trim();
 const json = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
@@ -75,6 +78,18 @@ export default async (req) => {
     p.set(`metadata[${k}]`, v);
     // Copied onto the subscription or the payment, so later events (renewals, cancellations, refunds) still know whose it is.
     p.set(`${mode === 'subscription' ? 'subscription_data' : 'payment_intent_data'}[metadata][${k}]`, v);
+  }
+
+  // Free trial: monthly Pro only, bought in the app, once per account. The card is still collected up front,
+  // and if the first payment fails after the trial the subscription is cancelled.
+  const trialDays = Math.max(0, Math.min(30, Math.round(env('TRIAL_DAYS') === '' ? 3 : +env('TRIAL_DAYS') || 0)));
+  if (plan === 'monthly' && from === 'app' && trialDays) {
+    let had = true;
+    try { const e = await fsGet(`entitlements/${uid}`); had = !!(e && (e.subId || e.subAt || e.trialUsed)); } catch (err) { console.error('Trial check failed', err?.message); }
+    if (!had) {
+      p.set('subscription_data[trial_period_days]', String(trialDays));
+      p.set('subscription_data[trial_settings][end_behavior][missing_payment_method]', 'cancel');
+    }
   }
 
   const r = await fetch('https://api.stripe.com/v1/checkout/sessions', { method: 'POST', headers: { authorization: 'Bearer ' + key, 'content-type': 'application/x-www-form-urlencoded', 'stripe-version': env('STRIPE_API_VERSION') || '2026-10-28.endive' }, body: p });

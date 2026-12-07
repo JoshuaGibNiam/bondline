@@ -96,14 +96,18 @@ export default async (req) => {
     const cur = await fsGet(`entitlements/${uid}`);
     if (cur && cur[P.id] === id && +(cur[P.at] || 0) > at) return ok('Older event ignored');
     const end = (+o.current_period_end || +o.items?.data?.[0]?.current_period_end || 0) * 1000;
+    const start = (+o.current_period_start || +o.items?.data?.[0]?.current_period_start || 0) * 1000 || now;
     const st = String(o.status || '');
     let until = null, status = st;
     if (st === 'canceled' || type === 'customer.subscription.deleted') { until = Math.min(now, (+o.ended_at || 0) * 1000 || now); status = 'cancelled'; }
     else if (o.cancel_at_period_end && (st === 'active' || st === 'trialing')) { until = end; status = 'cancelled'; } // Pro stays on to the end of the paid month
-    else if (st === 'active' || st === 'trialing' || st === 'past_due') until = end + 3 * DAY; // 3 days' grace for late renewals
+    else if (st === 'trialing') until = end + DAY; // free trial: Pro until the trial ends (a day's slack for the first charge)
+    else if (st === 'active') until = end + 3 * DAY; // 3 days' grace for late renewals
+    else if (st === 'past_due') until = Math.max(start, now - 3 * DAY) + 3 * DAY; // a failed renewal: 3 days from the start of the unpaid month, not the whole month
     else if (st === 'unpaid' || st === 'incomplete_expired' || st === 'paused') until = 0;
     if (until == null) return ok('Ignored status ' + st); // "incomplete": the first payment hasn't gone through yet
     const fields = { [P.until]: until, [P.status]: status, [P.id]: id, [P.at]: at, updated: now };
+    if (o.trial_end && P.id === 'subId') fields.trialUsed = 1; // one free trial per account
     if (env('STRIPE_PORTAL_URL')) fields.portal = env('STRIPE_PORTAL_URL');
     await fsPatch(`entitlements/${uid}`, fields);
     return ok();

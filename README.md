@@ -1,4 +1,4 @@
-# Bondline: chemistry notebook (version 46)
+# Bondline: chemistry notebook (version 47)
 
 An installable web app for organic chemistry:
 
@@ -23,6 +23,17 @@ Version 12 needs **new Firestore security rules** for shared notebooks and your 
 To check the rules, use the **Rules Playground** button on the Rules page:
 - Signed in as any user, a `get` of `/users/<that user's id>/notes/test` is **allowed**, and of `/users/someone-else/notes/test` is **denied**.
 - A `create` of `/notebooks/abc` is **allowed** when the data has `owner` and `memberIds` set to your own id, and **denied** when `owner` is someone else.
+
+## New in version 47: exam-style questions, plain-words lessons and a bigger Bondle
+
+**3-day free trial on monthly Pro:** new monthly subscribers get 3 days free, once per account (checked against `entitlements/{uid}`: anyone with a past subscription or `trialUsed` pays straight away). Stripe takes the card at the start and charges the monthly price when the trial ends; if the charge fails, Pro switches off. Change the length with `TRIAL_DAYS` on Netlify (0 turns trials off) and `trialDays` in `pro-config.js`. A failed renewal now gives 3 days' grace from the start of the unpaid month rather than the whole month. Nothing to set up.
+
+Service worker version is `bondline-v47-1`. No Firebase, Netlify or Stripe steps.
+
+- **Structured exam questions** (`sq.js`, data in `sq-1.js` to `sq-7.js`, keyed by unit id in `window.BL_SQ`): a stem plus parts that unlock one at a time. Part kinds: `num` (tolerance and units), `mcq` (right answer first), `text` (accepted answers or `/regex/`) and `open` (self-marked against mark-scheme points; a point can carry a keyword regex that pre-ticks it). `only` works on a question or on a single part. Older `xp` questions are shown through the same engine. Best scores are kept in `localStorage['bondline.sq']`.
+- **Where they appear:** the unit page (Exam-style questions), the end of every unit quiz (Section B), and mock exams in the Exam paper format (Section A multiple choice, Section B structured questions marked after hand-in).
+- **Plain-words lessons** (`course-easy-1.js` to `course-easy-6.js`): each unit gets "The big idea, in plain words" first (sections with `first:true`) and "Check your understanding" last.
+- **Bondle** (`bondle-more.js`, loaded after `bondle-science.js` on `/bondle/` and the admin page): adds answers to existing prompts without changing ids or tiers, and generates systematic names for alkanes, alkenes, alcohols, amines, aldehydes and ketones. Accepted answers play a celebration in `bondle/bondle.js` (`celebrate`).
 
 ## New in version 46: new tools, class work from the toolkit, and your mistakes
 

@@ -29,6 +29,7 @@ window.BONDLINE_PRO = {
     semester: true,  // semester pass
     exam: true       // exam pass
   },
+  trialDays: 3,  // free trial on the monthly plan, once per account. Keep TRIAL_DAYS on Netlify the same (default 3).
   price: { monthly: 'US$4', semester: 'US$19', exam: 'US$9' },
   sale: {
     ends: '2026-11-29T23:59:59+08:00',  // Sunday 29 November 2026, 11:59 pm Malaysia time

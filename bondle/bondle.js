@@ -141,8 +141,24 @@ function resolve(m,v,why){
    ${p.f?`<p class="fact">${esc(p.f)}</p>`:''}
    <button class="btn primary huge" data-go="next" id="next">${last?'See my results':'Next round'} →</button></div>`;
   setTimeout(()=>{const n=$('#next');if(n)n.focus({preventScroll:true})},30);
-  if(m&&m.tier===5)burst();
+  if(m)celebrate(m.tier,T.pts);
 }
+// v47: every accepted answer gets a small celebration, bigger for rarer answers: the card snaps in, a shockwave
+// ring and particles burst from the badge, two atoms snap together into a bond, the points count up, and phones
+// get a short buzz. Reduced-motion users just see the points.
+function celebrate(tier,pts){const v=game().querySelector('.verdict'),vp=v&&v.querySelector('.vp');if(!v)return;
+  try{if(navigator.vibrate)navigator.vibrate(tier>=4?[18,40,28]:16)}catch(e){}
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  v.classList.add('won','w'+tier);
+  if(vp){const t0=performance.now(),dur=420+tier*90;const step=t=>{const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);vp.textContent='+'+Math.round(pts*e);if(k<1)requestAnimationFrame(step);else{vp.classList.add('land')}};vp.textContent='+0';requestAnimationFrame(step)}
+  const bond=document.createElement('div');bond.className='bondfx';bond.innerHTML='<svg viewBox="0 0 120 40" aria-hidden="true"><circle class="a1" cx="18" cy="20" r="9"/><line x1="27" y1="20" x2="93" y2="20"/><circle class="a2" cx="102" cy="20" r="9"/></svg>';v.appendChild(bond);
+  const ring=document.createElement('span');ring.className='ring';v.appendChild(ring);setTimeout(()=>{ring.remove();bond.remove()},1500);
+  const b=v.querySelector('.tb')||v,gr=game().getBoundingClientRect(),br=b.getBoundingClientRect();
+  const ox=br.left+br.width/2-gr.left,oy=br.top+br.height/2-gr.top,n=[0,8,12,16,24,32][tier]||8,g=game();
+  for(let i=0;i<n;i++){const s=document.createElement('span');s.className='p pv';s.textContent=['⬡','⚛','✦','⬢','●'][i%5];const a=Math.random()*Math.PI*2,d=50+Math.random()*(60+tier*28);
+    s.style.cssText=`left:${ox}px;top:${oy}px;font-size:${12+tier*2+Math.random()*6}px;--x:${Math.cos(a)*d}px;--y:${Math.sin(a)*d-20}px;--r:${Math.random()*360}deg;color:${COLORS[1+((i+tier)%5)]};animation-delay:${Math.random()*90}ms`;
+    g.appendChild(s);setTimeout(()=>s.remove(),1400)}
+  if(tier===5)setTimeout(burst,180)}
 function burst(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const g=game();
   for(let i=0;i<24;i++){const s=document.createElement('span');s.className='p';s.textContent=['⬡','⚛','✦','⬢'][i%4];const a=Math.random()*Math.PI*2,d=90+Math.random()*160;
     s.style.cssText=`--x:${Math.cos(a)*d}px;--y:${Math.sin(a)*d-40}px;--r:${Math.random()*360}deg;color:${COLORS[1+(i%5)]};animation-delay:${Math.random()*80}ms`;g.appendChild(s);setTimeout(()=>s.remove(),1300)}}
