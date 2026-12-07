@@ -23,6 +23,7 @@
     return parseFloat(s);
   }
   function f1(v) { var r = Math.round(v * 10) / 10; return Math.abs(r - Math.round(r)) < 1e-9 ? String(Math.round(r)) : r.toFixed(1); }
+  function sk(v) { return (v < 0 ? '−' : '+') + String(+Math.abs(v).toFixed(4)); } // ΔS in kJ: +0.1606
   function sg(v) { var s = f1(Math.abs(v)); return (v < 0 && s !== '0' ? '−' : '+') + s; } // +178.3 / −393.5
   function kf(k) { k = Math.abs(k); var w = Math.floor(k), fr = k - w; if (Math.abs(fr - 0.5) < 1e-9) return (w ? w : '') + '½'; return String(+k.toFixed(3)); }
   function wide(root) { return (root && root.clientWidth ? root.clientWidth : innerWidth) >= 560; }
@@ -721,13 +722,13 @@
             if (near(g.dH - g.Tk * g.dS)) { mis = 'You forgot to convert ΔS from J to kJ: TΔS = ' + g.Tk + ' × ' + sg(g.dS) + ' J = ' + sg(g.Tk * g.dS / 1000) + ' kJ. Divide ΔS by 1000 before using it.'; type = 'units'; }
             else if (g.TC && (near(g.dH - Tc * g.dS / 1000) || near(g.dH - Tc * g.dS))) { mis = 'You used the temperature in °C. ΔG = ΔH − TΔS needs T in kelvin: ' + Tc + ' °C = ' + g.Tk + ' K.'; type = 'temp'; }
             else if (near(g.dH + g.Tk * g.dS / 1000)) { mis = 'You added TΔS instead of subtracting it: ΔG = ΔH <b>−</b> TΔS. Watch the signs when ΔS is negative.'; type = 'sign'; }
-            else if (near(-g.ans)) { mis = 'Right size, wrong sign. Put ΔH and ΔS in with their signs, in brackets: ΔG = (' + sg(g.dH) + ') − ' + g.Tk + ' × (' + sg(g.dS / 1000) + ').'; type = 'sign'; }
+            else if (near(-g.ans)) { mis = 'Right size, wrong sign. Put ΔH and ΔS in with their signs, in brackets: ΔG = (' + sg(g.dH) + ') − ' + g.Tk + ' × (' + sk(g.dS / 1000) + ').'; type = 'sign'; }
             else if (near(g.dH * 1000 - g.Tk * g.dS)) { mis = 'You worked in J mol⁻¹ (that’s fine) but the answer is asked for in kJ mol⁻¹: divide by 1000.'; type = 'units'; }
           }
           var fmtA = g.kind === 'T' ? Math.round(g.ans) + ' K' : sg(Math.round(g.ans * 10) / 10) + ' kJ mol⁻¹', sl = '';
           if (!ok) sl = B.slip(g.prompt, g.kind === 'T' ? String(Math.round(g.ans)) + ' K' : f1(g.ans) + ' kJ mol⁻¹', inp.value + ' ' + g.unit, { tool: 'gibbs', type: type, msg: mis ? mis.replace(/<[^>]+>/g, '') : 'Use ΔG = ΔH − TΔS with T in kelvin and ΔS in kJ K⁻¹ mol⁻¹.' });
-          var steps = g.kind === 'T' ? ['At the crossover ΔG = 0, so ΔH = TΔS and T = ΔH ÷ ΔS.', 'Make the units match: ΔS = ' + sg(g.dS) + ' J K⁻¹ mol⁻¹ = ' + sg(g.dS / 1000) + ' kJ K⁻¹ mol⁻¹.', 'T = ' + sg(g.dH) + ' ÷ ' + sg(g.dS / 1000) + ' = <b>' + Math.round(g.ans) + ' K</b> (' + Math.round(g.ans - 273) + ' °C). Because ΔH is ' + (g.dH > 0 ? 'positive, the reaction is feasible above' : 'negative, the reaction is feasible below') + ' this temperature.']
-            : [(g.TC ? 'Convert to kelvin: ' + (g.Tk - 273) + ' + 273 = ' + g.Tk + ' K. ' : '') + 'Convert ΔS to kJ: ' + sg(g.dS) + ' ÷ 1000 = ' + sg(g.dS / 1000) + ' kJ K⁻¹ mol⁻¹.', 'ΔG = ΔH − TΔS = ' + sg(g.dH) + ' − ' + g.Tk + ' × (' + sg(g.dS / 1000) + ')', '= <b>' + fmtA + '</b>: ' + (g.ans < 0 ? 'negative, so feasible at this temperature.' : 'positive, so not feasible at this temperature.')];
+          var steps = g.kind === 'T' ? ['At the crossover ΔG = 0, so ΔH = TΔS and T = ΔH ÷ ΔS.', 'Make the units match: ΔS = ' + sg(g.dS) + ' J K⁻¹ mol⁻¹ = ' + sk(g.dS / 1000) + ' kJ K⁻¹ mol⁻¹.', 'T = ' + sg(g.dH) + ' ÷ ' + sk(g.dS / 1000) + ' = <b>' + Math.round(g.ans) + ' K</b> (' + Math.round(g.ans - 273) + ' °C). Because ΔH is ' + (g.dH > 0 ? 'positive, the reaction is feasible above' : 'negative, the reaction is feasible below') + ' this temperature.']
+            : [(g.TC ? 'Convert to kelvin: ' + (g.Tk - 273) + ' + 273 = ' + g.Tk + ' K. ' : '') + 'Convert ΔS to kJ: ' + sg(g.dS) + ' ÷ 1000 = ' + sk(g.dS / 1000) + ' kJ K⁻¹ mol⁻¹.', 'ΔG = ΔH − TΔS = ' + sg(g.dH) + ' − ' + g.Tk + ' × (' + sk(g.dS / 1000) + ')', '= <b>' + fmtA + '</b>: ' + (g.ans < 0 ? 'negative, so feasible at this temperature.' : 'positive, so not feasible at this temperature.')];
           B.out('gqF', (ok ? '<p class="tk-good">Right: ' + fmtA + '.</p>' : '<p class="tk-bad">Not quite: the answer is ' + fmtA + '.</p>' + (mis ? '<div class="tk-mis"><b>What probably went wrong:</b> ' + mis + '</div>' : sl)) +
             '<ol class="tk-steps">' + steps.map(function (s) { return '<li>' + s + '</li>'; }).join('') + '</ol><div class="p2-btns"><button class="tk-btn pri" id="gqN">Next question</button></div>');
           $('#gqN').onclick = show; $('#gqN').focus({ preventScroll: true });
