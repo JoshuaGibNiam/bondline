@@ -76,7 +76,7 @@ function uniqCount(arr,keyFn,idFn){const m=new Map();for(const x of arr){const k
 async function render(){
   const view=$('#view'),v=document.createElement('div');view.innerHTML='';view.appendChild(v);v.innerHTML='<div class="loading">Loading…</div>';
   $('#range').hidden=!['overview','activity'].includes(S.tab);
-  try{await({overview:rOverview,users:rUsers,activity:rActivity,feedback:rFeedback,bondle:rBondle,announce:rAnnounce,teachers:rTeachers}[S.tab])(v)}
+  try{await({overview:rOverview,users:rUsers,activity:rActivity,feedback:rFeedback,bondle:rBondle,announce:rAnnounce,teachers:rTeachers,pro:rPro}[S.tab])(v)}
   catch(e){console.error(e);v.innerHTML=`<div class="card"><h2 class="sec">Couldn’t load this</h2><p>${esc(e.message||e)}</p><p class="fine">If it says “Missing or insufficient permissions”, publish the new <code>firestore.rules</code> in the Firebase console. If it mentions an index, open the link in the browser console to create it.</p></div>`}
   getFeedback().then(f=>{const n=f.filter(x=>x.st==='new').length,b=$('#fbBadge');b.hidden=!n;b.textContent=n}).catch(()=>{});
   getTeachers().then(([t])=>{const n=t.filter(x=>x.st==='pending').length,b=$('#tBadge');if(b){b.hidden=!n;b.textContent=n}}).catch(()=>{});
@@ -142,8 +142,71 @@ async function rOverview(v){
   </div>
   <div class="grid two">${await proCard()}</div>`;
 }
-async function proCard(){try{const [w,e]=await getWait();const act=e.filter(x=>x.status==='active'||x.status==='on_trial'||(x.until&&x.until>Date.now())||(x.grantUntil&&x.grantUntil>Date.now()));
-  return`<div class="card"><h2 class="sec">Bondline Pro</h2><div class="grid kpis"><div class="kpi"><span>On the waitlist</span><b>${fmtN(w.length)}</b><small>${w.filter(x=>x.plan==='monthly').length} monthly · ${w.filter(x=>x.plan==='semester').length} semester</small></div><div class="kpi"><span>With Pro now</span><b>${fmtN(act.length)}</b><small>${fmtN(e.length)} records</small></div></div></div>`}catch(x){return''}}
+async function proCard(){try{const [w]=await getWait(),L=(await getPro()).filter(p=>p.active),n=k=>L.filter(p=>p.kind===k).length;
+  return`<div class="card"><h2 class="sec">Bondline Pro <small><button class="linkbtn" data-gopro>See everyone with Pro</button></small></h2><div class="grid kpis"><div class="kpi"><span>With Pro now</span><b>${fmtN(L.length)}</b><small>${n('monthly')} monthly · ${n('trial')} on trial · ${n('semester')+n('exam')} passes · ${n('free')} free</small></div><div class="kpi"><span>On the waitlist</span><b>${fmtN(w.length)}</b><small>${w.filter(x=>x.plan==='monthly').length} monthly · ${w.filter(x=>x.plan==='semester').length} semester</small></div></div></div>`}catch(x){return''}}
+
+/* ---------- version 48: who has Pro ---------- */
+// One row per entitlements/{uid} record. The same rule as the app: Pro is on until the latest of
+// subUntil (Stripe monthly), passUntil (semester or exam pass, bought or gifted) and grantUntil (given by an admin).
+const PRO_KIND={monthly:'Monthly',trial:'Free trial',semester:'Semester pass',exam:'Exam pass',free:'Given free',none:'No Pro'};
+function proInfo(e){const now=Date.now(),sub=+e.subUntil||0,pass=+e.passUntil||0,gr=+e.grantUntil||0,until=Math.max(sub,pass,gr),active=until>now;
+  const passKind=e.passPlan==='exam'?'exam':'semester';
+  // Show the plan that is on now; paid plans first, so a customer never looks like a freebie.
+  const kind=sub>now?(e.subStatus==='trialing'?'trial':'monthly'):pass>now?passKind:gr>now?'free':until?(until===sub?'monthly':until===pass?passKind:'free'):'none';
+  let st,tone;
+  if(!active){st=until?'Ended':'No Pro';tone=''}
+  else if(kind==='trial'){st='On trial';tone='b'}
+  else if(kind==='monthly'){st=e.subStatus==='cancelled'?'Cancelled':e.subStatus==='past_due'?'Payment failed':'Paying';tone=st==='Paying'?'g':'r'}
+  else if(kind==='free'){st=e.teacher?'Teacher':'Free';tone='b'}
+  else{st='Paid once';tone='g'}
+  // Stripe dates carry a few days of slack for late renewals (see stripe-webhook.mjs); show the real date.
+  const slack=kind==='monthly'&&st==='Paying'?3*DAY:kind==='trial'&&e.subStatus==='trialing'?DAY:0;
+  const end=!active?until:kind==='monthly'||kind==='trial'?sub-slack:kind==='free'?gr:pass;
+  const verb=!active?'Ended':kind==='trial'?'Trial ends':st==='Paying'?'Renews':'Ends';
+  // Losing Pro soon, with nothing else to keep it on.
+  const soon=active&&until-now<7*DAY&&!(kind==='monthly'&&st==='Paying')&&kind!=='trial';
+  const also=[];if(active){if(kind!=='semester'&&kind!=='exam'&&pass>now)also.push(PRO_KIND[passKind]+' to '+shortDate(pass));if(kind!=='free'&&gr>now)also.push('Free to '+shortDate(gr))}
+  return{uid:e._id,kind,active,st,tone,until,end,verb,soon,also,sup:+e.supUntil>now,sheets:!!+e.sheets,email:e.email||'',teacher:!!e.teacher,updated:+e.updated||0}}
+const getPro=()=>get('pro',async()=>{const [ents,devices,tp]=await Promise.all([docs(db.collection('entitlements')),getDevices().catch(()=>[]),getTeachers().catch(()=>[[],[]])]);
+  const U=new Map(groupUsers(devices).filter(u=>u.uid).map(u=>[u.uid,u])),T=new Map(tp[0].map(t=>[t._id,t]));
+  return ents.map(e=>{const p=proInfo(e),u=U.get(p.uid),t=T.get(p.uid);p.u=u||null;p.n=(u&&u.n)||(t&&t.n)||'';p.e=(u&&u.e)||p.email||(t&&t.e)||'';p.last=u?u.last:0;p.ans=u?u.ans:0;return p})});
+const proPill=p=>`<span class="pill ${p.tone}">${esc(p.st)}</span>${p.soon?' <span class="pill r">Ends soon</span>':''}${p.sup?' <span class="pill" title="Bondline Supporter">♥ Supporter</span>':''}`;
+const PRO_COLS=[['User','name'],['Plan','kind'],['Status','st'],['Ends or renews','end'],['Last active','last'],['Answers','ans',1]];
+async function rPro(v){
+  const L=await getPro(),passes=(await getTeachers().catch(()=>[[],[]]))[1].filter(p=>+p.seats>0),on=L.filter(p=>p.active),n=k=>on.filter(p=>p.kind===k).length;
+  S.pr=S.pr||{f:'on',q:'',sort:'end',dir:1};
+  const F={on:['Has Pro now',p=>p.active],pay:['Paying',p=>p.active&&['monthly','semester','exam'].includes(p.kind)],trial:['On trial',p=>p.active&&p.kind==='trial'],free:['Given free',p=>p.active&&p.kind==='free'],soon:['Ending in 7 days',p=>p.soon],off:['Pro ended',p=>!p.active&&p.until>0],sup:['Supporters',p=>p.sup]};
+  const live=passes.filter(p=>+p.until>Date.now());
+  v.innerHTML=`<div class="grid kpis">
+    <div class="kpi"><span>With Pro now</span><b>${fmtN(on.length)}</b><small>accounts</small></div>
+    <div class="kpi"><span>Monthly</span><b>${fmtN(n('monthly'))}</b><small>${on.filter(p=>p.kind==='monthly'&&p.st==='Cancelled').length} cancelled, still on</small></div>
+    <div class="kpi"><span>On free trial</span><b>${fmtN(n('trial'))}</b><small>not charged yet</small></div>
+    <div class="kpi"><span>Passes</span><b>${fmtN(n('semester')+n('exam'))}</b><small>${n('semester')} semester · ${n('exam')} exam</small></div>
+    <div class="kpi"><span>Given free</span><b>${fmtN(n('free'))}</b><small>${on.filter(p=>p.kind==='free'&&p.teacher).length} teachers</small></div>
+    <div class="kpi"><span>Ending in 7 days</span><b>${fmtN(on.filter(p=>p.soon).length)}</b><small>not set to renew</small></div>
+  </div>
+  <div class="toolbar"><select id="prf" aria-label="Show">${Object.entries(F).map(([k,[l,f]])=>`<option value="${k}">${l} (${L.filter(f).length})</option>`).join('')}</select><input type="search" id="prq" placeholder="Search name, email or user ID" value="${esc(S.pr.q)}"><span class="fine" id="prn"></span><span style="flex:1"></span><button class="btn small" id="prcsv">Download CSV</button></div>
+  <div class="tablewrap"><table><thead><tr>${PRO_COLS.map(([l,k,num])=>`<th data-k="${k}" class="${num?'num':''}">${l}${S.pr.sort===k?(S.pr.dir<0?' ↓':' ↑'):''}</th>`).join('')}</tr></thead><tbody id="prb"></tbody></table></div>
+  <p class="fine">Click a person to see their activity. Names come from the app’s usage records, so someone who hasn’t opened the app while signed in shows only the email on their payment, or their user ID. Gift codes appear as passes.</p>
+  ${live.length?`<div class="card" style="margin-top:16px"><h2 class="sec">Class licences <small>their students get Pro too, and aren’t counted above</small></h2><ul class="feed">${live.map(p=>`<li><time>to ${shortDate(+p.until)}</time><span><b>${esc(p.n||p.email||p._id)}</b>${p.school?' · '+esc(p.school):''} · up to ${fmtN(+p.seats)} students in each class</span></li>`).join('')}</ul></div>`:''}`;
+  $('#prf').value=S.pr.f;
+  const rows=()=>{const q=S.pr.q.trim().toLowerCase();let R=L.filter(F[S.pr.f][1]);if(q)R=R.filter(p=>[p.n,p.e,p.email,p.uid].join(' ').toLowerCase().includes(q));
+    const k=S.pr.sort,val=p=>k==='name'?(p.n||p.e||'~').toLowerCase():k==='kind'?PRO_KIND[p.kind]:p[k]||0;return R.sort((a,b)=>{const x=val(a),y=val(b);return(x<y?-1:x>y?1:0)*S.pr.dir})};
+  const draw=()=>{const R=rows();$('#prn').textContent=`${R.length} ${R.length===1?'person':'people'}`;
+    $('#prb').innerHTML=R.slice(0,1000).map(p=>`<tr data-p="${esc(p.uid)}"><td><b>${esc(p.n||p.e||'User '+p.uid.slice(0,8))}</b><span class="sub">${esc(p.n&&p.e?p.e:p.n||p.e?'':p.uid)}</span></td><td>${esc(PRO_KIND[p.kind])}${p.also.length?`<span class="sub">also ${esc(p.also.join(', '))}</span>`:''}</td><td>${proPill(p)}</td><td>${p.end?`${p.verb} ${shortDate(p.end)}`:'–'}</td><td>${p.last?ago(p.last):'–'}</td><td class="num">${p.ans?fmtN(p.ans):''}</td></tr>`).join('')||`<tr><td colspan="6" class="empty">Nobody here${S.pr.q?' matches that search':' yet'}.</td></tr>`};
+  draw();
+  $('#prf').addEventListener('change',e=>{S.pr.f=e.target.value;draw()});
+  $('#prq').addEventListener('input',e=>{S.pr.q=e.target.value;draw()});
+  v.querySelector('thead').addEventListener('click',e=>{const th=e.target.closest('th');if(!th)return;const k=th.dataset.k;S.pr.dir=S.pr.sort===k?-S.pr.dir:(['last','ans'].includes(k)?-1:1);S.pr.sort=k;rPro(v)});
+  $('#prb').addEventListener('click',e=>{const tr=e.target.closest('tr[data-p]');if(!tr)return;const p=L.find(x=>x.uid===tr.dataset.p);
+    if(p.u)return userDrawer(p.u);navigator.clipboard.writeText(p.uid).then(()=>toast('No activity recorded for this account yet. User ID copied.'),()=>toast('No activity recorded for this account yet.'))});
+  $('#prcsv').addEventListener('click',()=>{const iso=t=>t?new Date(t).toISOString().slice(0,10):'';
+    // A leading = + - @ would run as a formula in Excel, so it gets a quote mark in front.
+    const cell=x=>{x=String(x==null?'':x);if(/^[=+\-@\t\r]/.test(x))x="'"+x;return`"${x.replace(/"/g,'""')}"`};
+    const csv=[['name','email','uid','plan','status','has_pro_now','ends_or_renews','pro_until','last_active','answers','supporter','cheat_sheets']].concat(rows().map(p=>[p.n,p.e,p.uid,PRO_KIND[p.kind],p.st,p.active?'yes':'no',iso(p.end),iso(p.until),iso(p.last),p.ans,p.sup?'yes':'no',p.sheets?'yes':'no'])).map(r=>r.map(cell).join(',')).join('\n');
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='bondline-pro-'+dayKey(Date.now())+'.csv';a.click()});
+}
+document.addEventListener('click',e=>{if(e.target.closest('[data-gopro]'))$('#tabs [data-tab="pro"]').click()});
 
 /* ---------- users ---------- */
 function groupUsers(devices){const m=new Map();
@@ -155,34 +218,37 @@ function groupUsers(devices){const m=new Map();
   for(const u of m.values()){u.recent.sort((a,b)=>+b.split('|')[0]-+a.split('|')[0]);if(u.first===Infinity)u.first=0}
   return[...m.values()]}
 const srcText=u=>u.src&&u.src!=='skip'?(SRC_NAMES[u.src]||u.src)+(u.srcO?': '+u.srcO:''):u.utm?u.utm+' (link)':u.ref?refName(u.ref):'';
-const USER_COLS=[['User','name'],['First seen','first'],['Last active','last'],['Active days','days',1],['Sessions','sess',1],['Answers','ans',1],['Notes','notes',1],['Bondle','bondle',1],['Came from','src'],['Devices','dc',1]];
+const USER_COLS=[['User','name'],['First seen','first'],['Last active','last'],['Active days','days',1],['Sessions','sess',1],['Answers','ans',1],['Notes','notes',1],['Bondle','bondle',1],['Pro','pro'],['Came from','src'],['Devices','dc',1]];
 async function rUsers(v){
   const devices=await getDevices(),all=groupUsers(devices);
+  {const P=new Map((await getPro().catch(()=>[])).map(p=>[p.uid,p]));for(const u of all){const p=P.get(u.uid);u.p=p&&p.active?p:null;u.pro=u.p?PRO_KIND[p.kind]:''}}
   S.us=S.us||{guests:false,q:'',sort:'last',dir:-1};
   v.innerHTML=`<div class="toolbar"><input type="search" id="uq" placeholder="Search name, email, country, source" value="${esc(S.us.q)}"><label class="check"><input type="checkbox" id="ug"${S.us.guests?' checked':''}> Include guests (not signed in)</label><span class="fine" id="ucount"></span><span style="flex:1"></span><button class="btn small" id="ucsv">Download CSV</button></div><div class="tablewrap"><table><thead><tr>${USER_COLS.map(([l,k,num])=>`<th data-k="${k}" class="${num?'num':''}">${l}${S.us.sort===k?(S.us.dir<0?' ↓':' ↑'):''}</th>`).join('')}</tr></thead><tbody id="ub"></tbody></table></div>`;
   const rows=()=>{const q=S.us.q.toLowerCase();let L=all.filter(u=>S.us.guests||u.uid);
     if(q)L=L.filter(u=>[u.n,u.e,country(u.tz),srcText(u),[...u.os].join(' '),u.uid].join(' ').toLowerCase().includes(q));
-    const k=S.us.sort,val=u=>k==='name'?(u.n||u.e||'~').toLowerCase():k==='src'?srcText(u).toLowerCase():k==='dc'?u.devices.length:u[k]||0;
+    const k=S.us.sort,val=u=>k==='name'?(u.n||u.e||'~').toLowerCase():k==='src'?srcText(u).toLowerCase():k==='pro'?u.pro:k==='dc'?u.devices.length:u[k]||0;
     return L.sort((a,b)=>{const x=val(a),y=val(b);return(x<y?-1:x>y?1:0)*S.us.dir})};
   const draw=()=>{const L=rows();$('#ucount').textContent=`${L.length} ${S.us.guests?'people':'signed-in users'}`;
-    $('#ub').innerHTML=L.slice(0,1000).map(u=>`<tr data-u="${esc(u.key)}"><td><b>${esc(u.n||u.e||('Guest '+u.devices[0].v.slice(0,6)))}</b><span class="sub">${esc(u.n&&u.e?u.e:country(u.tz))}</span></td><td>${shortDate(u.first)}</td><td>${ago(u.last)}</td><td class="num">${u.days}</td><td class="num">${u.sess}</td><td class="num">${fmtN(u.ans)}</td><td class="num">${u.notes}</td><td class="num">${u.bondle||''}</td><td>${esc(srcText(u))}</td><td class="num">${u.devices.length}</td></tr>`).join('')||`<tr><td colspan="10" class="empty">No ${S.us.guests?'people':'signed-in users'} yet. Usage records appear after people open the new version of the app.</td></tr>`};
+    $('#ub').innerHTML=L.slice(0,1000).map(u=>`<tr data-u="${esc(u.key)}"><td><b>${esc(u.n||u.e||('Guest '+u.devices[0].v.slice(0,6)))}</b><span class="sub">${esc(u.n&&u.e?u.e:country(u.tz))}</span></td><td>${shortDate(u.first)}</td><td>${ago(u.last)}</td><td class="num">${u.days}</td><td class="num">${u.sess}</td><td class="num">${fmtN(u.ans)}</td><td class="num">${u.notes}</td><td class="num">${u.bondle||''}</td><td>${u.p?`<span class="pill ${u.p.tone}">${esc(u.pro)}</span>`:''}</td><td>${esc(srcText(u))}</td><td class="num">${u.devices.length}</td></tr>`).join('')||`<tr><td colspan="11" class="empty">No ${S.us.guests?'people':'signed-in users'} yet. Usage records appear after people open the new version of the app.</td></tr>`};
   draw();
   $('#uq').addEventListener('input',e=>{S.us.q=e.target.value;draw()});
   $('#ug').addEventListener('change',e=>{S.us.guests=e.target.checked;draw()});
   v.querySelector('thead').addEventListener('click',e=>{const th=e.target.closest('th');if(!th)return;const k=th.dataset.k;S.us.dir=S.us.sort===k?-S.us.dir:(['name','src'].includes(k)?1:-1);S.us.sort=k;rUsers(v)});
   $('#ub').addEventListener('click',e=>{const tr=e.target.closest('tr[data-u]');if(tr)userDrawer(all.find(u=>u.key===tr.dataset.u))});
-  $('#ucsv').addEventListener('click',()=>{const L=rows(),hd=['name','email','uid','first_seen','last_active','active_days','sessions','answers','correct','notes','bondle_played','bondle_best','came_from','utm','campaign','referrer','country','devices'];
-    const csv=[hd].concat(L.map(u=>[u.n,u.e,u.uid,u.first?new Date(u.first).toISOString():'',u.last?new Date(u.last).toISOString():'',u.days,u.sess,u.ans,u.ok,u.notes,u.bondle,u.bbest,srcText(u),u.utm,u.camp,u.ref,country(u.tz),u.devices.length])).map(r=>r.map(x=>`"${String(x==null?'':x).replace(/"/g,'""')}"`).join(',')).join('\n');
+  $('#ucsv').addEventListener('click',()=>{const L=rows(),hd=['name','email','uid','first_seen','last_active','active_days','sessions','answers','correct','notes','bondle_played','bondle_best','pro','came_from','utm','campaign','referrer','country','devices'];
+    const csv=[hd].concat(L.map(u=>[u.n,u.e,u.uid,u.first?new Date(u.first).toISOString():'',u.last?new Date(u.last).toISOString():'',u.days,u.sess,u.ans,u.ok,u.notes,u.bondle,u.bbest,u.pro,srcText(u),u.utm,u.camp,u.ref,country(u.tz),u.devices.length])).map(r=>r.map(x=>`"${String(x==null?'':x).replace(/"/g,'""')}"`).join(',')).join('\n');
     const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='bondline-users-'+dayKey(Date.now())+'.csv';a.click()});
 }
 async function userDrawer(u){
   if(!u)return;let dr=$('#drawer');if(!dr){dr=document.createElement('aside');dr.id='drawer';dr.className='drawer';document.body.appendChild(dr)}
   const visits=await getVisits().catch(()=>[]),ids=new Set(u.devices.map(d=>d.v)),pv=visits.filter(x=>ids.has(x.v)||(u.uid&&x.uid===u.uid));
+  const pr=u.uid?(await getPro().catch(()=>[])).find(p=>p.uid===u.uid):null;
   const feats=Object.entries(u.feat).sort((a,b)=>b[1]-a[1]).map(([k,n])=>[featName(k),n]);
   const feed=u.recent.map(r=>{const i=r.indexOf('|');return{t:+r.slice(0,i),x:eventText(r.slice(i+1))}}).concat(pv.map(x=>({t:x.t,x:'Viewed '+x.p+(x.u||x.r?' from '+visitSource(x):'')}))).sort((a,b)=>b.t-a.t).slice(0,80);
   dr.innerHTML=`<button class="btn small close" id="drClose">Close</button>
    <h3>${esc(u.n||u.e||'Guest')}</h3><div class="fine">${esc([u.e&&u.n?u.e:'',country(u.tz),[...u.os].join(', ')].filter(Boolean).join(' · '))}</div>
    ${u.uid?`<div class="fine">User ID <code>${esc(u.uid)}</code></div>`:''}
+   ${pr&&pr.until?`<p><b>${esc(PRO_KIND[pr.kind])}</b> ${proPill(pr)} <span class="fine">${pr.verb} ${shortDate(pr.end)}${pr.also.length?' · also '+esc(pr.also.join(', ')):''}</span></p>`:''}
    <div class="facts"><div><b>${shortDate(u.first)}</b><span>First seen</span></div><div><b>${ago(u.last)}</b><span>Last active</span></div><div><b>${u.days}</b><span>Active days</span></div><div><b>${u.sess}</b><span>Sessions</span></div><div><b>${fmtN(u.ans)}</b><span>Practice answers (${u.ans?Math.round(100*u.ok/u.ans):0}% right)</span></div><div><b>${u.notes}</b><span>Notes</span></div><div><b>${u.bondle||0}</b><span>Bondles played (best ${u.bbest||0})</span></div><div><b>${esc(srcText(u)||'–')}</b><span>Came from</span></div></div>
    ${u.e?`<p><a class="btn small" href="mailto:${esc(u.e)}">Email ${esc(u.e)}</a></p>`:''}
    <h2 class="sec">What they use</h2>${bars(feats,{limit:12})}
@@ -314,10 +380,10 @@ async function rTeachers(v){
   v.addEventListener('click',async e=>{const b=e.target.closest('[data-ta]');if(!b)return;const uid=b.closest('[data-uid]').dataset.uid;b.disabled=true;
     try{if(b.dataset.ta==='ok'){await grant(uid,Date.now()+365*DAY,true);await db.doc('teachers/'+uid).update({st:'ok',by:S.user.uid,dec:Date.now()});toast('Approved. Pro is on for a year.')}
       else{await db.doc('teachers/'+uid).update({st:'no',by:S.user.uid,dec:Date.now()});toast('Declined')}
-      delete S.cache.teachers;render()}catch(x){b.disabled=false;toast('Couldn’t save: '+x.message)}});
+      delete S.cache.teachers;delete S.cache.pro;render()}catch(x){b.disabled=false;toast('Couldn’t save: '+x.message)}});
   v.addEventListener('submit',async e=>{e.preventDefault();const f=e.target;
     if(f.id==='grantF'){const uid=$('#gUid').value.trim(),u=new Date($('#gUntil').value+'T23:59:00').getTime();if(!/^[A-Za-z0-9_-]{6,128}$/.test(uid)||!u){toast('Check the user ID and date');return}
-      try{await grant(uid,u,$('#gTeach').checked);toast('Pro given until '+shortDate(u))}catch(x){toast('Couldn’t save: '+x.message)}return}
+      try{await grant(uid,u,$('#gTeach').checked);delete S.cache.pro;delete S.cache.wait;toast('Pro given until '+shortDate(u))}catch(x){toast('Couldn’t save: '+x.message)}return}
     if(f.classList.contains('tpass')){const uid=f.closest('[data-uid]').dataset.uid,t=list.find(x=>x._id===uid)||{},seats=Math.max(0,Math.min(500,parseInt(f.seats.value,10)||0)),u=new Date(f.until.value+'T23:59:00').getTime();
       try{await db.doc('passes/'+uid).set({seats,until:u||0,n:String(t.n||'').slice(0,80),school:String(t.school||'').slice(0,120),at:Date.now()});delete S.cache.teachers;toast(seats?'Class pass saved':'Class pass removed');render()}catch(x){toast('Couldn’t save: '+x.message)}}});
 }
