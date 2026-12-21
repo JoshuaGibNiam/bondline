@@ -11,11 +11,11 @@
     var m = d.getMonth(), day = d.getDate();
     return m === 11 || (m === 0 && day <= 6); // 1 December to 6 January
   }
-  function pref() { try { return localStorage.getItem(KEY) || 'auto'; } catch (e) { return 'auto'; } }
+  function pref() { try { return localStorage.getItem(KEY) || 'off'; } catch (e) { return 'off'; } }
   function on() { var p = pref(); return p === 'on' || (p === 'auto' && inSeason()); }
   function apply() { if (on()) root.setAttribute('data-season', 'xmas'); else root.removeAttribute('data-season'); }
   function setPref(p) {
-    try { if (p === 'auto') localStorage.removeItem(KEY); else localStorage.setItem(KEY, p); } catch (e) {}
+    try { localStorage.setItem(KEY, p); } catch (e) {}
     apply();
     try { window.dispatchEvent(new Event('bondline:season')); } catch (e) {}
   }

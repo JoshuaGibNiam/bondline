@@ -7293,7 +7293,7 @@ function wireV16(){
 if(/[?&]bltest\b/.test(location.search))Object.assign(window.__bl||(window.__bl={}),{SYN,SYP,CL,LM,noteSlides,exportPPTX,openLecture,clRender,clRenderClass,synStart,routeScheme,structSVG,mechRow,RXN,smilesToScheme,schemeSVG,smilesSVG,drawScheme,PRINT,bbox,App,setMode,openNote,insertReaction,FB,Store,NM_TOPICS,SP_TOPICS,STUDY_TIPS,analyseDrawing});
 
 /* ---------- v17: grouped sidebar, focused Home, guided tour, What's new ---------- */
-const APP_VER='48';
+const APP_VER='49';
 const PX_MODES=['cards','naming','spectra','synth','orbitals'];
 const PX_LABEL={cards:'Flashcards',naming:'Naming',spectra:'Spectra',synth:'Synthesis',orbitals:'Orbitals'};
 function v17ls(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}}
@@ -7470,7 +7470,7 @@ function tourSteps(){const drawer=()=>{if(isMob())$('#side').classList.add('open
   return[
   {center:true,t:'Welcome to Bondline',b:'This tour points at the real buttons. When it asks you to click something, click it, or press Next and it will be done for you. It takes about a minute.',next:'Start the tour',prep:home},
   {sel:'.h7-search',t:'Search everything',b:'Find your notes, the reaction library, naming lessons and every tool from this box. Press Ctrl K anywhere in Bondline for the same search.',prep:home},
-  {sel:'.h7-next',t:'What to study next',b:'Bondline suggests one thing to do: flashcards that are due, or the topic with the most left to learn. The bars show your progress in each area.',prep:home},
+  {sel:'.cl-home',soft:true,t:'What to study next',b:'Your course picks up where you left off. Everything for today is in the list below it.',prep:home},
   {sel:'.h7-list .h7-row',t:'Open a note',b:'Click this note to open it.',click:true,prep:home},
   {sel:'#blocks',t:'Write and draw on one page',b:'A note is a stack of blocks: text with formulas and maths, structure drawings with curly arrows, sketches and flashcards. Click a drawing to get the structure tools.',prep:inNote,fit:'top'},
   {sel:'#addbar',t:'Add a block',b:'Add text, a drawing, a sketch, flashcards, a reaction or a picture with these buttons at the end of every note.',prep:inNote},
@@ -10336,7 +10336,7 @@ function coHome(){
    <div class="co-stats"><div><b>${A.done}</b><span>of ${K.units.filter(u=>u.qs.length).length} units complete</span></div><div><b>${A.m}</b><span>of ${A.n} questions mastered</span></div></div>
    ${coMastery(K)}
    <div class="nm-actions">${lu?`<button class="btn primary" data-counit="${lu.id}">Continue: Unit ${lu.n}</button><button class="btn" data-counit="${u1.id}">Start from Unit 1</button>`:`<button class="btn primary" data-counit="${u1.id}">Start Unit 1</button>`}<button class="linkbtn" data-copick="1">Other courses</button></div>
-   ${coNote(K.note[0],K.note[1])}
+   <details class="co-note-d"><summary>${esc(String(K.note[0]).replace(/[.:]\s*$/,''))}</summary><p>${K.note[1]}</p></details>
    ${coSylCard(K)}
    ${K.groups.map(([h,f])=>`<h2 class="co-gh">${esc(h)}</h2><div class="co-grid">${K.units.filter(f).map(card).join('')}</div>`).join('')}
    ${!PRO_CFG.enforce?`<p class="co-foot">Units 1–3 are free. The rest are part of Bondline Pro, and free for everyone while Pro is in preview.</p>`:proActive()?'':`<p class="co-foot">Units 1–3 are free. <button class="linkbtn" data-copro="1">Unlock all ${K.units.length} units with Pro</button></p>`}
@@ -14036,6 +14036,53 @@ CHANGELOG.unshift({v:'48',d:'21 December 2026',t:'Smart review, a starting point
   ['Fairer marking','Written answers now recognise formulas however you type them: H2SO4 and H₂SO₄ count the same.'],
   ['More Bondline Daily','New stories to read every day through to the middle of February.']]});
 
+
+/* ---------- v49: quieter interface ---------- */
+{
+  // Account menu: a few rows, with the rest one tap away. Anything a later version adds lands under More.
+  const row=(k,t,c)=>`<button class="v7-mi ${c}" role="menuitem" data-msub="${k}"><span class="v7-mt"><b>${t}</b></span></button>`;
+  const NAMES={wntour:'Tour of new features',tour:'One-minute tour',redeem:'Redeem a gift code'};
+  let sub='';
+  {const _am=renderAcctMenu;renderAcctMenu=function(){_am();const m=$('#acctMenu'),I={};
+    m.querySelectorAll('.v7-mi').forEach(x=>{I[x.dataset.mi]=x;x.remove();if(NAMES[x.dataset.mi]){const b=x.querySelector('b');if(b.firstChild)b.firstChild.nodeValue=NAMES[x.dataset.mi]}});
+    m.querySelectorAll('.v7-msep').forEach(x=>x.remove());
+    const box=(id,html)=>{const d=document.createElement('div');d.dataset.sub=id;d.innerHTML=html;d.hidden=id!==sub;m.appendChild(d);return d},put=(d,L)=>L.forEach(k=>{if(I[k]){d.appendChild(I[k]);delete I[k]}});
+    const main=box('','');put(main,['settings','pro','new']);main.insertAdjacentHTML('beforeend',row('help','Help and feedback','v49-more')+row('more','More','v49-more'));
+    delete I.streak;delete I.bondle;                       // both are on Home and in the side bar
+    put(box('help',row('','Help and feedback','v49-back')),['guide','tour','wntour','feedback']);
+    const mo=box('more',row('','More','v49-back'));put(mo,['admin','plan','ach','trash','redeem','giftpro']);put(mo,Object.keys(I));
+    const h=m.querySelector('.v7-acct');if(h)h.hidden=!!sub}}
+  $('#acctMenu').addEventListener('click',e=>{const b=e.target.closest('[data-msub]');if(!b)return;e.stopPropagation();sub=b.dataset.msub;const a=MENU.anchor,m=$('#acctMenu');renderAcctMenu();if(a)placeMenu(m,a);const f=m.querySelector('[data-sub]:not([hidden]) .v7-mi');if(f)f.focus({preventScroll:true})},true);
+  {const _cm=closeMenus;closeMenus=function(){_cm();sub=''}}
+
+  // Tools menu: names only, in three short groups.
+  const GROUPS=[['Reactions',['predict','rxn','rxmap','prac']],['Look it up',['gloss','ref','sheets','aa']],['Labs and lessons',['learn','vlab','nmrlab','toolkit','allchem']]];
+  {const _tm=renderToolsMenu;renderToolsMenu=function(){_tm();const m=$('#toolsMenu'),I={};m.querySelectorAll('.v7-mi').forEach(x=>{I[x.dataset.mi]=x;x.remove()});m.innerHTML='';
+    const find=I.cmd;delete I.cmd;const used=GROUPS.flatMap(g=>g[1]),rest=Object.keys(I).filter(k=>!used.includes(k));
+    GROUPS.concat(rest.length?[['More',rest]]:[]).forEach(([t,L])=>{const h=document.createElement('div');h.className='v7-mh';h.textContent=t;const g=document.createElement('div');g.className='v49-g';L.forEach(k=>I[k]&&g.appendChild(I[k]));if(g.children.length)m.append(h,g)});
+    if(find){find.classList.add('v49-find');m.appendChild(find)}}}
+
+  // Course page: the units come first, then the map, papers and syllabus.
+  {const _ch=coHome;coHome=function(){const r=_ch.apply(this,arguments);try{const A=document.querySelector('#coPage .co-home');if(A){const act=A.querySelector(':scope>.nm-actions'),U=[...A.querySelectorAll(':scope>.co-gh,:scope>.co-grid')],mast=A.querySelector(':scope>.co-mast');if(act&&U.length){act.after(...U);if(mast)U[U.length-1].after(mast)}}}catch(e){console.warn(e)}return r}}
+
+  // Home: one list for today, in a fixed order, wherever each card was first inserted.
+  const ORDER=['.rv-home','.pl-home','.sk-home','.sd-home','.bx-home','.dy-home','.es-home'];
+  function hmTidy(){const hp=$('#homePage'),h=hp&&hp.querySelector('.h7');if(!h)return;let s=h.querySelector(':scope>.hm-sec');
+    if(!s){s=document.createElement('div');s.className='hm-sec';s.innerHTML='<h2>Today</h2>'}
+    const L=ORDER.flatMap(q=>[...h.querySelectorAll(q)]);if(!L.length){s.remove();return}
+    const now=[...s.children].slice(1);if(now.length!==L.length||L.some((x,i)=>x!==now[i]))L.forEach(x=>s.appendChild(x));
+    const dy=s.querySelector('.dy-home');if(dy&&!dy.querySelector('.hm-go'))dy.insertAdjacentHTML('beforeend','<span class="hm-go">Read</span>');
+    const at=h.querySelector('.cl-home')||h.querySelector('.h7-hero');if(at&&at.nextElementSibling!==s)at.after(s);
+    h.querySelectorAll(':scope>div.h7-row').forEach(r=>{if(!r.children.length)r.remove()})}
+  {const _rh=renderHome;renderHome=function(){_rh();try{hmTidy()}catch(e){console.warn(e)}}}
+  // Cards redraw themselves (a finished quiz, a timer, "Not now"), so tidy again whenever one lands outside the list.
+  new MutationObserver(()=>{const h=document.querySelector('#homePage .h7');if(h&&(h.querySelector(ORDER.map(q=>`:scope>${q},:scope>.h7-row>${q}`).join())||h.querySelector('.hm-sec .dy-home:not(:has(.hm-go))')||(h.querySelector('.hm-sec')&&!h.querySelector('.hm-sec>section,.hm-sec>a'))))hmTidy()}).observe($('#homePage'),{childList:true,subtree:true});
+}
+CHANGELOG.unshift({v:'49',d:'21 December 2026',t:'A quieter, simpler Bondline',items:[
+  ['A shorter account menu','Settings, Pro and what’s new are up front. Everything else is under Help and More.'],
+  ['A calmer Home','Your course first, then one short list for today.'],
+  ['A simpler Tools menu','Every tool by name, in three groups.'],
+  ['Cleaner everywhere','Straighter corners, one accent colour, and no decoration in the way. Seasonal touches are off unless you turn them on in Settings.']]});
 
 boot().then(()=>{try{const q=new URLSearchParams(location.search);if(q.has('papers')){const c=q.get('papers');setTimeout(()=>ppOpen(COURSES[c]?c:''),300);history.replaceState(null,'',location.pathname+'?app')}}catch(e){}v16DeepLinks();v17AfterBoot();v18AfterBoot();v19AfterBoot();v21AfterBoot();v22AfterBoot();v24AfterBoot();v25AfterBoot();v26AfterBoot();v27AfterBoot()});
 })();

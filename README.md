@@ -1,4 +1,4 @@
-# Bondline: chemistry notebook (version 48)
+# Bondline: chemistry notebook (version 49)
 
 An installable web app for organic chemistry:
 
@@ -23,6 +23,15 @@ Version 12 needs **new Firestore security rules** for shared notebooks and your 
 To check the rules, use the **Rules Playground** button on the Rules page:
 - Signed in as any user, a `get` of `/users/<that user's id>/notes/test` is **allowed**, and of `/users/someone-else/notes/test` is **denied**.
 - A `create` of `/notebooks/abc` is **allowed** when the data has `owner` and `memberIds` set to your own id, and **denied** when `owner` is someone else.
+
+## New in version 49: a quieter interface
+
+- **Account menu** shows five rows: Settings, Bondline Pro, What's new, Help and feedback, More. The other items open inside the same menu. Anything a later version adds with `renderAcctMenu` appears under More. Daily practice and Bondle left this menu because they are on Home and in the side bar.
+- **Tools menu** lists every tool by name in three groups. New tools that aren't in `GROUPS` appear under More.
+- **Home** is the current unit, one Today list (`hmTidy` in `app.js`) and four recent notes. The tour card and study tip were removed; the tour is under Help.
+- **Course pages** list units first, then the mastery map, papers and syllabus.
+- **Look:** corners are 4px in every stylesheet, all-caps labels are gone, and the v49 block at the end of `extras.css` removes tints, gradients, icon tiles and shadows. New components should use hairlines (`var(--line)`) and `var(--accent)` only.
+- **Season:** Christmas touches are off unless turned on in Settings.
 
 ## New in version 48: smart review, a starting point for your exam, 120 more long questions and a Pro list for admins
 
