@@ -40,7 +40,9 @@ function textOk(p,s){const n=norm(s);if(!n)return false;return(p.a||[]).some(x=>
   return norm(x)===n})}
 const msText=x=>Array.isArray(x)?x[0]:x;
 const msKw=x=>Array.isArray(x)&&x[1]?x[1]:null;
-function autoTicks(p,s){return(p.ms||[]).map(x=>{const k=msKw(x);if(!k||!s)return false;try{return new RegExp(k,'i').test(s)}catch(e){return false}})}
+// H₂SO₄ and H2SO4, or Mg²⁺ and Mg2+, count as the same when looking for keywords.
+const plainS=s=>String(s).replace(/[₀-₉]/g,c=>SUB[c]).replace(/[⁰¹²³⁴-⁹⁻⁺]/g,c=>SUP[c]);
+function autoTicks(p,s){return(p.ms||[]).map(x=>{const k=msKw(x);if(!k||!s)return false;try{const r=new RegExp(k,'i');return r.test(s)||r.test(plainS(s))}catch(e){return false}})}
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 
 /* ---------- questions ---------- */
@@ -62,6 +64,7 @@ function record(q,got){const S=load(),r=S[q.id]||{n:0,b:0};r.n++;r.g=got;r.m=q.m
 function best(id){const r=load()[id];return r||null}
 
 /* ---------- pieces ---------- */
+const rep=q=>`<p class="qr-row"><button class="linkbtn qr-link" type="button" data-qrep="sq|${esc(q.id)}">Report a problem with this question</button></p>`;   // app.js, version 48
 const mk=m=>`<span class="sq-mk">[${m}]</span>`;
 function stemHTML(q,n){return`<div class="sq-stem">${n!=null?`<span class="sq-qn">${n}</span>`:''}${q.stem||''}${q.fig?H.fig(q.fig):''}</div>`}
 function inputHTML(q,st,i,dis){const p=q.parts[i],a=st.ans[i],d=dis?' disabled':'',id=`sq-${q.id}-${i}`;
@@ -91,6 +94,7 @@ function practice(el,q,opt){opt=opt||{};prep(q);const st=opt.state||newState(q);
         ${st.done[i]?verdictHTML(q,st,i):`<div class="sq-act">${p.k==='open'?`<button class="btn primary small" data-sqgo="mark">Mark my answer</button>`:`<button class="btn primary small" data-sqgo="check">Check</button>`}<button class="linkbtn" data-sqgo="give">Show the answer</button></div>`}
       </li>`).join('')}</ol>
       ${fin?`<div class="sq-end"><p class="sq-total"><b>${total} out of ${q.max} marks</b> ${pctMsg(total/q.max)}</p>${opt.endHTML||''}</div>`:`<p class="sq-left">${q.parts.length-st.cur-1>0?`${q.parts.length-st.cur-1} more part${q.parts.length-st.cur-1>1?'s':''} after this one.`:'Last part.'}</p>`}
+      ${rep(q)}
     </div>`;
     wire()};
   const wire=()=>{
@@ -126,7 +130,7 @@ function markView(el,q,st,opt){opt=opt||{};prep(q);
   const render=()=>{el.innerHTML=`<div class="sq sq-mark"><header class="sq-head"><div class="sq-kick">${esc(opt.kicker||'Structured question')} · <b class="sq-tot">${score(q,st)}/${q.max}</b> marks</div><h2>${esc(q.title)}</h2></header>${stemHTML(q)}
     <ol class="sq-parts">${q.parts.map((p,i)=>`<li class="sq-part done">${p.ctx?`<div class="sq-ctx">${p.ctx}</div>`:''}<div class="sq-q"><span class="sq-l">(${LET[i]})</span><div>${p.q} ${mk(p.m)}</div></div>
       ${p.k==='mcq'?inputHTML(q,st,i,true):`<div class="sq-mine"><small>Your answer</small><div>${String(st.ans[i]).trim()?esc(st.ans[i]).replace(/\n/g,'<br>'):'<i>No answer</i>'}${p.unit&&String(st.ans[i]).trim()?' '+p.unit:''}</div></div>`}
-      ${verdictHTML(q,st,i)}</li>`).join('')}</ol></div>`;
+      ${verdictHTML(q,st,i)}</li>`).join('')}</ol>${rep(q)}</div>`;
     el.querySelectorAll('[data-sqtick]').forEach(c=>c.onchange=()=>{const[i,k]=c.dataset.sqtick.split('.').map(Number);(st.ticks[i]=st.ticks[i]||[])[k]=c.checked;st.got[i]=Math.min(q.parts[i].m,st.ticks[i].filter(Boolean).length);render();if(opt.onChange)opt.onChange(score(q,st),q.max)})};
   render()}
 

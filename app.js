@@ -7293,7 +7293,7 @@ function wireV16(){
 if(/[?&]bltest\b/.test(location.search))Object.assign(window.__bl||(window.__bl={}),{SYN,SYP,CL,LM,noteSlides,exportPPTX,openLecture,clRender,clRenderClass,synStart,routeScheme,structSVG,mechRow,RXN,smilesToScheme,schemeSVG,smilesSVG,drawScheme,PRINT,bbox,App,setMode,openNote,insertReaction,FB,Store,NM_TOPICS,SP_TOPICS,STUDY_TIPS,analyseDrawing});
 
 /* ---------- v17: grouped sidebar, focused Home, guided tour, What's new ---------- */
-const APP_VER='46';
+const APP_VER='48';
 const PX_MODES=['cards','naming','spectra','synth','orbitals'];
 const PX_LABEL={cards:'Flashcards',naming:'Naming',spectra:'Spectra',synth:'Synthesis',orbitals:'Orbitals'};
 function v17ls(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}}
@@ -7776,7 +7776,7 @@ function exPick(k){const R=MX.run;if(!R||R.done||R.shown[R.i])return;const it=R.
   exRender()}
 function exGo(v){const R=MX.run;if(!R)return;const n=R.items.length;
   if(v==='prev'&&R.i>0)R.i--;else if(v==='next'&&R.i<n-1)R.i++;else if(v==='flag')R.flag[R.i]=!R.flag[R.i];else if(v==='submit')return exSubmit(false);else if(/^\d+$/.test(v))R.i=Math.min(n-1,+v);exRender()}
-function exRecord(it,ok){const r=App.quiz.q[it.id]||{c:0,w:0};ok?r.c++:r.w++;r.last=ok?1:0;r.at=Date.now();App.quiz.q[it.id]=r;logAns(ok);saveQuiz()}
+function exRecord(it,ok){const r=App.quiz.q[it.id]||{c:0,w:0};ok?r.c++:r.w++;if(CO_ALLQ[it.id])rvMark(r,ok);r.last=ok?1:0;r.at=Date.now();App.quiz.q[it.id]=r;logAns(ok);saveQuiz()}
 function exSubmit(auto){const R=MX.run;if(!R||R.done)return;
   const left=R.pick.filter(x=>x==null).length;
   if(!auto&&R.mode==='exam'&&left&&!confirmInline(left))return;
@@ -7804,7 +7804,7 @@ function exResult({res,graded}){
    <div class="qz-break">${Object.values(byT).sort((a,b)=>a.ok/a.n-b.ok/b.n).map(b=>`<div class="qz-brow"><span>${esc(exTopicTitle(b.it))} <small class="ex-area">${AREA_LABEL[b.it.area]}</small></span><span class="nm-meter"><i style="width:${Math.round(100*b.ok/b.n)}%"></i></span><b>${b.ok}/${b.n}</b></div>`).join('')}</div>
    <div class="nm-actions">${wrong.length?`<button class="btn primary" id="exRetry">Practise the ${wrong.length} I missed</button>`:''}<button class="btn${wrong.length?'':' primary'}" data-pg="setup">New mock exam</button><button class="btn" data-pg="home">Back to progress</button></div>
    ${res.sqs?`<h2 class="qz-h">Section B: structured questions <span class="sq-best" id="exSecB">${exSecB(res.sqs).join(' / ')} marks</span></h2><p class="co-sylh">Numbers, short answers and multiple-choice parts are marked for you. For written parts, tick each marking point your answer makes; your Section B total updates as you go.</p>${res.sqs.map((_,k)=>`<div class="ex-sqmark" id="exSQ${k}"></div>`).join('')}<h2 class="qz-h">Section A: review</h2>`:`<h2 class="qz-h">Review</h2>`}<div class="ex-review">${graded.map(({it,p},k)=>{const ok=p===it.ans;return`<details class="ex-rv ${ok?'ok':'bad'}"${!ok&&k<3?' open':''}><summary><span class="ex-rk">${ok?'✓':'✗'}</span><span><b>Q${k+1}</b> ${esc(exTopicTitle(it))}</span><small>${p==null?'Not answered':ok?'Correct':'Wrong'}</small></summary>
-     <div class="ex-rb"><p class="qz-prompt">${it.prompt}</p>${it.fig}<p><b>Answer:</b> ${it.answer}</p>${p!=null&&!ok&&it.kind==='text'?`<p><b>You chose:</b> ${it.opts[p]}</p>`:''}<p class="qz-why">${it.why}</p></div></details>`}).join('')}</div></section>`;
+     <div class="ex-rb"><p class="qz-prompt">${it.prompt}</p>${it.fig}<p><b>Answer:</b> ${it.answer}</p>${p!=null&&!ok&&it.kind==='text'?`<p><b>You chose:</b> ${it.opts[p]}</p>`:''}<p class="qz-why">${it.why}</p>${CO_ALLQ[it.id]?`<p class="qr-row"><button class="linkbtn qr-link" type="button" data-qrep="co|${esc(it.id)}">Report a problem with this question</button></p>`:''}</div></details>`}).join('')}</div></section>`;
   if(res.sqs)res.sqs.forEach((it,k)=>BLSQ.markView($('#exSQ'+k),it.sq,it.st,{kicker:'Section B · '+(it.u?it.u.title:''),onChange:()=>{const b=exSecB(res.sqs),el=$('#exSecB');if(el)el.textContent=b.join(' / ')+' marks';
     const H=v18get('bondline.exams',[]);if(H[0]&&H[0].t===res.t){H[0].secB=b;v18set('bondline.exams',H)}}}));
   const r=$('#exRetry');if(r)r.onclick=()=>exStart('fix',exBuild(wrong.map(x=>({area:x.it.area,q:areaQ(x.it.area,x.it.id)})).filter(p=>p.q)),0);
@@ -10417,13 +10417,13 @@ function coDrawCheck(give){const Z=CO.qz;if(!Z||Z.answered)return;const it=Z.ite
   else{fb.className='qz-fb';fb.innerHTML=`<p class="qz-verdict">Compare your drawing with the model answer.</p>${mh}<p class="qz-why">${b.why}</p><div class="qz-next"><button class="btn primary" data-self="1">I got it right</button><button class="btn" data-self="0">I missed something</button></div>`;
     fb.querySelectorAll('[data-self]').forEach(x=>x.onclick=()=>{coDrawRecord(x.dataset.self==='1');x.parentNode.outerHTML=coNextBtn();coWireNext()})}
   fb.scrollIntoView({block:'nearest',behavior:'smooth'})}
-function coDrawRecord(ok){const Z=CO.qz,it=Z.items[Z.i];const r=App.quiz.q[it.q.id]||{c:0,w:0};ok?r.c++:r.w++;r.last=ok?1:0;r.at=Date.now();App.quiz.q[it.q.id]=r;if(ok)Z.score++;Z.results.push({q:it.q,ok});Z.answered=true;saveQuiz();logAns(ok);$('.co-qz .qz-score').textContent='Score '+Z.score}
+function coDrawRecord(ok){const Z=CO.qz,it=Z.items[Z.i];const r=App.quiz.q[it.q.id]||{c:0,w:0};ok?r.c++:r.w++;rvMark(r,ok);r.last=ok?1:0;r.at=Date.now();App.quiz.q[it.q.id]=r;if(ok)Z.score++;Z.results.push({q:it.q,ok});Z.answered=true;saveQuiz();logAns(ok);$('.co-qz .qz-score').textContent='Score '+Z.score}
 const coNextBtn=()=>{const Z=CO.qz;return`<div class="qz-next"><button class="btn primary" id="coNext">${Z.i===Z.items.length-1?'See results':'Next question'}</button><span class="qz-hint">or press Enter</span></div>`};
 function coWireNext(){$('#coNext').onclick=coNext;setTimeout(()=>{const x=$('#coNext');if(x)x.focus({preventScroll:true})},50)}
 function coAnswer(k){
   const Z=CO.qz;if(!Z||Z.answered)return;const it=Z.items[Z.i],b=it.b;if(k<0||k>=b.opts.length)return;const ok=b.opts[k]===b.ans;
   document.querySelectorAll('#coPage [data-cok]').forEach((el,j)=>{el.disabled=true;if(b.opts[j]===b.ans)el.classList.add('right');else if(j===k)el.classList.add('wrong')});
-  const r=App.quiz.q[it.q.id]||{c:0,w:0};ok?r.c++:r.w++;r.last=ok?1:0;r.at=Date.now();App.quiz.q[it.q.id]=r;if(ok)Z.score++;Z.results.push({q:it.q,ok});Z.answered=true;saveQuiz();logAns(ok);
+  const r=App.quiz.q[it.q.id]||{c:0,w:0};ok?r.c++:r.w++;rvMark(r,ok);r.last=ok?1:0;r.at=Date.now();App.quiz.q[it.q.id]=r;if(ok)Z.score++;Z.results.push({q:it.q,ok});Z.answered=true;saveQuiz();logAns(ok);
   const last=Z.i===Z.items.length-1,fb=$('#coFb');fb.className='qz-fb '+(ok?'ok':'bad');fb.hidden=false;
   fb.innerHTML=`<p class="qz-verdict">${ok?'Correct.':`Not quite. The answer is <b>${b.ans}</b>.`}</p>${!ok&&window.BLMistakeHTML?BLMistakeHTML(b.prompt,b.ans,b.opts[k]):''}<p class="qz-why">${b.why}</p><div class="qz-next"><button class="btn primary" id="coNext">${last?'See results':'Next question'}</button><span class="qz-hint">or press Enter</span></div>`;
   $('#coNext').onclick=coNext;$('.co-qz .qz-score').textContent='Score '+Z.score;fb.scrollIntoView({block:'nearest',behavior:'smooth'});setTimeout(()=>{const x=$('#coNext');if(x)x.focus({preventScroll:true})},50)}
@@ -13909,6 +13909,133 @@ CHANGELOG.unshift({v:'35',d:'20 November 2026',t:'Full syllabus checklists',item
     ['Progress on every device','Signed in, your flashcards, drill stats, balancing levels, daily calculation, Guess the element and Bondle bests sync between devices.'],
     ['Two more cheat sheets','Physical chemistry equations and data, and inorganic colours, tests and trends: fourteen double-sided sheets in all.']]});
 }
+
+/* ---------- v48: smart review, Exam start, report a question ---------- */
+// Smart review: a course question you get wrong comes back tomorrow, then after 3, 7, 16 and 35 days if you keep
+// getting it right, and then counts as learned. The dates sit on the question's own record (iv = step, due = time),
+// so they sync with the rest of the quiz progress and need no new Firestore rules.
+const RV_STEP=[1,3,7,16,35],RV_MAX=10;
+const rvDay=n=>{const d=new Date();d.setHours(4,0,0,0);d.setDate(d.getDate()+n);return+d};   // days turn over at 4 am
+// Call before r.last is updated.
+function rvMark(r,ok){
+  if(!ok){r.iv=0;r.due=rvDay(RV_STEP[0]);return}
+  if(r.iv==null&&r.last!==0)return;                       // right first time: nothing to review
+  if(r.due&&r.due>Date.now())return;                      // practised early: keep the date
+  const iv=(r.iv||0)+1;if(iv>=RV_STEP.length){delete r.iv;delete r.due}else{r.iv=iv;r.due=rvDay(RV_STEP[iv])}}
+function rvScan(){const c=v18get('bondline.course',''),K=COURSES[c],now=Date.now(),open=proOpen(),out={due:[],next:0,wait:0};
+  const seen=new Set(),take=q=>{if(!q||seen.has(q.id))return;seen.add(q.id);const r=App.quiz.q[q.id];if(!r||!(open||q.fr))return;
+    if(r.due?r.due<=now:r.last===0)out.due.push([r.due||r.at||0,q]);else if(r.due){out.wait++;if(!out.next||r.due<out.next)out.next=r.due}};
+  if(K)K.units.forEach(u=>{u.qs.forEach(take);(u.dq||[]).forEach(take)});else Object.values(CO_ALLQ).forEach(take);
+  out.due.sort((a,b)=>a[0]-b[0]);return out}
+function rvStart(){const S=rvScan();if(!S.due.length)return toast(S.wait?'Nothing is due yet. Come back '+rvWhen(S.next)+'.':'Nothing to review. Questions you get wrong in a course quiz will come back here.');
+  const list=S.due.slice(0,RV_MAX).map(x=>x[1]);setMode('course');const c=coFind(list[0].t);if(c)coSet(c);
+  stDisposeViews();CO.unit=null;CO.qz={cfg:{review:1,left:S.due.length-list.length},items:shuffle(list).map(q=>({q,b:coBuild(q)})),i:0,score:0,answered:false,results:[]};CO.view='quiz';coRenderQ();try{act22feat('review:start')}catch(e){}}
+const rvWhen=t=>{const n=Math.round((t-rvDay(0))/DAY);return n<=0?'later today':n===1?'tomorrow':`in ${n} days`};
+{
+  const plain=h=>{const d=document.createElement('div');d.innerHTML=String(h||'');return d.textContent.replace(/\s+/g,' ').trim()};
+  function rvFinish(early){const Z=CO.qz;if(early&&!Z.results.length){CO.qz=null;return setMode('home')}
+    const n=Z.results.length,ok=Z.results.filter(r=>r.ok).length,miss=Z.results.filter(r=>!r.ok),S=rvScan();CO.view='summary';CO.qz=null;
+    $('#coPage').innerHTML=`<section class="qz-sum"><header class="nm-head"><div class="nm-kicker">Smart review</div><h1>${ok} out of ${n}</h1><p class="nm-lede">${ok===n?'All of them stuck.':'The ones you missed come back tomorrow.'} ${ok?'Each one you got right now waits longer before you see it again.':''}</p></header>
+      ${miss.length?`<div class="co-missed"><h2>Read these again</h2>${miss.map(r=>`<div class="co-mi"><p>${r.q.prompt}</p><p class="co-mia">${r.q.opts?`<b>${r.q.opts[0]}</b>. `:''}${r.q.why}</p></div>`).join('')}</div>`:''}
+      <div class="nm-actions">${S.due.length?`<button class="btn primary" data-rvgo>Review ${Math.min(S.due.length,RV_MAX)} more</button>`:''}<button class="btn${S.due.length?'':' primary'}" data-rvhome>Back to Home</button></div>
+      <p class="hm-muted">${S.due.length?`${S.due.length} still due.`:S.wait?`Next review ${rvWhen(S.next)}. ${S.wait} question${S.wait===1?'':'s'} waiting.`:'Nothing else is waiting.'}</p></section>`;coDone()}
+
+  // ----- Exam start: pick an exam, take a 15-question check, see where to begin -----
+  const ES_KEY='bondline.examstart',ES_N=15,esGet=()=>v18get(ES_KEY,null),esPut=o=>v18set(ES_KEY,o);
+  const esYear=()=>{const d=new Date();return d.getMonth()>=6?d.getFullYear()+1:d.getFullYear()};
+  const esDate=s=>/^\d{4}-\d{2}-\d{2}$/.test(s||'')?+new Date(s+'T12:00'):0;
+  function openStart(){closeMenus();if(isMob())$('#side').classList.remove('open');const P=plGet(),E=esGet()||{},cur=E.c||(P&&P.course)||v18get('bondline.course','')||'cie';
+    const B=v30Modal('esScrim',`Exam ${esYear()}`,'Find out where to start','es-m');
+    B.innerHTML=`<p>Answer ${ES_N} quick questions from across your course. You’ll see which units you already know, which three to begin with, and how many units a week gets you to your exam.</p>
+      <label class="cl-f">Which exam are you taking?<select id="esC">${CO_IDS.map(c=>`<option value="${c}"${c===cur?' selected':''}>${esc(COURSES[c].name)}</option>`).join('')}</select></label>
+      <label class="cl-f">When is it? <small>An estimate is fine. You can leave it blank.</small><input type="date" id="esD" min="${dayKey(Date.now()+DAY)}" value="${esc(E.d&&esDate(E.d)>Date.now()?E.d:P&&esDate(P.exam)>Date.now()?P.exam:'')}"></label>
+      <div class="nm-actions"><button class="btn primary" data-esgo>Start the ${ES_N} questions</button><button class="btn" data-v30close>Not now</button></div>
+      <p class="hm-muted">It’s free and takes about 10 minutes. It isn’t a grade: it only shows you where to begin.</p>`;try{act22feat('examstart:open')}catch(e){}}
+  // One free question from each of up to 15 units spread across the course; short courses go round again.
+  function esPick(K){const U=K.units.map(u=>({u,q:shuffle(u.qs.filter(q=>q.fr&&!q.draw))})).filter(x=>x.q.length);if(!U.length)return[];
+    const pick=[];if(U.length>=ES_N)for(let i=0;i<ES_N;i++)pick.push(U[Math.floor(i*U.length/ES_N)].q[0]);
+    else for(let k=0;pick.length<ES_N&&k<ES_N;k++)for(const x of U)if(x.q[k]&&pick.length<ES_N)pick.push(x.q[k]);
+    const at=q=>K.units.findIndex(u=>u.id===q.t);return pick.sort((a,b)=>at(a)-at(b))}
+  function esGo(){const c=$('#esC').value,d=$('#esD').value,K=COURSES[c];if(!K)return;if(d&&esDate(d)<=Date.now())return toast('Pick a date after today, or leave it blank.');
+    const list=esPick(K);if(!list.length)return toast('This course has no questions to check yet.');v30Close('esScrim');esPut(Object.assign(esGet()||{},{c,d}));
+    setMode('course');coSet(c);v18set('bondline.course',c);stDisposeViews();CO.unit=null;CO.qz={cfg:{start:1,c,d},items:list.map(q=>({q,b:coBuild(q)})),i:0,score:0,answered:false,results:[]};CO.view='quiz';coRenderQ();try{act22feat('examstart:go')}catch(e){}}
+  function esFinish(early){const Z=CO.qz,R=Z.results;CO.qz=null;if(early&&R.length<5){toast('Answer at least five questions to see where to start.');return setMode('home')}
+    const by={};R.forEach(r=>{const b=by[r.q.t]=by[r.q.t]||[0,0];b[1]++;if(r.ok)b[0]++});
+    esPut(Object.assign(esGet()||{},{c:Z.cfg.c,d:Z.cfg.d||'',at:Date.now(),by}));CO.view='summary';esResult();try{act22feat('examstart:done')}catch(e){}}
+  function esResult(){const E=esGet(),K=E&&COURSES[E.c];if(!K||!E.by)return openStart();setMode('course');coSet(E.c);CO.view='summary';CO.qz=null;
+    const st=u=>{const b=E.by[u.id];return!b?-1:b[0]/b[1]},T=K.units.filter(u=>st(u)>=0),good=T.filter(u=>st(u)===1),weak=T.filter(u=>st(u)<1),got=T.reduce((s,u)=>s+E.by[u.id][0],0),n=T.reduce((s,u)=>s+E.by[u.id][1],0);
+    // Earlier units come first, because later ones build on them. All correct: begin with the first units not checked.
+    const first=(weak.length?weak:K.units.filter(u=>st(u)<0&&!plUnitDone(u,K.id))).slice(0,3),todo=K.units.filter(u=>!plUnitDone(u,K.id)).length;
+    const days=E.d?Math.round((esDate(E.d)-skNoon())/DAY):0,wk=days>=14?Math.max(1,(days-7)/7):0,rate=wk?Math.max(1,Math.ceil(todo/wk)):0;
+    const row=(u,i)=>`<li><span class="es-n">${i+1}</span><span><b>${esc(u.title)}</b><small>Unit ${u.n}${u.free||proOpen()?'':' · Pro, with free questions to try'}</small></span><button class="btn small${i?'':' primary'}" data-esu="${esc(u.id)}">Start</button></li>`;
+    $('#coPage').innerHTML=`<section class="qz-sum es-sum"><header class="nm-head"><div class="nm-kicker">${esc(K.short)} · Starting point</div><h1>${got} out of ${n}</h1><p class="nm-lede">${got===n?'A very strong start.':got/n>=.6?'You know a good part of this already.':'Everyone starts somewhere, and now you know where to begin.'}</p></header>
+      ${first.length?`<h2>Begin with these</h2><ol class="es-list">${first.map(row).join('')}</ol>`:''}
+      ${rate?`<div class="es-pace"><b>${rate} unit${rate>1?'s':''} a week</b><span>finishes the ${todo} units you haven’t mastered before your exam on ${esc(v18Date(esDate(E.d)))}, with the last week left for mock exams.</span></div>`:E.d&&days>0?`<div class="es-pace"><b>${days} day${days===1?'':'s'} to go</b><span>Work through the units above, then do a mock exam.</span></div>`:''}
+      <h2>What you showed</h2><div class="es-chips">${good.map(u=>`<span class="es-c ok">✓ ${esc(u.title)}</span>`).join('')}${weak.map(u=>`<span class="es-c">${esc(u.title)}</span>`).join('')}</div>
+      <p class="hm-muted">This was ${n} questions, so treat it as a first look. ${got<n?'The ones you missed are now in Smart review and come back tomorrow.':''}</p>
+      <div class="nm-actions">${proOpen()?`<button class="btn primary" data-esplan>${E.d?'Make my day-by-day plan':'Set my exam date and make a plan'}</button>`:`<button class="btn" data-esplan>Get a day-by-day plan with Pro</button>`}<button class="btn" data-rvhome>Back to Home</button><button class="linkbtn" data-esagain>Take it again</button></div></section>`;coDone()}
+  function esPlan(){const E=esGet();if(!proOpen())return openPro('plan');const P=plGet();if(E&&E.d&&esDate(E.d)>Date.now()&&!P){plPut({exam:E.d,course:E.c,mins:40,made:Date.now(),done:{},full:[]});try{v30Mark('plan')}catch(e){}return openPlan()}openPlan(true)}
+
+  {const _cf=coFinish;coFinish=function(early){const Z=CO.qz;if(Z&&Z.cfg.review)return rvFinish(early);if(Z&&Z.cfg.start)return esFinish(early);return _cf(early)}}
+  {const _cq=coRenderQ;coRenderQ=function(){_cq();const Z=CO.qz,it=Z&&Z.items[Z.i],pg=$('#coPage'),card=pg&&pg.querySelector('.qz-card');if(!it||!card)return;
+    if(Z.cfg.review||Z.cfg.start){const t=pg.querySelector('.qz-topic');if(t)t.textContent=(Z.cfg.review?'Smart review':'Starting point')+' · '+coU(it.q.t).title}
+    if(!it.sq)card.insertAdjacentHTML('beforeend',`<p class="qr-row"><button class="linkbtn qr-link" type="button" data-qrep="co|${esc(it.q.id)}">Report a problem with this question</button></p>`)}}
+
+  // ----- Home cards -----
+  function v48Home(){const hp=$('#homePage'),h7=hp&&hp.querySelector('.h7');if(!h7)return;hp.querySelectorAll('.rv-home,.es-home').forEach(x=>x.remove());
+    const at=hp.querySelector('.cl-home')||hp.querySelector('.h7-hero');const put=h=>{if(at)at.insertAdjacentHTML('afterend',h);else h7.insertAdjacentHTML('afterbegin',h)};
+    const E=esGet()||{},hide=E.no&&Date.now()-E.no<60*DAY;
+    if(!hide&&!E.at&&!plGet())put(`<section class="v48-home es-home" aria-label="Exam ${esYear()}"><span class="v48-ic" aria-hidden="true">${ico('<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8"/>')}</span><div class="v48-t"><div class="v48-k">Exam ${esYear()}</div><b>Not sure where to start?</b><small>${ES_N} questions show you which units to begin with.</small></div><div class="v48-a"><button class="btn primary" data-esopen>Find out</button><button class="linkbtn" data-esno>Not now</button></div></section>`);
+    const S=rvScan();if(S.due.length||S.wait){const n=Math.min(S.due.length,RV_MAX);
+      put(`<section class="v48-home rv-home${n?'':' done'}" aria-label="Smart review"><span class="v48-ic" aria-hidden="true">${ico('<path d="M4.5 12a7.5 7.5 0 1 1 2.4 5.5"/><path d="M4.5 18.5v-4h4"/><path d="M12 8v4.3l2.8 1.7"/>')}</span><div class="v48-t"><div class="v48-k">Smart review</div><b>${n?`${n} question${n===1?'':'s'} to review`:'Nothing due today'}</b><small>${n?(S.due.length>n?`${S.due.length} due in all. `:'')+'Questions you missed, just before you forget them.':`Next one ${rvWhen(S.next)}.`}</small></div>${n?'<div class="v48-a"><button class="btn primary" data-rvgo>Review</button></div>':''}</section>`)}}
+  {const _rh=renderHome;renderHome=function(){_rh();try{v48Home()}catch(e){console.warn(e)}}}
+
+  // ----- Report a problem with a question -----
+  // Sent as ordinary feedback (kind "bug"), so it needs no new Firestore rules. The admin page lists these under Question reports.
+  const QR_WHY=[['ans','The marked answer is wrong'],['two','More than one answer is right'],['exp','The explanation is wrong or unclear'],['syl','It isn’t in my syllabus'],['typo','A typo or display problem'],['oth','Something else']];
+  let qrCur=null;
+  function qrFind(ref){const i=ref.indexOf('|'),k=ref.slice(0,i),id=ref.slice(i+1);if(k==='sq'){for(const[u,L]of Object.entries(window.BL_SQ||{})){const q=L.find(x=>x.id===id);if(q)return{ref,id,unit:u,title:q.title,text:plain(q.stem),sq:q}}
+      const m=/^xp-(.+)-(\d+)$/.exec(id);return{ref,id,unit:m?m[1]:'',title:'Exam-style question',text:''}}
+    const q=CO_ALLQ[id];return q?{ref,id,unit:q.t,title:plain(q.prompt),text:'',ans:q.opts?plain(q.opts[0]):''}:null}
+  function openReport(ref){const Q=qrCur=qrFind(ref);if(!Q)return;const B=v30Modal('qrScrim','Help us fix it','Report a problem','qr-m');
+    B.innerHTML=`<p class="qr-q">${esc(Q.title.slice(0,220))}</p>
+      <fieldset class="qr-f"><legend>What’s wrong?</legend>${QR_WHY.map(([k,l],i)=>`<label class="qr-o"><input type="radio" name="qrw" value="${k}"><span>${l}</span></label>`).join('')}</fieldset>
+      ${Q.sq?`<label class="cl-f">Which part?<select id="qrPart"><option value="">The whole question</option>${Q.sq.parts.map((_,i)=>`<option>${'abcdefghijklmnop'[i]}</option>`).join('')}</select></label>`:''}
+      <label class="cl-f">Anything to add? <small>Optional</small><textarea id="qrMsg" rows="3" maxlength="800" placeholder="For example, what you think the answer should be"></textarea></label>
+      <p class="bx-err" id="qrErr" role="alert" hidden></p>
+      <div class="nm-actions"><button class="btn primary" data-qrsend>Send report</button><button class="btn" data-v30close>Cancel</button></div>`}
+  async function sendReport(b){const w=document.querySelector('#qrScrim [name="qrw"]:checked'),err=$('#qrErr'),Q=qrCur;if(!Q)return;if(!w){err.textContent='Choose what’s wrong first.';err.hidden=false;return}
+    const part=($('#qrPart')||{}).value||'',msg=$('#qrMsg').value.trim(),why=QR_WHY.find(x=>x[0]===w.value)[1],u=coU(Q.unit);
+    const doc={k:'bug',m:`[Question ${Q.id}${part?' ('+part+')':''}] ${why}${msg?'\n'+msg:''}\n\nUnit: ${u?u.title:Q.unit}\nQuestion: ${Q.title.slice(0,400)}${Q.ans?'\nMarked answer: '+Q.ans.slice(0,200):''}`.slice(0,2000),t:Date.now(),st:'new',v:x22vid(),ver:APP_VER,p:('question '+Q.id).slice(0,80)};
+    let auth=false;if(FB.user){try{await FB.user.getIdToken();doc.uid=FB.user.uid;auth=true}catch(e){}}
+    b.disabled=true;b.textContent='Sending…';err.hidden=true;
+    try{await fs22Add('feedback',doc,auth);act22event('feedback:question');v30Close('qrScrim');toast('Thank you. We’ll check this question.');document.querySelectorAll('[data-qrep]').forEach(x=>{if(x.dataset.qrep===Q.ref){x.textContent='Reported. Thank you!';x.disabled=true}})}
+    catch(e){b.disabled=false;b.textContent='Send report';err.textContent=navigator.onLine?'That didn’t send. Please try again.':'You seem to be offline. Try again when you’re connected.';err.hidden=false}}
+
+  document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;let x;
+    if(x=t.closest('[data-qrep]'))return openReport(x.dataset.qrep);
+    if(x=t.closest('[data-qrsend]'))return sendReport(x);
+    if(t.closest('[data-rvgo]'))return rvStart();
+    if(t.closest('[data-rvhome]'))return setMode('home');
+    if(t.closest('[data-esopen],[data-esagain]'))return openStart();
+    if(t.closest('[data-esgo]'))return esGo();
+    if(t.closest('[data-esno]')){esPut(Object.assign(esGet()||{},{no:Date.now()}));return v48Home()}
+    if(t.closest('[data-esplan]'))return esPlan();
+    if(x=t.closest('[data-esu]')){setMode('course');return coUnit(x.dataset.esu)}});
+  {const _ci=cmdItems;cmdItems=function(){const I=_ci();I.push({label:'Smart review',kind:'Practice',fn:rvStart,kw:'review missed wrong questions spaced repetition due revise'});I.push({label:`Exam ${esYear()}: find out where to start`,kind:'Practice',fn:()=>{const E=esGet();E&&E.by?esResult():openStart()},kw:'exam start diagnostic check placement test new year revision plan'});return I}}
+  // Links: ?examstart (short link /start) and ?review (/review)
+  {const _dl=v16DeepLinks;v16DeepLinks=function(){const q=new URLSearchParams(location.search);_dl();if(q.has('examstart'))setTimeout(openStart,700);else if(q.has('review'))setTimeout(rvStart,700);
+    if(q.has('examstart')||q.has('review'))try{history.replaceState(null,'',location.pathname+'?app')}catch(e){}}}
+  window.BLV48={rvMark,rvScan,rvStart,openStart,esPick,esGet,RV_STEP};
+}
+CHANGELOG.unshift({v:'48',d:'21 December 2026',t:'Smart review, a starting point for your exam, and 120 new long questions',items:[
+  ['Smart review','Course questions you get wrong come back the next day, then after 3, 7, 16 and 35 days if you keep getting them right. Home shows how many are due.'],
+  ['Not sure where to start?','Pick your exam and answer 15 questions. You’ll see which three units to begin with, and how many units a week gets you there in time.'],
+  ['120 new exam-style questions','Every A Level, STPM, IB, JEE, NEET and AP unit now has at least four long questions with parts that build on each other, and every IChO unit has two or more.'],
+  ['Report a problem','Every course question has a link to tell us if something looks wrong.'],
+  ['Fairer marking','Written answers now recognise formulas however you type them: H2SO4 and H₂SO₄ count the same.'],
+  ['More Bondline Daily','New stories to read every day through to the middle of February.']]});
+
 
 boot().then(()=>{try{const q=new URLSearchParams(location.search);if(q.has('papers')){const c=q.get('papers');setTimeout(()=>ppOpen(COURSES[c]?c:''),300);history.replaceState(null,'',location.pathname+'?app')}}catch(e){}v16DeepLinks();v17AfterBoot();v18AfterBoot();v19AfterBoot();v21AfterBoot();v22AfterBoot();v24AfterBoot();v25AfterBoot();v26AfterBoot();v27AfterBoot()});
 })();

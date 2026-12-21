@@ -1,4 +1,4 @@
-# Bondline: chemistry notebook (version 47)
+# Bondline: chemistry notebook (version 48)
 
 An installable web app for organic chemistry:
 
@@ -23,6 +23,19 @@ Version 12 needs **new Firestore security rules** for shared notebooks and your 
 To check the rules, use the **Rules Playground** button on the Rules page:
 - Signed in as any user, a `get` of `/users/<that user's id>/notes/test` is **allowed**, and of `/users/someone-else/notes/test` is **denied**.
 - A `create` of `/notebooks/abc` is **allowed** when the data has `owner` and `memberIds` set to your own id, and **denied** when `owner` is someone else.
+
+## New in version 48: smart review, a starting point for your exam, 120 more long questions and a Pro list for admins
+
+No Firestore rule changes and no new Netlify variables.
+
+- **Admin → Pro:** everyone with a record in `entitlements`, with their plan, status, and when Pro ends or renews. Filters for paying, on trial, given free, ending in 7 days and ended; search; CSV download. The Overview count now includes Stripe subscriptions and passes (it used to look for the old Lemon Squeezy fields). Students who get Pro through a class licence are not in the list; the licences themselves are shown below it.
+- **Admin → Feedback:** "Question reports" filter, for messages sent with the new *Report a problem with this question* link. They are ordinary feedback records (kind `bug`) that start with `[Question id]`.
+- **Smart review** (free): a course question answered wrongly comes back the next day, then after 3, 7, 16 and 35 days. The step and date (`iv`, `due`) are stored on the question's own record in `_quiz`, so they sync. Code: `rvMark`, `rvScan`, `rvStart` in `app.js`. Link: `/review`.
+- **Exam start** (free): pick an exam, answer 15 free questions spread over the course, and see three units to begin with and a weekly pace. Pro turns it into a day-by-day plan. Saved in `localStorage` as `bondline.examstart`. Link: `/start`.
+- **120 new structured questions** in `sq-8.js` to `sq-12.js` (194 in all). Numeric answers are written as calculations.
+- **Marking:** keyword checks treat H₂SO₄ and H2SO4 as the same.
+- **Bondline Daily:** 31 new stories, 100 in all. They start repeating on 15 February 2027.
+- The prices written into the pricing, gift and landing pages now match the prices since the launch sale ended. `pro-config.js` still sets what visitors see.
 
 ## New in version 47: exam-style questions, plain-words lessons and a bigger Bondle
 

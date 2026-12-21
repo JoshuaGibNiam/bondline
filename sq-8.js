@@ -1,0 +1,179 @@
+/* Bondline version 48: more structured exam questions, part 1 (physical chemistry). Format: see sq.js. Numeric answers are written as calculations. */
+(function(){
+const S=window.BL_SQ=window.BL_SQ||{};
+const N=(q,a,unit,m,why,x)=>Object.assign({k:'num',q,a,unit,m,why:`<p>${why}</p>`},x||{});
+const C=(q,o,m,why,x)=>Object.assign({k:'mcq',q,o,m,why:`<p>${why}</p>`},x||{});
+const T=(q,a,m,why,x)=>Object.assign({k:'text',q,a,m,why:`<p>${why}</p>`},x||{});
+const O=(q,ms,m,why,x)=>Object.assign({k:'open',q,ms,m,why:why?`<p>${why}</p>`:''},x||{});
+const TB=(head,rows)=>`<div class="nm-tablewrap"><table class="nm-table"><thead><tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+const add=(u,...q)=>{S[u]=(S[u]||[]).concat(q)};
+
+/* ---------- The mole ---------- */
+add('pu-mole',
+{id:'mole-empirical',title:'From combustion data to a molecular formula',
+ stem:`<p>Compound <b>Q</b> contains carbon, hydrogen and oxygen only. Complete combustion of <b>1.80 g</b> of Q gives <b>2.64 g</b> of CO₂ and <b>1.08 g</b> of H₂O. The molar mass of Q is 180 g mol⁻¹.</p><p>A<sub>r</sub>: H 1.0, C 12.0, O 16.0</p>`,
+ parts:[
+  N('Calculate the mass of carbon in the sample.',2.64*12/44,'g',1,'2.64 × 12.0/44.0 = <b>0.720 g</b>. All the carbon in Q ends up in the CO₂.'),
+  N('Calculate the mass of hydrogen in the sample.',1.08*2/18,'g',1,'1.08 × 2.0/18.0 = <b>0.120 g</b>. Each H₂O holds two H atoms.'),
+  N('Hence find the mass of oxygen in the sample.',1.80-0.72-0.12,'g',1,'1.80 − 0.720 − 0.120 = <b>0.960 g</b>. Oxygen is found by subtraction, because the CO₂ and H₂O also contain oxygen from the air.'),
+  T('Give the empirical formula of Q.',['CH2O'],2,'C 0.720/12.0 = 0.0600; H 0.120/1.0 = 0.120; O 0.960/16.0 = 0.0600. Ratio 1 : 2 : 1, so <b>CH₂O</b>.'),
+  T('Give the molecular formula of Q.',['C6H12O6'],1,'CH₂O has mass 30.0, and 180/30.0 = 6, so <b>C₆H₁₂O₆</b>.')]},
+{id:'mole-limiting',title:'Limiting reagent, yield and atom economy',
+ stem:`<p>Titanium is made by heating titanium(IV) chloride with magnesium in argon:</p><p>TiCl₄ + 2Mg → Ti + 2MgCl₂</p><p>In one batch, <b>38.0 kg</b> of TiCl₄ is heated with <b>12.0 kg</b> of Mg, and <b>7.90 kg</b> of titanium is collected.</p><p>A<sub>r</sub>: Mg 24.3, Cl 35.5, Ti 47.9</p>`,
+ parts:[
+  N('Calculate the amount, in mol, of TiCl₄ used.',38000/189.9,'mol',1,'M<sub>r</sub> = 47.9 + 4 × 35.5 = 189.9. 38 000/189.9 = <b>200 mol</b>.'),
+  C('Which reactant is limiting?',['TiCl₄','Mg','Argon','Neither: they are in the exact ratio'],1,'n(Mg) = 12 000/24.3 = 494 mol. 200 mol of TiCl₄ needs only 400 mol of Mg, so Mg is in excess and <b>TiCl₄</b> runs out first.'),
+  N('Calculate the percentage yield of titanium.',7900/(38000/189.9*47.9)*100,'%',2,'Maximum Ti = 200.1 × 47.9 = 9585 g. Yield = 7900/9585 × 100 = <b>82.4%</b>.'),
+  N('Calculate the atom economy for making titanium.',47.9/(189.9+48.6)*100,'%',2,'Mass of wanted product ÷ mass of all reactants = 47.9/(189.9 + 2 × 24.3) × 100 = <b>20.1%</b>.'),
+  O('Suggest why the reaction is done in argon and not in air.',[['Hot titanium (or magnesium) would react with oxygen or nitrogen in the air','react|oxid'],['Argon is a noble gas, so it is unreactive','inert|unreactive|noble']],2)]});
+
+/* ---------- States and gases ---------- */
+add('pu-states',
+{id:'gas-partial',title:'A mixture of gases in a diving cylinder',
+ stem:`<p>A 12.0 dm³ diving cylinder holds a mixture of <b>1.60 kg of oxygen</b> and <b>0.200 kg of helium</b> at 20 °C. Treat both as ideal gases.</p><p>R = 8.31 J K⁻¹ mol⁻¹; M<sub>r</sub>: O₂ 32.0, He 4.0</p>`,
+ parts:[
+  N('Calculate the total amount of gas, in mol.',1600/32+200/4,'mol',2,'O₂: 1600/32.0 = 50.0 mol. He: 200/4.0 = 50.0 mol. Total = <b>100 mol</b>.'),
+  N('Calculate the total pressure in the cylinder, in Pa.',100*8.31*293/0.012,'Pa',2,'p = nRT/V = 100 × 8.31 × 293/0.0120 = <b>2.03 × 10⁷ Pa</b> (about 200 atm).'),
+  N('What is the partial pressure of oxygen, in Pa?',50*8.31*293/0.012,'Pa',1,'Oxygen is half the molecules, so it gives half the pressure: <b>1.01 × 10⁷ Pa</b>.'),
+  C('Both gases are at the same temperature. Which statement about their particles is correct?',['They have the same mean kinetic energy, but helium atoms move faster on average','They have the same mean speed','Oxygen has the higher mean kinetic energy because it is heavier','Helium has the higher mean kinetic energy because it is faster'],1,'Mean kinetic energy depends only on temperature. With equal ½mv², the lighter particle must be <b>faster</b>.'),
+  O('Suggest why the measured pressure at this high density differs from the value you calculated.',[['The particles are close together, so their own volume is no longer negligible','volume'],['Intermolecular forces between the particles are no longer negligible','force|attract']],2)]},
+{id:'states-structure',title:'Matching structure to physical properties',
+ stem:`<p>Four solids were tested.</p>${TB(['Solid','Melting point / °C','Conducts when solid','Conducts when molten','Solubility in water'],[['A','801','no','yes','soluble'],['B','1710','no','no','insoluble'],['C','114','no','no','almost insoluble'],['D','1085','yes','yes','insoluble']])}`,
+ parts:[
+  C('What is the structure of A?',['Giant ionic','Giant covalent','Simple molecular','Giant metallic'],1,'High melting point, conducts only when its ions can move, and dissolves in water: <b>giant ionic</b> (A is NaCl).'),
+  C('What is the structure of B?',['Giant covalent','Giant ionic','Simple molecular','Giant metallic'],1,'Very high melting point and never conducts: <b>giant covalent</b> (B is SiO₂).'),
+  O('C is iodine. Explain why it has a low melting point even though the I–I bond is a covalent bond.',[['Iodine is made of simple I₂ molecules','molecul'],['Only weak London (instantaneous dipole–induced dipole) forces between molecules are overcome on melting','london|van der waals|intermolecular|dispersion|dipole'],['The covalent bonds are not broken','not brok|do not break|don.t break']],3),
+  O('Explain why D conducts electricity as a solid but A does not.',[['D is a metal with delocalised electrons that can move through the structure','delocali|electrons? (that )?(can |are free to )?move|sea of'],['In solid A the ions are held in fixed positions, so there are no mobile charge carriers','fixed|cannot move|not free|held']],2)]});
+
+/* ---------- Energetics ---------- */
+add('pu-energy',
+{id:'energy-bond',title:'Bond energies and the combustion of methanol',
+ stem:`<p>Methanol burns in the gas phase:</p><p>CH₃OH(g) + 1½O₂(g) → CO₂(g) + 2H₂O(g)</p>${TB(['Bond','C–H','C–O','O–H','O=O','C=O (in CO₂)'],[['Mean bond energy / kJ mol⁻¹','412','360','463','496','805']])}`,
+ parts:[
+  N('Calculate the total energy needed to break the bonds in the reactants.',3*412+360+463+1.5*496,'kJ mol⁻¹',2,'3(412) + 360 + 463 + 1.5(496) = <b>2803 kJ mol⁻¹</b>.',{tol:.002}),
+  N('Calculate the total energy released when the product bonds form (as a positive number).',2*805+4*463,'kJ mol⁻¹',1,'2(805) + 4(463) = <b>3462 kJ mol⁻¹</b>.',{tol:.002}),
+  N('Hence calculate ΔH for the reaction.',2803-3462,'kJ mol⁻¹',1,'Broken − made = 2803 − 3462 = <b>−659 kJ mol⁻¹</b>. The minus sign matters: burning is exothermic.',{tol:.005}),
+  O('The data-book standard enthalpy of combustion of methanol is −726 kJ mol⁻¹. Give two reasons for the difference.',[['Mean bond energies are averages over many molecules, not the exact values in these molecules','average|mean'],['Standard combustion makes liquid water and starts with liquid methanol, but this calculation uses gases','liquid|gas|state|condens']],2),
+  N('Use −726 kJ mol⁻¹ to calculate the heat released, in kJ, when 8.00 g of methanol burns. (M<sub>r</sub> = 32.0) Give a positive number.',8/32*726,'kJ',1,'n = 8.00/32.0 = 0.250 mol; 0.250 × 726 = <b>182 kJ</b>.')]},
+{id:'energy-formation',title:'Using enthalpies of formation: a rocket fuel',
+ stem:`<p>Hydrazine and dinitrogen tetroxide ignite as soon as they mix, so they are used in spacecraft thrusters:</p><p>2N₂H₄(l) + N₂O₄(l) → 3N₂(g) + 4H₂O(g)</p>${TB(['Substance','N₂H₄(l)','N₂O₄(l)','H₂O(g)'],[['ΔH<sub>f</sub>° / kJ mol⁻¹','+50.6','−19.6','−241.8']])}`,
+ parts:[
+  O('Define the term <i>standard enthalpy change of formation</i>.',[['The enthalpy change when one mole of a compound is formed','one mole|1 mol'],['from its elements in their standard states, under standard conditions','element.*standard|standard state']],2),
+  C('Why is N₂(g) missing from the table?',['It is an element in its standard state, so its ΔH<sub>f</sub>° is zero','Its value is unknown','It is a product, so it is not needed','It is a spectator'],1,'Forming an element from itself is no change, so ΔH<sub>f</sub>° = <b>0</b>.'),
+  N('Calculate ΔH° for the reaction as written.',4*-241.8-(2*50.6-19.6),'kJ mol⁻¹',3,'Products − reactants = 4(−241.8) − [2(+50.6) + (−19.6)] = −967.2 − 81.6 = <b>−1048.8 kJ mol⁻¹</b>.',{tol:.005}),
+  O('Give two features of this reaction, other than being very exothermic, that make it useful for a thruster.',[['It makes a large amount of gas (7 mol of gas from 3 mol of liquid), which gives thrust','gas'],['The reactants are liquids, so they are compact and can be pumped or stored','liquid|store|pump'],['It starts by itself on mixing, so no ignition system is needed','ignit|spontaneous|itself|no spark']],2)]});
+
+/* ---------- Redox ---------- */
+add('pu-redox',
+{id:'redox-thio',title:'How much copper is in a brass key?',
+ stem:`<p>A <b>1.25 g</b> piece of brass is dissolved in nitric acid, neutralised and made up to <b>250.0 cm³</b>. Excess potassium iodide is added to <b>25.0 cm³</b> portions, and the iodine released is titrated with <b>0.100 mol dm⁻³</b> sodium thiosulfate. The mean titre is <b>12.60 cm³</b>.</p><p>2Cu²⁺ + 4I⁻ → 2CuI + I₂<br>I₂ + 2S₂O₃²⁻ → 2I⁻ + S₄O₆²⁻</p><p>A<sub>r</sub>: Cu 63.5</p>`,
+ parts:[
+  T('Give the oxidation number of copper in CuI.',['+1','1','I','1+'],1,'Iodide is −1, so copper is <b>+1</b>. Cu²⁺ has been reduced.'),
+  N('Calculate the amount of thiosulfate in the mean titre.',0.1*12.6e-3,'mol',1,'0.100 × 12.60/1000 = <b>1.26 × 10⁻³ mol</b>.'),
+  N('Deduce the amount of Cu²⁺ in 25.0 cm³ of solution.',0.1*12.6e-3,'mol',2,'2Cu²⁺ gives 1 I₂, which needs 2 S₂O₃²⁻. So Cu²⁺ : S₂O₃²⁻ is 1 : 1, giving <b>1.26 × 10⁻³ mol</b>.'),
+  N('Calculate the percentage by mass of copper in the brass.',1.26e-3*10*63.5/1.25*100,'%',2,'In 250 cm³: 0.0126 mol. Mass = 0.0126 × 63.5 = 0.800 g. 0.800/1.25 × 100 = <b>64.0%</b>.'),
+  O('Name the indicator, state when it is added, and give the colour change at the end point.',[['Starch','starch'],['Added near the end point, when the iodine colour has faded to pale yellow (straw)','near|pale|straw|yellow|close'],['Blue-black to colourless (an off-white solid of CuI remains)','blue|black.*(colourless|white)|colourless']],3)]},
+{id:'redox-disprop',title:'Bleach: one element, two directions',
+ stem:`<p>Household bleach is made by passing chlorine into cold, dilute sodium hydroxide:</p><p>Cl₂ + 2NaOH → NaCl + NaClO + H₂O</p><p>With <b>hot, concentrated</b> sodium hydroxide, NaClO₃ forms in place of NaClO.</p>`,
+ parts:[
+  T('Give the oxidation number of chlorine in NaClO.',['+1','1','I','1+'],1,'Na +1 and O −2, so Cl is <b>+1</b>.'),
+  T('Give the oxidation number of chlorine in NaClO₃.',['+5','5','V','5+'],1,'+1 + Cl + 3(−2) = 0, so Cl is <b>+5</b>.'),
+  O('Explain why the reaction with cold sodium hydroxide is a disproportionation.',[['The same element, chlorine, is both oxidised and reduced','(both|same|simultaneous).*(oxidi|reduc)|oxidi.*and.*reduc'],['Cl goes from 0 to +1 (in NaClO) and from 0 to −1 (in NaCl)','0.*(\\+ ?1|-1|−1)']],2),
+  C('Which is the balanced equation for the hot reaction?',['3Cl₂ + 6NaOH → 5NaCl + NaClO₃ + 3H₂O','2Cl₂ + 4NaOH → 3NaCl + NaClO₃ + 2H₂O','Cl₂ + 2NaOH → NaCl + NaClO₃ + H₂O','3Cl₂ + 3NaOH → 5NaCl + NaClO₃ + 3H₂O'],2,'One Cl goes up by 5, so five Cl must each go down by 1: 5 NaCl to 1 NaClO₃, which needs 3Cl₂.'),
+  O('Explain why bleach must never be mixed with an acidic toilet cleaner.',[['The acid reacts with the ClO⁻ and Cl⁻ in bleach, reversing the reaction','revers|react|equilib|H[+⁺]'],['Toxic chlorine gas is released','chlorine|toxic|cl2']],2)]});
+
+/* ---------- Equilibrium ---------- */
+add('pu-equil',
+{id:'equil-kp',title:'K<sub>p</sub> for the dissociation of N₂O₄',
+ stem:`<p>Colourless N₂O₄ dissociates to brown NO₂:</p><p>N₂O₄(g) ⇌ 2NO₂(g)  ΔH = +57 kJ mol⁻¹</p><p><b>1.00 mol</b> of N₂O₄ is sealed in a flask. At equilibrium at 333 K the total pressure is <b>150 kPa</b> and <b>0.500 mol</b> of N₂O₄ has dissociated.</p>`,
+ parts:[
+  N('Calculate the total amount of gas at equilibrium.',0.5+1.0,'mol',1,'N₂O₄ left 0.500; NO₂ formed 2 × 0.500 = 1.00. Total = <b>1.50 mol</b>.'),
+  N('Calculate the partial pressure of NO₂.',1/1.5*150,'kPa',1,'Mole fraction 1.00/1.50 × 150 = <b>100 kPa</b>.'),
+  N('Calculate K<sub>p</sub>.',100*100/50,'kPa',2,'p(N₂O₄) = 50 kPa. K<sub>p</sub> = p(NO₂)²/p(N₂O₄) = 100²/50 = <b>200 kPa</b>.'),
+  C('The flask is warmed. What happens?',['The mixture gets darker and K<sub>p</sub> increases','The mixture gets paler and K<sub>p</sub> decreases','The mixture gets darker and K<sub>p</sub> stays the same','Nothing changes'],1,'The forward reaction is endothermic, so heating favours NO₂ (brown) and <b>K<sub>p</sub> rises</b>.'),
+  O('The gas is squeezed into a smaller volume at constant temperature. It gets darker at once, then fades a little. Explain both observations.',[['Darker at once because the same NO₂ is squeezed into a smaller volume, so its concentration rises','concentrat|smaller volume|closer'],['Then the equilibrium shifts left, to the side with fewer gas molecules, using up some NO₂','left|fewer|N2O4|N₂O₄'],['K<sub>p</sub> does not change, as the temperature is constant','kp.*(same|constant|not change)|constant']],2)]},
+{id:'equil-partition',title:'Which way will it go? Using Q and K',
+ stem:`<p>H₂(g) + I₂(g) ⇌ 2HI(g)  K<sub>c</sub> = 54.0 at 700 K</p><p>A 2.00 dm³ flask at 700 K contains <b>0.200 mol H₂</b>, <b>0.200 mol I₂</b> and <b>0.800 mol HI</b>.</p>`,
+ parts:[
+  N('Calculate the reaction quotient, Q<sub>c</sub>, for this mixture.',(0.4*0.4)/(0.1*0.1),'',2,'Concentrations: H₂ 0.100, I₂ 0.100, HI 0.400 mol dm⁻³. Q = 0.400²/(0.100 × 0.100) = <b>16.0</b>.'),
+  C('Which way does the reaction go to reach equilibrium?',['To the right: more HI forms','To the left: HI breaks down','It is already at equilibrium','It cannot be decided without the volume'],1,'Q (16.0) is less than K (54.0), so there is not enough product yet: it moves <b>right</b>.'),
+  C('Why does K<sub>c</sub> have no units here?',['There are equal numbers of concentration terms on the top and bottom','All the substances are gases','The temperature is constant','The reaction is reversible'],1,'(mol dm⁻³)² ÷ (mol dm⁻³)² cancels.'),
+  N('Let x mol dm⁻³ of H₂ react. Calculate [HI] at equilibrium. (Take the square root of both sides.)',(()=>{const r=Math.sqrt(54),x=(r*0.1-0.4)/(2+r);return 0.4+2*x})(),'mol dm⁻³',3,'(0.400 + 2x)/(0.100 − x) = √54.0 = 7.35. So 0.400 + 2x = 0.735 − 7.35x, x = 0.0358. [HI] = 0.400 + 0.0716 = <b>0.472 mol dm⁻³</b>.'),
+  O('State and explain the effect of adding a catalyst on the equilibrium composition.',[['No effect on the composition (or on K)','no (effect|change)|unchanged|same'],['It speeds up the forward and backward reactions equally','equal|both|same']],2)]});
+
+/* ---------- Kinetics ---------- */
+add('pu-kin',
+{id:'kin-mech',title:'A rate equation points to a mechanism',
+ stem:`<p>Iodine reacts with propanone in acid:</p><p>CH₃COCH₃ + I₂ → CH₃COCH₂I + HI</p><p>The reaction is <b>first order</b> with respect to CH₃COCH₃ and H⁺ and <b>zero order</b> with respect to I₂. With [CH₃COCH₃] = 0.800 and [H⁺] = 0.200 mol dm⁻³, the rate is <b>4.32 × 10⁻⁶ mol dm⁻³ s⁻¹</b>.</p>`,
+ parts:[
+  C('Which is the rate equation?',['rate = k[CH₃COCH₃][H⁺]','rate = k[CH₃COCH₃][I₂]','rate = k[CH₃COCH₃][H⁺][I₂]','rate = k[H⁺]²'],1,'Zero order means iodine does not appear.'),
+  N('Calculate the rate constant.',4.32e-6/(0.8*0.2),'mol⁻¹ dm³ s⁻¹',2,'k = 4.32 × 10⁻⁶/(0.800 × 0.200) = <b>2.70 × 10⁻⁵ mol⁻¹ dm³ s⁻¹</b>.'),
+  O('What does zero order in iodine tell you about the mechanism?',[['Iodine is not involved in the rate-determining (slow) step','rate.determining|slow'],['It reacts in a later, fast step','fast|after|later']],2),
+  C('The iodine concentration is plotted against time, with the other reactants in large excess. What does the graph look like?',['A straight line sloping down','A curve with a constant half-life','A curve with an increasing half-life','A horizontal line'],1,'With zero order in I₂ the rate stays the same until the iodine is gone: a <b>straight line</b>.'),
+  O('Suggest a way to follow this reaction, and say why it works.',[['Colorimetry (or titrating quenched samples with thiosulfate)','colorimet|titrat|absorbance'],['Iodine is the only coloured substance, so the colour fades as it is used up (or thiosulfate reacts only with the iodine left)','colou?r|only.*iodine|iodine.*(left|remain)']],2)]},
+{id:'kin-halflife',title:'First-order decay and half-life',
+ stem:`<p>Dinitrogen pentoxide decomposes in a first-order reaction: 2N₂O₅ → 4NO₂ + O₂</p>${TB(['Time / s','0','1200','2400','3600'],[['[N₂O₅] / mol dm⁻³','0.400','0.200','0.100','0.050']])}`,
+ parts:[
+  O('Show that the data fit a first-order reaction.',[['The half-life is constant','constant|same'],['It is 1200 s each time the concentration halves (0.400 to 0.200, 0.200 to 0.100, 0.100 to 0.050)','1200']],2),
+  N('Calculate the rate constant.',Math.LN2/1200,'s⁻¹',1,'k = ln 2/t½ = 0.693/1200 = <b>5.78 × 10⁻⁴ s⁻¹</b>.'),
+  N('Calculate the initial rate.',Math.LN2/1200*0.4,'mol dm⁻³ s⁻¹',1,'rate = k[N₂O₅] = 5.78 × 10⁻⁴ × 0.400 = <b>2.31 × 10⁻⁴ mol dm⁻³ s⁻¹</b>.'),
+  N('Calculate [N₂O₅] after 6000 s.',0.4/32,'mol dm⁻³',2,'6000 s is five half-lives: 0.400 × (½)⁵ = <b>0.0125 mol dm⁻³</b>.'),
+  C('The temperature is raised. What happens to the half-life?',['It gets shorter','It gets longer','It stays the same because the reaction is first order','It doubles'],1,'A higher temperature raises k, and t½ = ln 2/k, so it gets <b>shorter</b>. "Constant half-life" means constant at one temperature.')]});
+
+/* ---------- Lattice, entropy, Gibbs ---------- */
+add('pu-lattice',
+{id:'lattice-hydration',title:'Why does ammonium nitrate dissolve if it takes in heat?',
+ stem:`<p>Instant cold packs contain ammonium nitrate and water.</p><p>NH₄NO₃(s) → NH₄⁺(aq) + NO₃⁻(aq)  ΔH° = +25.7 kJ mol⁻¹, ΔS° = +108.7 J K⁻¹ mol⁻¹</p><p>M<sub>r</sub>(NH₄NO₃) = 80.0; c(water) = 4.18 J g⁻¹ K⁻¹</p>`,
+ parts:[
+  N('Calculate ΔG° at 298 K.',25.7-298*0.1087,'kJ mol⁻¹',2,'ΔG = 25.7 − 298 × 0.1087 = 25.7 − 32.4 = <b>−6.69 kJ mol⁻¹</b>. Change ΔS into kJ first.',{tol:.03}),
+  O('Explain why the dissolving is feasible even though it is endothermic.',[['The entropy increases as the ordered solid becomes free-moving ions','entropy|disorder'],['TΔS is bigger than ΔH, so ΔG is negative','(TΔS|T.?S|delta ?S).*(larger|bigger|greater|outweigh|more)|ΔG.*negative|negative']],2),
+  N('Calculate the heat taken in, in kJ, when 40.0 g dissolves.',40/80*25.7,'kJ',1,'0.500 mol × 25.7 = <b>12.9 kJ</b>.'),
+  N('Estimate the fall in temperature when the 40.0 g dissolves in 200 g of water. Use 200 g as the mass being cooled.',12850/(200*4.18),'K',2,'ΔT = q/mc = 12 850/(200 × 4.18) = <b>15.4 K</b>.'),
+  C('Which change would make ΔG° for this process more negative?',['Raising the temperature','Lowering the temperature','Adding a catalyst','Using larger crystals'],1,'ΔS is positive, so a bigger T makes −TΔS <b>more negative</b>.')]},
+{id:'lattice-compare',title:'Comparing lattice energies',
+ stem:`${TB(['Compound','NaF','NaCl','MgO','AgCl'],[['Lattice energy from a Born–Haber cycle / kJ mol⁻¹','−918','−780','−3791','−905'],['Theoretical value from the ionic model / kJ mol⁻¹','−912','−770','−3795','−833']])}<p>Lattice energy here means the energy change when gaseous ions form one mole of solid.</p>`,
+ parts:[
+  O('Explain why the lattice energy of NaF is more exothermic than that of NaCl.',[['The fluoride ion is smaller than the chloride ion','small|radius'],['so the ions are closer and attract more strongly','stronger|closer|attract']],2),
+  O('Explain why the lattice energy of MgO is so much more exothermic than that of NaF.',[['Mg²⁺ and O²⁻ have double the charge of Na⁺ and F⁻','charge|2\\+'],['so the electrostatic attraction is much stronger','attract|stronger']],2),
+  C('For which compound does the ionic model work least well?',['AgCl','NaF','NaCl','MgO'],1,'AgCl differs by 72 kJ mol⁻¹; the others by 10 or less.'),
+  O('What does that difference tell you about the bonding in this compound?',[['The bonding has some covalent character','covalent'],['because the anion is polarised (its electron cloud is distorted) by the cation','polari|distort']],2)]});
+
+/* ---------- Electrochemistry ---------- */
+add('pu-electro',
+{id:'electro-predict',title:'Predicting reactions from electrode potentials',
+ stem:`${TB(['Half-equation','E° / V'],[['Fe²⁺ + 2e⁻ ⇌ Fe','−0.44'],['I₂ + 2e⁻ ⇌ 2I⁻','+0.54'],['Fe³⁺ + e⁻ ⇌ Fe²⁺','+0.77'],['Br₂ + 2e⁻ ⇌ 2Br⁻','+1.07'],['Cl₂ + 2e⁻ ⇌ 2Cl⁻','+1.36']])}`,
+ parts:[
+  C('Which species in the table is the strongest oxidising agent?',['Cl₂','Fe²⁺','Cl⁻','Fe'],1,'The most positive E° has the greatest pull on electrons, so <b>Cl₂</b> is reduced most easily.'),
+  N('Calculate E°<sub>cell</sub> for Fe³⁺ reacting with I⁻.',0.77-0.54,'V',1,'0.77 − 0.54 = <b>+0.23 V</b>.',{abs:.001}),
+  C('Which halide ions can Fe³⁺ oxidise under standard conditions?',['I⁻ only','I⁻ and Br⁻','I⁻, Br⁻ and Cl⁻','None of them'],1,'Only I⁻ gives a positive E°<sub>cell</sub>. For Br⁻ it would be 0.77 − 1.07 = −0.30 V.'),
+  O('Iron reacts with chlorine to give FeCl₃, but with iodine it gives FeI₂. Use the data to explain why.',[['Cl₂/Cl⁻ (+1.36 V) is more positive than Fe³⁺/Fe²⁺ (+0.77 V), so chlorine oxidises Fe²⁺ to Fe³⁺','1\\.36|chlorine.*(oxidi|strong)'],['I₂/I⁻ (+0.54 V) is less positive than +0.77 V, so iodine cannot oxidise Fe²⁺ (and Fe³⁺ would oxidise I⁻)','0\\.54|iodine.*(cannot|not|weak)|oxidi.*iodide']],2),
+  O('A reaction has a positive E°<sub>cell</sub> but nothing is seen when the reactants are mixed. Suggest two reasons.',[['The activation energy is high, so the reaction is very slow','slow|activation|kinetic'],['The conditions (concentration, temperature) are not standard','standard|concentration']],2)]},
+{id:'electro-aq',title:'Electrolysis of brine',
+ stem:`<p>Concentrated aqueous sodium chloride is electrolysed with inert electrodes. A current of <b>5.00 A</b> is passed for <b>40.0 minutes</b>.</p><p>F = 96 500 C mol⁻¹; molar gas volume = 24.0 dm³ mol⁻¹</p>`,
+ parts:[
+  T('Name the gas formed at the cathode.',['hydrogen','H2'],1,'Water is reduced in preference to Na⁺, whose E° is −2.71 V: 2H₂O + 2e⁻ → H₂ + 2OH⁻. The gas is <b>hydrogen</b>.'),
+  C('Which half-equation happens at the anode?',['2Cl⁻ → Cl₂ + 2e⁻','Na⁺ + e⁻ → Na','4OH⁻ → O₂ + 2H₂O + 4e⁻','Cl₂ + 2e⁻ → 2Cl⁻'],1,'The anode is where oxidation happens. In concentrated solution Cl⁻ is discharged.'),
+  N('Calculate the charge passed.',5*2400,'C',1,'Q = It = 5.00 × 40.0 × 60 = <b>12 000 C</b>.'),
+  N('Calculate the volume of chlorine formed, in dm³.',12000/96500/2*24,'dm³',3,'n(e⁻) = 12 000/96 500 = 0.1244 mol. 2e⁻ per Cl₂, so 0.0622 mol. × 24.0 = <b>1.49 dm³</b>.'),
+  O('Explain why the solution around the cathode turns universal indicator blue or purple.',[['OH⁻ ions are produced (or H⁺ ions are removed) at the cathode','OH|hydroxide|H[+⁺].*remov|remov.*H[+⁺]'],['so the solution becomes alkaline (sodium hydroxide)','alkali|NaOH|sodium hydroxide|basic']],2),
+  C('What is formed at the anode if very dilute NaCl is used?',['Mostly oxygen','Mostly hydrogen','Sodium','Only chlorine'],1,'With few Cl⁻ ions, water (or OH⁻) is oxidised instead: <b>oxygen</b>.')]});
+
+/* ---------- Acids and bases ---------- */
+add('pu-acidbase',
+{id:'ab-strong',title:'Mixing a strong acid and a strong base',
+ stem:`<p>K<sub>w</sub> = 1.00 × 10⁻¹⁴ mol² dm⁻⁶ at 298 K.</p><p>Solution X is 0.0500 mol dm⁻³ HCl. Solution Y is 0.0400 mol dm⁻³ Ba(OH)₂.</p>`,
+ parts:[
+  N('Calculate the pH of X.',-Math.log10(.05),'',1,'pH = −log 0.0500 = <b>1.30</b>.',{tol:.008}),
+  N('Calculate the pH of Y.',14+Math.log10(.08),'',2,'[OH⁻] = 2 × 0.0400 = 0.0800. [H⁺] = 10⁻¹⁴/0.0800 = 1.25 × 10⁻¹³. pH = <b>12.90</b>.',{tol:.004}),
+  N('30.0 cm³ of X is mixed with 20.0 cm³ of Y. Calculate the pH of the mixture.',14+Math.log10((0.02*0.08-0.03*0.05)/0.05),'',4,'H⁺: 1.50 × 10⁻³ mol. OH⁻: 1.60 × 10⁻³ mol. Excess OH⁻ = 1.0 × 10⁻⁴ mol in 50.0 cm³ = 2.0 × 10⁻³ mol dm⁻³. pOH = 2.70, so pH = <b>11.30</b>.',{tol:.005}),
+  C('At 323 K, K<sub>w</sub> is 5.48 × 10⁻¹⁴. What does this say about pure water at 323 K?',['Its pH is below 7, but it is still neutral','It is acidic','Its pH is above 7','Its pH is exactly 7'],1,'[H⁺] = √K<sub>w</sub> = 2.34 × 10⁻⁷, pH 6.63. But [H⁺] = [OH⁻], which is what <b>neutral</b> means.')]},
+{id:'ab-curve',title:'Reading a titration curve',
+ stem:`<p>25.0 cm³ of a weak monoprotic acid HA is titrated with <b>0.100 mol dm⁻³</b> NaOH. The equivalence point is at <b>20.0 cm³</b>, where the pH is 8.7. After <b>10.0 cm³</b> of NaOH the pH is <b>4.76</b>.</p>${TB(['Indicator','pH range'],[['Methyl orange','3.1–4.4'],['Bromothymol blue','6.0–7.6'],['Phenolphthalein','8.3–10.0']])}`,
+ parts:[
+  N('Calculate the concentration of HA.',0.1*20/25,'mol dm⁻³',1,'n = 0.100 × 0.0200 = 2.00 × 10⁻³ mol in 25.0 cm³: <b>0.0800 mol dm⁻³</b>.'),
+  O('Explain why pH = pK<sub>a</sub> after 10.0 cm³ of NaOH.',[['Half of the acid has been neutralised','half'],['so [HA] = [A⁻], they cancel in the K<sub>a</sub> expression and K<sub>a</sub> = [H⁺]','equal|=|same|cancel']],2),
+  N('Calculate K<sub>a</sub> for HA.',10**-4.76,'mol dm⁻³',1,'K<sub>a</sub> = 10⁻⁴·⁷⁶ = <b>1.74 × 10⁻⁵ mol dm⁻³</b>.',{tol:.03}),
+  N('Calculate the pH of HA before any NaOH is added.',-Math.log10(Math.sqrt(10**-4.76*.08)),'',2,'[H⁺] = √(1.74 × 10⁻⁵ × 0.0800) = 1.18 × 10⁻³. pH = <b>2.93</b>.',{tol:.01}),
+  O('Choose the best indicator and explain your choice.',[['Phenolphthalein','phenolphthalein'],['Its colour changes within the steep part of the curve (around the equivalence pH of 8.7)','steep|vertical|range|8\\.7|equivalence']],2),
+  C('Why is the pH at equivalence above 7?',['A⁻ is a weak base and reacts with water to give OH⁻','There is excess NaOH','HA is a strong acid','NaOH is a weak base'],1,'A⁻ + H₂O ⇌ HA + OH⁻.')]});
+})();

@@ -87,7 +87,7 @@ S.u9=[{id:'ic9-pep',title:'Peptide sequencing',
 S.u10=[{id:'ic10-pyr',title:'Pyridine, pyrrole and SNAr',
  stem:`<p>Pyridine (pK<sub>aH</sub> 5.2) is basic, but pyrrole (pK<sub>aH</sub> about −3.8) is hardly basic at all.</p>`,
  parts:[
-  O('Explain the difference in basicity.',[['In pyridine, the N lone pair is in an sp² orbital in the plane of the ring, not part of the aromatic sextet','sp2|sp²|in the plane|not part'],['In pyrrole, the N lone pair is part of the aromatic 6π system; protonating it destroys aromaticity','part of|aromatic|6.?π|destroy']],3,''),
+  O('Explain the difference in basicity.',[['In pyridine, the N lone pair is in an sp² orbital in the plane of the ring, not part of the aromatic sextet','sp2|sp²|in the plane|not part'],['In pyrrole, the N lone pair is part of the aromatic 6π system; protonating it destroys aromaticity','part of|aromatic|6.?π|destroy']],2,''),
   C('Where does pyridine undergo nucleophilic substitution (e.g. Chichibabin with NaNH₂)?',['C-2 (and C-4)','C-3','N','C-3 and C-5'],1,'<p>Attack at C-2 or C-4 puts the negative charge of the intermediate on the electronegative nitrogen.</p>'),
   O('2,4-dinitrochlorobenzene reacts with NaOH at room temperature, but chlorobenzene does not. Explain.',[['SNAr: addition–elimination through a negatively charged Meisenheimer complex','meisenheimer|addition.elimination|SNAr'],['The nitro groups ortho and para stabilise the negative charge by resonance','nitro|stabilis|ortho|para']],2,''),
   N('Calculate the percentage of pyridine protonated in a buffer at pH 5.2.',50,'%',1,'<p>At pH = pK<sub>aH</sub>, [pyH⁺] = [py]: <b>50%</b>.</p>',{tol:0.01})]}];
