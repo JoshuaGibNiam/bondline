@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://bondline.site/</loc><lastmod>2026-11-15</lastmod></url>
-  <url><loc>https://bondline.site/guides/</loc><lastmod>2026-11-05</lastmod></url>
+  <url><loc>https://bondline.site/guides/</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://bondline.site/guides/how-to-name-alkenes/</loc><lastmod>2026-11-03</lastmod></url>
   <url><loc>https://bondline.site/guides/sn1-sn2-e1-e2/</loc><lastmod>2026-11-03</lastmod></url>
   <url><loc>https://bondline.site/guides/e-z-vs-cis-trans/</loc><lastmod>2026-11-05</lastmod></url>
@@ -88,8 +88,8 @@
   <url><loc>https://bondline.site/guides/biochemistry/</loc><lastmod>2026-11-21</lastmod></url>
   <url><loc>https://bondline.site/guides/amino-acids/</loc><lastmod>2026-11-21</lastmod></url>
   <url><loc>https://bondline.site/courses/icho-organic-chemistry/</loc><lastmod>2026-11-21</lastmod></url>
-  <url><loc>https://bondline.site/courses/a-level-chemistry-9701/</loc><lastmod>2026-11-21</lastmod></url>
-  <url><loc>https://bondline.site/courses/stpm-chemistry-962/</loc><lastmod>2026-11-21</lastmod></url>
+  <url><loc>https://bondline.site/courses/a-level-chemistry-9701/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://bondline.site/courses/stpm-chemistry-962/</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://bondline.site/courses/ap-chemistry/</loc><lastmod>2026-11-21</lastmod></url>
   <url><loc>https://bondline.site/courses/ib-chemistry/</loc><lastmod>2026-11-21</lastmod></url>
   <url><loc>https://bondline.site/courses/jee-chemistry/</loc><lastmod>2026-11-21</lastmod></url>
@@ -99,4 +99,40 @@
   <url><loc>https://bondline.site/toolkit/</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://bondline.site/chemistry/</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://bondline.site/bondle/element/</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://bondline.site/guides/how-to-calculate-moles/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://bondline.site/guides/limiting-reagent-and-percentage-yield/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://bondline.site/guides/empirical-and-molecular-formula/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://bondline.site/guides/titration-calculations/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://bondline.site/guides/titration-curves-and-indicators/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://bondline.site/guides/how-to-balance-redox-equations/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://bondline.site/guides/oxidation-numbers/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://bondline.site/guides/hess-law/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://bondline.site/guides/enthalpy-calculations/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://bondline.site/guides/born-haber-cycle/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://bondline.site/guides/gibbs-free-energy/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://bondline.site/guides/le-chateliers-principle/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://bondline.site/guides/kc-and-kp-calculations/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://bondline.site/guides/acid-base-ph-calculations/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://bondline.site/guides/buffer-solutions/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://bondline.site/guides/order-of-reaction-and-rate-equations/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://bondline.site/guides/arrhenius-equation/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://bondline.site/guides/reaction-rates-and-maxwell-boltzmann/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://bondline.site/guides/electrochemical-cells/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://bondline.site/guides/electrolysis-calculations/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://bondline.site/guides/solubility-product-ksp/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://bondline.site/guides/electron-configuration/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://bondline.site/guides/ionisation-energy-trends/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://bondline.site/guides/vsepr-shapes-of-molecules/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://bondline.site/guides/hybridisation-sp-sp2-sp3/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://bondline.site/guides/lewis-structures/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://bondline.site/guides/intermolecular-forces-and-boiling-points/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://bondline.site/guides/period-3-oxides-and-chlorides/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://bondline.site/guides/group-2-trends/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://bondline.site/guides/group-17-halogens/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://bondline.site/guides/transition-metal-colours/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://bondline.site/guides/qualitative-analysis-ion-tests/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://bondline.site/guides/organic-functional-group-tests/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://bondline.site/guides/a-level-chemistry-9701-papers-explained/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://bondline.site/guides/stpm-chemistry-962-syllabus-and-papers/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://bondline.site/guides/chemistry-command-words/</loc><lastmod>2026-12-22</lastmod></url>
 </urlset>

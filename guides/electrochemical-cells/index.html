@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Electrochemical Cells and Standard Electrode Potentials</title>
+<meta name="description" content="Calculate cell potentials from standard electrode potentials, predict whether a redox reaction is feasible, and use the Nernst equation, with examples.">
+<link rel="canonical" href="https://bondline.site/guides/electrochemical-cells/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Bondline">
+<meta property="og:title" content="Electrochemical Cells and Standard Electrode Potentials">
+<meta property="og:description" content="Calculate cell potentials from standard electrode potentials, predict whether a redox reaction is feasible, and use the Nernst equation, with examples.">
+<meta property="og:url" content="https://bondline.site/guides/electrochemical-cells/">
+<meta property="og:image" content="https://bondline.site/og-image.png">
+<meta property="og:image:alt" content="Bondline, the free chemistry notebook">
+<meta property="og:locale" content="en_GB">
+<meta property="article:modified_time" content="2026-12-22">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Electrochemical Cells and Standard Electrode Potentials">
+<meta name="twitter:description" content="Calculate cell potentials from standard electrode potentials, predict whether a redox reaction is feasible, and use the Nernst equation, with examples.">
+<meta name="theme-color" content="#0a0f17">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/icon-32.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Electrochemical cells and electrode potentials", "description": "Calculate cell potentials from standard electrode potentials, predict whether a redox reaction is feasible, and use the Nernst equation, with examples.", "url": "https://bondline.site/guides/electrochemical-cells/", "mainEntityOfPage": "https://bondline.site/guides/electrochemical-cells/", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "author": {"@type": "Organization", "name": "Bondline", "url": "https://bondline.site/"}, "publisher": {"@type": "Organization", "name": "Bondline", "logo": {"@type": "ImageObject", "url": "https://bondline.site/icons/icon-512.png"}}, "image": "https://bondline.site/og-image.png", "inLanguage": "en", "about": "Physical chemistry", "educationalLevel": "Upper secondary and undergraduate", "isPartOf": {"@type": "CollectionPage", "name": "Chemistry guides", "url": "https://bondline.site/guides/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Bondline", "item": "https://bondline.site/?about"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://bondline.site/guides/"}, {"@type": "ListItem", "position": 3, "name": "Electrochemical cells and electrode potentials"}]}]}</script>
+</head>
+<body>
+<header class="top">
+  <nav class="nav" aria-label="Site"><a class="brand" href="/?about"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.5l10.8 6.25v12.5L16 28.5 5.2 22.25V9.75z"/><path class="c" d="M9.5 19.5c1-6 6-9.5 12-8"/><path class="c" d="M19 8.3l3.1 3.1-3.6 2.3"/></svg>Bondline</a><a class="l" href="/guides/">Guides</a><a class="l" href="/reactions/">Reactions</a><a class="open" href="/?app">Open the notebook</a></nav>
+  <p class="crumb"><a href="/?about">Bondline</a> / <a href="/guides/">Guides</a></p>
+  <h1>Electrochemical cells and electrode potentials</h1>
+  <p class="lede">Each half-cell has an electrode potential. The more positive one gains electrons, and the difference between them is the cell potential.</p>
+  <p class="meta">Physical chemistry · Cambridge 9701 topic 24 · STPM Semester 2 · Updated 22 December 2026</p>
+</header>
+<main class="wrap">
+  <article>
+
+<h2>What E° means</h2>
+<p>The <b>standard electrode potential</b> is the voltage of a half-cell compared with a standard hydrogen electrode, at 298 K, with all ions at 1 mol dm⁻³ and gases at 1 bar (101 kPa in some syllabuses).</p>
+<p>Half-equations are always written as reductions:</p>
+<div class="tbl"><table>
+<thead><tr><th>Half-reaction</th><th>E° / V</th></tr></thead>
+<tbody>
+<tr><td>Zn²⁺ + 2e⁻ ⇌ Zn</td><td>−0.76</td></tr>
+<tr><td>2H⁺ + 2e⁻ ⇌ H₂</td><td>0.00</td></tr>
+<tr><td>Cu²⁺ + 2e⁻ ⇌ Cu</td><td>+0.34</td></tr>
+<tr><td>I₂ + 2e⁻ ⇌ 2I⁻</td><td>+0.54</td></tr>
+<tr><td>Fe³⁺ + e⁻ ⇌ Fe²⁺</td><td>+0.77</td></tr>
+<tr><td>Ag⁺ + e⁻ ⇌ Ag</td><td>+0.80</td></tr>
+<tr><td>Br₂ + 2e⁻ ⇌ 2Br⁻</td><td>+1.07</td></tr>
+<tr><td>Cl₂ + 2e⁻ ⇌ 2Cl⁻</td><td>+1.36</td></tr>
+</tbody></table></div>
+<ul>
+<li>A <b>more positive</b> E° means the species on the left is a stronger oxidising agent.</li>
+<li>A <b>more negative</b> E° means the species on the right is a stronger reducing agent.</li>
+</ul>
+
+<h2>Cell potential</h2>
+<p class="cond">E°<sub>cell</sub> = E°(more positive) − E°(more negative)</p>
+<div class="ex"><p><b>Worked example: zinc and copper</b></p>
+<p><b>E°<sub>cell</sub></b> = +0.34 − (−0.76) = <b>+1.10 V</b></p>
+<p><b>Positive electrode:</b> Cu²⁺ + 2e⁻ → Cu (reduction)</p>
+<p><b>Negative electrode:</b> Zn → Zn²⁺ + 2e⁻ (oxidation)</p>
+<p><b>Overall:</b> Zn + Cu²⁺ → Zn²⁺ + Cu</p>
+<p>Electrons flow through the wire from zinc to copper.</p>
+</div>
+<p><b>Don't multiply E°</b> when you multiply a half-equation to balance electrons. E° doesn't depend on the amount.</p>
+
+<h2>Is a reaction feasible?</h2>
+<ol>
+<li>Find the half-equation in which your reactant is reduced, and the one in which the other reactant is oxidised.</li>
+<li>E°<sub>cell</sub> = E°(reduced) − E°(oxidised).</li>
+<li>If the answer is positive, the reaction is feasible.</li>
+</ol>
+<div class="ex"><p><b>Worked example: will Fe³⁺ oxidise iodide?</b></p>
+<p>Fe³⁺ is reduced (+0.77) and I⁻ is oxidised (+0.54).</p>
+<p>E°<sub>cell</sub> = 0.77 − 0.54 = <b>+0.23 V</b>, so it is feasible: 2Fe³⁺ + 2I⁻ → 2Fe²⁺ + I₂</p>
+<p>Fe³⁺ can't oxidise bromide in the same way: 0.77 − 1.07 = −0.30 V.</p>
+</div>
+<p>A feasible reaction may still not be seen. The activation energy may be high, or the conditions may not be standard.</p>
+
+<h2>Changing the concentration</h2>
+<p class="cond">E = E° + (0.059 ÷ z) × log([oxidised] ÷ [reduced]) at 298 K</p>
+<p>For Cu²⁺/Cu with [Cu²⁺] = 0.010 mol dm⁻³: E = 0.34 + (0.059 ÷ 2) × log(0.010) = <b>+0.28 V</b>. The solid metal is left out. Lowering the concentration of the oxidised form makes E less positive, which fits Le Chatelier's principle.</p>
+
+<h2>Link to ΔG</h2>
+<p>ΔG° = −nFE°<sub>cell</sub>. For zinc and copper, −2 × 96 500 × 1.10 = −212 000 J mol⁻¹ = <b>−212 kJ mol⁻¹</b>.</p>
+
+<h2>Drawing the cell</h2>
+<p>Include the salt bridge, a high-resistance voltmeter, both solutions with their concentrations, and the electrodes. Use <b>platinum</b> when a half-cell has no solid metal, as in Fe³⁺/Fe²⁺ or H⁺/H₂.</p>
+
+<h2>Try these</h2>
+<div class="faq">
+<details><summary>What is E°<sub>cell</sub> for a copper and silver cell, and which metal is the positive electrode?</summary><p>0.80 − 0.34 = +0.46 V. Silver is the positive electrode.</p></details>
+<details><summary>Can chlorine oxidise bromide ions?</summary><p>Yes. 1.36 − 1.07 = +0.29 V, so Cl₂ + 2Br⁻ → 2Cl⁻ + Br₂ is feasible.</p></details>
+</div>
+<div class="cta"><p><b>Practise this in Bondline</b>Lessons and exam-style questions, with free questions in every unit. No account needed.</p><a href="/?course=cie&amp;unit=pu-electro">Start practising</a></div>
+<div class="rel"><h2>Free tool</h2><ul><li><a href="/toolkit/#cellbuilder">Cell builder</a></li></ul></div>
+<div class="rel"><h2>Related guides</h2><ul><li><a href="/guides/how-to-balance-redox-equations/">How to balance redox equations</a></li><li><a href="/guides/electrolysis-calculations/">Electrolysis: products and calculations</a></li><li><a href="/guides/gibbs-free-energy/">Gibbs free energy and feasibility</a></li><li><a href="/guides/oxidation-numbers/">Oxidation numbers: the rules</a></li></ul></div>
+  </article>
+  <aside class="side"><h2>More guides</h2><ul><li><a href="/guides/solubility-product-ksp/">Solubility product, Ksp</a></li><li><a href="/guides/how-to-calculate-moles/">How to calculate moles</a></li><li><a href="/guides/limiting-reagent-and-percentage-yield/">Limiting reagent, percentage yield and atom economy</a></li><li><a href="/guides/empirical-and-molecular-formula/">Empirical and molecular formula</a></li><li><a href="/guides/titration-calculations/">Titration calculations, step by step</a></li><li><a href="/guides/titration-curves-and-indicators/">Titration curves and indicators</a></li><li><a href="/guides/hess-law/">Hess’s law and energy cycles</a></li></ul></aside>
+</main>
+<footer class="bf">
+  <div class="bf-in">
+    <div class="bf-brand"><a class="bf-logo" href="/?about"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.5l10.8 6.25v12.5L16 28.5 5.2 22.25V9.75z"/><path class="c" d="M9.5 19.5c1-6 6-9.5 12-8"/><path class="c" d="M19 8.3l3.1 3.1-3.6 2.3"/></svg>Bondline</a><p>A free notebook for organic chemistry: notes, curly-arrow mechanisms, spectra and naming practice.</p><a class="bf-mail" href="mailto:bondlinenotes@gmail.com">bondlinenotes@gmail.com</a></div>
+    <nav class="bf-cols" aria-label="Footer"><div class="bf-col"><h2>Product</h2><ul><li><a href="/?app">Open the notebook</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/?app&whatsnew">What’s new</a></li><li><a href="/guides/">Guides</a></li><li><a href="/past-papers/">Past paper finder</a></li><li><a href="/chemistry/">All of chemistry</a></li><li><a href="/reactions/">Reaction library</a></li></ul></div><div class="bf-col"><h2>Learn</h2><ul><li><a href="/guides/organic-functional-groups/">Functional groups</a></li><li><a href="/guides/how-to-name-organic-compounds/">How to name compounds</a></li><li><a href="/guides/sn1-sn2-e1-e2/">SN1 vs SN2</a></li><li><a href="/guides/r-and-s-configuration/">R and S</a></li><li><a href="/guides/how-to-study-organic-chemistry/">How to study organic chemistry</a></li></ul></div><div class="bf-col"><h2>Bondline</h2><ul><li><a href="/about/">About</a></li><li><a href="/about/#lecturers">For lecturers</a></li><li><a href="/contact/">Contact us</a></li></ul></div><div class="bf-col"><h2>Legal</h2><ul><li><a href="/privacy/">Privacy policy</a></li><li><a href="/terms/">Terms of service</a></li><li><a href="/terms/#refunds">Refund policy</a></li></ul></div></nav>
+  </div>
+  <div class="bf-base"><span>© 2026 Bondline · Made in Malaysia</span><a href="/contact/">Questions? Get in touch</a></div>
+</footer>
+<script src="/assets/track.js" defer></script>
+</body>
+</html>
