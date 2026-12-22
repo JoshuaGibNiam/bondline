@@ -117,6 +117,8 @@
         pick = null; var q = norm(i.value); if (!q) { box.hidden = true; return; }
         var W = q.split(' '), r = A.LIST.map(function (c) { var n = norm(c.name), f = norm(c.f).replace(/ /g, ''), fb0 = f.split('.')[0], s = f === q || fb0 === q ? 0 : n.indexOf(q) === 0 ? 1 : f.indexOf(q) === 0 ? 2 : W.every(function (w) { return n.indexOf(w) >= 0; }) ? 3 : 9; return [s + n.length / 1000, c]; }).filter(function (x) { return x[0] < 9; }).sort(function (a, b) { return a[0] - b[0]; }).slice(0, 8);
         box.innerHTML = ''; r.forEach(function (x) { var b = el('button', '', esc(x[1].name) + ' <small>' + sub(x[1].f) + '</small>'); b.type = 'button'; b.onclick = function () { choose(x[1]); }; box.appendChild(b); });
+        var wb = q.length > 2 && ('water distilled water h2o').indexOf(q) >= 0 && Array.prototype.find.call(u.root.querySelectorAll('button'), function (b) { return b.textContent === 'Add water'; });
+        if (wb) { var b3 = el('button', '', 'Distilled water <small>H₂O</small>'); b3.type = 'button'; b3.onclick = function () { i.value = ''; box.hidden = true; var d = wb.closest('details'); if (d) d.open = true; wb.scrollIntoView({ block: 'center' }); wb.focus(); }; box.insertBefore(b3, box.firstChild); }
         if (q.length > 2) { var b2 = el('button', '', 'Use “' + esc(i.value) + '” as a molecule <small>name or SMILES</small>'); b2.type = 'button'; b2.onclick = function () { molecule(i.value, function (e, c) { if (e) { LAB.toast(esc(e), 'sup'); return; } choose(c); }); }; box.appendChild(b2); }
         box.hidden = false;
       };
