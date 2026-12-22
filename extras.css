@@ -1171,3 +1171,9 @@ h1{letter-spacing:-.025em}
 .sk-rail .sk-rn,.sk-rail.lit .sk-rn{background:var(--accent)!important;color:var(--accent-ink)!important}
 #homePage .linkbtn:hover{color:var(--accent)}
 .rail .sk-rail .sk-fl{padding:0!important;width:21px!important;height:21px!important;margin:4px auto}
+
+/* v1.50 */
+.ask-o{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;align-items:center}
+#invUrl{font-size:14px}
+
+@media (max-width:560px){.wk-home{flex-wrap:wrap;align-items:flex-start}.wk-home .v48-a{width:100%}.wk-home .v48-a .btn{flex:1}.wk-home .v48-t{flex:1 1 200px}}

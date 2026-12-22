@@ -134,3 +134,25 @@ export async function voidGift(order, now = Date.now()) {
   }
   return 'Gift code cancelled';
 }
+
+// ---------- version 1.50 helpers ----------
+export async function fsDelete(p) { await fetch(base() + p, { method: 'DELETE', headers: { authorization: 'Bearer ' + await token() } }).catch(() => {}); }
+// Documents in a collection where every field equals the given value. Returns [{_id, …fields}].
+export async function fsWhere(col, where, limit = 300) {
+  const filters = Object.entries(where).map(([k, v]) => ({ fieldFilter: { field: { fieldPath: k }, op: 'EQUAL', value: enc(v) } }));
+  const q = { structuredQuery: { from: [{ collectionId: col }], where: filters.length === 1 ? filters[0] : { compositeFilter: { op: 'AND', filters } }, limit } };
+  const r = await fetch(base().replace(/\/$/, '') + ':runQuery', { method: 'POST', headers: { authorization: 'Bearer ' + await token(), 'content-type': 'application/json' }, body: JSON.stringify(q) });
+  if (!r.ok) throw new Error('Firestore query ' + r.status + ' ' + await r.text());
+  return (await r.json()).filter(x => x.document).map(x => { const o = { _id: x.document.name.split('/').pop(), _updated: x.document.updateTime }; for (const [k, f] of Object.entries(x.document.fields || {})) o[k] = dec(f); return o; });
+}
+// Reads, changes and writes one document, trying again if someone else changed it meanwhile. fn gets the fields (or null) and returns the new ones.
+export async function fsChange(col, id, fn) {
+  for (let i = 0; i < 6; i++) {
+    const cur = await fsGet(col + '/' + encodeURIComponent(id)), next = fn(cur);
+    if (!next) return cur;
+    if (cur ? await fsPatch(col + '/' + encodeURIComponent(id), next, cur._updated) : await fsCreate(col, id, next)) return { ...(cur || {}), ...next };
+    await new Promise(r => setTimeout(r, 60 + Math.random() * 200));
+  }
+  throw new Error('Too busy');
+}
+export const shortCode = (s, n = 7) => { const h = crypto.createHmac('sha256', env('GIFT_SECRET') || env('STRIPE_WEBHOOK_SECRET') || env('FIREBASE_PRIVATE_KEY') || 'bondline').update(s).digest(); let o = ''; for (let i = 0; i < n; i++) o += ALPH[h[i] % 32]; return o; };

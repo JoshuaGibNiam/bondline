@@ -306,3 +306,9 @@ html[data-season="xmas"] .brand::before{content:"";position:absolute;width:20px;
 .p.pv{animation:flyv 1.1s cubic-bezier(.15,.75,.3,1) forwards;text-shadow:0 0 8px currentColor}
 @keyframes flyv{0%{transform:translate(-50%,-50%) scale(.3);opacity:1}70%{opacity:1}100%{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) rotate(var(--r)) scale(.9);opacity:0}}
 @media (prefers-reduced-motion:reduce){.verdict.won,.verdict.won::after,.verdict.won .vp.land{animation:none}}
+
+/* v1.50 school table */
+.sch{border-top:1px solid var(--line,#d8dfe8);margin-top:18px;padding-top:6px}
+.sf{display:flex;flex-wrap:wrap;gap:8px}.sf input{flex:1 1 220px;min-width:0;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line,#d8dfe8);border-radius:4px;background:var(--surface,#fff);color:inherit}
+.st{list-style:none;margin:10px 0;padding:0}.st li{display:grid;grid-template-columns:26px 1fr auto;gap:8px;padding:7px 8px;border-bottom:1px solid var(--line,#d8dfe8)}.st li.me{font-weight:700;background:rgba(31,95,209,.09)}.st b{font-weight:600;overflow-wrap:anywhere}
+#sch{text-align:left}#sch p{text-align:left;margin-left:0;margin-right:0}#sch .acts{justify-content:flex-start}#sch .st b{text-align:left}

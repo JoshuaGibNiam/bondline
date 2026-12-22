@@ -61,7 +61,7 @@ function refName(h){if(!h)return'';h=h.toLowerCase();
   const R=[[/(^|\.)google\./,'Google'],[/instagram/,'Instagram'],[/facebook|fb\.com|m\.me/,'Facebook'],[/tiktok/,'TikTok'],[/youtube|youtu\.be/,'YouTube'],[/reddit/,'Reddit'],[/^t\.co$|twitter|x\.com/,'X (Twitter)'],[/bing\./,'Bing'],[/duckduckgo/,'DuckDuckGo'],[/yahoo/,'Yahoo'],[/chatgpt|openai/,'ChatGPT'],[/perplexity/,'Perplexity'],[/claude\.ai/,'Claude'],[/linkedin|lnkd/,'LinkedIn'],[/whatsapp|wa\.me/,'WhatsApp'],[/telegram|t\.me/,'Telegram'],[/discord/,'Discord'],[/netlify\.app$/,'bondline.netlify.app']];
   for(const [r,n] of R)if(r.test(h))return n;return h}
 function visitSource(v){if(v.u)return(SRC_NAMES[v.u]||v.u.charAt(0).toUpperCase()+v.u.slice(1))+' (link)';const r=refName(v.r);return r||'Direct or app'}
-const FEAT={home:'Home',notes:'Notes',cards:'Flashcards',naming:'Naming',spectra:'Spectra',orbitals:'Orbitals',synth:'Synthesis',classes:'Classes',progress:'Progress',stereo:'Stereo',course:'IChO course',guide:'Guide',bondle:'Bondle',present:'Lecture mode',pptx:'PowerPoint export',pro:'Pro window',newnote:'New note',
+const FEAT={'sketch:open':'Sketch to structure','sketch:used':'Sketch put in a note','invite:open':'Invite window','remind:on':'Reminders turned on',home:'Home',notes:'Notes',cards:'Flashcards',naming:'Naming',spectra:'Spectra',orbitals:'Orbitals',synth:'Synthesis',classes:'Classes',progress:'Progress',stereo:'Stereo',course:'IChO course',guide:'Guide',bondle:'Bondle',present:'Lecture mode',pptx:'PowerPoint export',pro:'Pro window',newnote:'New note',
   'menu:predict':'Reaction predictor','menu:rxn':'Reaction library','menu:prac':'Mechanism practice','menu:gloss':'Glossary','menu:ref':'Quick reference','menu:cmd':'Command palette','menu:new':'What’s new','menu:tour':'Tour','menu:guide':'Guide','menu:trash':'Trash','menu:settings':'Settings','menu:signin':'Sign in'};
 const featName=k=>FEAT[k]||k;
 function eventText(k){const [a,b]=String(k).split(':');
@@ -102,6 +102,9 @@ function chart(series){
   </svg><div class="legend"><span><i style="background:var(--c1)"></i>Page views</span><span><i style="background:var(--c3)"></i>Unique visitors</span></div>`;
 }
 
+// v1.50: of the people first seen 7 to 60 days ago, how many were back a week or more after their first visit.
+function retKpi(devices){const now=Date.now(),L=devices.filter(d=>d.first&&d.last&&now-d.first>=7*DAY&&now-d.first<=60*DAY),b=L.filter(d=>d.last-d.first>=7*DAY).length,two=L.filter(d=>(d.days||0)>=2).length,p=n=>L.length?Math.round(100*n/L.length)+'%':'–';
+  return`<div class="kpi"><span>Came back after a week</span><b>${p(b)}</b><small>${fmtN(b)} of ${fmtN(L.length)} people first seen 7–60 days ago · ${p(two)} used it on 2+ days</small></div>`}
 async function rOverview(v){
   const [visits,devices]=await Promise.all([getVisits(),getDevices()]),from=since();
   const today=dayKey(Date.now());
@@ -124,6 +127,7 @@ async function rOverview(v){
     <div class="kpi"><span>Unique visitors</span><b>${fmtN(vis.size)}</b><small>${fmtN(newV.size)} first-time</small></div>
     <div class="kpi"><span>Visits (sessions)</span><b>${fmtN(sess.size)}</b><small>${vis.size?(sess.size/vis.size).toFixed(1):0} per visitor</small></div>
     <div class="kpi"><span>Active signed-in users</span><b>${fmtN(users.size)}</b><small>${fmtN(allUsers.size)} users in total</small></div>
+    ${retKpi(devices)}
     <div class="kpi"><span>New accounts</span><b>${fmtN(newUsers.size)}</b><small>first seen ${rangeLabel}</small></div>
     <div class="kpi"><span>Bondle players today</span><b>${fmtN(bplays)}</b><small>#${window.BondleCore?BondleCore.keyToIndex(today)+1:''}</small></div>
     <div class="kpi"><span>New feedback</span><b>${fmtN(fb.filter(x=>x.st==='new').length)}</b><small>${fmtN(fb.length)} messages in all</small></div>
@@ -142,8 +146,8 @@ async function rOverview(v){
   </div>
   <div class="grid two">${await proCard()}</div>`;
 }
-async function proCard(){try{const [w]=await getWait(),L=(await getPro()).filter(p=>p.active),n=k=>L.filter(p=>p.kind===k).length;
-  return`<div class="card"><h2 class="sec">Bondline Pro <small><button class="linkbtn" data-gopro>See everyone with Pro</button></small></h2><div class="grid kpis"><div class="kpi"><span>With Pro now</span><b>${fmtN(L.length)}</b><small>${n('monthly')} monthly · ${n('trial')} on trial · ${n('semester')+n('exam')} passes · ${n('free')} free</small></div><div class="kpi"><span>On the waitlist</span><b>${fmtN(w.length)}</b><small>${w.filter(x=>x.plan==='monthly').length} monthly · ${w.filter(x=>x.plan==='semester').length} semester</small></div></div></div>`}catch(x){return''}}
+async function proCard(){try{const inv=(await docs(db.collection('entitlements')).catch(()=>[])).filter(e=>e.grantBy==='invite').length;const [w]=await getWait(),L=(await getPro()).filter(p=>p.active),n=k=>L.filter(p=>p.kind===k).length;
+  return`<div class="card"><h2 class="sec">Bondline Pro <small><button class="linkbtn" data-gopro>See everyone with Pro</button></small></h2><div class="grid kpis"><div class="kpi"><span>With Pro now</span><b>${fmtN(L.length)}</b><small>${n('monthly')} monthly · ${n('trial')} on trial · ${n('semester')+n('exam')} passes · ${n('free')} free</small></div><div class="kpi"><span>On the waitlist</span><b>${fmtN(w.length)}</b><small>${w.filter(x=>x.plan==='monthly').length} monthly · ${w.filter(x=>x.plan==='semester').length} semester</small></div><div class="kpi"><span>Pro days from invites</span><b>${fmtN(inv)}</b><small>accounts whose latest free days came from inviting or being invited</small></div></div></div>`}catch(x){return''}}
 
 /* ---------- version 48: who has Pro ---------- */
 // One row per entitlements/{uid} record. The same rule as the app: Pro is on until the latest of

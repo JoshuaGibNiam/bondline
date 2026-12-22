@@ -41,6 +41,16 @@
   Cache-Control: no-cache
 /toolkit/*
   Cache-Control: no-cache
+/lab/*
+  Cache-Control: no-cache
+/try/*
+  Cache-Control: no-cache
+/chem-core.js
+  Cache-Control: no-cache
+/assets/draw.js
+  Cache-Control: no-cache
+/assets/sketch2mol.js
+  Cache-Control: no-cache
 /chemistry/*
   Cache-Control: no-cache
 /loader.js

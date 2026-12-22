@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Significant Figures Rules Made Simple</title>
+<meta name="description" content="How to count significant figures, round answers, and use them in chemistry calculations including pH and logs.">
+<link rel="canonical" href="https://bondline.site/guides/significant-figures/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Bondline">
+<meta property="og:title" content="Significant Figures Rules Made Simple">
+<meta property="og:description" content="How to count significant figures, round answers, and use them in chemistry calculations including pH and logs.">
+<meta property="og:url" content="https://bondline.site/guides/significant-figures/">
+<meta property="og:image" content="https://bondline.site/og-image.png">
+<meta property="og:image:alt" content="Bondline, the free chemistry notebook">
+<meta property="og:locale" content="en_GB">
+<meta property="article:modified_time" content="2026-12-22">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Significant Figures Rules Made Simple">
+<meta name="twitter:description" content="How to count significant figures, round answers, and use them in chemistry calculations including pH and logs.">
+<meta name="theme-color" content="#0a0f17">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/icon-32.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Significant figures: the rules, with examples", "description": "How to count significant figures, round answers, and use them in chemistry calculations including pH and logs.", "url": "https://bondline.site/guides/significant-figures/", "mainEntityOfPage": "https://bondline.site/guides/significant-figures/", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "author": {"@type": "Organization", "name": "Bondline", "url": "https://bondline.site/"}, "publisher": {"@type": "Organization", "name": "Bondline", "logo": {"@type": "ImageObject", "url": "https://bondline.site/icons/icon-512.png"}}, "image": "https://bondline.site/og-image.png", "inLanguage": "en", "about": "Physical chemistry", "educationalLevel": "Upper secondary and undergraduate", "isPartOf": {"@type": "CollectionPage", "name": "Chemistry guides", "url": "https://bondline.site/guides/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Bondline", "item": "https://bondline.site/?about"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://bondline.site/guides/"}, {"@type": "ListItem", "position": 3, "name": "Significant figures: the rules, with examples"}]}]}</script>
+</head>
+<body>
+<header class="top">
+  <nav class="nav" aria-label="Site"><a class="brand" href="/?about"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.5l10.8 6.25v12.5L16 28.5 5.2 22.25V9.75z"/><path class="c" d="M9.5 19.5c1-6 6-9.5 12-8"/><path class="c" d="M19 8.3l3.1 3.1-3.6 2.3"/></svg>Bondline</a><a class="l" href="/guides/">Guides</a><a class="l" href="/reactions/">Reactions</a><a class="open" href="/?app">Open the notebook</a></nav>
+  <p class="crumb"><a href="/?about">Bondline</a> / <a href="/guides/">Guides</a></p>
+  <h1>Significant figures: the rules, with examples</h1>
+  <p class="lede">Significant figures show how precisely something was measured. A balance that reads 2.50 g is telling you more than one that reads 2.5 g, and your answer should respect that.</p>
+  <p class="meta">Physical chemistry · Updated 22 December 2026</p>
+</header>
+<main class="wrap">
+  <article>
+
+<h2>Which digits count?</h2>
+<div class="tbl"><table>
+<thead><tr><th>Rule</th><th>Example</th><th>Significant figures</th></tr></thead>
+<tbody>
+<tr><td>Non-zero digits always count</td><td>24.7</td><td>3</td></tr>
+<tr><td>Zeros between them count</td><td>1.008</td><td>4</td></tr>
+<tr><td>Zeros at the front never count</td><td>0.0052</td><td>2</td></tr>
+<tr><td>Zeros at the end count after a decimal point</td><td>2.50</td><td>3</td></tr>
+<tr><td>Zeros at the end of a whole number are unclear</td><td>2500</td><td>2, 3 or 4</td></tr>
+</tbody></table></div>
+<p>Front zeros only show where the decimal point goes. 0.0052 g is the same mass as 5.2 mg.</p>
+<p>Standard form removes the doubt: 2.5 × 10³ has two, and 2.500 × 10³ has four.</p>
+
+<h2>Rounding</h2>
+<p>Look at the next digit. <b>5 or more rounds up. 4 or less stays.</b></p>
+<div class="tbl"><table>
+<thead><tr><th>Number</th><th>To 3 s.f.</th></tr></thead>
+<tbody>
+<tr><td>24.673</td><td>24.7</td></tr>
+<tr><td>0.0045681</td><td>0.00457</td></tr>
+<tr><td>13 482</td><td>13 500</td></tr>
+<tr><td>0.9996</td><td>1.00</td></tr>
+</tbody></table></div>
+
+<h2>In calculations</h2>
+<p><b>Multiplying and dividing:</b> give the answer to the same number of significant figures as the <b>least precise</b> value you used.</p>
+<p><b>Adding and subtracting:</b> go by the <b>decimal places</b> instead.</p>
+<div class="ex"><p><b>Worked example: multiplying</b></p>
+<p>Moles in 25.0 cm³ of 0.105 mol dm⁻³: 0.0250 × 0.105 = 0.002625</p>
+<p>Both values have 3 s.f., so <b>2.63 × 10⁻³ mol</b></p>
+</div>
+<div class="ex"><p><b>Worked example: adding</b></p>
+<p>12.1 g + 0.354 g = 12.454 g</p>
+<p>12.1 has one decimal place, so <b>12.5 g</b></p>
+<p><b>Round only at the end.</b> Keep the full number in your calculator between steps. Rounding 2.6250 to 2.6 halfway through can push your final answer out by 1%.</p>
+</div>
+
+<h2>Exact numbers don't limit you</h2>
+<p>The 2 in 2HCl, the 1000 that turns cm³ into dm³ and the number of people in a room are exact. Ignore them when you decide how to round.</p>
+
+<h2>pH is different</h2>
+<p>In a pH, only the digits <b>after the decimal point</b> count. The number in front just shows the power of ten.</p>
+<div class="ex"><p><b>Worked example: why</b></p>
+<p>[H⁺] = 0.0250 mol dm⁻³ has 3 s.f.</p>
+<p>pH = 1.602, to <b>3 decimal places</b></p>
+<p>Exam answers usually ask for pH to 2 decimal places.</p>
+</div>
+
+<h2>In the lab</h2>
+<p>Record what the equipment can show:</p>
+<div class="tbl"><table>
+<thead><tr><th>Equipment</th><th>Record to</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td>Burette</td><td>0.05 cm³</td><td>24.35 cm³</td></tr>
+<tr><td>25 cm³ pipette</td><td>0.1 cm³</td><td>25.0 cm³</td></tr>
+<tr><td>Two-place balance</td><td>0.01 g</td><td>2.50 g</td></tr>
+<tr><td>Thermometer marked every 1 °C</td><td>0.5 °C</td><td>21.5 °C</td></tr>
+</tbody></table></div>
+<p>Write 24.30, not 24.3. The last zero shows you read the second decimal place.</p>
+
+<h2>What examiners want</h2>
+<p>If the question doesn't say, match the data. Three significant figures is right for most chemistry questions.</p>
+
+<h2>Try this</h2>
+<div class="faq">
+<details><summary>How many significant figures are in 0.0300?</summary><p>Three. The front zeros don't count. The two at the end do.</p></details>
+<details><summary>1.25 g ÷ 58.5 g mol⁻¹ = 0.021368 mol. What should you write?</summary><p>0.0214 mol, to 3 s.f.</p></details>
+<details><summary>Is 100 cm³ measured to 1 or 3 significant figures?</summary><p>You can't tell from the number. From a volumetric flask it's 100.0. From a beaker it's roughly 100.</p></details>
+</div>
+<div class="cta"><p><b>Practise this in Bondline</b>Lessons and exam-style questions, with free questions in every unit. No account needed.</p><a href="/?course=cie&amp;unit=pu-mole">Start practising</a></div>
+<div class="rel"><h2>Free tool</h2><ul><li><a href="/toolkit/#uncertainty">Uncertainties and sig figs</a></li></ul></div>
+<div class="rel"><h2>Related guides</h2><ul><li><a href="/guides/how-to-calculate-moles/">How to calculate moles</a></li><li><a href="/guides/molarity-and-dilution/">Molarity and dilution: how to calculate concentration</a></li><li><a href="/guides/titration-calculations/">Titration calculations, step by step</a></li></ul></div>
+  </article>
+  <aside class="side"><h2>More guides</h2><ul><li><a href="/guides/exothermic-vs-endothermic-reactions/">Exothermic and endothermic reactions</a></li><li><a href="/guides/beer-lambert-law-and-calibration-curves/">The Beer–Lambert law and calibration curves</a></li><li><a href="/guides/ph-scale-explained/">The pH scale: what it measures and how to use it</a></li><li><a href="/guides/what-is-a-mole/">What is a mole in chemistry?</a></li><li><a href="/guides/periodic-table-trends/">Periodic table trends: radius, ionisation energy and electronegativity</a></li><li><a href="/guides/melting-and-boiling-points/">Melting and boiling points: what decides them</a></li><li><a href="/guides/thin-layer-chromatography/">Thin-layer chromatography (TLC): method and Rf values</a></li></ul></aside>
+</main>
+<footer class="bf">
+  <div class="bf-in">
+    <div class="bf-brand"><a class="bf-logo" href="/?about"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.5l10.8 6.25v12.5L16 28.5 5.2 22.25V9.75z"/><path class="c" d="M9.5 19.5c1-6 6-9.5 12-8"/><path class="c" d="M19 8.3l3.1 3.1-3.6 2.3"/></svg>Bondline</a><p>A free notebook for organic chemistry: notes, curly-arrow mechanisms, spectra and naming practice.</p><a class="bf-mail" href="mailto:bondlinenotes@gmail.com">bondlinenotes@gmail.com</a></div>
+    <nav class="bf-cols" aria-label="Footer"><div class="bf-col"><h2>Product</h2><ul><li><a href="/?app">Open the notebook</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/?app&whatsnew">What’s new</a></li><li><a href="/guides/">Guides</a></li><li><a href="/past-papers/">Past paper finder</a></li><li><a href="/chemistry/">All of chemistry</a></li><li><a href="/reactions/">Reaction library</a></li></ul></div><div class="bf-col"><h2>Learn</h2><ul><li><a href="/guides/organic-functional-groups/">Functional groups</a></li><li><a href="/guides/how-to-name-organic-compounds/">How to name compounds</a></li><li><a href="/guides/sn1-sn2-e1-e2/">SN1 vs SN2</a></li><li><a href="/guides/r-and-s-configuration/">R and S</a></li><li><a href="/guides/how-to-study-organic-chemistry/">How to study organic chemistry</a></li></ul></div><div class="bf-col"><h2>Bondline</h2><ul><li><a href="/about/">About</a></li><li><a href="/about/#lecturers">For lecturers</a></li><li><a href="/contact/">Contact us</a></li></ul></div><div class="bf-col"><h2>Legal</h2><ul><li><a href="/privacy/">Privacy policy</a></li><li><a href="/terms/">Terms of service</a></li><li><a href="/terms/#refunds">Refund policy</a></li></ul></div></nav>
+  </div>
+  <div class="bf-base"><span>© 2026 Bondline · Made in Malaysia</span><a href="/contact/">Questions? Get in touch</a></div>
+</footer>
+<script src="/assets/track.js" defer></script>
+</body>
+</html>

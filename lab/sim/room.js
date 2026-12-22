@@ -34,7 +34,8 @@
   var wallM = M(0xe6e3dc, { roughness: 0.95, envMapIntensity: 0.6 }), skirt = M(0x3a4254, { roughness: 0.6 });
   function wall(w, x, z, ry) { var m = B(w, 3, 0.12, wallM, x, 1.5, z, null, false); m.rotation.y = ry || 0; LAB.blockers.push(m); var s = B(w, 0.1, 0.02, skirt, x + (ry ? 0.07 * (x > 0 ? -1 : 1) : 0), 0.05, z + (ry ? 0 : 0.07 * (z > 0 ? -1 : 1)), null, false); s.rotation.y = ry || 0; return m; }
   // south wall with the entrance (x −0.6…0.6)
-  wall(7.4, -4.3, 6.06); wall(7.4, 4.3, 6.06); B(1.2, 0.8, 0.12, wallM, 0, 2.6, 6.06, null, false);
+  wall(2, -7, 6.06); wall(4.2, -2.7, 6.06); wall(7.4, 4.3, 6.06); B(1.2, 0.8, 0.12, wallM, -5.4, 2.6, 6.06, null, false); // v1.50: doorway to the instrument wing at x −6…−4.8
+  B(1.2, 0.8, 0.12, wallM, 0, 2.6, 6.06, null, false);
   // north wall with window opening (x −3…1.6, y 1.2…2.6)
   wall(5, -5.5, -6.06); wall(6.4, 4.8, -6.06); B(4.6, 1.2, 0.12, wallM, -0.7, 0.6, -6.06, null, false); B(4.6, 0.4, 0.12, wallM, -0.7, 2.8, -6.06, null, false);
   // east wall with the NMR door (z −3.6…−2.4)
@@ -270,7 +271,7 @@
       else { x.font = '900 120px sans-serif'; x.textAlign = 'center'; x.fillText('!', 128, 170); }
     });
   }
-  LAB.ghs = ghs;
+  LAB.ghs = ghs; LAB.bench = bench; LAB.wallMat = wallM; LAB.floorMat = floor.material;
   // ---------- posters, whiteboard, periodic table ----------
   (function () {
     var wb = LAB.canvasTex(1024, 512, function (x, w, h) {
@@ -281,7 +282,7 @@
     });
     LAB.plane(2.4, 1.2, wb, -7.99, 1.75, 3.4, Math.PI / 2);
     var rules = LAB.label([['LAB RULES', 66, '#c62828', 900, 26], ['Goggles, coat and gloves on', 34, '#222', 600, 22], ['No food or drink', 34, '#222', 600, 6], ['Tie long hair back', 34, '#222', 600, 6], ['Never leave a flame unattended', 34, '#222', 600, 6], ['Report every spill and breakage', 34, '#222', 600, 6], ['Know where the exits, eyewash', 34, '#222', 600, 6], ['and extinguishers are', 34, '#222', 600, 0]], { w: 600, h: 620, border: '#c62828', bw: 14 });
-    LAB.plane(0.7, 0.72, rules, -5.0, 1.6, 5.99, Math.PI);
+    LAB.plane(0.7, 0.72, rules, -6.6, 1.6, 5.99, Math.PI);
     // periodic table (first 4 periods + simplified)
     var EL = 'H,He,Li,Be,B,C,N,O,F,Ne,Na,Mg,Al,Si,P,S,Cl,Ar,K,Ca,Sc,Ti,V,Cr,Mn,Fe,Co,Ni,Cu,Zn,Ga,Ge,As,Se,Br,Kr,Rb,Sr,Y,Zr,Nb,Mo,Tc,Ru,Rh,Pd,Ag,Cd,In,Sn,Sb,Te,I,Xe'.split(',');
     var POS = []; var row = function (p, cols, start) { cols.forEach(function (c, i) { POS.push([p, c]); }); };
@@ -317,17 +318,18 @@
 /* floating signs above each bench, easy to find from anywhere in the room */
 (function () {
   var LAB = window.LAB; if (!LAB || !LAB.R) return; var T = LAB.T;
-  function sign(text, sub, col, x, y, z) {
+  LAB.sign = sign;
+  function sign(text, sub, col, x, y, z, far) {
     var tex = LAB.label([[text, 66, '#ffffff', 800, 16], [sub, 36, 'rgba(255,255,255,.8)', 600, 4]], { w: 640, h: 170, bg: col });
-    var s = new T.Sprite(new T.SpriteMaterial({ map: tex, transparent: true, depthWrite: false, toneMapped: false })); s.scale.set(0.95, 0.25, 1); s.position.set(x, y, z); LAB.scene.add(s);
-    LAB.tick(function (dt, t) { var d = Math.hypot(LAB.player.pos.x - x, LAB.player.pos.z - z); s.material.opacity = LAB.mode() === 'walk' ? Math.min(1, Math.max(0, (d - 1.6) / 1.5)) : 0; s.position.y = y + Math.sin(t * 1.5 + x) * 0.02; });
+    var s = new T.Sprite(new T.SpriteMaterial({ map: tex, transparent: true, depthWrite: false, toneMapped: false })); s.scale.set(far ? 0.62 : 0.95, far ? 0.165 : 0.25, 1); s.position.set(x, y, z); LAB.scene.add(s);
+    LAB.tick(function (dt, t) { var d = Math.hypot(LAB.player.pos.x - x, LAB.player.pos.z - z); s.material.opacity = LAB.mode() === 'walk' ? Math.min(1, Math.max(0, (d - (far ? 0.9 : 1.6)) / (far ? 0.6 : 1.5))) * (far ? Math.min(1, Math.max(0, (far - d) / 1.2)) : 1) : 0; s.visible = s.material.opacity > 0.01; s.position.y = y + Math.sin(t * 1.5 + x) * 0.02; });
   }
   sign('Titration', 'acid–base · burette', '#c2410c', -3.3, 2.15, 0);
   sign('Flame tests', 'metal ions · Bunsen', '#b45309', 3.3, 2.15, 0);
   sign('Inorganic analysis', 'cation and anion tests', '#0e7490', -3.3, 2.15, 3.15);
   sign('Rates', 'gas syringe · stopwatch', '#7e22ce', 2.25, 2.15, 3.15);
   sign('Electrochemistry', 'cells · electrolysis', '#a16207', 4.4, 2.15, 3.15);
-  sign('Chromatography', 'paper · Rf values', '#be185d', -7.0, 2.5, 2.75);
+  sign('Food dyes', 'paper chromatography', '#be185d', -7.0, 2.5, 2.75);
   sign('Colorimetry', 'Beer–Lambert', '#1d4ed8', -7.0, 2.5, 4.4);
   sign('Distillation', 'fractional · ethanol', '#4d7c0f', 7.0, 2.55, -0.75);
   sign('Organic synthesis', 'make aspirin', '#7c2d12', -5.2, 2.75, -5.0);

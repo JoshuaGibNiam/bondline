@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atomic Absorption Spectroscopy (AAS) Explained</title>
+<meta name="description" content="How AAS measures metals in water, food and blood: the lamp, the flame, calibration curves, standard addition and interference.">
+<link rel="canonical" href="https://bondline.site/guides/atomic-absorption-spectroscopy/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Bondline">
+<meta property="og:title" content="Atomic Absorption Spectroscopy (AAS) Explained">
+<meta property="og:description" content="How AAS measures metals in water, food and blood: the lamp, the flame, calibration curves, standard addition and interference.">
+<meta property="og:url" content="https://bondline.site/guides/atomic-absorption-spectroscopy/">
+<meta property="og:image" content="https://bondline.site/og-image.png">
+<meta property="og:image:alt" content="Bondline, the free chemistry notebook">
+<meta property="og:locale" content="en_GB">
+<meta property="article:modified_time" content="2026-12-22">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Atomic Absorption Spectroscopy (AAS) Explained">
+<meta name="twitter:description" content="How AAS measures metals in water, food and blood: the lamp, the flame, calibration curves, standard addition and interference.">
+<meta name="theme-color" content="#0a0f17">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/icon-32.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Atomic absorption spectroscopy (AAS): how it works", "description": "How AAS measures metals in water, food and blood: the lamp, the flame, calibration curves, standard addition and interference.", "url": "https://bondline.site/guides/atomic-absorption-spectroscopy/", "mainEntityOfPage": "https://bondline.site/guides/atomic-absorption-spectroscopy/", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "author": {"@type": "Organization", "name": "Bondline", "url": "https://bondline.site/"}, "publisher": {"@type": "Organization", "name": "Bondline", "logo": {"@type": "ImageObject", "url": "https://bondline.site/icons/icon-512.png"}}, "image": "https://bondline.site/og-image.png", "inLanguage": "en", "about": "Analytical chemistry", "educationalLevel": "Upper secondary and undergraduate", "isPartOf": {"@type": "CollectionPage", "name": "Chemistry guides", "url": "https://bondline.site/guides/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Bondline", "item": "https://bondline.site/?about"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://bondline.site/guides/"}, {"@type": "ListItem", "position": 3, "name": "Atomic absorption spectroscopy (AAS): how it works"}]}]}</script>
+</head>
+<body>
+<header class="top">
+  <nav class="nav" aria-label="Site"><a class="brand" href="/?about"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.5l10.8 6.25v12.5L16 28.5 5.2 22.25V9.75z"/><path class="c" d="M9.5 19.5c1-6 6-9.5 12-8"/><path class="c" d="M19 8.3l3.1 3.1-3.6 2.3"/></svg>Bondline</a><a class="l" href="/guides/">Guides</a><a class="l" href="/reactions/">Reactions</a><a class="open" href="/?app">Open the notebook</a></nav>
+  <p class="crumb"><a href="/?about">Bondline</a> / <a href="/guides/">Guides</a></p>
+  <h1>Atomic absorption spectroscopy (AAS): how it works</h1>
+  <p class="lede">AAS measures how much of a metal is in a sample by seeing how much light its atoms absorb. It can find lead in tap water or iron in cereal, one element at a time, at a few milligrams per cubic decimetre or less.</p>
+  <p class="meta">Analytical chemistry · Updated 22 December 2026</p>
+</header>
+<main class="wrap">
+  <article>
+
+<h2>The idea</h2>
+<p>Atoms absorb only the exact wavelengths that lift their electrons to higher energy levels. Every element has its own set. So if light that only copper can absorb gets weaker as it passes through your sample, the sample contains copper.</p>
+
+<h2>What happens inside</h2>
+<ul>
+<li><b>The lamp</b> is a hollow cathode lamp made of the element you want to measure. A copper lamp gives out exactly the light copper absorbs.</li>
+<li><b>The nebuliser</b> turns the solution into a fine mist.</li>
+<li><b>The flame</b> (often air and ethyne, about 2300 °C) dries the mist and splits compounds into free atoms.</li>
+<li><b>The monochromator</b> picks out one wavelength, such as 324.8 nm for copper.</li>
+<li><b>The detector</b> compares the light with and without the sample.</li>
+</ul>
+<p>The flame's job is to <b>make atoms</b>, not to make them glow. Nearly all the atoms stay in their lowest energy state, ready to absorb.</p>
+
+<h2>Getting a concentration</h2>
+<p>Absorbance is proportional to concentration, by the Beer–Lambert law. You make a calibration line:</p>
+<ul>
+<li>Prepare standards of known concentration.</li>
+<li>Zero the instrument on a blank.</li>
+<li>Measure each standard and plot absorbance against concentration.</li>
+<li>Measure the sample and read its concentration off the line.</li>
+</ul>
+<div class="ex"><p><b>Worked example: copper in a water sample</b></p>
+<p>Standards of 0, 1.0, 2.0 and 4.0 mg dm⁻³ read 0.000, 0.057, 0.114 and 0.228. The sample was diluted 10 times and reads 0.143.</p>
+<p>Gradient = 0.228 ÷ 4.0 = 0.057 per mg dm⁻³</p>
+<p>Diluted sample = 0.143 ÷ 0.057 = 2.51 mg dm⁻³</p>
+<p>Original = 2.51 × 10 = <b>25 mg dm⁻³</b></p>
+<p>Keep the absorbance below about 0.8. Above that the line starts to bend.</p>
+</div>
+
+<h2>When something gets in the way</h2>
+<div class="tbl"><table>
+<thead><tr><th>Problem</th><th>Example</th><th>What to do</th></tr></thead>
+<tbody>
+<tr><td>The element is locked in a compound the flame can't split</td><td>Phosphate holding calcium</td><td>Add lanthanum, which phosphate prefers</td></tr>
+<tr><td>The sample behaves differently from your standards</td><td>Thick or salty liquids</td><td>Use standard addition</td></tr>
+<tr><td>Something else absorbs or scatters light</td><td>Smoke, salt particles</td><td>Background correction</td></tr>
+</tbody></table></div>
+<p><b>Standard addition</b> means adding known amounts of the element to the sample itself. Everything else stays the same, so the interference affects every reading equally. Plot the readings, extend the line back to zero absorbance, and read off the original amount.</p>
+
+<h2>AAS or ICP–MS?</h2>
+<div class="tbl"><table>
+<thead><tr><th></th><th>Flame AAS</th><th>ICP–MS</th></tr></thead>
+<tbody>
+<tr><td>Elements at once</td><td>One</td><td>Dozens</td></tr>
+<tr><td>Smallest amounts</td><td>Around 0.01–0.1 mg dm⁻³</td><td>Around a millionth of a mg dm⁻³</td></tr>
+<tr><td>Cost</td><td>Lower</td><td>Much higher</td></tr>
+</tbody></table></div>
+<p>AAS came from the work of Alan Walsh in Australia in the 1950s and is still common in water, food and mining laboratories.</p>
+
+<h2>Try this</h2>
+<div class="faq">
+<details><summary>Why is a different lamp needed for each element?</summary><p>Each element absorbs only its own wavelengths, so the lamp must be made of that element.</p></details>
+<details><summary>How is AAS different from a flame test?</summary><p>A flame test looks at light given <b>out</b> by excited atoms. AAS measures light taken <b>in</b> by atoms in their lowest state.</p></details>
+<details><summary>Can AAS tell Fe²⁺ from Fe³⁺?</summary><p>No. The flame turns both into iron atoms, so you get the total iron.</p></details>
+</div>
+<div class="cta"><p><b>Practise this in Bondline</b>Lessons and exam-style questions, with free questions in every unit. No account needed.</p><a href="/?course=cie&amp;unit=pu-anal">Start practising</a></div>
+<div class="rel"><h2>Free tool</h2><ul><li><a href="/lab/">Use one in the virtual lab</a></li></ul></div>
+<div class="rel"><h2>Related guides</h2><ul><li><a href="/guides/beer-lambert-law-and-calibration-curves/">The Beer–Lambert law and calibration curves</a></li><li><a href="/guides/qualitative-analysis-ion-tests/">Tests for ions: colours and precipitates</a></li><li><a href="/guides/transition-metal-colours/">Transition metal colours and complexes</a></li></ul></div>
+  </article>
+  <aside class="side"><h2>More guides</h2><ul><li><a href="/guides/half-life-and-radioactive-decay/">Half-life and radioactive decay</a></li><li><a href="/guides/what-are-alloys/">Alloys: what they are and why they're stronger</a></li><li><a href="/guides/addition-and-condensation-polymers/">Polymers: addition and condensation</a></li><li><a href="/guides/gas-laws-and-ideal-gas-equation/">The gas laws and pV = nRT</a></li><li><a href="/guides/stoichiometry-explained/">Stoichiometry: how to do any reacting-mass problem</a></li><li><a href="/guides/electronegativity-and-bond-polarity/">Electronegativity and polar bonds</a></li><li><a href="/guides/polyatomic-ions-list/">Polyatomic ions: list, charges and how to remember them</a></li></ul></aside>
+</main>
+<footer class="bf">
+  <div class="bf-in">
+    <div class="bf-brand"><a class="bf-logo" href="/?about"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.5l10.8 6.25v12.5L16 28.5 5.2 22.25V9.75z"/><path class="c" d="M9.5 19.5c1-6 6-9.5 12-8"/><path class="c" d="M19 8.3l3.1 3.1-3.6 2.3"/></svg>Bondline</a><p>A free notebook for organic chemistry: notes, curly-arrow mechanisms, spectra and naming practice.</p><a class="bf-mail" href="mailto:bondlinenotes@gmail.com">bondlinenotes@gmail.com</a></div>
+    <nav class="bf-cols" aria-label="Footer"><div class="bf-col"><h2>Product</h2><ul><li><a href="/?app">Open the notebook</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/?app&whatsnew">What’s new</a></li><li><a href="/guides/">Guides</a></li><li><a href="/past-papers/">Past paper finder</a></li><li><a href="/chemistry/">All of chemistry</a></li><li><a href="/reactions/">Reaction library</a></li></ul></div><div class="bf-col"><h2>Learn</h2><ul><li><a href="/guides/organic-functional-groups/">Functional groups</a></li><li><a href="/guides/how-to-name-organic-compounds/">How to name compounds</a></li><li><a href="/guides/sn1-sn2-e1-e2/">SN1 vs SN2</a></li><li><a href="/guides/r-and-s-configuration/">R and S</a></li><li><a href="/guides/how-to-study-organic-chemistry/">How to study organic chemistry</a></li></ul></div><div class="bf-col"><h2>Bondline</h2><ul><li><a href="/about/">About</a></li><li><a href="/about/#lecturers">For lecturers</a></li><li><a href="/contact/">Contact us</a></li></ul></div><div class="bf-col"><h2>Legal</h2><ul><li><a href="/privacy/">Privacy policy</a></li><li><a href="/terms/">Terms of service</a></li><li><a href="/terms/#refunds">Refund policy</a></li></ul></div></nav>
+  </div>
+  <div class="bf-base"><span>© 2026 Bondline · Made in Malaysia</span><a href="/contact/">Questions? Get in touch</a></div>
+</footer>
+<script src="/assets/track.js" defer></script>
+</body>
+</html>

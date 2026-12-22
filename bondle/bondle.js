@@ -166,7 +166,7 @@ function finish(){
   const R=G.run,rec=R.rec;if(rec.done)return results();rec.done=true;rec.end=Date.now();if(R.mode==='practice'&&R.kind==='weekly'&&!R.ch)weekBest(rec.tot);
   if(R.mode==='daily'){const s=store(),y=dayKey(Date.now()-DAY);R.pb=s.played>0&&rec.tot>s.best;s.days[R.k]=rec;s.played++;s.sum+=rec.tot;s.best=Math.max(s.best,rec.tot);
     s.streak=(s.last===y?s.streak:0)+1;s.last=R.k;s.maxStreak=Math.max(s.maxStreak||0,s.streak);const b=Math.min(6,Math.floor(rec.tot/100));s.hist[b]=(s.hist[b]||0)+1;save(s);
-    if(statsOn())report(R).catch(()=>{})}
+    if(statsOn())G.sent=report(R).catch(()=>{})}
   else persist();
   results();days();
 }
@@ -196,10 +196,10 @@ function results(){
    <div class="chips">${rec.hard?`<span class="chip hard">${svgI('star')} Hard mode</span>`:''}<span class="chip">${svgI('clock')} ${fmtT(ansMs(rec))} answer time</span></div>
    ${R.mode==='practice'&&R.ch?vsHTML(R):''}
    <div class="acts">${R.mode==='practice'?`<button class="btn primary" data-go="challenge">${R.ch?'Challenge someone else':'Challenge a friend'}</button><button class="btn" data-practice="${R.kind}">${R.kind==='weekly'?'Play the weekly set again':'Another practice round'}</button>`:`<button class="btn primary" data-go="share">Share</button>`}<button class="btn" data-go="card">Share as image</button>${s.days[todayKey()]?'':'<button class="btn" data-go="today">Play today’s Bondle</button>'}${R.mode!=='practice'?'<button class="btn" data-practice="mix">Practice round</button>':''}</div>
-   ${isDaily?`<p class="pct" id="pct"></p><div class="stats4">${stat4(s)}</div><div class="next">Next Bondle in <b id="cd2">${countdown()}</b></div>`:''}
+   ${isDaily?`<p class="pct" id="pct"></p><div class="stats4">${stat4(s)}</div><div class="next">Next Bondle in <b id="cd2">${countdown()}</b></div>${statsOn()&&R.k===todayKey()?'<div class="sch" id="sch"></div>':''}`:''}
    <h3 class="rh">Your rounds</h3><ol class="rl">${rec.r.map(row).join('')}</ol>
    ${R.mode!=='practice'?'<p class="fine">Think an answer should have counted? <button class="link" data-go="suggest">Suggest an answer we missed</button></p>':''}</div>`;
-  if(isDaily)percentile(R);
+  if(isDaily){percentile(R);school(R)}
 }
 const stat4=s=>{const avg=s.played?Math.round(s.sum/s.played):0,streak=s.last===todayKey()||s.last===dayKey(Date.now()-DAY)?s.streak:0;return`<div><b>${s.played}</b><span>Played</span></div><div><b>${streak}</b><span>Streak</span></div><div><b>${s.maxStreak||0}</b><span>Best streak</span></div><div><b>${avg}</b><span>Average</span></div>`};
 async function percentile(R){if(!statsOn())return;let d=null;
@@ -208,6 +208,19 @@ async function percentile(R){if(!statsOn())return;let d=null;
   const me=Math.min(6,Math.floor(R.rec.tot/100)),below=b.slice(0,me).reduce((a,x)=>a+x,0),same=Math.max(0,b[me]-1);
   R.pct=n<=1?'first':Math.round(100*(below+same/2)/Math.max(1,n-1));
   el.innerHTML=n<=1?'You’re the first to finish today’s Bondle! 🥇':`You beat about <b>${Math.round(100*(below+same/2)/Math.max(1,n-1))}%</b> of today’s ${n} players`}
+
+/* ---------- school against school (v1.50) ---------- */
+// Your school's name is kept on this device. The server reads your score from the finished game. Hidden when usage statistics are off, because then the game isn't sent.
+const SCH='bondline.school',schForm=(v,e)=>`<h3 class="rh">Play for your school</h3><p class="fine" style="margin-top:0">Schools are ranked each week by their average score, so small schools can win too.</p><form class="sf" id="schF"><input id="schN" maxlength="60" autocomplete="organization" placeholder="Your school’s full name and town" aria-label="Your school’s full name and town" value="${esc(v||'')}"><button class="btn primary">Add my score</button></form>${e?`<p class="fine" role="alert">${esc(e)}</p>`:''}`;
+async function school(R){const el=$('#sch');if(!el||!statsOn())return;const n=ls.raw(SCH);if(!n){el.innerHTML=schForm('');return}return schSend(R,n)}
+async function schSend(R,n){const el=$('#sch');if(!el)return;el.innerHTML='<p class="fine">Adding your score…</p>';let j={};
+  try{await Promise.race([G.sent||0,new Promise(r=>setTimeout(r,5000))]);const r=await fetch('/api/school',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({day:R.k,vid:vid(),school:n})});j=await r.json();if(!r.ok){if(!$('#sch'))return;$('#sch').innerHTML=schForm(n,j.error||'That didn’t work. Try again in a minute.');return}}
+  catch(e){if($('#sch'))$('#sch').innerHTML=schForm(n,'The school table isn’t available just now.');return}
+  try{localStorage.setItem(SCH,n)}catch(e){}const m=j.me||{},need=j.min-(m.players||0),box=$('#sch');if(!box)return;
+  box.innerHTML=`<h3 class="rh">${esc(m.name||n)}</h3><p>${m.rank?`<b>${m.rank===1?'Top of the table':'Number '+m.rank+' of '+j.of}</b> this week, with an average of ${m.avg} kJ/mol from ${m.players} players.`:`Average ${m.avg||0} kJ/mol so far. <b>${need} more player${need===1?'':'s'}</b> from your school and it goes on the table.`}</p>${j.top&&j.top.length?`<ol class="st">${j.top.map(t=>`<li${m.rank===t.rank?' class="me"':''}><span>${t.rank}</span><b>${esc(t.name)}</b><span>${t.avg}</span></li>`).join('')}</ol>`:''}<div class="acts"><button class="btn" data-go="schshare" data-t="${esc(m.rank?`${m.name} is number ${m.rank} on Bondle this week. Help us stay there:`:`Play today’s Bondle for ${m.name||n}. We need ${need} more to get on the table:`)}">Ask classmates to play</button><button class="link" data-go="schchange">Change school</button></div>`}
+document.addEventListener('submit',e=>{if(e.target.id!=='schF')return;e.preventDefault();const v=$('#schN').value.trim();if(v.length<4){$('#schN').focus();return}schSend(G.run,v)});
+document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('[data-go="schshare"],[data-go="schchange"]');if(!b)return;if(b.dataset.go==='schchange'){$('#sch').innerHTML=schForm(ls.raw(SCH)||'');$('#schN').focus();return}
+  const t=b.dataset.t+' https://bondline.site/bondle';try{if(navigator.share&&isMob()){await navigator.share({text:t});return}}catch(x){if(x&&x.name==='AbortError')return}try{await navigator.clipboard.writeText(t);toast('Copied! Paste it in your class chat.')}catch(x){prompt('Copy this:',t)}});
 
 /* ---------- side panels and dialogs ---------- */
 function days(){

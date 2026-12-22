@@ -110,8 +110,8 @@
   LAB.complete = function (id, html) {
     if (!S.done[id]) { S.done[id] = Date.now(); LAB.save(); LAB.toast('<b>Mission complete</b> ' + html, 'win', 6000); LAB.sfx('good'); }
     LAB.updateHud(); LAB.renderMissions();
-    var all = LAB.MISSIONS.every(function (m) { return S.done[m[0]]; });
-    if (all && !S.done.cert) { S.done.cert = Date.now(); LAB.save(); setTimeout(function () { LAB.sfx('good'); LAB.toast('<b>🎓 All ' + LAB.MISSIONS.length + ' missions complete!</b> You’ve earned your Bondline lab certificate, with a safety score of ' + S.safety + '. It’s in your notebook.', 'win', 10000); LAB.note('Certificate', '<b>Bondline virtual lab certificate</b>: PPE, titration, flame tests, organic and inorganic analysis, spectroscopy, rates of reaction, voltaic cells, electrolysis, safety inspection and emergency drills all completed. Safety score ' + S.safety + '/100.'); }, 2500); }
+    var core = LAB.MISSIONS.filter(function (m) { return !m[3]; }), all = core.every(function (m) { return S.done[m[0]]; });
+    if (all && !S.done.cert) { S.done.cert = Date.now(); LAB.save(); setTimeout(function () { LAB.sfx('good'); LAB.toast('<b>🎓 All ' + core.length + ' main lab missions complete!</b> You’ve earned your Bondline lab certificate, with a safety score of ' + S.safety + '. It’s in your notebook.', 'win', 10000); LAB.note('Certificate', '<b>Bondline virtual lab certificate</b>: PPE, titration, flame tests, organic and inorganic analysis, spectroscopy, rates of reaction, voltaic cells, electrolysis, safety inspection and emergency drills all completed. Safety score ' + S.safety + '/100.'); }, 2500); }
   };
   LAB.MISSIONS = [
     ['ppe', 'Put on your lab coat, goggles and gloves', 'PPE rack by the door'],
@@ -132,7 +132,7 @@
   ];
   LAB.renderMissions = function () {
     var el = $('#missions'); if (!el) return;
-    var n = 0; el.innerHTML = LAB.MISSIONS.map(function (m) { var d = !!S.done[m[0]]; if (d) n++; return '<li class="' + (d ? 'done' : '') + '"><b>' + m[1] + '</b><span>' + m[2] + '</span></li>'; }).join('');
+    var n = 0; el.innerHTML = LAB.MISSIONS.map(function (m) { var d = !!S.done[m[0]]; if (d) n++; return (m[3] && !LAB.MISSIONS[LAB.MISSIONS.indexOf(m) - 1][3] ? '<li class="mh">Case files (solve them any way you like)</li>' : '') + '<li class="' + (d ? 'done' : '') + '"><b>' + m[1] + '</b><span>' + m[2] + '</span></li>'; }).join('');
     $('#mcount').textContent = n + '/' + LAB.MISSIONS.length;
   };
   LAB.renderNotebook = function () {
@@ -198,9 +198,13 @@
     });
     $('#usebtn').addEventListener('click', function () { if (mode === 'walk') use(); });
   }
+  LAB.areas = [[-7.75, -5.75, 7.75, 5.75]];
   function collide(p) {
     var r = P.r;
-    p.x = Math.max(-7.75, Math.min(7.75, p.x)); p.z = Math.max(-5.75, Math.min(5.75, p.z));
+    // walkable areas (v1.50): the main lab, plus any extra rooms and doorways; stay inside the nearest one
+    var A0 = LAB.areas, bx = p.x, bz = p.z, bd = Infinity;
+    for (var q = 0; q < A0.length; q++) { var a = A0[q], cx = Math.max(a[0], Math.min(a[2], p.x)), cz = Math.max(a[1], Math.min(a[3], p.z)), dd = (cx - p.x) * (cx - p.x) + (cz - p.z) * (cz - p.z); if (dd < bd) { bd = dd; bx = cx; bz = cz; } }
+    p.x = bx; p.z = bz;
     for (var i = 0; i < LAB.boxes.length; i++) {
       var b = LAB.boxes[i]; if (p.x > b.x0 - r && p.x < b.x1 + r && p.z > b.z0 - r && p.z < b.z1 + r) {
         var dl = p.x - (b.x0 - r), dr = (b.x1 + r) - p.x, dn = p.z - (b.z0 - r), ds = (b.z1 + r) - p.z, m = Math.min(dl, dr, dn, ds);
@@ -320,9 +324,9 @@
   var mm = $('#minimap'), mx = mm.getContext('2d');
   LAB.mapMarks = [];
   function drawMap() {
-    var w = mm.width = mm.clientWidth * 2, h = mm.height = mm.clientHeight * 2, s = w / 16.6, ox = w / 2, oz = h / 2;
+    var w = mm.width = mm.clientWidth * 2, h = mm.height = mm.clientHeight * 2, s = w / 16.6, ox = w / 2, oz = h / 2, far = P.pos.z > 6.06; if (far) { ox += 4.5 * s; oz -= 12.15 * s; }
     mx.clearRect(0, 0, w, h); mx.fillStyle = 'rgba(11,16,32,.94)'; mx.fillRect(0, 0, w, h);
-    mx.strokeStyle = '#6f7fa8'; mx.lineWidth = 2; mx.strokeRect(ox - 8 * s, oz - 6 * s, 16 * s, 12 * s);
+    mx.strokeStyle = '#6f7fa8'; mx.lineWidth = 2; mx.strokeRect(ox - 8 * s, oz - 6 * s, 16 * s, 12 * s); if (LAB.wing) mx.strokeRect(ox - 8 * s, oz + 6 * s, 7 * s, 12.2 * s);
     mx.fillStyle = '#3a4670'; LAB.boxes.forEach(function (b) { mx.fillRect(ox + b.x0 * s, oz + b.z0 * s, (b.x1 - b.x0) * s, (b.z1 - b.z0) * s); });
     LAB.mapMarks.forEach(function (m) { mx.fillStyle = m.c; mx.beginPath(); mx.arc(ox + m.x * s, oz + m.z * s, 5, 0, 6.3); mx.fill(); });
     var px = ox + P.pos.x * s, pz = oz + P.pos.z * s; mx.save(); mx.translate(px, pz); mx.rotate(-P.yaw);
@@ -355,8 +359,9 @@
     requestAnimationFrame(loop);
   };
   // v42: free play, quick travel between benches and a printable lab report
-  var NAMES = { titration: 'Titration', flame: 'Flame tests', tests: 'Organic tests', spectra: 'Spectroscopy', qual: 'Inorganic analysis', rates: 'Rates', cells: 'Electrochemistry', synth: 'Make aspirin', chrom: 'Chromatography', color: 'Colorimetry', distil: 'Distillation' };
-  function renderJump() { var el = $('#jump'); if (!el) return; el.innerHTML = Object.keys(LAB.stations).map(function (k) { return '<button type="button" data-jump="' + k + '">' + (NAMES[k] || LAB.stations[k].name) + '</button>'; }).join(''); }
+  var NAMES = { titration: 'Titration', flame: 'Flame tests', tests: 'Organic tests', spectra: 'Spectroscopy', qual: 'Inorganic analysis', rates: 'Rates', cells: 'Electrochemistry', synth: 'Make aspirin', chrom: 'Food dyes (paper)', color: 'Colorimetry', distil: 'Distillation' };
+  function renderJump() { var el = $('#jump'); if (!el) return; var by = {}; Object.keys(LAB.stations).forEach(function (k) { var gr = LAB.stations[k].group || 'Main lab'; (by[gr] = by[gr] || []).push(k); });
+    el.innerHTML = Object.keys(by).sort(function (a, b) { return (b === 'Make and mix') - (a === 'Make and mix'); }).map(function (gr) { return '<p class="jg">' + gr + '</p>' + by[gr].map(function (k) { return '<button type="button" data-jump="' + k + '">' + (NAMES[k] || LAB.stations[k].name) + '</button>'; }).join(''); }).join(''); }
   document.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('[data-jump]'); if (!b) return;
     toggleBook(false); $('#paused').hidden = true; if (cur) LAB.exitStation(); var id = b.dataset.jump; setTimeout(function () { LAB.enterStation(id); }, cur ? 700 : 50);

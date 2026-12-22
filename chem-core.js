@@ -1471,5 +1471,12 @@ function blGraph(smi){
   const adj=G.adj.map(l=>l.map(e=>({to:e.to,o:sg.ord[e.bi],bi:e.bi})));
   return{smiles:r.smiles||smi,name:r.name?r.name.name:null,common:r.name?r.name.common:null,formula:r.formula.text,mass:r.formula.mass,counts:r.formula.counts,charge:r.formula.charge,dbe:r.formula.dbe,atoms,bonds,adj,arom:sg.arom,cls:sg.cls};
 }
-window.BondlineChem={input:blInput,analyse:blAnalyse,graph:blGraph,parseSmiles:parseSmiles,version:'41'};
+/* A drawing (atoms, bonds) → structure, name, formula and a tidy redrawn version. Used by sketch to structure. */
+function blScheme(d){
+  const res=analyseDrawing(d).filter(r=>r.m.atoms.length);if(!res.length)return{err:'Nothing recognised yet.'};
+  const one=r=>{let tidy=null,svg='';try{tidy=smilesToScheme(r.smiles);svg=smilesSVG(r.smiles,1.35,'')}catch(e){}
+    return{smiles:r.smiles||null,name:r.name?r.name.name:null,common:r.name?r.name.common:null,nameErr:r.nameErr||null,formula:r.formula.text,mass:r.formula.mass,issues:r.issues.map(i=>i.msg),tidy,svg}};
+  return{parts:res.map(one)};
+}
+window.BondlineChem={scheme:blScheme,input:blInput,analyse:blAnalyse,graph:blGraph,parseSmiles:parseSmiles,version:'150'};
 })();

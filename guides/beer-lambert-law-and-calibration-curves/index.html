@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Beer–Lambert Law and Calibration Curves Explained</title>
+<meta name="description" content="How absorbance gives concentration: A = εcl, making standards, drawing a calibration line, dilution factors and common errors.">
+<link rel="canonical" href="https://bondline.site/guides/beer-lambert-law-and-calibration-curves/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Bondline">
+<meta property="og:title" content="Beer–Lambert Law and Calibration Curves Explained">
+<meta property="og:description" content="How absorbance gives concentration: A = εcl, making standards, drawing a calibration line, dilution factors and common errors.">
+<meta property="og:url" content="https://bondline.site/guides/beer-lambert-law-and-calibration-curves/">
+<meta property="og:image" content="https://bondline.site/og-image.png">
+<meta property="og:image:alt" content="Bondline, the free chemistry notebook">
+<meta property="og:locale" content="en_GB">
+<meta property="article:modified_time" content="2026-12-22">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Beer–Lambert Law and Calibration Curves Explained">
+<meta name="twitter:description" content="How absorbance gives concentration: A = εcl, making standards, drawing a calibration line, dilution factors and common errors.">
+<meta name="theme-color" content="#0a0f17">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/icon-32.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "The Beer–Lambert law and calibration curves", "description": "How absorbance gives concentration: A = εcl, making standards, drawing a calibration line, dilution factors and common errors.", "url": "https://bondline.site/guides/beer-lambert-law-and-calibration-curves/", "mainEntityOfPage": "https://bondline.site/guides/beer-lambert-law-and-calibration-curves/", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "author": {"@type": "Organization", "name": "Bondline", "url": "https://bondline.site/"}, "publisher": {"@type": "Organization", "name": "Bondline", "logo": {"@type": "ImageObject", "url": "https://bondline.site/icons/icon-512.png"}}, "image": "https://bondline.site/og-image.png", "inLanguage": "en", "about": "Analytical chemistry", "educationalLevel": "Upper secondary and undergraduate", "isPartOf": {"@type": "CollectionPage", "name": "Chemistry guides", "url": "https://bondline.site/guides/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Bondline", "item": "https://bondline.site/?about"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://bondline.site/guides/"}, {"@type": "ListItem", "position": 3, "name": "The Beer–Lambert law and calibration curves"}]}]}</script>
+</head>
+<body>
+<header class="top">
+  <nav class="nav" aria-label="Site"><a class="brand" href="/?about"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.5l10.8 6.25v12.5L16 28.5 5.2 22.25V9.75z"/><path class="c" d="M9.5 19.5c1-6 6-9.5 12-8"/><path class="c" d="M19 8.3l3.1 3.1-3.6 2.3"/></svg>Bondline</a><a class="l" href="/guides/">Guides</a><a class="l" href="/reactions/">Reactions</a><a class="open" href="/?app">Open the notebook</a></nav>
+  <p class="crumb"><a href="/?about">Bondline</a> / <a href="/guides/">Guides</a></p>
+  <h1>The Beer–Lambert law and calibration curves</h1>
+  <p class="lede">A coloured solution absorbs light, and the more concentrated it is, the more it absorbs. The Beer–Lambert law turns that into a way of measuring concentration.</p>
+  <p class="meta">Analytical chemistry · Updated 22 December 2026</p>
+</header>
+<main class="wrap">
+  <article>
+
+<h2>The law</h2>
+<p class="cond">A = εcl</p>
+<div class="tbl"><table>
+<thead><tr><th>Symbol</th><th>Meaning</th><th>Unit</th></tr></thead>
+<tbody>
+<tr><td>A</td><td>Absorbance</td><td>None</td></tr>
+<tr><td>ε</td><td>Molar absorption coefficient</td><td>dm³ mol⁻¹ cm⁻¹</td></tr>
+<tr><td>c</td><td>Concentration</td><td>mol dm⁻³</td></tr>
+<tr><td>l</td><td>Path length of the cell</td><td>cm, usually 1.00</td></tr>
+</tbody></table></div>
+<p>Absorbance is A = log₁₀(I₀ ÷ I), where I₀ is the light going in and I the light coming out.</p>
+<div class="tbl"><table>
+<thead><tr><th>Absorbance</th><th>Light that gets through</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>100%</td></tr>
+<tr><td>0.30</td><td>50%</td></tr>
+<tr><td>1.0</td><td>10%</td></tr>
+<tr><td>2.0</td><td>1%</td></tr>
+<tr><td>3.0</td><td>0.1%</td></tr>
+</tbody></table></div>
+<div class="ex"><p><b>Worked example: straight from the law</b></p>
+<p>A solution of KMnO₄ reads A = 0.48 at 525 nm in a 1.00 cm cell. ε = 2400 dm³ mol⁻¹ cm⁻¹.</p>
+<p>c = A ÷ εl = 0.48 ÷ 2400 = <b>2.0 × 10⁻⁴ mol dm⁻³</b></p>
+</div>
+
+<h2>Choosing the wavelength</h2>
+<p>Use the wavelength it absorbs <b>most</b>, λmax. Readings are most sensitive there, and small errors in the wavelength matter least.</p>
+<p>With a colorimeter, choose a filter of the <b>complementary colour</b>. A blue solution looks blue because it absorbs red and orange light, so use a red filter.</p>
+
+<h2>Making a calibration line</h2>
+<p>You rarely know ε, so measure it with standards:</p>
+<ul>
+<li>Make at least five standards that <b>cover the range</b> of your sample.</li>
+<li>Zero the instrument with a <b>blank</b>: everything except the substance you're measuring.</li>
+<li>Measure each standard at the same wavelength in the same cell.</li>
+<li>Plot absorbance (y) against concentration (x) and draw a line of best fit.</li>
+<li>Measure the sample and read its concentration from the line.</li>
+</ul>
+<div class="ex"><p><b>Worked example: iron in a tablet</b></p>
+<p>Standards of 1.0, 2.0, 3.0, 4.0 and 5.0 mg dm⁻³ give 0.199, 0.397, 0.596, 0.795 and 0.994.</p>
+<p>A tablet was dissolved and made up to 1.00 dm³, then diluted 20 times. The diluted solution reads 0.644.</p>
+<p>Gradient = 0.199 per mg dm⁻³, so 0.644 ÷ 0.199 = 3.24 mg dm⁻³</p>
+<p>× 20 = 64.7 mg dm⁻³, so the tablet held <b>65 mg</b> of iron</p>
+</div>
+
+<h2>When the line bends</h2>
+<p>The law holds for dilute solutions. The line usually flattens above an absorbance of about 1 to 2, because:</p>
+<ul>
+<li>hardly any light gets through, so stray light matters</li>
+<li>crowded particles affect each other</li>
+</ul>
+<p>If your sample reads higher than your top standard, <b>dilute it and measure again</b>. Don't extend the line.</p>
+
+<h2>Errors to look for</h2>
+<div class="tbl"><table>
+<thead><tr><th>Mistake</th><th>Effect</th></tr></thead>
+<tbody>
+<tr><td>Fingerprints on the cell</td><td>Reads too high</td></tr>
+<tr><td>Bubbles or cloudiness</td><td>Reads too high, because light is scattered</td></tr>
+<tr><td>No blank</td><td>Every reading is too high by the same amount</td></tr>
+<tr><td>Forgetting the dilution factor</td><td>Answer too low by that factor</td></tr>
+<tr><td>Cell in the wrong way round</td><td>Frosted sides block light, so it reads too high</td></tr>
+</tbody></table></div>
+
+<h2>How good is my line?</h2>
+<p>R² close to 1, such as 0.999, shows the points lie on a straight line. It doesn't prove the line is right. If every standard was made from a badly weighed stock, R² can be perfect and the answer still wrong.</p>
+
+<h2>Try this</h2>
+<div class="faq">
+<details><summary>A solution has A = 0.60. What is A if you halve the concentration?</summary><p>0.30. Absorbance is proportional to concentration.</p></details>
+<details><summary>What percentage of light gets through when A = 0.50?</summary><p>10<sup>−0.50</sup> = 0.316, so 31.6%.</p></details>
+<details><summary>Which filter would you use for a yellow solution?</summary><p>Blue or violet. A yellow solution absorbs in that region.</p></details>
+</div>
+<div class="cta"><p><b>Practise this in Bondline</b>Lessons and exam-style questions, with free questions in every unit. No account needed.</p><a href="/?course=cie&amp;unit=pu-anal">Start practising</a></div>
+<div class="rel"><h2>Free tool</h2><ul><li><a href="/lab/">Try it in the virtual lab</a></li></ul></div>
+<div class="rel"><h2>Related guides</h2><ul><li><a href="/guides/atomic-absorption-spectroscopy/">Atomic absorption spectroscopy (AAS): how it works</a></li><li><a href="/guides/transition-metal-colours/">Transition metal colours and complexes</a></li><li><a href="/guides/molarity-and-dilution/">Molarity and dilution: how to calculate concentration</a></li></ul></div>
+  </article>
+  <aside class="side"><h2>More guides</h2><ul><li><a href="/guides/ph-scale-explained/">The pH scale: what it measures and how to use it</a></li><li><a href="/guides/what-is-a-mole/">What is a mole in chemistry?</a></li><li><a href="/guides/periodic-table-trends/">Periodic table trends: radius, ionisation energy and electronegativity</a></li><li><a href="/guides/melting-and-boiling-points/">Melting and boiling points: what decides them</a></li><li><a href="/guides/thin-layer-chromatography/">Thin-layer chromatography (TLC): method and Rf values</a></li><li><a href="/guides/types-of-chromatography/">Types of chromatography: paper, TLC, column, GC and HPLC</a></li><li><a href="/guides/ionic-vs-covalent-bonds/">Ionic vs covalent bonds: the difference</a></li></ul></aside>
+</main>
+<footer class="bf">
+  <div class="bf-in">
+    <div class="bf-brand"><a class="bf-logo" href="/?about"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.5l10.8 6.25v12.5L16 28.5 5.2 22.25V9.75z"/><path class="c" d="M9.5 19.5c1-6 6-9.5 12-8"/><path class="c" d="M19 8.3l3.1 3.1-3.6 2.3"/></svg>Bondline</a><p>A free notebook for organic chemistry: notes, curly-arrow mechanisms, spectra and naming practice.</p><a class="bf-mail" href="mailto:bondlinenotes@gmail.com">bondlinenotes@gmail.com</a></div>
+    <nav class="bf-cols" aria-label="Footer"><div class="bf-col"><h2>Product</h2><ul><li><a href="/?app">Open the notebook</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/?app&whatsnew">What’s new</a></li><li><a href="/guides/">Guides</a></li><li><a href="/past-papers/">Past paper finder</a></li><li><a href="/chemistry/">All of chemistry</a></li><li><a href="/reactions/">Reaction library</a></li></ul></div><div class="bf-col"><h2>Learn</h2><ul><li><a href="/guides/organic-functional-groups/">Functional groups</a></li><li><a href="/guides/how-to-name-organic-compounds/">How to name compounds</a></li><li><a href="/guides/sn1-sn2-e1-e2/">SN1 vs SN2</a></li><li><a href="/guides/r-and-s-configuration/">R and S</a></li><li><a href="/guides/how-to-study-organic-chemistry/">How to study organic chemistry</a></li></ul></div><div class="bf-col"><h2>Bondline</h2><ul><li><a href="/about/">About</a></li><li><a href="/about/#lecturers">For lecturers</a></li><li><a href="/contact/">Contact us</a></li></ul></div><div class="bf-col"><h2>Legal</h2><ul><li><a href="/privacy/">Privacy policy</a></li><li><a href="/terms/">Terms of service</a></li><li><a href="/terms/#refunds">Refund policy</a></li></ul></div></nav>
+  </div>
+  <div class="bf-base"><span>© 2026 Bondline · Made in Malaysia</span><a href="/contact/">Questions? Get in touch</a></div>
+</footer>
+<script src="/assets/track.js" defer></script>
+</body>
+</html>
