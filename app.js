@@ -7314,7 +7314,7 @@ function wireV16(){
 if(/[?&]bltest\b/.test(location.search))Object.assign(window.__bl||(window.__bl={}),{SYN,SYP,CL,LM,noteSlides,exportPPTX,openLecture,clRender,clRenderClass,synStart,routeScheme,structSVG,mechRow,RXN,smilesToScheme,schemeSVG,smilesSVG,drawScheme,PRINT,bbox,App,setMode,openNote,insertReaction,FB,Store,NM_TOPICS,SP_TOPICS,STUDY_TIPS,analyseDrawing});
 
 /* ---------- v17: grouped sidebar, focused Home, guided tour, What's new ---------- */
-const APP_VER='52';
+const APP_VER='53';
 const PX_MODES=['cards','naming','spectra','synth','orbitals'];
 const PX_LABEL={cards:'Flashcards',naming:'Naming',spectra:'Spectra',synth:'Synthesis',orbitals:'Orbitals'};
 function v17ls(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}}
@@ -7869,7 +7869,7 @@ function proRender(){const B=$('#proBody');if(!B)return;const u=FB&&FB.user,act=
   B.innerHTML=`${status}
    <ul class="pro-feats">${PRO_FEATS.map(([a,b])=>`<li>${ico('<path d="M5 12.5l4.2 4.2L19 7"/>')}<span><b>${a}</b>${b}</span></li>`).join('')}</ul>
    ${PRO_CFG.saleOn&&!act?`<p class="pro-sale"><b>${esc(PRO_CFG.saleText)}.</b> Every plan is half price. Subscribe monthly before then and you keep ${esc(PRO_CFG.price.monthly)} a month.</p>`:''}
-   <div class="pro-plans">${plan('monthly','Monthly',PRO_CFG.price.monthly,'per month',(PRO_CFG.trialDays&&!e.trialUsed&&!e.subId?`${PRO_CFG.trialDays} days free, then ${esc(PRO_CFG.price.monthly)} a month. Cancel before the trial ends and you pay nothing. `:'')+'Cancel any time. Pro stays on until the end of the month you paid for.','')}${plan('semester','Semester pass',PRO_CFG.price.semester,'once',`${Math.round(PRO_CFG.passDays/30)} months of Pro. No subscription, nothing renews.`,'Best for exam season')}</div>
+   <div class="pro-plans">${plan('monthly','Monthly',PRO_CFG.price.monthly,'per month',(PRO_CFG.trialDays&&!e.trialUsed&&!e.subId?`${PRO_CFG.trialDays} days free, then ${esc(PRO_CFG.price.monthly)} a month. Cancel before the trial ends and you pay nothing. `:'')+'Cancel any time. Pro stays on until the end of the month you paid for.','')}${plan('semester','Semester pass',PRO_CFG.price.semester,'once',`${Math.round(PRO_CFG.passDays/30)} months of Pro. No subscription, nothing renews.${(m=>m?` About ${Math.round(100*m[1]/PRO_CFG.passDays)} US cents a day.`:'')(/^US\$([\d.]+)$/.exec(PRO_CFG.price.semester))}`,'Best for exam season')}</div>
    <p class="pro-free"><b>Everything else stays free.</b> Notes, drawing, the reaction library, flashcards, naming, spectra and synthesis practice, sync and classes are free and always will be.</p>
    ${!u&&FB&&FB.cfg&&(sells||!act)?`<p class="hm-muted">Pro is linked to your Bondline account, so sign in first. <button class="linkbtn" data-proact="signin">Sign in</button></p>`:''}
    <p class="hm-muted pro-legal">Payments are handled securely by Stripe, which sends your receipt. We never see your card details. See the <a href="/terms/#pro" target="_blank" rel="noopener">terms and refund policy</a>. If you’re under 18, ask a parent or guardian before you buy. Questions: <a href="mailto:bondlinenotes@gmail.com">bondlinenotes@gmail.com</a>.</p>`;
@@ -14304,5 +14304,37 @@ CHANGELOG.unshift({v:'52',n:'1.52',d:'23 December 2026',t:'Draw whole mechanisms
   ['A guide beside every lab instrument','What it is, how it works, how to use it and how to read the result, for every bench and instrument.'],
   ['The tour shows you how','The beginners’ tour now covers drawing by hand.']]});
 
-boot().then(()=>{try{const q=new URLSearchParams(location.search);if(q.has('papers')){const c=q.get('papers');setTimeout(()=>ppOpen(COURSES[c]?c:''),300);history.replaceState(null,'',location.pathname+'?app')}}catch(e){}v16DeepLinks();v17AfterBoot();v18AfterBoot();v19AfterBoot();v21AfterBoot();v22AfterBoot();v24AfterBoot();v25AfterBoot();v26AfterBoot();v27AfterBoot()});
+/* ---------- v53: trial answers count, unfinished quizzes, and the next real goal ---------- */
+// Answers from bondline.site/try/ are real course questions, so they count as course progress. Existing answers are never overwritten.
+function tryClaim(){const s=v18get('bondline.try',null);if(!s)return;lsDel('bondline.try');const K=COURSES[s.c];if(!K||!Array.isArray(s.a))return;let n=0;
+  for(const[u,p,ok,at]of s.a){const U=K.uby[u],q=U&&U.qs.find(x=>x.prompt===p);if(!q||App.quiz.q[q.id])continue;const r={c:ok?1:0,w:ok?0:1};rvMark(r,!!ok);r.last=ok?1:0;r.at=+at||Date.now();App.quiz.q[q.id]=r;n++}
+  if(n){saveQuiz();setTimeout(()=>toast(`Your ${n} answer${n>1?'s':''} from the website now count${n>1?'':'s'} towards your course.`),1200)}}
+{ const UQ='bondline.openquiz',who=()=>FB.user?FB.user.uid:(lsGet(UID_KEY)||'');
+  function uqGet(){const z=v18get(UQ,null);return z&&z.who===who()&&COURSES[z.c]&&COURSES[z.c].uby[z.unit]&&Array.isArray(z.ids)&&Array.isArray(z.res)&&Date.now()-z.at<14*DAY&&z.left>0?z:null}
+  function uqSave(){const Z=CO.qz;if(!Z||!Z.cfg||!Z.cfg.unit||Z.cfg.review||Z.cfg.start||!Z.results.length)return;const left=Z.items.length-Z.results.length;if(left<=0)return lsDel(UQ);
+    const sq=Z.items.find(x=>x.sq);v18set(UQ,{who:who(),c:CO.c,unit:Z.cfg.unit,draw:!!Z.cfg.draw,re:!!Z.cfg.ids,ids:Z.items.filter(x=>!x.sq).map(x=>x.q.id),sq:sq?sq.sq.id:'',res:Z.results.filter(r=>!r.sq).map(r=>[r.q.id,r.ok?1:0]),left,at:Date.now()})}
+  function uqResume(){const z=uqGet();if(!z)return;setMode('course');coSet(z.c);CO.c=z.c;const u=C().uby[z.unit],done=new Map(z.res),get=id=>CO_ALLQ[id]||u.qs.concat(u.dq||[]).find(q=>q.id===id);
+    const all=z.ids.map(get).filter(q=>q&&(done.has(q.id)||proOpen()||q.fr)),a=all.filter(q=>done.has(q.id)),b=all.filter(q=>!done.has(q.id)),items=a.concat(b).map(q=>({q,b:coBuild(q)}));
+    if(z.sq&&window.BLSQ){const sq=BLSQ.newOnly(u,z.c).find(s=>s.id===z.sq);if(sq&&(proOpen()||u.free))items.push({q:{id:'sq-'+sq.id,t:u.id,sq},sq,st:BLSQ.newState(sq)})}
+    if(items.length<=a.length){lsDel(UQ);return coUnit(u.id)}
+    const results=a.map(q=>({q,ok:!!done.get(q.id)}));stDisposeViews();CO.unit=u.id;CO.qz={cfg:Object.assign({unit:u.id},z.draw?{draw:1}:{},z.re?{ids:z.ids}:{}),items,i:a.length,score:results.filter(r=>r.ok).length,answered:false,results};CO.view='quiz';coRenderQ()}
+  {const _a=coAnswer;coAnswer=function(k){_a(k);uqSave()};const _r=coRenderQ;coRenderQ=function(){_r();uqSave()};const _f=coFinish;coFinish=function(early){const Z=CO.qz;if(Z&&Z.cfg&&Z.cfg.unit&&Z.results.length)lsDel(UQ);return _f(early)}}
+  // How many units are left in the student's current part of the course. Only shown when 1 to 3 are left and all of them are open to this student.
+  function goalText(c){const K=COURSES[c],fin=u=>{const s=coStats(u.id,c);return s.n&&s.m>=Math.ceil(.8*s.n)},G=proOpen()?K.groups.map(([h,f])=>[h,K.units.filter(f)]):[['the free units',K.units.filter(u=>u.free)]];
+    for(const[h,us]of G){const q=us.filter(u=>u.qs.length),left=q.filter(u=>!fin(u));if(left.length&&left.length<q.length&&left.length<=3)return`${left.length} more unit${left.length>1?'s':''} to finish ${h}`}return''}
+  const _h=renderHome;renderHome=function(){_h();try{const card=document.querySelector('#homePage .cl-home');if(!card)return;const z=uqGet();
+    if(z){const K=COURSES[z.c],u=K.uby[z.unit],n=z.res.length,p=Math.round(100*n/(n+z.left));
+      card.innerHTML=`<div class="cl-k">Unfinished quiz · ${esc(K.short||K.h1||'')}</div><b class="cl-t">${esc(u.title)}</b><div class="cl-bar" role="progressbar" aria-label="Quiz progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${p}"><i style="width:${Math.max(p,2)}%"></i></div><small class="cl-s">${n} answered, ${z.left} left</small><div class="cl-act"><button class="cl-go" data-uqgo>Finish your quiz</button><button class="cl-alt" data-clgo="${esc(z.unit)}" data-clc="${esc(z.c)}">Go to the unit</button></div>`;return}
+    const c=v18get('bondline.course',''),g=COURSES[c]&&goalText(c),s=card.querySelector('.cl-s');if(g&&s)s.textContent=g+' · '+s.textContent}catch(e){console.warn(e)}};
+  document.addEventListener('click',e=>{if(e.target.closest('[data-uqgo]'))uqResume()});
+}
+
+CHANGELOG.unshift({v:'53',n:'1.53',d:'23 December 2026',t:'Pick up where you left off',items:[
+  ['Finish your quiz','Leave a unit quiz halfway and Home keeps your place for two weeks.'],
+  ['Your trial answers count','Answer three questions on the website and they’re added to your course progress.'],
+  ['Free streak repair','Everyone can now repair a lost streak once every 30 days. If you have a streak freeze, Bondline tells you it will cover a missed day.'],
+  ['Links open the right lesson','Links from guides and courses now take new visitors straight to the lesson.'],
+  ['Terms updated','We made the promise about what stays free clearer: notes, drawing, practice, sync and classes. See bondline.site/terms.']]});
+
+boot().then(()=>{try{tryClaim()}catch(e){console.warn(e)}try{const q=new URLSearchParams(location.search);if(q.has('papers')){const c=q.get('papers');setTimeout(()=>ppOpen(COURSES[c]?c:''),300);history.replaceState(null,'',location.pathname+'?app')}}catch(e){}v16DeepLinks();v17AfterBoot();v18AfterBoot();v19AfterBoot();v21AfterBoot();v22AfterBoot();v24AfterBoot();v25AfterBoot();v26AfterBoot();v27AfterBoot()});
 })();

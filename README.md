@@ -1,4 +1,4 @@
-# Bondline: chemistry notebook (version 1.51)
+# Bondline: chemistry notebook (version 1.53)
 
 An installable web app for organic chemistry:
 
@@ -23,6 +23,16 @@ Version 12 needs **new Firestore security rules** for shared notebooks and your 
 To check the rules, use the **Rules Playground** button on the Rules page:
 - Signed in as any user, a `get` of `/users/<that user's id>/notes/test` is **allowed**, and of `/users/someone-else/notes/test` is **denied**.
 - A `create` of `/notebooks/abc` is **allowed** when the data has `owner` and `memberIds` set to your own id, and **denied** when `owner` is someone else.
+
+## New in version 1.53: pick up where you left off
+
+- **Lesson links:** the welcome screen no longer covers links that open a course, drill or tool (`wireWelcome`), and `?app` links keep their course (`v16DeepLinks`).
+- **Welcome screen** asks for a course. **Landing page:** "Try three questions" is the main button.
+- **Trial answers count:** `/try/` keeps answers in `bondline.try`; `tryClaim` adds them to the course.
+- **Unfinished quiz:** kept in `bondline.openquiz` on the device for 14 days (`uqSave`, `uqResume`).
+- **Next goal:** Home shows "2 more units to finish ..." when 1 to 3 open units are left (`goalText`).
+- **Streaks:** repair is free for everyone, once every 30 days.
+- **Promise and terms:** "Notes, drawing, practice, sync and classes stay free."
 
 ## New in version 1.52: draw whole mechanisms by hand, and guides in the lab
 
