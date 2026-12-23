@@ -87,6 +87,7 @@ test('a unit quiz starts and marks an answer', 'phone', async p => {
 });
 test('the Back button on Bondle goes back', 'desktop', async p => {
   await p.goto(BASE + '/guides/'); await p.evaluate(() => { location.href = '/bondle/'; }); await p.waitForURL('**/bondle/');
+  await p.locator('#help[open] .dlg-x button').click(); // first-time visitors get the rules, which cover the button
   await p.locator('[data-back]').click(); await p.waitForURL('**/guides/');
 });
 const returning = p => p.addInitScript(() => {
