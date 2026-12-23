@@ -89,6 +89,66 @@ test('the Back button on Bondle goes back', 'desktop', async p => {
   await p.goto(BASE + '/guides/'); await p.evaluate(() => { location.href = '/bondle/'; }); await p.waitForURL('**/bondle/');
   await p.locator('[data-back]').click(); await p.waitForURL('**/guides/');
 });
+const returning = p => p.addInitScript(() => {
+  if (sessionStorage.seeded) return; sessionStorage.seeded = 1; localStorage.setItem('bondline.welcomed', '1');
+  localStorage.setItem('bondline.ann', JSON.stringify({ at: Date.now(), d: { on: true, id: 't', text: 'A test announcement' } }));
+});
+const shown = p => p.evaluate(() => ['#bxAnn', '#toast', '#bxHeard'].filter(s => { const e = document.querySelector(s); return e && e.getClientRects().length; }));
+test('Home shows one message at a time, and other pages none', 'phone', async p => {
+  await returning(p); await p.goto(BASE + '/?app', { waitUntil: 'commit' });
+  for (let i = 0; i < 8; i++) { await p.waitForTimeout(500); const m = await shown(p); assert.ok(m.length < 2, 'together: ' + m); }
+  assert.equal((await shown(p)).length, 1);
+  await p.locator('[data-mb=notes]').tap(); await p.waitForTimeout(300);
+  assert.deepEqual(await shown(p), []);
+});
+test('an achievement waits until the quiz question is out of the way', 'phone', async p => {
+  await returning(p); await p.goto(BASE + UNIT, { waitUntil: 'commit' });
+  // The app records what's already earned, silently, before it announces anything new.
+  await p.waitForFunction(() => Object.values(localStorage).some(v => v.includes('"seeded"')));
+  await p.locator('[data-coquiz]').first().click();
+  await p.locator('.qz-opts button, [data-coans]').first().click(); await p.locator('.qz-verdict').first().waitFor();
+  await p.waitForTimeout(3000); assert.equal(await p.locator('.ach-pop.on').count(), 0); assert.deepEqual(await shown(p), []);
+  await p.locator('[data-mb=home]').tap(); await p.locator('.ach-pop.on').waitFor({ timeout: 6000 });
+});
+test('a drawing in a phone note is clear to read, scrolls, and can be edited', 'phone', async p => {
+  await returning(p); await p.goto(BASE + '/?app', { waitUntil: 'commit' }); await p.locator('[data-mb=notes]').tap();
+  await p.locator('#openSide').tap(); await p.getByText('SN2: hydroxide').last().tap();
+  const cv = p.locator('#blocks .canvas-wrap').first(), svg = cv.locator('.scheme-svg'), draw = cv.locator('.l-content');
+  await cv.evaluate(e => e.scrollIntoView({ block: 'center' })); await p.waitForTimeout(300);
+  const o = await cv.evaluate(e => { const r = x => x.getBoundingClientRect(), s = r(e.querySelector('.svg-scroll')), b = e.closest('.block');
+    return [e.querySelector('.zoom'), b.querySelector('.block-tools')].map(x => r(x).top >= s.bottom - 1); });
+  assert.deepEqual(o, [true, true], 'controls cover the drawing');
+  const small = await p.locator('.zoom button:visible, .block-tools button:visible, .nh-b:visible').evaluateAll(a => a.filter(e => e.offsetWidth < 44 || e.offsetHeight < 44).length);
+  assert.equal(small, 0, 'small buttons');
+  const at = async () => { const b = await cv.boundingBox(); await p.touchscreen.tap(b.x + b.width * .5, b.y + 25); await p.waitForTimeout(250); };
+  const was = await draw.innerHTML(); await at(); assert.equal(await draw.innerHTML(), was, 'reading a drawing changed it');
+  assert.match(await svg.evaluate(e => getComputedStyle(e).touchAction), /pan-x/);
+  await p.locator('#palette [data-tool="el:N"]').evaluate(e => e.click()); await at(); assert.notEqual(await draw.innerHTML(), was, 'picking a tool did not start editing');
+});
+test('phone navigation: one bar, and everything from the old rail is reachable', 'phone', async p => {
+  await returning(p); await p.goto(BASE + '/?app', { waitUntil: 'commit' }); await p.locator('[data-mb=acct]').tap();
+  for (const k of ['streak', 'bondle', 'study', 'classes']) await p.locator(`#acctMenu [data-mi=${k}]`).waitFor();
+  await p.locator('#acctMenu [data-mi=study]').tap(); assert.equal(await p.locator('#studyPage, #sdPage').first().isVisible(), true);
+  await p.locator('[data-mb=practice]').tap(); assert.equal((await p.locator('#openSide').innerText()).trim(), 'Courses');
+  await p.locator('#openSide').tap(); await p.locator('#coSide').waitFor(); assert.equal(await p.locator('.rail').isVisible(), false);
+});
+
+test('the landing page checks the arrows a visitor draws, then runs the reaction', 'desktop', async p => {
+  // Slow fonts must not move the drawing under someone's pointer.
+  await p.route('**/*.woff2', async r => { await new Promise(y => setTimeout(y, 1200)); await r.continue().catch(() => {}); });
+  await p.goto(BASE + '/', { waitUntil: 'commit' }); const say = p.locator('.lp-say'); await p.getByText('lone pair on oxygen').waitFor();
+  const at = (x, y) => p.evaluate(([x, y]) => { const q = new DOMPoint(x, y).matrixTransform(document.querySelector('.lp-sn2').getScreenCTM()); return [q.x, q.y]; }, [x, y]);
+  const drag = async (a, b) => { await p.mouse.move(...await at(...a)); await p.mouse.down(); await p.mouse.move(...await at(...b), { steps: 4 }); await p.mouse.up(); };
+  const O = [-242, -20], C = [0, 0], BOND = [60, 0], BR = [114, 0];
+  const before = await at(...C); await p.waitForTimeout(3000); const after = await at(...C);
+  assert.ok(Math.abs(before[1] - after[1]) < 32, `the drawing moved ${after[1] - before[1]}px`);
+  await drag(C, O); assert.match(await say.innerText(), /start where the electrons are/);
+  await drag(O, BR); assert.match(await say.innerText(), /^Not there/);
+  await drag(O, C); assert.match(await say.innerText(), /^Yes/);
+  await p.mouse.click(...await at(...BOND)); await p.mouse.click(...await at(...BR));   // tapping works too
+  await p.getByText('You made methanol').waitFor({ timeout: 8000 });
+  await p.locator('.lp-nav [data-lp-open]').click(); await p.locator('.lp-off .app').waitFor();
+});
 
 await Promise.all(tests);
 await browser.close(); server.close();
