@@ -282,10 +282,11 @@ class Editor{
     this.undoS=[];this.redoS=[];this.sel=new Set();this.hover=null;this.drag=null;this.preview='';
     host.innerHTML=`<div class="canvas-wrap"><div class="svg-scroll"><svg class="scheme-svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Structure drawing"><defs><pattern id="g-${block.id}" width="15" height="15" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".9" class="griddot"/></pattern></defs><rect width="100%" height="100%" fill="url(#g-${block.id})"/><g class="l-sel"></g><g class="l-content"></g><g class="l-hov"></g></svg></div><div class="resize" title="Drag to resize"></div></div>`;
     this.info=document.createElement('div');this.info.className='mol-info';this.info.hidden=true;host.appendChild(this.info);
-    const zb=document.createElement('div');zb.className='zoom';zb.innerHTML='<button data-z="-1" aria-label="Zoom out" title="Zoom out">−</button><span class="z-val">100%</span><button data-z="1" aria-label="Zoom in" title="Zoom in">+</button><button class="z-pan" aria-pressed="false" aria-label="Move around (scroll the drawing)" title="Move around" hidden>✋</button>';host.firstChild.appendChild(zb);{const vb=document.createElement('button');vb.className='val-badge';vb.hidden=true;vb.type='button';vb.onclick=()=>{if(!this.d.info){this.d.info=true;this.render();this.updateInfo();syncChem();App.noteChanged(this.note)}else toast(vb.title.split('\n')[0])};host.firstChild.appendChild(vb)}
-    this.zoom=1;zb.addEventListener('click',e=>{if(e.target.closest('.z-pan')){this.setPan(!this.pan);return}const b=e.target.closest('[data-z]');if(!b)return;const Z=[1,1.5,2,3];let i=Z.indexOf(this.zoom);i=Math.max(0,Math.min(Z.length-1,i+(+b.dataset.z)));this.setZoom(Z[i])});
-    this.wrap=host.firstChild;this.svg=host.querySelector('svg');this.gSel=host.querySelector('.l-sel');this.gC=host.querySelector('.l-content');this.gH=host.querySelector('.l-hov');
+    const zb=document.createElement('div');zb.className='zoom';zb.innerHTML='<button data-z="-1" aria-label="Zoom out" title="Zoom out">−</button><span class="z-val">100%</span><button data-z="1" aria-label="Zoom in" title="Zoom in">+</button><button class="z-pan" aria-pressed="false" aria-label="Move around (scroll the drawing)" title="Move around" hidden><span class="zp-d">✋</span><span class="zp-m">Move around</span></button>';host.firstChild.appendChild(zb);{const vb=document.createElement('button');vb.className='val-badge';vb.hidden=true;vb.type='button';vb.onclick=()=>{if(!this.d.info){this.d.info=true;this.render();this.updateInfo();syncChem();App.noteChanged(this.note)}else toast(vb.title.split('\n')[0])};host.firstChild.appendChild(vb)}
+    this.zoom=1;zb.addEventListener('click',e=>{if(e.target.closest('.z-pan')){this.setPan(!this.pan);if(isMob())App.setActive(this);return}const b=e.target.closest('[data-z]');if(!b)return;const Z=[1,1.5,2,3];let i=Z.indexOf(this.zoom);i=Math.max(0,Math.min(Z.length-1,i+(+b.dataset.z)));this.setZoom(Z[i])});
+    this.wrap=host.firstChild;if(isMob())this.setPan(false);this.svg=host.querySelector('svg');this.gSel=host.querySelector('.l-sel');this.gC=host.querySelector('.l-content');this.gH=host.querySelector('.l-hov');
     this.svg.addEventListener('pointerdown',e=>this.down(e));
+    this.svg.addEventListener('click',()=>{if(this.pan&&isMob())App.setActive(this)});
     this.svg.addEventListener('pointermove',e=>this.move(e));
     this.svg.addEventListener('pointerup',e=>this.up(e));
     this.svg.addEventListener('pointercancel',()=>{this.drag=null;this.preview='';this.overlay()});
@@ -297,8 +298,10 @@ class Editor{
     rz.addEventListener('pointerup',()=>{if(!this.rz)return;const ch=this.rz.h!==this.d.h;this.rz=null;if(ch)this.changed();else this.undoS.pop()});
     this.render();
   }
-  setZoom(z){this.zoom=z;this.svg.style.width=(z*100)+'%';this.svg.parentNode.classList.toggle('zoomed',z>1);this.svg.parentNode.style.aspectRatio=z>1?`${W}/${this.d.h}`:'';this.host.querySelector('.z-val').textContent=Math.round(z*100)+'%';this.host.querySelector('.z-pan').hidden=z<=1;if(z<=1)this.setPan(false)}
-  setPan(on){this.pan=on;this.wrap.classList.toggle('panning',on);const b=this.host.querySelector('.z-pan');b.setAttribute('aria-pressed',on);b.classList.toggle('on',on)}
+  setZoom(z){this.zoom=z;this.svg.style.width=(z*100)+'%';this.svg.parentNode.classList.toggle('zoomed',z>1);const m=isMob();this.svg.parentNode.style.aspectRatio=z>1?`${W}/${this.d.h*(m?Math.min(z,1.5):1)}`:'';this.host.querySelector('.z-val').textContent=Math.round(z*100)+'%';this.host.querySelector('.z-pan').hidden=z<=1&&!m;if(z<=1&&!m)this.setPan(false)}
+  // On a phone a finished drawing opens larger and scrolls with a finger. "Edit drawing", or picking a tool, switches to drawing.
+  phoneFit(){const b=bbox(this.d);if(!b)return;this.setZoom(1.5);this.setPan(true);requestAnimationFrame(()=>{const s=this.svg.parentNode,k=this.svg.clientWidth/W;s.scrollLeft=Math.max(0,b.x0*k-12)})}
+  setPan(on){this.pan=on;this.wrap.classList.toggle('panning',on);const b=this.host.querySelector('.z-pan');if(isMob()){const t=on?'Edit drawing':'Move around';b.hidden=false;b.querySelector('.zp-m').textContent=t;b.setAttribute('aria-label',t);b.title=t;b.removeAttribute('aria-pressed');return}b.setAttribute('aria-pressed',on);b.classList.toggle('on',on)}
   pt(e){const r=this.svg.getBoundingClientRect(),s=W/r.width;return{x:(e.clientX-r.left)*s,y:(e.clientY-r.top)*s}}
   render(){this.svg.setAttribute('viewBox',`0 0 ${W} ${this.d.h}`);this.svg.style.aspectRatio=`${W}/${this.d.h}`;this.gC.innerHTML=drawScheme(this.d,THEME);this.svg.classList.toggle('sel-mode',App.tool==='select');this.overlay();clearTimeout(this._infoT);this._infoT=setTimeout(()=>{if(this.d.info)this.updateInfo();else if(this.info&&!this.info.hidden)this.info.hidden=true;this.describe()},this.drag?400:150)}
   snap(){this.undoS.push(JSON.stringify(this.d));if(this.undoS.length>100)this.undoS.shift();this.redoS=[]}
@@ -3209,7 +3212,7 @@ function homeClick(e){
 const K=(...ks)=>ks.map(k=>`<kbd>${k}</kbd>`).join(' ');
 const KT=rows=>`<dl class="gd-keys">${rows.map(([k,d])=>`<dt>${k}</dt><dd>${d}</dd>`).join('')}</dl>`;
 const GUIDE=[
- {id:'start',t:'Getting started',h:`<p>The bar down the left edge has four sections, a Tools menu and an account menu:</p><ul><li><b>Home</b>: search everything, see what to study next and open recent notes.</li><li><b>Notes</b>: your notebook. Each note is a stack of <b>blocks</b>: text, structure drawings and sketches. Add blocks with the buttons at the bottom of a note.</li><li><b>Practice</b>: tabs for <b>Flashcards</b>, <b>Naming</b> (IUPAC lessons and quizzes), <b>Spectra</b> (IR, NMR and mass spectrometry), <b>Synthesis</b> problems and <b>Orbitals</b> (MO diagrams and 3D orbitals).</li><li><b>Classes</b>: join a class or set work for one.</li><li><b>Tools</b>: the reaction predictor, reaction library, mechanism practice, glossary and quick reference.</li><li>The <b>account button</b> at the bottom: sign in, Settings, Trash, this guide, What's new and the guided tour.</li></ul><p>New to Bondline? The <b>guided tour</b> (account menu → Take the tour) points at each of these in about a minute.</p><p>Everything saves automatically. The dot at the bottom of the sidebar shows where your notes are saved.</p><p>The toolbar at the top of a note changes with what you're doing: click in text for <b>text tools</b>, click a drawing for <b>structure tools</b>. You can also switch with the <b>Text</b> and <b>Structure</b> tabs at its left.</p>`},
+ {id:'start',t:'Getting started',h:`<p>The bar down the left edge has four sections, a Tools menu and an account menu:</p><ul><li><b>Home</b>: search everything, see what to study next and open recent notes.</li><li><b>Notes</b>: your notebook. Each note is a stack of <b>blocks</b>: text, structure drawings and sketches. Add blocks with the buttons at the bottom of a note.</li><li><b>Learn</b>: tabs for <b>Courses</b>, <b>Flashcards</b>, <b>Naming</b> (IUPAC lessons and quizzes), <b>Spectra</b> (IR, NMR and mass spectrometry), <b>Synthesis</b> problems and <b>Orbitals</b> (MO diagrams and 3D orbitals).</li><li><b>Classes</b>: join a class or set work for one.</li><li><b>Tools</b>: the reaction predictor, reaction library, mechanism practice, glossary and quick reference.</li><li>The <b>account button</b> at the bottom: sign in, Settings, Trash, this guide, What's new and the guided tour.</li></ul><p>New to Bondline? The <b>guided tour</b> (account menu → Take the tour) points at each of these in about a minute.</p><p>Everything saves automatically. The dot at the bottom of the sidebar shows where your notes are saved.</p><p>The toolbar at the top of a note changes with what you're doing: click in text for <b>text tools</b>, click a drawing for <b>structure tools</b>. You can also switch with the <b>Text</b> and <b>Structure</b> tabs at its left.</p>`},
  {id:'text',t:'Writing and formatting text',h:`<p>Click in a text block and the toolbar shows text tools.</p><ul><li><b>Style</b>: Normal text, Heading 1–3, Quote and Code. Headings appear in the “On this page” list beside long notes, on wide screens.</li><li><b>Font</b>: Serif, Sans, Rounded, Handwriting, Classic and Typewriter. Select text to change just that text, or click in a paragraph to change the whole paragraph.</li><li><b>A</b>: text colour and highlighter. Colours follow your colour scheme.</li><li><b>▣ Box</b>: callout boxes for a Key idea, Definition, Example, Watch out or Tip.</li><li><b>H₂O</b>: select text like CH3CO2H and press it to subscript the numbers.</li></ul><h3>Type to format</h3>${KT([['<code>#</code> + space','Heading 1 (<code>##</code> and <code>###</code> for smaller headings)'],['<code>-</code> + space','Bulleted list'],['<code>1.</code> + space','Numbered list'],['<code>&gt;</code> + space','Quote'],['<code>---</code> + space','Divider line'],['<code>$…$</code>','Inline equation'],['<code>$$…$$</code>','Equation on its own line']])}`},
  {id:'maths',t:'Equations and LaTeX',h:`<p>Type LaTeX between dollar signs and it turns into a typeset equation as soon as you type the closing <code>$</code>. Use <code>$$…$$</code> for an equation on its own line. Or press <b>∑x²</b> (${K('Ctrl','M')}) to write one with a live preview and a palette of symbols.</p><p>Click any equation to edit or delete it.</p><h3>Chemistry with \\ce</h3>${KT([['<code>\\ce{H2SO4}</code>','Formula with subscripts'],['<code>\\ce{SO4^2-}</code>','Ion charges'],['<code>\\ce{A + B -&gt; C}</code>','Reaction arrow'],['<code>\\ce{A &lt;=&gt; B}</code>','Equilibrium'],['<code>\\ce{A -&gt;[H+][heat] B}</code>','Conditions above and below the arrow']])}<h3>Common maths</h3>${KT([['<code>x^{2}</code>, <code>x_{i}</code>','Powers and subscripts'],['<code>\\frac{a}{b}</code>','Fraction'],['<code>\\sqrt{x}</code>','Square root'],['<code>\\Delta</code>, <code>\\alpha</code>, <code>\\pi</code>','Greek letters'],['<code>\\times</code>, <code>\\pm</code>, <code>\\approx</code>','×, ±, ≈'],['<code>\\ln</code>, <code>\\log_{10}</code>','Logarithms'],['<code>\\text{rate}</code>','Ordinary words inside an equation']])}`},
  {id:'draw',t:'Drawing structures',h:`<p>Press <b>Add drawing</b> and draw by hand straight away: bonds, letters, curly arrows, dots, charges, reaction arrows and short notes all become digital. Tap anything that was misread to correct it, and press <b>Done</b> to tidy it. The marker keeps your ink as you drew it.</p><p>You can also click a drawing and use the structure tools.</p><ul><li><b>Bonds</b>: click empty space to start a chain, or click an atom to grow from it. Drag to aim. Click a bond to cycle single, double and triple.</li><li><b>Rings</b>: click empty space to place one, or an atom or bond to fuse it.</li><li><b>Atoms</b>: pick an element, then click atoms. Type any label (like OMe or CO2Et) in the box.</li><li><b>Charges and lone pairs</b>: pick ⊕, ⊖ or •• and click atoms.</li><li><b>Select</b>: drag to select, then move, or press Delete.</li></ul><h3>Chemistry tools</h3><ul><li><b>Templates</b>: groups, rings, protecting groups, amino acids and reagents. Pick one, then click an atom to attach it.</li><li><b>Aa→</b>: type a name (IUPAC or common) to draw the structure.</li><li><b>C<sub>x</sub>H<sub>y</sub></b>: name, formula, molar mass and checks for every molecule.</li><li><b>R/S</b>: label stereocentres and E/Z double bonds.</li></ul>`},
@@ -4202,7 +4205,8 @@ function blockEl(b,n){
   else if(b.type==='cards'){const host=document.createElement('div');sec.appendChild(host);App.decks.push(new DeckEditor(b,host,n))}
   else if(b.type==='sketch'){const host=document.createElement('div');sec.appendChild(host);(App.sketches=App.sketches||[]).push(new Sketch(b,host,n))}
   else if(b.type==='diagram'){const host=document.createElement('div');sec.appendChild(host);if(window.BL_DIAG)BL_DIAG.editor(host,b.data,d=>{b.data=d;App.noteChanged(n)})}
-  else{const host=document.createElement('div');sec.appendChild(host);App.editors.push(new Editor(b,host,n))}
+  else{const host=document.createElement('div');sec.appendChild(host);const ed=new Editor(b,host,n);App.editors.push(ed);if(isMob())ed.phoneFit()}
+  if(isMob())sec.append(sec.querySelector('.block-tools'));  // under the block, so it never covers what you wrote
   return sec;
 }
 function openNoteKeep(n){const sc=$('#main').scrollTop;openNote(n.id);$('#main').scrollTop=sc}
@@ -7399,7 +7403,7 @@ function renderAcctMenu(){const u=FB&&FB.user,name=u?(u.displayName||u.email||'Y
   menuItem('settings',ico('<circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.4M12 18.8v2.4M21.2 12h-2.4M5.2 12H2.8M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7M18.5 18.5l-1.7-1.7M7.2 7.2L5.5 5.5"/>'),'Settings','Appearance, account, backups')}
 function menuGo(k){closeMenus();if(isMob())$('#side').classList.remove('open');
   ({predict:openPredictor,rxn:()=>openLibrary(),prac:()=>openPractice(),gloss:()=>openGlossary(),ref:()=>openRef(),cmd:openCmd,
-    learn:()=>{location.href='/learn/'},vlab:()=>{location.href='/lab/'},pracexam:()=>{location.href='/practical/'},nmrlab:()=>{location.href='/lab/nmr/'},toolkit:()=>{location.href='/toolkit/'},allchem:()=>{location.href='/chemistry/'},aa:()=>{location.href='/guides/amino-acids/'},
+    study:()=>setMode('study'),classes:()=>setMode('classes'),learn:()=>{location.href='/learn/'},vlab:()=>{location.href='/lab/'},pracexam:()=>{location.href='/practical/'},nmrlab:()=>{location.href='/lab/nmr/'},toolkit:()=>{location.href='/toolkit/'},allchem:()=>{location.href='/chemistry/'},aa:()=>{location.href='/guides/amino-acids/'},
     new:openWhatsNew,tour:startTour,guide:()=>openGuide(),trash:openTrash,settings:()=>openSettings(),signin:()=>openSettings('#setAcctSec')}[k]||(()=>{}))()}
 function syncAcctBtn(){const b=$('#acctBtn');if(!b)return;const u=FB&&FB.user,name=u?(u.displayName||u.email||''):'';
   b.querySelector('.ab-av').innerHTML=u?`<span class="acct-av sm">${esc((name.trim()[0]||'?').toUpperCase())}</span>`:ico('<circle cx="12" cy="8.5" r="3.6"/><path d="M4.8 20c.8-3.9 3.6-6 7.2-6s6.4 2.1 7.2 6"/>');
@@ -7485,7 +7489,7 @@ function h7Click(e){
 
 /* ---------- guided tour ---------- */
 const TR={on:false,i:0,steps:[],ring:null,card:null,blk:[],raf:0,last:'',tgt:null,wait:0};
-function tourSteps(){const drawer=()=>{if(isMob())$('#side').classList.add('open')},noDrawer=()=>{if(isMob())$('#side').classList.remove('open')};
+function tourSteps(){const noDrawer=()=>{if(isMob())$('#side').classList.remove('open')},drawer=noDrawer;
   const home=()=>{noDrawer();if(App.mode!=='home')setMode('home');$('#main').scrollTop=0};
   const inNote=()=>{noDrawer();if(App.mode!=='notes'||!App.cur){const n=App.notes.find(x=>x.id==='lib-hybrid')||App.notes.find(x=>x.example)||App.notes[0];setMode('notes');if(n)openNote(n.id)}};
   return[
@@ -7496,10 +7500,10 @@ function tourSteps(){const drawer=()=>{if(isMob())$('#side').classList.add('open
   {sel:'#blocks',t:'Write and draw on one page',b:'A note is a stack of blocks: text with formulas and maths, structure drawings with curly arrows, sketches and flashcards. Click a drawing to get the structure tools.',prep:inNote,fit:'top'},
   {sel:'#addbar',t:'Add a block',b:'Add text, a drawing, a sketch, flashcards, a reaction or a picture with these buttons at the end of every note.',prep:inNote},
   {sel:'#presentBtn',t:'Present your note',b:'Lecture mode shows the note as slides and reveals curly arrows one click at a time. Export, next to it, makes a PDF or a PowerPoint.',prep:inNote},
-  {sel:'#railPractice',t:'Practice',b:'Click Practice.',click:true,prep:drawer},
+  {sel:'#railPractice',t:'Learn',b:'Click Learn.',click:true,prep:drawer},
   {sel:'#pxTabs',t:'Eight ways to practise',b:'Courses (IChO, Cambridge A Level and STPM), flashcards, IUPAC naming, stereochemistry, spectra, synthesis problems, orbitals and Progress, where you can see your weak spots and take a mock exam. Bondline remembers which tab you used last.',prep:()=>{noDrawer();if(!PX_MODES.includes(App.mode))setMode(v17ls('bondline.px')||'naming')}},
   {sel:'#railTools',t:'Tools',b:'Click Tools.',click:true,prep:()=>{closeMenus();drawer()}},
-  {sel:'#toolsMenu',t:'Chemistry tools',b:'Predict the product of a reaction, browse the reaction library, practise mechanisms, look up a term or open the reference tables.',prep:()=>{if(MENU.open!==$('#toolsMenu')){drawer();renderToolsMenu();toggleMenu($('#toolsMenu'),$('#railTools'))}},done:closeMenus},
+  {sel:'#toolsMenu',t:'Chemistry tools',b:'Predict the product of a reaction, browse the reaction library, practise mechanisms, look up a term or open the reference tables.',prep:()=>{if(MENU.open!==$('#toolsMenu')){drawer();renderToolsMenu();toggleMenu($('#toolsMenu'),isMob()?$('#mbar [data-mb="tools"]'):$('#railTools'))}},done:closeMenus},
   {sel:'.modes [data-mode="classes"]',t:'Classes',b:'Lecturers set work and see each student’s scores. Students join with a code from their lecturer.',prep:()=>{closeMenus();drawer()}},
   {sel:'#acctBtn',t:'Account, settings and help',b:'Sign in to sync your notes, change the look in Settings, find deleted notes in Trash, read what’s new, or take this tour again.',prep:()=>{closeMenus();drawer()}},
   {center:true,t:'You’re all set',b:'That’s everything you need to start. Your notes save as you type.',end:true,prep:()=>{noDrawer();closeMenus()}}]}
@@ -7515,7 +7519,9 @@ function endTour(done){if(!TR.on)return;TR.on=false;cancelAnimationFrame(TR.raf)
   document.documentElement.classList.remove('tr-active');const L=TR.layer;TR.layer=null;if(L){L.classList.add('out');setTimeout(()=>L.remove(),260)}
   if(TR.kind==='wn'){v17ls('bondline.wnTour',APP_VER);v17ls('bondline.seenVer',APP_VER);try{syncAcctBtn()}catch(e){}}else v17ls('bondline.tourDone',done?'1':'skip');try{localStorage.setItem('bondline.welcomed','1')}catch(e){}
   if(done!==null&&App.mode==='home')renderHome()}
-function trTarget(s){if(!s.sel)return null;for(const el of document.querySelectorAll(s.sel)){const r=el.getBoundingClientRect();if(r.width>2&&r.height>2&&getComputedStyle(el).visibility!=='hidden')return el}return null}
+// On a phone the side rail is replaced by the bottom bar, so the tour points there instead.
+const TR_MOB={'#railPractice':'practice','#railTools':'tools','#acctBtn':'acct','.modes [data-mode="classes"]':'acct'};
+function trTarget(s){if(!s.sel)return null;const mb=isMob()&&TR_MOB[s.sel];for(const el of document.querySelectorAll(mb?`#mbar [data-mb="${mb}"]`:s.sel)){const r=el.getBoundingClientRect();if(r.width>2&&r.height>2&&getComputedStyle(el).visibility!=='hidden')return el}return null}
 function trShow(i,dir){const prev=TR.steps[TR.i];if(prev&&prev.done&&i!==TR.i)prev.done();
   TR.i=i;const s=TR.steps[i];cancelAnimationFrame(TR.raf);clearTimeout(TR.wait);TR.tgt=null;TR.card.classList.add('swap');
   try{s.prep&&s.prep()}catch(e){console.warn(e)}
@@ -7593,7 +7599,7 @@ function wireV17(){
   /* tour replaces the old step-through dialog */
   openWelcome=startTour;
   /* command palette */
-  { const _ci=cmdItems;cmdItems=function(){const I=_ci();I.push({label:'What’s new',kind:'Help',fn:openWhatsNew,kw:'update log changelog version release notes'},{label:'Take the guided tour',kind:'Help',fn:startTour,kw:'tour walkthrough help onboarding'},{label:'Go to Practice',kind:'Go to',fn:()=>setMode('practice'),kw:'flashcards naming spectra synthesis orbitals'},{label:'Go to Synthesis',kind:'Go to',fn:()=>setMode('synth'),kw:'synthesis problems'},{label:'Go to Classes',kind:'Go to',fn:()=>setMode('classes'),kw:'class lecturer students'});return I} }
+  { const _ci=cmdItems;cmdItems=function(){const I=_ci();I.push({label:'What’s new',kind:'Help',fn:openWhatsNew,kw:'update log changelog version release notes'},{label:'Take the guided tour',kind:'Help',fn:startTour,kw:'tour walkthrough help onboarding'},{label:'Go to Learn',kind:'Go to',fn:()=>setMode('course'),kw:'practice courses flashcards naming spectra synthesis orbitals'},{label:'Go to Synthesis',kind:'Go to',fn:()=>setMode('synth'),kw:'synthesis problems'},{label:'Go to Classes',kind:'Go to',fn:()=>setMode('classes'),kw:'class lecturer students'});return I} }
   /* account chip follows sign-in */
   { const _sa=syncAcctChip;syncAcctChip=function(){_sa();syncAcctBtn()} }
   if(!v17ls('bondline.seenVer')){const existing=v17ls('bondline.welcomed')||App.notes.some(n=>!n.example);if(!existing)v17ls('bondline.seenVer',APP_VER);else v17ls('bondline.seenVer','16')}
@@ -7601,7 +7607,7 @@ function wireV17(){
   if(App.mode==='home')renderHome();
 }
 function v17AfterBoot(){syncAcctBtn();syncPractice();
-  if(wnUnseen()&&!new URLSearchParams(location.search).has('bltest'))setTimeout(()=>{if(!TR.on&&$('#hello').hidden)toastAction('Bondline has been updated','See what’s new',openWhatsNew);setTimeout(()=>{const t=$('#toast');if(t&&t.querySelector('.toast-btn'))t.hidden=true},9000)},1600)}
+  if(wnUnseen()&&!new URLSearchParams(location.search).has('bltest'))offerUpdate('Bondline has been updated','See what’s new',openWhatsNew,9000)}
 
 /* ---------- v18: Progress (weak spots), mock exams, Bondline Pro ---------- */
 const V18_Q=new URLSearchParams(location.search);
@@ -10575,11 +10581,21 @@ async function act22flush(force,keepalive){
   ACT22.busy=false;
 }
 
+/* ---------- one message at a time ---------- */
+// True while someone is answering questions or another message is up. Nothing uninvited appears then.
+function msgBusy(){const t=$('#toast'),q=document.querySelector('#main .qz-top');
+  return!!((q&&q.offsetParent)||App.mode==='notes'||document.body.classList.contains('sk-lock')||(typeof TR!=='undefined'&&TR.on)||!$('#hello').hidden||document.querySelector('.scrim:not([hidden]),.ach-pop.on')||($('#bxHeard')||t).getClientRects().length||(t&&!t.hidden))}
+function annUp(){const a=$('#bxAnn');return!!(a&&a.offsetParent)}
+// The "updated" message is offered once per version, on Home only. The dot on Account stays until What's new is read.
+function offerUpdate(msg,label,fn,ms){setTimeout(()=>{if(v17ls('bondline.updSeen')===APP_VER||App.mode!=='home'||annUp()||msgBusy())return;
+  v17ls('bondline.updSeen',APP_VER);toastAction(msg,label,fn);clearTimeout(toastT);
+  const t=$('#toast'),msgEl=t.firstChild,off=()=>{mo.disconnect();if(t.firstChild===msgEl)t.hidden=true},mo=new MutationObserver(off);mo.observe($('#homePage'),{attributes:true,attributeFilter:['hidden']});toastT=setTimeout(off,ms)},1800)}
+
 /* ---------- "How did you find Bondline?" (optional, asked once) ---------- */
 const HEARD_OPTS=[['instagram','Instagram'],['tiktok','TikTok'],['youtube','YouTube'],['search','Google or another search'],['friend','A friend or classmate'],['teacher','A teacher or lecturer'],['reddit','Reddit'],['other','Somewhere else']];
 function heard22maybe(tries){
   if(v17ls('bondline.heard')||!x22statsOn())return;const d=act22();if(d.sess<2&&!FB.user)return;
-  setTimeout(()=>{if(v17ls('bondline.heard'))return;const busy=document.querySelector('.scrim:not([hidden])')||(typeof TR!=='undefined'&&TR.on)||document.body.classList.contains('sk-lock')||!['home','notes'].includes(App.mode);
+  setTimeout(()=>{if(v17ls('bondline.heard'))return;const busy=App.mode!=='home'||annUp()||msgBusy();
     if(busy){if((tries||0)<5)heard22maybe((tries||0)+1);return}heard22show()},(tries?40000:25000));
 }
 function heard22show(){
@@ -10610,6 +10626,7 @@ function ann22show(a){
   const old=$('#bxAnn');if(old)old.remove();
   if(!a||!a.on||!a.text)return;if(a.until&&Date.now()>a.until)return;
   const id=String(a.id||a.text).slice(0,60);if(v17ls('bondline.annX')===id)return;
+  {const t=$('#toast');if(t&&!t.hidden&&t.querySelector('.toast-btn')){setTimeout(()=>ann22show(a),2000);return}}  // one at a time
   const kind=['info','new','warn','party'].includes(a.kind)?a.kind:'info',href=ann22link(a);
   const el=document.createElement('div');el.id='bxAnn';el.className='bx-ann k-'+kind;el.setAttribute('role','status');
   el.innerHTML=`<span class="bx-ann-i">${ico(ANN_ICONS[kind])}</span><span class="bx-ann-t">${esc(String(a.text).slice(0,280))}</span>${href?`<a class="bx-ann-a" href="${esc(href.startsWith('app:')?'#':href)}" data-ann="${esc(href)}"${/^https:/.test(href)?' target="_blank" rel="noopener"':''}>${esc(String(a.linkText||'Take a look').slice(0,40))}</a>`:''}<button class="bx-ann-x" aria-label="Dismiss"><svg viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>`;
@@ -12928,7 +12945,8 @@ function achCheck(){if(!App.quiz||!App.quiz.q)return;let S;try{S=achStats()}catc
   for(const[id,,t,,test]of ACH){if(A.got[id])continue;const[c,n]=test(S);if(c>=n){A.got[id]=Date.now();fresh.push(t)}}
   // The first check after updating only records what's already been earned, so nobody gets a pile of old badges at once.
   const first=!A.flags.seeded||RX.silent;RX.silent=false;if(!A.flags.seeded)A.flags.seeded=1;if(!fresh.length&&!first)return;achPut(A);if(!first&&fresh.length)achPop(fresh)}
-function achPop(list){let el=$('#achPop');if(!el){el=document.createElement('button');el.id='achPop';el.className='ach-pop';el.type='button';el.addEventListener('click',()=>{el.classList.remove('on');openAch()});document.body.appendChild(el)}
+let achQ=[],achQT=0;
+function achPop(list){achQ.push(...list);clearTimeout(achQT);if(msgBusy()){achQT=setTimeout(()=>achPop([]),2000);return}list=achQ;achQ=[];if(!list.length)return;let el=$('#achPop');if(!el){el=document.createElement('button');el.id='achPop';el.className='ach-pop';el.type='button';el.addEventListener('click',()=>{el.classList.remove('on');openAch()});document.body.appendChild(el)}
   const id=ACH.find(a=>a[2]===list[0]);el.innerHTML=`<span class="ach-t sm">${esc(id?id[1]:'★')}</span><span><small>Achievement unlocked</small><b>${esc(list[0])}${list.length>1?` and ${list.length-1} more`:''}</b></span>`;
   el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),5000);try{skAC();skSfx('streak')}catch(e){}}
 function openAch(){closeMenus();if(isMob())$('#side').classList.remove('open');achCheck();const B=v30Modal('achScrim','Your progress','Achievements','ach-m'),A=achGet(),S=achStats(),n=ACH.filter(a=>A.got[a[0]]).length;
@@ -13145,7 +13163,7 @@ const MB_ICO={home:'<path d="M4 10.8L12 4.5l8 6.3V19.5h-5.2v-5h-5.6v5H4z"/>',not
   acct:'<circle cx="12" cy="8.5" r="3.6"/><path d="M4.8 20c.8-3.9 3.6-6 7.2-6s6.4 2.1 7.2 6"/>'};
 function mbBuild(){if($('#mbar'))return;const app=document.querySelector('.app');if(!app)return;
   const n=document.createElement('nav');n.id='mbar';n.className='mbar';n.setAttribute('aria-label','Sections');
-  n.innerHTML=[['home','Home'],['notes','Notes'],['practice','Practice'],['tools','Tools'],['acct','Account']].map(([k,l])=>
+  n.innerHTML=[['home','Home'],['notes','Notes'],['practice','Learn'],['tools','Tools'],['acct','Account']].map(([k,l])=>
     `<button type="button" class="mb-b" data-mb="${k}"${k==='tools'?' aria-haspopup="menu" aria-expanded="false" aria-controls="toolsMenu"':k==='acct'?' aria-haspopup="menu" aria-expanded="false" aria-controls="acctMenu"':''}><span class="mb-i"><svg viewBox="0 0 24 24" aria-hidden="true">${MB_ICO[k]}</svg></span><span class="mb-l">${l}</span><i class="mb-dot" aria-hidden="true"></i></button>`).join('');
   n.addEventListener('click',e=>{const b=e.target.closest('[data-mb]');if(!b)return;const k=b.dataset.mb;
     if(k==='home'||k==='notes'){closeMenus();setMode(k)}
@@ -13735,8 +13753,8 @@ CHANGELOG.unshift({v:'35',d:'20 November 2026',t:'Full syllabus checklists',item
 
   // ----- the "what's new" tour (reuses the guided tour engine; steps on other pages open them or show a preview) -----
   function wnTourSteps(){
-    const drawer=()=>{if(isMob())$('#side').classList.add('open')},noDrawer=()=>{if(isMob())$('#side').classList.remove('open')};
-    const tools=()=>{if(MENU.open!==$('#toolsMenu')){drawer();renderToolsMenu();toggleMenu($('#toolsMenu'),$('#railTools'))}};
+    const noDrawer=()=>{if(isMob())$('#side').classList.remove('open')},drawer=noDrawer;
+    const tools=()=>{if(MENU.open!==$('#toolsMenu')){drawer();renderToolsMenu();toggleMenu($('#toolsMenu'),isMob()?$('#mbar [data-mb="tools"]'):$('#railTools'))}};
     const prog=()=>{closeMenus();noDrawer();if(App.mode!=='progress')setMode('progress');$('#main').scrollTop=0};
     return[
     {center:true,t:'What’s new in Bondline',b:'A short walk through the latest updates: drawing by hand, guides in the lab, every branch of chemistry, new tools and more. Use the arrow keys or the buttons; skip whenever you like.',next:'Show me around',prep:()=>{closeMenus();noDrawer()}},
@@ -13770,7 +13788,7 @@ CHANGELOG.unshift({v:'35',d:'20 November 2026',t:'Full syllabus checklists',item
   {const _ab=v17AfterBoot;v17AfterBoot=function(){const seen=v17ls('bondline.seenVer');
     if(!seen||seen===APP_VER||v17ls('bondline.wnTour')===APP_VER||V18_Q.has('bltest'))return _ab();
     syncAcctBtn();syncPractice();
-    setTimeout(()=>{if(TR.on||!$('#hello').hidden||document.querySelector('.scrim:not([hidden])'))return;toastAction('Bondline has been updated: draw mechanisms by hand, guides in the lab and more','Show me around',startWnTour);clearTimeout(toastT);toastT=setTimeout(()=>{const t=$('#toast');if(t)t.hidden=true},12000)},1800)}}
+    offerUpdate('Bondline has been updated: draw mechanisms by hand, guides in the lab and more','Show me around',startWnTour,12000)}}
   {const _ow=openWhatsNew;openWhatsNew=function(){_ow();const B=$('#wnBody');if(B&&!B.querySelector('.wn-tour'))B.insertAdjacentHTML('afterbegin','<div class="wn-tour"><div><b>Show me around</b><span>A step-by-step tour of what’s new, pointing at the real buttons.</span></div><button class="btn primary" data-v46tour>Start the tour</button></div>')}}
   document.addEventListener('click',e=>{if(e.target.closest('[data-v46tour]'))startWnTour()});
   {const _am=renderAcctMenu;renderAcctMenu=function(){_am();const m=$('#acctMenu'),t=m&&m.querySelector('[data-mi="tour"]');if(t&&!m.querySelector('[data-mi="wntour"]'))t.insertAdjacentHTML('beforebegin',menuItem('wntour',ico('<path d="M4 18.5l5-5 3.5 3.5L20 9.5"/><path d="M15.5 9.5H20V14"/>'),'Show me around','A tour of what’s new in Bondline',v17ls('bondline.wnTour')!==APP_VER?'<i class="v7-dot" aria-label="new"></i>':''))}}
@@ -14075,8 +14093,10 @@ CHANGELOG.unshift({v:'48',d:'21 December 2026',t:'Smart review, a starting point
     m.querySelectorAll('.v7-mi').forEach(x=>{I[x.dataset.mi]=x;x.remove();if(NAMES[x.dataset.mi]){const b=x.querySelector('b');if(b.firstChild)b.firstChild.nodeValue=NAMES[x.dataset.mi]}});
     m.querySelectorAll('.v7-msep').forEach(x=>x.remove());
     const box=(id,html)=>{const d=document.createElement('div');d.dataset.sub=id;d.innerHTML=html;d.hidden=id!==sub;m.appendChild(d);return d},put=(d,L)=>L.forEach(k=>{if(I[k]){d.appendChild(I[k]);delete I[k]}});
-    const main=box('','');put(main,['settings','pro','new']);main.insertAdjacentHTML('beforeend',row('help','Help and feedback','v49-more')+row('more','More','v49-more'));
-    delete I.streak;delete I.bondle;                       // both are on Home and in the side bar
+    const main=box('','');
+    if(isMob()){put(main,['streak','bondle']);main.insertAdjacentHTML('beforeend',menuItem('study',ico('<circle cx="12" cy="13" r="7.5"/><path d="M12 9v4l2.5 2M9.5 3h5"/>'),'Study planner','')+menuItem('classes',ico('<path d="M3 9.5L12 5l9 4.5-9 4.5z"/><path d="M7 11.8V16c0 1.5 2.3 2.8 5 2.8s5-1.3 5-2.8v-4.2"/>'),'Classes',''))}
+    put(main,['settings','pro','new']);main.insertAdjacentHTML('beforeend',row('help','Help and feedback','v49-more')+row('more','More','v49-more'));
+    delete I.streak;delete I.bondle;                       // on a computer both are on Home and in the side bar
     put(box('help',row('','Help and feedback','v49-back')),['guide','tour','wntour','feedback']);
     const mo=box('more',row('','More','v49-back'));put(mo,['admin','plan','ach','trash','redeem','giftpro']);put(mo,Object.keys(I));
     const h=m.querySelector('.v7-acct');if(h)h.hidden=!!sub}}
@@ -14348,6 +14368,11 @@ function coHold(f,course){const L=window.BL_LATE;if(!L||L.done)return f();const 
   lateDo(()=>{if(n===coHeld&&(App.mode===m||course&&App.mode==='course'))f()})}
 {const _u=coUnit,_s=coStart,_q=coSQRun,_h=coHome,_p=coPick;coUnit=id=>coHold(()=>_u(id),true);coStart=cfg=>coHold(()=>_s(cfg),true);coSQRun=k=>coHold(()=>_q(k),true);
   coHome=function(){coHeld++;return _h.apply(this,arguments)};coPick=function(){coHeld++;return _p.apply(this,arguments)}}
+
+/* Phones: the bottom bar is the only way between sections. The side panel is just the list for this section, named after it. */
+{const b=$('#openSide'),t=$('#pnTitle'),name=()=>{const n=t.textContent.trim()||'Menu';if(b.lastChild.textContent!==n){[...b.childNodes].forEach(x=>{if(x.nodeType===3)x.remove()});b.append(n)}};
+  new MutationObserver(name).observe(t,{childList:true,characterData:true,subtree:true});name();
+  document.addEventListener('click',e=>{if(e.target.closest('[data-tool]')&&isMob()&&App.active&&App.active.pan)App.active.setPan(false)})}
 
 boot().then(()=>{try{tryClaim()}catch(e){console.warn(e)}try{const q=new URLSearchParams(location.search);if(q.has('papers')){const c=q.get('papers');setTimeout(()=>ppOpen(COURSES[c]?c:''),300);history.replaceState(null,'',location.pathname+'?app')}}catch(e){}v16DeepLinks();v17AfterBoot();v18AfterBoot();v19AfterBoot();v21AfterBoot();v22AfterBoot();v24AfterBoot();v25AfterBoot();v26AfterBoot();v27AfterBoot()});
 })();
