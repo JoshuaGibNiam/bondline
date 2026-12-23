@@ -134,10 +134,14 @@ test('phone navigation: one bar, and everything from the old rail is reachable',
 });
 
 test('the landing page checks the arrows a visitor draws, then runs the reaction', 'desktop', async p => {
+  // Slow fonts must not move the drawing under someone's pointer.
+  await p.route('**/*.woff2', async r => { await new Promise(y => setTimeout(y, 1200)); await r.continue().catch(() => {}); });
   await p.goto(BASE + '/', { waitUntil: 'commit' }); const say = p.locator('.lp-say'); await p.getByText('lone pair on oxygen').waitFor();
   const at = (x, y) => p.evaluate(([x, y]) => { const q = new DOMPoint(x, y).matrixTransform(document.querySelector('.lp-sn2').getScreenCTM()); return [q.x, q.y]; }, [x, y]);
   const drag = async (a, b) => { await p.mouse.move(...await at(...a)); await p.mouse.down(); await p.mouse.move(...await at(...b), { steps: 4 }); await p.mouse.up(); };
   const O = [-242, -20], C = [0, 0], BOND = [60, 0], BR = [114, 0];
+  const before = await at(...C); await p.waitForTimeout(3000); const after = await at(...C);
+  assert.ok(Math.abs(before[1] - after[1]) < 32, `the drawing moved ${after[1] - before[1]}px`);
   await drag(C, O); assert.match(await say.innerText(), /start where the electrons are/);
   await drag(O, BR); assert.match(await say.innerText(), /^Not there/);
   await drag(O, C); assert.match(await say.innerText(), /^Yes/);
