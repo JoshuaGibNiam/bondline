@@ -37,7 +37,11 @@ function blGraph(smi){
 function blScheme(d){
   const res=analyseDrawing(d).filter(r=>r.m.atoms.length);if(!res.length)return{err:'Nothing recognised yet.'};
   const one=r=>{let tidy=null,svg='';try{tidy=smilesToScheme(r.smiles);svg=smilesSVG(r.smiles,1.35,'')}catch(e){}
-    return{smiles:r.smiles||null,name:r.name?r.name.name:null,common:r.name?r.name.common:null,nameErr:r.nameErr||null,formula:r.formula.text,mass:r.formula.mass,issues:r.issues.map(i=>i.msg),tidy,svg}};
+    return{smiles:r.smiles||null,name:r.name?r.name.name:null,common:r.name?r.name.common:null,nameErr:r.nameErr||null,formula:r.formula.text,mass:r.formula.mass,charge:r.formula.charge||0,issues:r.issues.map(i=>i.msg),tidy,svg}};
   return{parts:res.map(one)};
 }
-window.BondlineChem={scheme:blScheme,input:blInput,analyse:blAnalyse,graph:blGraph,parseSmiles:parseSmiles,version:'150'};
+/* The drawing itself (arrows, notes and all) as SVG markup, for the pen pad. */
+const BLPAL={ink:'#121a24',curl:'#c4313a',a2:'#0b7d72',font:'Arial, Helvetica, sans-serif'};
+function blDraw(d){return drawScheme(d,BLPAL)}
+function blSVG(d){const b=bbox(d);if(!b)return'';const p=14,w=Math.ceil(b.w+2*p),h=Math.ceil(b.h+2*p);return'<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+f(b.x-p)+' '+f(b.y-p)+' '+w+' '+h+'" width="'+w+'" height="'+h+'">'+drawScheme(d,BLPAL)+'</svg>'}
+window.BondlineChem={draw:blDraw,svg:blSVG,textW:t=>textW(t,FS),scheme:blScheme,input:blInput,analyse:blAnalyse,graph:blGraph,parseSmiles:parseSmiles,version:'152'};

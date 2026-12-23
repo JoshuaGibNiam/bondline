@@ -1,4 +1,4 @@
-/* Bondline sketch to structure (v1.50) */
+/* Bondline sketch to structure (v1.52) */
 .dw{--dl:#d8dfe8;--dm:#5a6878;--di:#121a24;--db:#1f5fd1;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(260px,1fr);gap:16px;color:var(--di);font-family:"Bricolage Grotesque",system-ui,sans-serif}
 .dw *{box-sizing:border-box}
 .dw-pad{position:relative;border:1px solid var(--dl);border-radius:4px;background:#fff;overflow:hidden}
@@ -18,7 +18,7 @@
 .dw-out .m{color:var(--dm);font-size:14px}
 .dw-out .w{color:#b3261e}
 .dw-act{display:flex;flex-direction:column;gap:6px;margin-top:12px}
-.dw-pop{position:absolute;z-index:5;display:flex;flex-wrap:wrap;gap:5px;max-width:252px;background:#fff;border:1px solid #b8c3d2;border-radius:4px;box-shadow:0 8px 24px rgba(10,15,23,.16);padding:8px}
+.dw-pop{position:absolute;z-index:5;display:flex;flex-wrap:wrap;gap:5px;max-width:290px;background:#fff;border:1px solid #b8c3d2;border-radius:4px;box-shadow:0 8px 24px rgba(10,15,23,.16);padding:8px}
 .dw-pop button{padding:6px 9px;min-width:40px;min-height:38px}
 .dw-pop .t{width:100%;font-size:13px;color:var(--dm)}
 .dw-ov{position:fixed;inset:0;z-index:9999;background:rgba(10,15,23,.55);display:flex;align-items:center;justify-content:center;padding:14px;-webkit-user-select:none;user-select:none;touch-action:auto}
@@ -27,3 +27,7 @@
 .dw-ov .hd button{font:600 14.5px "Bricolage Grotesque",system-ui,sans-serif;border:1px solid #d8dfe8;border-radius:4px;background:#fff;color:#121a24;padding:9px 14px;cursor:pointer}
 @media (max-width:760px){.dw{grid-template-columns:1fr;gap:10px}.dw-pad svg{height:46vh}.dw-ov{padding:0;align-items:stretch}.dw-ov .bx{border-radius:0;max-height:100dvh;padding:12px}.dw-out .tidy{min-height:90px}.dw-out .tidy svg{max-height:150px}}
 .dw [hidden]{display:none!important}
+.dw-hint b{display:block;color:#121a24;font-size:18px;margin-bottom:2px}
+.dw-pop label{display:block;width:100%;font-size:13px}
+.dw-pop input{display:block;width:100%;font:inherit;font-size:16px;margin-top:4px;padding:8px 10px;border:1px solid #b8c3d2;border-radius:4px}
+.dw-out .m b{color:#121a24}

@@ -24,6 +24,15 @@ function segsSVG(segs,fs){let o='',cur=0;for(const g of segs){const tg=g.k==='su
 function textW(t,fs){let w=0;for(const g of chemSegs(t||''))for(const c of g.t){const k=g.k?.72:1;w+=fs*k*(/[A-Z]/.test(c)?(c==='I'?.3:/[MW]/.test(c)?.82:.67):/[a-z]/.test(c)?(/[ilj]/.test(c)?.24:/[mw]/.test(c)?.78:.52):/\d/.test(c)?.56:c===' '?.28:.55)}return w}
 const VAL={C:4,Si:4,N:3,P:3,B:3,O:2,S:2,F:1,Cl:1,Br:1,I:1,H:1};
 function emptyScheme(h=240){return{h,atoms:[],bonds:[],arrows:[],curls:[],texts:[]}}
+function cleanScheme(d){const num=v=>Number.isFinite(+v)?Math.max(-5000,Math.min(5000,+v)):0,str=(v,n)=>String(v==null?'':v).slice(0,n),ids=new Set();
+  d.atoms=(Array.isArray(d.atoms)?d.atoms:[]).slice(0,2000).filter(a=>a&&a.id!=null).map(a=>{const o={id:str(a.id,40),x:num(a.x),y:num(a.y),el:str(a.el||'C',16).replace(/[<>"&]/g,'')||'C'};if(a.charge)o.charge=Math.max(-4,Math.min(4,Math.round(+a.charge)||0));if(a.lp)o.lp=Math.max(0,Math.min(3,Math.round(+a.lp)||0));if(a.rad)o.rad=Math.max(0,Math.min(2,Math.round(+a.rad)||0));if(a.show)o.show=true;ids.add(o.id);return o});
+  d.bonds=(Array.isArray(d.bonds)?d.bonds:[]).slice(0,4000).filter(b=>b&&ids.has(String(b.a))&&ids.has(String(b.b))).map(b=>{const o={id:str(b.id,40),a:String(b.a),b:String(b.b),order:[1,2,3].includes(+b.order)?+b.order:1};if(b.stereo==='wedge'||b.stereo==='hash')o.stereo=b.stereo;return o});
+  d.texts=(Array.isArray(d.texts)?d.texts:[]).slice(0,500).map(t=>({id:str(t.id,40),x:num(t.x),y:num(t.y),text:str(t.text,300)}));
+  d.arrows=(Array.isArray(d.arrows)?d.arrows:[]).slice(0,200).map(a=>({id:str(a.id,40),kind:['arr','eq','res','retro'].includes(a.kind)?a.kind:'arr',x1:num(a.x1),y1:num(a.y1),x2:num(a.x2),y2:num(a.y2),above:str(a.above,200),below:str(a.below,200)}));
+  d.curls=(Array.isArray(d.curls)?d.curls:[]).slice(0,300).filter(c=>c&&c.from&&c.to);
+  if(Array.isArray(d.inks)&&d.inks.length)d.inks=d.inks.slice(0,300).filter(q=>q&&Array.isArray(q.p)&&q.p.length>3).map(q=>({id:str(q.id,40),p:q.p.slice(0,1600).map(num)}));else delete d.inks;
+  return d}
+function normScheme(d){d=cleanScheme(d||{});d.h=Math.max(120,Math.min(1200,+d.h||240));for(const k of['atoms','bonds','arrows','curls','texts'])if(!Array.isArray(d[k]))d[k]=[];return d}
 const getAtom=(d,id)=>d.atoms.find(a=>a.id===id);
 const bondsOf=(d,id)=>d.bonds.filter(b=>b.a===id||b.b===id);
 const other=(b,id)=>b.a===id?b.b:b.a;
@@ -57,7 +66,7 @@ function hCount(a,bsum){
   let v=VAL[a.el];if(v==null)return 0;const c=a.charge||0;
   if(a.el==='C'||a.el==='Si')v=c?3:4;else if(a.el==='B')v=c===-1?4:c===1?2:3;
   else if(['N','O','S','P'].includes(a.el))v=v+c;else v=v-Math.abs(c);
-  return Math.max(0,v-bsum);
+  return Math.max(0,v-bsum-(a.rad||0));
 }
 function labelInfo(a,bonds,amap){
   const nb=bonds.map(b=>amap[other(b,a.id)]).filter(Boolean);
@@ -114,6 +123,11 @@ function atomSVG(a,ctx,P){
       s+=`<circle cx="${f(px-sn*2.3)}" cy="${f(py+c*2.3)}" r="1.25" style="fill:${P.ink}"/><circle cx="${f(px+sn*2.3)}" cy="${f(py-c*2.3)}" r="1.25" style="fill:${P.ink}"/>`;
     }
   }
+  if(a.rad){
+    const lpA=a.lp?freeAngles(occ,Math.min(3,a.lp)):[];
+    for(const ang of freeAngles([...occ,...lpA],Math.min(2,a.rad))){const c=Math.cos(ang),sn=Math.sin(ang);let r=7;if(l){const rx=l.aw/2+4.5,ry=10;r=1/Math.sqrt((c/rx)**2+(sn/ry)**2)}
+      s+=`<circle cx="${f(a.x+c*r)}" cy="${f(a.y+sn*r)}" r="1.7" style="fill:${P.ink}"/>`}
+  }
   return s;
 }
 function arrowSVG(ar,P){
@@ -138,6 +152,7 @@ function curlSVG(d,c,P){
   return o;
 }
 function textSVG(t,P){return`<text x="${f(t.x)}" y="${f(t.y)}" style="fill:${P.ink};font-size:${FS}px;font-family:${P.font}">${segsSVG(chemSegs(t.text),FS)}</text>`}
+function inkSVG(q,P){const p=q.p;let s='M'+f(p[0])+' '+f(p[1]);if(p.length<=4)s+='L'+f(p[2])+' '+f(p[3]);else{for(let i=2;i<p.length-2;i+=2)s+='Q'+f(p[i])+' '+f(p[i+1])+' '+f((p[i]+p[i+2])/2)+' '+f((p[i+1]+p[i+3])/2);s+='L'+f(p[p.length-2])+' '+f(p[p.length-1])}return`<path d="${s}" style="stroke:${P.ink};stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round"/>`}
 function drawScheme(d,P){
   const ctx=ctxOf(d);let s='';
   for(const b of d.bonds){const A=ctx.amap[b.a],B=ctx.amap[b.b];if(A&&B)s+=bondSVG(b,A,B,ctx,P)}
@@ -145,6 +160,7 @@ function drawScheme(d,P){
   for(const a of d.arrows)s+=arrowSVG(a,P);
   for(const c of d.curls)s+=curlSVG(d,c,P);
   for(const t of d.texts)s+=textSVG(t,P);
+  for(const q of d.inks||[])s+=inkSVG(q,P);
   if(d.cip)s+=cipLabelsSVG(d,P);
   return s;
 }
@@ -154,6 +170,7 @@ function bbox(d){
   for(const a of d.atoms){const l=ctx.lab[a.id];if(l){add(l.x0-4,a.y-12);add(l.x0+l.total+10,a.y+12)}else{add(a.x-10,a.y-10);add(a.x+10,a.y+10)}}
   for(const a of d.arrows){add(a.x1,a.y1);add(a.x2,a.y2);const mx=(a.x1+a.x2)/2,my=(a.y1+a.y2)/2,w=Math.max(textW(a.above,12),textW(a.below,12));if(a.above){add(mx-w/2-10,my-22);add(mx+w/2+10,my)}if(a.below){add(mx-w/2-10,my);add(mx+w/2+10,my+24)}add(a.x1-6,a.y1-8);add(a.x2+6,a.y2+8)}
   for(const t of d.texts){add(t.x,t.y-14);add(t.x+textW(t.text,FS),t.y+5)}
+  for(const q of d.inks||[])for(let i=0;i<q.p.length;i+=2){add(q.p[i]-2,q.p[i+1]-2);add(q.p[i]+2,q.p[i+1]+2)}
   for(const c of d.curls){const g=curlGeom(d,c);if(!g)continue;for(let i=0;i<=10;i++){const p=qpt(g.s,g.c,g.t,i/10);add(p.x-6,p.y-6);add(p.x+6,p.y+6)}}
   return x1<x0?null:{x:x0,y:y0,w:x1-x0,h:y1-y0};
 }
@@ -369,13 +386,13 @@ function buildMol(d,ids){
   for(const id of ids){
     const a=getAtom(d,id);if(!a)continue;
     const ex=expandLabel(a.el||'C',a.charge||0),base=atoms.length;
-    ex.atoms.forEach((g,k)=>atoms.push({el:g.el,charge:g.charge||0,pseudo:g.pseudo||null,hFix:g.hFix!=null?g.hFix:null,src:k===0?id:null,x:a.x,y:a.y,inLabel:ex.atoms.length>1}));
+    ex.atoms.forEach((g,k)=>atoms.push({el:g.el,charge:g.charge||0,pseudo:g.pseudo||null,hFix:g.hFix!=null?g.hFix:null,src:k===0?id:null,rad:k===0?(a.rad||0):0,x:a.x,y:a.y,inLabel:ex.atoms.length>1}));
     ex.bonds.forEach(([i,j,o])=>bonds.push({a:base+i,b:base+j,o,stereo:null}));
     anchor[id]=base;
   }
   for(const b of d.bonds){if(!set.has(b.a)||!set.has(b.b))continue;bonds.push({a:anchor[b.a],b:anchor[b.b],o:b.order||1,stereo:b.stereo||null,src:b.id})}
   const bs=atoms.map(()=>0);bonds.forEach(b=>{bs[b.a]+=b.o;bs[b.b]+=b.o});
-  atoms.forEach((a,i)=>{a.bs=bs[i];a.h=a.el==='*'?0:a.hFix!=null?a.hFix:h3(a.el,a.charge,bs[i])});
+  atoms.forEach((a,i)=>{a.bs=bs[i];a.h=a.el==='*'?0:a.hFix!=null?a.hFix:Math.max(0,h3(a.el,a.charge,bs[i])-(a.rad||0))});
   const adj=atoms.map(()=>[]);bonds.forEach((b,bi)=>{adj[b.a].push({to:b.b,o:b.o,bi});adj[b.b].push({to:b.a,o:b.o,bi})});
   return{atoms,bonds,adj,anchor};
 }
@@ -1475,8 +1492,12 @@ function blGraph(smi){
 function blScheme(d){
   const res=analyseDrawing(d).filter(r=>r.m.atoms.length);if(!res.length)return{err:'Nothing recognised yet.'};
   const one=r=>{let tidy=null,svg='';try{tidy=smilesToScheme(r.smiles);svg=smilesSVG(r.smiles,1.35,'')}catch(e){}
-    return{smiles:r.smiles||null,name:r.name?r.name.name:null,common:r.name?r.name.common:null,nameErr:r.nameErr||null,formula:r.formula.text,mass:r.formula.mass,issues:r.issues.map(i=>i.msg),tidy,svg}};
+    return{smiles:r.smiles||null,name:r.name?r.name.name:null,common:r.name?r.name.common:null,nameErr:r.nameErr||null,formula:r.formula.text,mass:r.formula.mass,charge:r.formula.charge||0,issues:r.issues.map(i=>i.msg),tidy,svg}};
   return{parts:res.map(one)};
 }
-window.BondlineChem={scheme:blScheme,input:blInput,analyse:blAnalyse,graph:blGraph,parseSmiles:parseSmiles,version:'150'};
+/* The drawing itself (arrows, notes and all) as SVG markup, for the pen pad. */
+const BLPAL={ink:'#121a24',curl:'#c4313a',a2:'#0b7d72',font:'Arial, Helvetica, sans-serif'};
+function blDraw(d){return drawScheme(d,BLPAL)}
+function blSVG(d){const b=bbox(d);if(!b)return'';const p=14,w=Math.ceil(b.w+2*p),h=Math.ceil(b.h+2*p);return'<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+f(b.x-p)+' '+f(b.y-p)+' '+w+' '+h+'" width="'+w+'" height="'+h+'">'+drawScheme(d,BLPAL)+'</svg>'}
+window.BondlineChem={draw:blDraw,svg:blSVG,textW:t=>textW(t,FS),scheme:blScheme,input:blInput,analyse:blAnalyse,graph:blGraph,parseSmiles:parseSmiles,version:'152'};
 })();

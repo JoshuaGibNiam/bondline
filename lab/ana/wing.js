@@ -131,7 +131,7 @@
   var KN = null, KS = { ethanol: 'CCO', methanol: 'CO', propan2ol: 'CC(C)O', butan1ol: 'CCCCO', propanone: 'CC(C)=O', ethylethanoate: 'CCOC(C)=O', hexane: 'CCCCCC', octane: 'CCCCCCCC', benzene: 'c1ccccc1', toluene: 'Cc1ccccc1', pxylene: 'Cc1ccc(C)cc1', oxylene: 'Cc1ccccc1C', naphthalene: 'c1ccc2ccccc2c1', caffeine: 'CN1C=NC2=C1C(=O)N(C(=O)N2C)C', paracetamol: 'CC(=O)Nc1ccc(O)cc1', aspirin: 'CC(=O)Oc1ccccc1C(=O)O', ibuprofen: 'CC(C)Cc1ccc(cc1)C(C)C(=O)O', benzoic: 'O=C(O)c1ccccc1', vanillin: 'COc1cc(C=O)ccc1O', urea: 'NC(N)=O', gly: 'NCC(=O)O', ala: 'CC(N)C(=O)O', phe: 'NC(Cc1ccccc1)C(=O)O', dcm: 'ClCCl', chloroform: 'ClC(Cl)Cl' };
   function inv(g) { var c = g.atoms.map(function (a) { return a.el + a.h; }); for (var k = 0; k < 7; k++) c = g.atoms.map(function (a, i) { var t = c[i] + '(' + g.adj[i].map(function (e) { return (g.arom && g.arom[i] && g.arom[e.to] ? 'a' : e.o) + c[e.to]; }).sort().join() + ')', h = 0; for (var q = 0; q < t.length; q++) h = (h * 31 + t.charCodeAt(q)) | 0; return a.el + h; }); return c.sort().join('|'); }
   function known2(g) { if (!KN) { KN = {}; for (var k in KS) { var x = window.BondlineChem.graph(KS[k]); if (!x.err) KN[inv(x)] = 'o:' + k; } } return A.CH[KN[inv(g)]]; }
-  function sketch(cb) { var go = function () { window.BLDraw.open({ title: 'Draw a molecule', use: [['Use this molecule', cb]] }); }; if (window.BLDraw) return go(); var e = document.createElement('script'); e.src = '/assets/draw.js?v=150'; e.onload = go; e.onerror = function () { LAB.toast('The drawing pad didn’t load. Check your connection.', 'sup'); }; document.head.appendChild(e); }
+  function sketch(cb) { var go = function () { window.BLDraw.open({ title: 'Draw a molecule', use: [['Use this molecule', cb, 'mol']] }); }; if (window.BLDraw) return go(); var e = document.createElement('script'); e.src = '/assets/draw.js?v=150'; e.onload = go; e.onerror = function () { LAB.toast('The drawing pad didn’t load. Check your connection.', 'sup'); }; document.head.appendChild(e); }
   // /lab/?mol=SMILES puts that molecule on the shelf
   (function () { var m = new URLSearchParams(location.search).get('mol'); if (!m || m.length > 300) return; molecule(m, function (e, c) { if (e) { LAB.toast(esc(e), 'sup'); return; } var b = A.box(c.name); A.addChem(b, c.id, .01); LAB.shelf.add(b); LAB.toast('<b>' + esc(c.name) + '</b> is on your shelf. Press Tab, or Notebook, to jump to any instrument.', 'win', 9000); }); })();
   var coreP;
@@ -146,7 +146,8 @@
   // ---------- instrument station ----------
   function inst(d) { // {id, name, group, at:[wall,n], sub, col, make(g), ui(u, st)}
     var s = slot(d.at[0], d.at[1]), g = new T.Group(); g.position.set(s.x, H, s.z); g.rotation.y = s.r; G.add(g); if (d.make) d.make(g);
-    var E = {}, wide = s.dz ? [1.5, .7, .8] : [.75, .7, d.at[0].length > 1 ? 1.15 : 1.4];
+    var E = {}, isl = d.at[0].length > 1, wide = s.dz ? [1.1, .7, .8] : [.75, .7, isl ? .86 : 1.05], go = s.dz ? .72 : isl ? .57 : .73;
+    if (LAB.guideStand) LAB.guideStand(d.id, s.x - s.dz * go + s.dx * .12, H, s.z + s.dx * go + s.dz * .12, s.r, d.col, G);
     LAB.benchZone(d.id, s.x + s.dx * .03, H + .33, s.z + s.dz * .03, wide[0], wide[1], wide[2], d.name.charAt(0).toLowerCase() === d.name.charAt(0) ? d.name : 'the ' + (/^[A-Z]{2}|^(Free|Raman|Karl)/.test(d.name) ? d.name : d.name.charAt(0).toLowerCase() + d.name.slice(1)));
     LAB.mapMarks.push({ x: s.x + s.dx * .3, z: s.z + s.dz * .3, c: d.col });
     LAB.sign(d.short || d.name, d.sub, d.col, s.x + s.dx * .3, d.at[0].length > 1 ? 1.85 : 1.95, s.z + s.dz * .3, 5.5);

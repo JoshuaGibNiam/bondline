@@ -13,7 +13,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const ENTRY = ['nameToSmiles', 'parseSmiles', 'smilesToScheme', 'smilesSVG', 'analyseDrawing', 'specGraph', 'predictSpectra'];
+const ENTRY = ['nameToSmiles', 'parseSmiles', 'smilesToScheme', 'smilesSVG', 'analyseDrawing', 'specGraph', 'predictSpectra', 'drawScheme', 'bbox', 'textW', 'normScheme'];
 
 const src = fs.readFileSync(path.join(ROOT, 'app.js'), 'utf8');
 const ast = acorn.parse(src, { ecmaVersion: 2022, ranges: true });

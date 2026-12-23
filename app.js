@@ -29,11 +29,12 @@ function textW(t,fs){let w=0;for(const g of chemSegs(t||''))for(const c of g.t){
 const VAL={C:4,Si:4,N:3,P:3,B:3,O:2,S:2,F:1,Cl:1,Br:1,I:1,H:1};
 function emptyScheme(h=240){return{h,atoms:[],bonds:[],arrows:[],curls:[],texts:[]}}
 function cleanScheme(d){const num=v=>Number.isFinite(+v)?Math.max(-5000,Math.min(5000,+v)):0,str=(v,n)=>String(v==null?'':v).slice(0,n),ids=new Set();
-  d.atoms=(Array.isArray(d.atoms)?d.atoms:[]).slice(0,2000).filter(a=>a&&a.id!=null).map(a=>{const o={id:str(a.id,40),x:num(a.x),y:num(a.y),el:str(a.el||'C',16).replace(/[<>"&]/g,'')||'C'};if(a.charge)o.charge=Math.max(-4,Math.min(4,Math.round(+a.charge)||0));if(a.lp)o.lp=Math.max(0,Math.min(3,Math.round(+a.lp)||0));if(a.show)o.show=true;ids.add(o.id);return o});
+  d.atoms=(Array.isArray(d.atoms)?d.atoms:[]).slice(0,2000).filter(a=>a&&a.id!=null).map(a=>{const o={id:str(a.id,40),x:num(a.x),y:num(a.y),el:str(a.el||'C',16).replace(/[<>"&]/g,'')||'C'};if(a.charge)o.charge=Math.max(-4,Math.min(4,Math.round(+a.charge)||0));if(a.lp)o.lp=Math.max(0,Math.min(3,Math.round(+a.lp)||0));if(a.rad)o.rad=Math.max(0,Math.min(2,Math.round(+a.rad)||0));if(a.show)o.show=true;ids.add(o.id);return o});
   d.bonds=(Array.isArray(d.bonds)?d.bonds:[]).slice(0,4000).filter(b=>b&&ids.has(String(b.a))&&ids.has(String(b.b))).map(b=>{const o={id:str(b.id,40),a:String(b.a),b:String(b.b),order:[1,2,3].includes(+b.order)?+b.order:1};if(b.stereo==='wedge'||b.stereo==='hash')o.stereo=b.stereo;return o});
   d.texts=(Array.isArray(d.texts)?d.texts:[]).slice(0,500).map(t=>({id:str(t.id,40),x:num(t.x),y:num(t.y),text:str(t.text,300)}));
   d.arrows=(Array.isArray(d.arrows)?d.arrows:[]).slice(0,200).map(a=>({id:str(a.id,40),kind:['arr','eq','res','retro'].includes(a.kind)?a.kind:'arr',x1:num(a.x1),y1:num(a.y1),x2:num(a.x2),y2:num(a.y2),above:str(a.above,200),below:str(a.below,200)}));
   d.curls=(Array.isArray(d.curls)?d.curls:[]).slice(0,300).filter(c=>c&&c.from&&c.to);
+  if(Array.isArray(d.inks)&&d.inks.length)d.inks=d.inks.slice(0,300).filter(q=>q&&Array.isArray(q.p)&&q.p.length>3).map(q=>({id:str(q.id,40),p:q.p.slice(0,1600).map(num)}));else delete d.inks;
   return d}
 function normScheme(d){d=cleanScheme(d||{});d.h=Math.max(120,Math.min(1200,+d.h||240));for(const k of['atoms','bonds','arrows','curls','texts'])if(!Array.isArray(d[k]))d[k]=[];return d}
 const getAtom=(d,id)=>d.atoms.find(a=>a.id===id);
@@ -91,7 +92,7 @@ function hCount(a,bsum){
   let v=VAL[a.el];if(v==null)return 0;const c=a.charge||0;
   if(a.el==='C'||a.el==='Si')v=c?3:4;else if(a.el==='B')v=c===-1?4:c===1?2:3;
   else if(['N','O','S','P'].includes(a.el))v=v+c;else v=v-Math.abs(c);
-  return Math.max(0,v-bsum);
+  return Math.max(0,v-bsum-(a.rad||0));
 }
 function labelInfo(a,bonds,amap){
   const nb=bonds.map(b=>amap[other(b,a.id)]).filter(Boolean);
@@ -149,6 +150,11 @@ function atomSVG(a,ctx,P){
       s+=`<circle cx="${f(px-sn*2.3)}" cy="${f(py+c*2.3)}" r="1.25" style="fill:${P.ink}"/><circle cx="${f(px+sn*2.3)}" cy="${f(py-c*2.3)}" r="1.25" style="fill:${P.ink}"/>`;
     }
   }
+  if(a.rad){
+    const lpA=a.lp?freeAngles(occ,Math.min(3,a.lp)):[];
+    for(const ang of freeAngles([...occ,...lpA],Math.min(2,a.rad))){const c=Math.cos(ang),sn=Math.sin(ang);let r=7;if(l){const rx=l.aw/2+4.5,ry=10;r=1/Math.sqrt((c/rx)**2+(sn/ry)**2)}
+      s+=`<circle cx="${f(a.x+c*r)}" cy="${f(a.y+sn*r)}" r="1.7" style="fill:${P.ink}"/>`}
+  }
   return s;
 }
 function arrowSVG(ar,P){
@@ -173,6 +179,7 @@ function curlSVG(d,c,P){
   return o;
 }
 function textSVG(t,P){return`<text x="${f(t.x)}" y="${f(t.y)}" style="fill:${P.ink};font-size:${FS}px;font-family:${P.font}">${segsSVG(chemSegs(t.text),FS)}</text>`}
+function inkSVG(q,P){const p=q.p;let s='M'+f(p[0])+' '+f(p[1]);if(p.length<=4)s+='L'+f(p[2])+' '+f(p[3]);else{for(let i=2;i<p.length-2;i+=2)s+='Q'+f(p[i])+' '+f(p[i+1])+' '+f((p[i]+p[i+2])/2)+' '+f((p[i+1]+p[i+3])/2);s+='L'+f(p[p.length-2])+' '+f(p[p.length-1])}return`<path d="${s}" style="stroke:${P.ink};stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round"/>`}
 function drawScheme(d,P){
   const ctx=ctxOf(d);let s='';
   for(const b of d.bonds){const A=ctx.amap[b.a],B=ctx.amap[b.b];if(A&&B)s+=bondSVG(b,A,B,ctx,P)}
@@ -180,6 +187,7 @@ function drawScheme(d,P){
   for(const a of d.arrows)s+=arrowSVG(a,P);
   for(const c of d.curls)s+=curlSVG(d,c,P);
   for(const t of d.texts)s+=textSVG(t,P);
+  for(const q of d.inks||[])s+=inkSVG(q,P);
   if(d.cip)s+=cipLabelsSVG(d,P);
   return s;
 }
@@ -189,6 +197,7 @@ function bbox(d){
   for(const a of d.atoms){const l=ctx.lab[a.id];if(l){add(l.x0-4,a.y-12);add(l.x0+l.total+10,a.y+12)}else{add(a.x-10,a.y-10);add(a.x+10,a.y+10)}}
   for(const a of d.arrows){add(a.x1,a.y1);add(a.x2,a.y2);const mx=(a.x1+a.x2)/2,my=(a.y1+a.y2)/2,w=Math.max(textW(a.above,12),textW(a.below,12));if(a.above){add(mx-w/2-10,my-22);add(mx+w/2+10,my)}if(a.below){add(mx-w/2-10,my);add(mx+w/2+10,my+24)}add(a.x1-6,a.y1-8);add(a.x2+6,a.y2+8)}
   for(const t of d.texts){add(t.x,t.y-14);add(t.x+textW(t.text,FS),t.y+5)}
+  for(const q of d.inks||[])for(let i=0;i<q.p.length;i+=2){add(q.p[i]-2,q.p[i+1]-2);add(q.p[i]+2,q.p[i+1]+2)}
   for(const c of d.curls){const g=curlGeom(d,c);if(!g)continue;for(let i=0;i<=10;i++){const p=qpt(g.s,g.c,g.t,i/10);add(p.x-6,p.y-6);add(p.x+6,p.y+6)}}
   return x1<x0?null:{x:x0,y:y0,w:x1-x0,h:y1-y0};
 }
@@ -198,6 +207,9 @@ const PRINT={ink:'#111111',curl:'#c4313a',a2:'#0b7d72',font:'Arial, Helvetica, s
 /* ---------- tools ---------- */
 const I=p=>`<svg viewBox="0 0 20 20">${p}</svg>`;
 const ICON={
+  pen:I('<path d="M4 16l.9-3.6L13.6 3.7a1.6 1.6 0 0 1 2.3 0l.4.4a1.6 1.6 0 0 1 0 2.3l-8.7 8.7z"/><path d="M12.2 5.1l2.7 2.7"/>'),
+  mark:I('<path d="M3 14.5c2.5-6 4.5-8 5.500-7.300 1.300 1-2.300 5.600-.8 6.400 1.600.8 3.500-5.200 5.200-4.300 1.200.7-.8 3.700.5 4.300.9.4 2.200-.6 3.100-2"/>'),
+  rad:I('<circle cx="10" cy="10" r="2.600" fill="currentColor" stroke="none"/>'),
   select:I('<path d="M5 3.5l9.5 6.2-4.3 1 2.5 4.5-1.9 1-2.5-4.5L5 14.6z" fill="currentColor" stroke="none"/>'),
   erase:I('<path d="M3.6 13.2l7.2-7.2 5 5-4.3 4.3H5.7z"/><path d="M7.5 9.3l5 5M8.5 16.5h8"/>'),
   b1:I('<path d="M4 15.5L16 4.5"/>'),
@@ -228,16 +240,20 @@ const ICON={
 };
 const ELS=['C','N','O','S','P','F','Cl','Br','I','H'];
 const GROUPS=[
+  ['Draw by hand',[['pen','Pen: draw by hand and it becomes chemistry','P'],['mark','Marker: stays exactly as you draw it','']]],
   ['Edit',[['select','Select and move','V'],['erase','Eraser','E']]],
   ['Bonds',[['b1','Single bond','1'],['b2','Double bond','2'],['b3','Triple bond','3'],['wedge','Wedge bond','W'],['hash','Hashed bond','Q']]],
   ['Rings',[['r3','Cyclopropane',''],['r4','Cyclobutane',''],['r5','Cyclopentane',''],['r6','Cyclohexane',''],['benz','Benzene','B']]],
   ['Atoms',null],
-  ['Charge',[['plus','Positive charge','+'],['minus','Negative charge','-'],['lp','Lone pair','L']]],
+  ['Charge',[['plus','Positive charge','+'],['minus','Negative charge','-'],['lp','Lone pair','L'],['rad','Single electron','']]],
   ['Arrows',[['arr','Reaction arrow','A'],['eq','Equilibrium arrow',''],['res','Resonance arrow',''],['retro','Retrosynthesis arrow','']]],
   ['Mechanism',[['curl','Curly arrow (electron pair)','M'],['fish','Fishhook arrow (one electron)','']]],
   ['Text',[['text','Text and custom atom labels','T']]],
 ];
 const HINTS={
+  pen:['Pen','Draw bonds, letters, curly arrows, dots, charges and short notes. Tap anything to correct it. Press Done when you finish.'],
+  mark:['Marker','Circle, underline or point at things. This ink stays exactly as you draw it.'],
+  rad:['Single electron','Click an atom to add an unpaired electron. A third click clears them.'],
   select:['Select','Drag a molecule to move it. Shift-drag moves one atom. Drag empty space to box-select. Drag a curly arrow to reshape it.'],
   erase:['Eraser','Click or drag across atoms, bonds, arrows and labels to remove them.'],
   b1:['Single bond','Click empty space or an atom to grow a chain. Drag to aim. Click a bond to cycle single, double, triple.'],
@@ -300,6 +316,7 @@ class Editor{
     bd=6.5*K;for(const b of d.bonds){const A=getAtom(d,b.a),B=getAtom(d,b.b);if(!A||!B)continue;const q=segDist(p,A,B);if(q<bd){bd=q;best={type:'bond',obj:b}}}
     if(best)return best;
     for(const a of d.arrows){if(segDist(p,{x:a.x1,y:a.y1},{x:a.x2,y:a.y2})<8)return{type:'arrow',obj:a};const mx=(a.x1+a.x2)/2,my=(a.y1+a.y2)/2,w=Math.max(textW(a.above,12),textW(a.below,12))/2+4;if((a.above||a.below)&&Math.abs(p.x-mx)<w&&p.y>my-22&&p.y<my+22)return{type:'arrow',obj:a}}
+    for(const q of d.inks||[])for(let i=0;i+3<q.p.length;i+=2)if(segDist(p,{x:q.p[i],y:q.p[i+1]},{x:q.p[i+2],y:q.p[i+3]})<6*K)return{type:'ink',obj:q};
     return null;
   }
   down(e){if(this.pan)return;
@@ -320,13 +337,13 @@ class Editor{
     this.overlay();
   }
   moveSet(hit,single){
-    const d=this.d,atoms=new Set(),arrows=new Set(),texts=new Set(),curls=new Set();
-    if(this.sel.size>1){for(const k of this.sel){const[ty,id]=k.split(':');if(ty==='atom')atoms.add(id);if(ty==='bond'){const b=d.bonds.find(x=>x.id===id);if(b){atoms.add(b.a);atoms.add(b.b)}}if(ty==='arrow')arrows.add(id);if(ty==='text')texts.add(id);if(ty==='curl')curls.add(id)}}
+    const d=this.d,atoms=new Set(),arrows=new Set(),texts=new Set(),curls=new Set(),inks=new Set();
+    if(this.sel.size>1){for(const k of this.sel){const[ty,id]=k.split(':');if(ty==='atom')atoms.add(id);if(ty==='bond'){const b=d.bonds.find(x=>x.id===id);if(b){atoms.add(b.a);atoms.add(b.b)}}if(ty==='arrow')arrows.add(id);if(ty==='text')texts.add(id);if(ty==='curl')curls.add(id);if(ty==='ink')inks.add(id)}}
     else if(hit.type==='atom'){(single?new Set([hit.obj.id]):fragment(d,hit.obj.id)).forEach(x=>atoms.add(x))}
     else if(hit.type==='bond'){fragment(d,hit.obj.a).forEach(x=>atoms.add(x))}
-    else if(hit.type==='arrow')arrows.add(hit.obj.id);else if(hit.type==='text')texts.add(hit.obj.id);
+    else if(hit.type==='arrow')arrows.add(hit.obj.id);else if(hit.type==='text')texts.add(hit.obj.id);else if(hit.type==='ink')inks.add(hit.obj.id);
     for(const c of d.curls){if(c.from.kind==='pt'||c.to.kind==='pt'){const ins=an=>an.kind==='atom'?atoms.has(an.id):an.kind==='bond'?(()=>{const b=d.bonds.find(x=>x.id===an.id);return b&&atoms.has(b.a)})():false;if(ins(c.from)||ins(c.to))curls.add(c.id)}}
-    const orig={a:{},r:{},t:{},c:{}};
+    const orig={a:{},r:{},t:{},c:{},k:{}};for(const q of d.inks||[])if(inks.has(q.id))orig.k[q.id]=q.p.slice();
     for(const a of d.atoms)if(atoms.has(a.id))orig.a[a.id]=[a.x,a.y];
     for(const a of d.arrows)if(arrows.has(a.id))orig.r[a.id]=[a.x1,a.y1,a.x2,a.y2];
     for(const t of d.texts)if(texts.has(t.id))orig.t[t.id]=[t.x,t.y];
@@ -342,6 +359,7 @@ class Editor{
       if(dr.mv){if(!dr.snapped){this.snap();dr.snapped=true}const dx=p.x-dr.p0.x,dy=p.y-dr.p0.y,o=dr.mv;
         for(const a of d.atoms)if(o.a[a.id]){a.x=f(o.a[a.id][0]+dx);a.y=f(o.a[a.id][1]+dy)}
         for(const a of d.arrows)if(o.r[a.id]){const v=o.r[a.id];a.x1=f(v[0]+dx);a.y1=f(v[1]+dy);a.x2=f(v[2]+dx);a.y2=f(v[3]+dy)}
+        for(const q of d.inks||[])if(o.k&&o.k[q.id])q.p=o.k[q.id].map((v,i)=>f(v+(i%2?dy:dx)));
         for(const x of d.texts)if(o.t[x.id]){x.x=f(o.t[x.id][0]+dx);x.y=f(o.t[x.id][1]+dy)}
         for(const c of d.curls)if(o.c[c.id]){const v=o.c[c.id];if(c.from.kind==='pt'){c.from.x=f(v[0]+dx);c.from.y=f(v[1]+dy)}if(c.to.kind==='pt'){c.to.x=f(v[2]+dx);c.to.y=f(v[3]+dy)}}
         this.render();
@@ -363,6 +381,7 @@ class Editor{
     if(isBondTool(t)||t.startsWith('el:'))this.bondUp(dr);
     else if(RINGS[t]){if(!dr.moved){this.snap();const[n,ar]=RINGS[t];addRing(this.d,n,ar,hit?.type==='atom'?{atom:hit.obj}:hit?.type==='bond'?{bond:hit.obj}:{x:p.x,y:p.y});this.changed()}}
     else if(t==='plus'||t==='minus'){if(hit?.type==='atom'&&!dr.moved){this.snap();hit.obj.charge=Math.max(-3,Math.min(3,(hit.obj.charge||0)+(t==='plus'?1:-1)));if(!hit.obj.charge)delete hit.obj.charge;this.changed()}}
+    else if(t==='rad'){if(hit?.type==='atom'&&!dr.moved){this.snap();hit.obj.rad=((hit.obj.rad||0)+1)%3;if(!hit.obj.rad)delete hit.obj.rad;this.changed()}}
     else if(t==='lp'){if(hit?.type==='atom'&&!dr.moved){this.snap();hit.obj.lp=((hit.obj.lp||0)+1)%4;if(!hit.obj.lp)delete hit.obj.lp;this.changed()}}
     else if(['arr','eq','res','retro'].includes(t))this.arrowUp(dr);
     else if(t==='curl'||t==='fish')this.curlUp(dr,p);
@@ -374,7 +393,7 @@ class Editor{
         for(const a of d.atoms)if(inn(a))this.sel.add('atom:'+a.id);
         for(const b of d.bonds){const A=getAtom(d,b.a),B=getAtom(d,b.b);if(A&&B&&inn(A)&&inn(B))this.sel.add('bond:'+b.id)}
         for(const a of d.arrows)if(inn({x:a.x1,y:a.y1})&&inn({x:a.x2,y:a.y2}))this.sel.add('arrow:'+a.id);
-        for(const x of d.texts)if(inn(x))this.sel.add('text:'+x.id);
+        for(const x of d.texts)if(inn(x))this.sel.add('text:'+x.id);for(const q of d.inks||[])if(q.p.every((v,i)=>i%2||inn({x:v,y:q.p[i+1]})))this.sel.add('ink:'+q.id);
         for(const c of d.curls){const s=anchorPos(d,c.from),q=anchorPos(d,c.to);if(s&&q&&inn(s)&&inn(q))this.sel.add('curl:'+c.id)}}
       else if(dr.moved&&dr.snapped)this.changed();
     }
@@ -433,10 +452,10 @@ class Editor{
   eraseAt(p){
     const h=this.hit(p);if(!h)return;const d=this.d;
     if(h.type==='atom')delAtom(d,h.obj.id);else if(h.type==='bond')delBond(d,h.obj.id);
-    else if(h.type==='arrow')d.arrows=d.arrows.filter(x=>x!==h.obj);else if(h.type==='text')d.texts=d.texts.filter(x=>x!==h.obj);else if(h.type==='curl')d.curls=d.curls.filter(x=>x!==h.obj);
+    else if(h.type==='arrow')d.arrows=d.arrows.filter(x=>x!==h.obj);else if(h.type==='text')d.texts=d.texts.filter(x=>x!==h.obj);else if(h.type==='curl')d.curls=d.curls.filter(x=>x!==h.obj);else if(h.type==='ink')d.inks=d.inks.filter(x=>x!==h.obj);
     this.erased=true;this.hover=null;this.sel.delete(keyOf(h));this.render();
   }
-  removeKeys(keys){const d=this.d;for(const k of keys){const[ty,id]=k.split(':');if(ty==='atom'&&getAtom(d,id))delAtom(d,id);else if(ty==='bond')delBond(d,id);else if(ty==='arrow')d.arrows=d.arrows.filter(x=>x.id!==id);else if(ty==='text')d.texts=d.texts.filter(x=>x.id!==id);else if(ty==='curl')d.curls=d.curls.filter(x=>x.id!==id)}}
+  removeKeys(keys){const d=this.d;for(const k of keys){const[ty,id]=k.split(':');if(ty==='atom'&&getAtom(d,id))delAtom(d,id);else if(ty==='bond')delBond(d,id);else if(ty==='arrow')d.arrows=d.arrows.filter(x=>x.id!==id);else if(ty==='text')d.texts=d.texts.filter(x=>x.id!==id);else if(ty==='curl')d.curls=d.curls.filter(x=>x.id!==id);else if(ty==='ink')d.inks=(d.inks||[]).filter(x=>x.id!==id)}}
   deleteSel(){const keys=this.sel.size?[...this.sel]:this.hover?[keyOf(this.hover)]:[];if(!keys.length)return;this.snap();this.removeKeys(keys);this.sel.clear();this.hover=null;this.changed()}
   clearSel(){this.sel.clear();this.overlay()}
   hl(h,cls){
@@ -446,11 +465,12 @@ class Editor{
     if(h.type==='arrow'){const a=h.obj;return`<line class="${s2}" stroke-width="12" x1="${f(a.x1)}" y1="${f(a.y1)}" x2="${f(a.x2)}" y2="${f(a.y2)}"/>`}
     if(h.type==='text'){const t=h.obj;return`<rect class="${f2}" rx="3" x="${f(t.x-3)}" y="${f(t.y-14)}" width="${f(textW(t.text,FS)+6)}" height="19"/>`}
     if(h.type==='curl'){const g=curlGeom(d,h.obj);return g?`<path class="${s2}" stroke-width="9" d="M${f(g.s.x)} ${f(g.s.y)}Q${f(g.c.x)} ${f(g.c.y)} ${f(g.t.x)} ${f(g.t.y)}"/>`:''}
+    if(h.type==='ink'){const p=h.obj.p;let s='M'+p[0]+' '+p[1];for(let i=2;i<p.length;i+=2)s+='L'+p[i]+' '+p[i+1];return`<path class="${s2}" stroke-width="9" d="${s}"/>`}
     return'';
   }
   overlay(){
     const d=this.d;let s='';
-    for(const k of this.sel){const[ty,id]=k.split(':'),coll={atom:d.atoms,bond:d.bonds,arrow:d.arrows,text:d.texts,curl:d.curls}[ty],o=coll&&coll.find(x=>x.id===id);if(o)s+=this.hl({type:ty,obj:o},'sl')}
+    for(const k of this.sel){const[ty,id]=k.split(':'),coll={atom:d.atoms,bond:d.bonds,arrow:d.arrows,text:d.texts,curl:d.curls,ink:d.inks}[ty],o=coll&&coll.find(x=>x.id===id);if(o)s+=this.hl({type:ty,obj:o},'sl')}
     this.gSel.innerHTML=s;
     let h='';if(this.hover&&!this.drag&&!this.sel.has(keyOf(this.hover)))h+=this.hl(this.hover,'hl');
     if(this.drag?.box&&this.drag.moved){const a=this.drag.p0,b=this.drag.p;h+=`<rect class="box" x="${f(Math.min(a.x,b.x))}" y="${f(Math.min(a.y,b.y))}" width="${f(Math.abs(a.x-b.x))}" height="${f(Math.abs(a.y-b.y))}"/>`}
@@ -1352,7 +1372,7 @@ function buildStage(d,st,seed){
     const cnt={};
     ex.atoms.forEach((g,k)=>{const dp=depth[k]||0,c=cnt[dp]=(cnt[dp]||0)+1,spread=(c-1)%2?-(Math.ceil((c-1)/2)):Math.ceil((c-1)/2);
       const p=k===0?ap:v3.add(ap,v3.add(v3.mul(out,1.3*dp),v3.add(v3.mul(perp,.9*spread),[0,0,(R()-.5)*.4])));
-      add({el:g.el,charge:g.charge||0,pseudo:g.pseudo||null,hFix:g.hFix,src:k===0?id:null,lpN:k===0?(a.lp||0):0,p,h:g.el==='H'});
+      add({el:g.el,charge:g.charge||0,pseudo:g.pseudo||null,hFix:g.hFix,src:k===0?id:null,lpN:k===0?(a.lp||0):0,rad:k===0?(a.rad||0):0,p,h:g.el==='H'});
     });
     ex.bonds.forEach(([i,j,o])=>bond(base+i,base+j,o));
     anchor[id]=base;
@@ -1373,7 +1393,7 @@ function buildStage(d,st,seed){
   for(let i=0;i<nHeavy;i++){
     const a=atoms[i];if(a.el==='*')continue;
     const bs=bonds.filter(b=>b.i===i||b.j===i).reduce((s,b)=>s+b.o,0);
-    const nH=a.h?0:a.hFix!=null?a.hFix:h3(a.el,a.charge,bs),nL=a.lpN||0,k=nH+nL;if(!k)continue;
+    const nH=a.h?0:a.hFix!=null?a.hFix:Math.max(0,h3(a.el,a.charge,bs)-(a.rad||0)),nL=a.lpN||0,k=nH+nL;if(!k)continue;
     const U=heavyN(i).map(j=>v3.norm(v3.sub(atoms[j].p,a.p))),hy=hyb(i);
     let sum=U.reduce((s,u)=>v3.add(s,u),[0,0,0]),out=U.length?(v3.len(sum)>.15?v3.norm(v3.mul(sum,-1)):null):[1,0,0];
     const wedge=bonds.find(b=>b.narrow===i),zs=wedge?(wedge.stereo==='wedge'?-1:1):(R()<.5?1:-1);
@@ -1568,13 +1588,13 @@ function buildMol(d,ids){
   for(const id of ids){
     const a=getAtom(d,id);if(!a)continue;
     const ex=expandLabel(a.el||'C',a.charge||0),base=atoms.length;
-    ex.atoms.forEach((g,k)=>atoms.push({el:g.el,charge:g.charge||0,pseudo:g.pseudo||null,hFix:g.hFix!=null?g.hFix:null,src:k===0?id:null,x:a.x,y:a.y,inLabel:ex.atoms.length>1}));
+    ex.atoms.forEach((g,k)=>atoms.push({el:g.el,charge:g.charge||0,pseudo:g.pseudo||null,hFix:g.hFix!=null?g.hFix:null,src:k===0?id:null,rad:k===0?(a.rad||0):0,x:a.x,y:a.y,inLabel:ex.atoms.length>1}));
     ex.bonds.forEach(([i,j,o])=>bonds.push({a:base+i,b:base+j,o,stereo:null}));
     anchor[id]=base;
   }
   for(const b of d.bonds){if(!set.has(b.a)||!set.has(b.b))continue;bonds.push({a:anchor[b.a],b:anchor[b.b],o:b.order||1,stereo:b.stereo||null,src:b.id})}
   const bs=atoms.map(()=>0);bonds.forEach(b=>{bs[b.a]+=b.o;bs[b.b]+=b.o});
-  atoms.forEach((a,i)=>{a.bs=bs[i];a.h=a.el==='*'?0:a.hFix!=null?a.hFix:h3(a.el,a.charge,bs[i])});
+  atoms.forEach((a,i)=>{a.bs=bs[i];a.h=a.el==='*'?0:a.hFix!=null?a.hFix:Math.max(0,h3(a.el,a.charge,bs[i])-(a.rad||0))});
   const adj=atoms.map(()=>[]);bonds.forEach((b,bi)=>{adj[b.a].push({to:b.b,o:b.o,bi});adj[b.b].push({to:b.a,o:b.o,bi})});
   return{atoms,bonds,adj,anchor};
 }
@@ -3192,7 +3212,7 @@ const GUIDE=[
  {id:'start',t:'Getting started',h:`<p>The bar down the left edge has four sections, a Tools menu and an account menu:</p><ul><li><b>Home</b>: search everything, see what to study next and open recent notes.</li><li><b>Notes</b>: your notebook. Each note is a stack of <b>blocks</b>: text, structure drawings and sketches. Add blocks with the buttons at the bottom of a note.</li><li><b>Practice</b>: tabs for <b>Flashcards</b>, <b>Naming</b> (IUPAC lessons and quizzes), <b>Spectra</b> (IR, NMR and mass spectrometry), <b>Synthesis</b> problems and <b>Orbitals</b> (MO diagrams and 3D orbitals).</li><li><b>Classes</b>: join a class or set work for one.</li><li><b>Tools</b>: the reaction predictor, reaction library, mechanism practice, glossary and quick reference.</li><li>The <b>account button</b> at the bottom: sign in, Settings, Trash, this guide, What's new and the guided tour.</li></ul><p>New to Bondline? The <b>guided tour</b> (account menu → Take the tour) points at each of these in about a minute.</p><p>Everything saves automatically. The dot at the bottom of the sidebar shows where your notes are saved.</p><p>The toolbar at the top of a note changes with what you're doing: click in text for <b>text tools</b>, click a drawing for <b>structure tools</b>. You can also switch with the <b>Text</b> and <b>Structure</b> tabs at its left.</p>`},
  {id:'text',t:'Writing and formatting text',h:`<p>Click in a text block and the toolbar shows text tools.</p><ul><li><b>Style</b>: Normal text, Heading 1–3, Quote and Code. Headings appear in the “On this page” list beside long notes, on wide screens.</li><li><b>Font</b>: Serif, Sans, Rounded, Handwriting, Classic and Typewriter. Select text to change just that text, or click in a paragraph to change the whole paragraph.</li><li><b>A</b>: text colour and highlighter. Colours follow your colour scheme.</li><li><b>▣ Box</b>: callout boxes for a Key idea, Definition, Example, Watch out or Tip.</li><li><b>H₂O</b>: select text like CH3CO2H and press it to subscript the numbers.</li></ul><h3>Type to format</h3>${KT([['<code>#</code> + space','Heading 1 (<code>##</code> and <code>###</code> for smaller headings)'],['<code>-</code> + space','Bulleted list'],['<code>1.</code> + space','Numbered list'],['<code>&gt;</code> + space','Quote'],['<code>---</code> + space','Divider line'],['<code>$…$</code>','Inline equation'],['<code>$$…$$</code>','Equation on its own line']])}`},
  {id:'maths',t:'Equations and LaTeX',h:`<p>Type LaTeX between dollar signs and it turns into a typeset equation as soon as you type the closing <code>$</code>. Use <code>$$…$$</code> for an equation on its own line. Or press <b>∑x²</b> (${K('Ctrl','M')}) to write one with a live preview and a palette of symbols.</p><p>Click any equation to edit or delete it.</p><h3>Chemistry with \\ce</h3>${KT([['<code>\\ce{H2SO4}</code>','Formula with subscripts'],['<code>\\ce{SO4^2-}</code>','Ion charges'],['<code>\\ce{A + B -&gt; C}</code>','Reaction arrow'],['<code>\\ce{A &lt;=&gt; B}</code>','Equilibrium'],['<code>\\ce{A -&gt;[H+][heat] B}</code>','Conditions above and below the arrow']])}<h3>Common maths</h3>${KT([['<code>x^{2}</code>, <code>x_{i}</code>','Powers and subscripts'],['<code>\\frac{a}{b}</code>','Fraction'],['<code>\\sqrt{x}</code>','Square root'],['<code>\\Delta</code>, <code>\\alpha</code>, <code>\\pi</code>','Greek letters'],['<code>\\times</code>, <code>\\pm</code>, <code>\\approx</code>','×, ±, ≈'],['<code>\\ln</code>, <code>\\log_{10}</code>','Logarithms'],['<code>\\text{rate}</code>','Ordinary words inside an equation']])}`},
- {id:'draw',t:'Drawing structures',h:`<p>Click a drawing to use the structure tools.</p><ul><li><b>Bonds</b>: click empty space to start a chain, or click an atom to grow from it. Drag to aim. Click a bond to cycle single, double and triple.</li><li><b>Rings</b>: click empty space to place one, or an atom or bond to fuse it.</li><li><b>Atoms</b>: pick an element, then click atoms. Type any label (like OMe or CO2Et) in the box.</li><li><b>Charges and lone pairs</b>: pick ⊕, ⊖ or •• and click atoms.</li><li><b>Select</b>: drag to select, then move, or press Delete.</li></ul><h3>Chemistry tools</h3><ul><li><b>Templates</b>: groups, rings, protecting groups, amino acids and reagents. Pick one, then click an atom to attach it.</li><li><b>Aa→</b>: type a name (IUPAC or common) to draw the structure.</li><li><b>C<sub>x</sub>H<sub>y</sub></b>: name, formula, molar mass and checks for every molecule.</li><li><b>R/S</b>: label stereocentres and E/Z double bonds.</li></ul>`},
+ {id:'draw',t:'Drawing structures',h:`<p>Press <b>Add drawing</b> and draw by hand straight away: bonds, letters, curly arrows, dots, charges, reaction arrows and short notes all become digital. Tap anything that was misread to correct it, and press <b>Done</b> to tidy it. The marker keeps your ink as you drew it.</p><p>You can also click a drawing and use the structure tools.</p><ul><li><b>Bonds</b>: click empty space to start a chain, or click an atom to grow from it. Drag to aim. Click a bond to cycle single, double and triple.</li><li><b>Rings</b>: click empty space to place one, or an atom or bond to fuse it.</li><li><b>Atoms</b>: pick an element, then click atoms. Type any label (like OMe or CO2Et) in the box.</li><li><b>Charges and lone pairs</b>: pick ⊕, ⊖ or •• and click atoms.</li><li><b>Select</b>: drag to select, then move, or press Delete.</li></ul><h3>Chemistry tools</h3><ul><li><b>Templates</b>: groups, rings, protecting groups, amino acids and reagents. Pick one, then click an atom to attach it.</li><li><b>Aa→</b>: type a name (IUPAC or common) to draw the structure.</li><li><b>C<sub>x</sub>H<sub>y</sub></b>: name, formula, molar mass and checks for every molecule.</li><li><b>R/S</b>: label stereocentres and E/Z double bonds.</li></ul>`},
  {id:'mech',t:'Mechanisms, arrows and 3D',h:`<ul><li><b>Reaction arrows</b>: pick an arrow type and drag. Click an arrow to add reagents above and conditions below.</li><li><b>Curly arrows</b>: pick a full or half (fishhook) arrow, then drag from a lone pair, atom or bond to where the electrons go.</li><li><b>3D</b>: press the 3D button on a drawing (or ${K('D')}). Each reaction arrow becomes a step, and curly arrows animate between steps. Drag to rotate, scroll or pinch to zoom.</li></ul>`},
  {id:'sketch',t:'Whiteboard and sketches',h:`<p>Add a <b>Sketch</b> block to any note, or press <b>New whiteboard</b> on the Home page for a large blank board.</p><ul><li>Tools: pen, highlighter, line, arrow, rectangle, ellipse and eraser. Hold ${K('Shift')} to snap lines to 15° and draw perfect squares and circles.</li><li>Colours follow your colour scheme, so black ink turns light in dark mode.</li><li><b>Pen only</b>: on a tablet, only the stylus draws and fingers scroll the page. It turns on by itself the first time you use a stylus. Pen pressure changes the line width.</li><li><b>Full screen</b> (${K('F')}) gives you the whole screen. Press ${K('Esc')} to leave.</li><li>Drag the bar under the sketch to make it taller. Change the background with the Dots button.</li></ul>`},
  {id:'naming',t:'Naming and quizzes',h:`<p>Open <b>Naming</b> for lessons on each family of compounds, from alkanes to stereodescriptors. Each lesson has worked examples you can open in 3D.</p><p>Start a quiz from any lesson or the sidebar. Questions are a mix of multiple choice, typed names and picking the right structure. Bondline remembers what you got right and wrong and shows progress for each topic on the Home page.</p>${KT([[K('1')+' – '+K('4'),'Choose an answer'],[K('Enter'),'Check, then next question']])}`},
@@ -4335,7 +4355,7 @@ async function exportPDF(notes,filename){
 function showHelp(on){$('#helpScrim').hidden=!on;if(on)$('#helpClose').focus()}
 
 /* keyboard */
-const TOOLKEYS={v:'select',e:'erase','1':'b1','2':'b2','3':'b3',w:'wedge',q:'hash',b:'benz',a:'arr',m:'curl',t:'text','+':'plus','=':'plus','-':'minus',l:'lp'};
+const TOOLKEYS={v:'select',e:'erase','1':'b1','2':'b2','3':'b3',w:'wedge',q:'hash',b:'benz',a:'arr',m:'curl',t:'text','+':'plus','=':'plus','-':'minus',l:'lp',p:'pen'};
 const ELKEYS={c:'C',n:'N',o:'O',s:'S',p:'P',f:'F',i:'I',h:'H',l:'Cl',b:'Br'};
 document.addEventListener('keydown',e=>{
   if(V3.open){if(e.key==='Escape'){e.preventDefault();close3D()}else if(e.target.closest&&e.target.closest('select,input'))return;else if(e.key===' '){e.preventDefault();togglePlay3D()}else if(e.key==='ArrowRight'){next3D()}else if(e.key==='ArrowLeft'){jump3D(V3.k-1)}return}
@@ -7293,7 +7313,7 @@ function wireV16(){
 if(/[?&]bltest\b/.test(location.search))Object.assign(window.__bl||(window.__bl={}),{SYN,SYP,CL,LM,noteSlides,exportPPTX,openLecture,clRender,clRenderClass,synStart,routeScheme,structSVG,mechRow,RXN,smilesToScheme,schemeSVG,smilesSVG,drawScheme,PRINT,bbox,App,setMode,openNote,insertReaction,FB,Store,NM_TOPICS,SP_TOPICS,STUDY_TIPS,analyseDrawing});
 
 /* ---------- v17: grouped sidebar, focused Home, guided tour, What's new ---------- */
-const APP_VER='51';
+const APP_VER='52';
 const PX_MODES=['cards','naming','spectra','synth','orbitals'];
 const PX_LABEL={cards:'Flashcards',naming:'Naming',spectra:'Spectra',synth:'Synthesis',orbitals:'Orbitals'};
 function v17ls(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}}
@@ -13714,7 +13734,9 @@ CHANGELOG.unshift({v:'35',d:'20 November 2026',t:'Full syllabus checklists',item
     const tools=()=>{if(MENU.open!==$('#toolsMenu')){drawer();renderToolsMenu();toggleMenu($('#toolsMenu'),$('#railTools'))}};
     const prog=()=>{closeMenus();noDrawer();if(App.mode!=='progress')setMode('progress');$('#main').scrollTop=0};
     return[
-    {center:true,t:'What’s new in Bondline',b:'A short walk through the last two updates: every branch of chemistry, new tools, class work from the toolkit, a page of your mistakes and more. Use the arrow keys or the buttons; skip whenever you like.',next:'Show me around',prep:()=>{closeMenus();noDrawer()}},
+    {center:true,t:'What’s new in Bondline',b:'A short walk through the latest updates: drawing by hand, guides in the lab, every branch of chemistry, new tools and more. Use the arrow keys or the buttons; skip whenever you like.',next:'Show me around',prep:()=>{closeMenus();noDrawer()}},
+    ...(window.BLPenSteps?window.BLPenSteps(()=>{closeMenus();noDrawer();if(App.mode!=='notes'||!App.cur){const n=App.notes.find(x=>x.example)||App.notes[0];setMode('notes');if(n)openNote(n.id)}},'New in 1.52'):[]),
+    {center:true,tag:'New in 1.52',t:'A guide beside every lab instrument',b:'What it is, how it works, how to use it and how to read the result. It opens at the side when you start work.',link:['/lab/','Open the lab'],prep:noDrawer},
     {sel:'#toolsMenu [data-mi="allchem"]',soft:true,tag:'Version 45',t:'All of chemistry',b:'A hub for every branch, with a map of how the topics connect. It is always in the Tools menu and in every page footer.',prep:tools,done:closeMenus,link:['/chemistry/','Open it']},
     {sel:'#toolsMenu [data-mi="toolkit"]',soft:true,tag:'Versions 45 and 46',t:`${TK_N} tools, grouped by branch`,b:'The chemistry toolkit now has Physical, Inorganic, Analytical, Biochemistry, Practical and Practice sections, with branch chips to narrow the list.',prep:tools,done:closeMenus,link:['/toolkit/','Open it']},
     {center:true,tag:'Version 45',t:'Explain my mistake',b:'When a wrong answer matches a common slip, Bondline names it. It stays quiet when it isn’t sure.',html:'<div class="qz-mis tr-demo"><b>Likely slip:</b> Out by a factor of 1000: a unit conversion was probably missed (cm³ ↔ dm³).</div>',prep:()=>{closeMenus();noDrawer()}},
@@ -13743,7 +13765,7 @@ CHANGELOG.unshift({v:'35',d:'20 November 2026',t:'Full syllabus checklists',item
   {const _ab=v17AfterBoot;v17AfterBoot=function(){const seen=v17ls('bondline.seenVer');
     if(!seen||seen===APP_VER||v17ls('bondline.wnTour')===APP_VER||V18_Q.has('bltest'))return _ab();
     syncAcctBtn();syncPractice();
-    setTimeout(()=>{if(TR.on||!$('#hello').hidden||document.querySelector('.scrim:not([hidden])'))return;toastAction('Bondline has been updated: new tools, class work from the toolkit and more','Show me around',startWnTour);clearTimeout(toastT);toastT=setTimeout(()=>{const t=$('#toast');if(t)t.hidden=true},12000)},1800)}}
+    setTimeout(()=>{if(TR.on||!$('#hello').hidden||document.querySelector('.scrim:not([hidden])'))return;toastAction('Bondline has been updated: draw mechanisms by hand, guides in the lab and more','Show me around',startWnTour);clearTimeout(toastT);toastT=setTimeout(()=>{const t=$('#toast');if(t)t.hidden=true},12000)},1800)}}
   {const _ow=openWhatsNew;openWhatsNew=function(){_ow();const B=$('#wnBody');if(B&&!B.querySelector('.wn-tour'))B.insertAdjacentHTML('afterbegin','<div class="wn-tour"><div><b>Show me around</b><span>A step-by-step tour of what’s new, pointing at the real buttons.</span></div><button class="btn primary" data-v46tour>Start the tour</button></div>')}}
   document.addEventListener('click',e=>{if(e.target.closest('[data-v46tour]'))startWnTour()});
   {const _am=renderAcctMenu;renderAcctMenu=function(){_am();const m=$('#acctMenu'),t=m&&m.querySelector('[data-mi="tour"]');if(t&&!m.querySelector('[data-mi="wntour"]'))t.insertAdjacentHTML('beforebegin',menuItem('wntour',ico('<path d="M4 18.5l5-5 3.5 3.5L20 9.5"/><path d="M15.5 9.5H20V14"/>'),'Show me around','A tour of what’s new in Bondline',v17ls('bondline.wnTour')!==APP_VER?'<i class="v7-dot" aria-label="new"></i>':''))}}
@@ -14095,8 +14117,7 @@ CHANGELOG.unshift({v:'49',d:'21 December 2026',t:'A quieter, simpler Bondline',i
     else{const ed=App.active;if(ed&&ed.note===n&&!ed.d.atoms.length&&!ed.d.arrows.length){ed.snap();ed.setData(d);return toast('Added. Edit it like any other structure.')}}
     const ed=App.active&&App.active.note===n?App.active:null,i=ed?n.blocks.indexOf(ed.block):-1,b={id:uid(),type:'scheme',data:d};i>=0?n.blocks.splice(i+1,0,b):n.blocks.push(b);App.noteChanged(n);setMode('notes');openNoteKeep(n);toast('Added to your note. Edit it like any other structure.');try{act22feat('sketch:used')}catch(e){}}
   window.BLSketchMol=sketchMol;
-  document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-handmol]');if(b){e.preventDefault();sketchMol()}});
-  {const bar=$('#addbar');if(bar){const at=bar.querySelector('[data-add="scheme"]');if(at)at.insertAdjacentHTML('afterend','<button class="btn" data-handmol><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 11.5l4-7 4 7 3-5"/><path d="M12 13.5h2.5"/></svg>Sketch a structure</button>')}}
+  document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-handmol]');if(b){e.preventDefault();window.BLPenNew?window.BLPenNew():sketchMol()}});
   // from /draw/
   function drawIn(){let v=null;try{v=JSON.parse(localStorage.getItem('bondline.drawIn')||'null');localStorage.removeItem('bondline.drawIn')}catch(e){}if(v&&v.d&&Array.isArray(v.d.atoms)&&Date.now()-v.at<36e5){App.cur=null;putMol({scheme:v.d,name:String(v.n||'').slice(0,120)})}}
 
@@ -14157,8 +14178,8 @@ CHANGELOG.unshift({v:'49',d:'21 December 2026',t:'A quieter, simpler Bondline',i
   async function ask(k){v18set('bondline.ask50',k||'skip');document.querySelectorAll('.ask-home').forEach(x=>x.remove());if(!k)return;const doc={k:'idea',m:'[Weekly question] What would make you use Bondline every week? '+ASK.find(x=>x[0]===k)[1],t:Date.now(),st:'new',v:x22vid(),ver:APP_VER,p:'weekly question'};try{await fs22Add('feedback',doc,false)}catch(e){}if(k==='other'){try{openFeedback('idea')}catch(e){toast('Thank you.')}}else toast('Thank you. That helps us choose what to build.')}
 
   // ----- menus and links -----
-  {const _tm=renderToolsMenu;renderToolsMenu=function(){_tm();const g=document.querySelector('#toolsMenu [data-mi="predict"]');if(g&&!document.querySelector('#toolsMenu [data-mi="sketchmol"]'))g.insertAdjacentHTML('beforebegin',menuItem('sketchmol',ico('<path d="M4 17l5-9 5 9 4-7"/><path d="M17 20h4"/>'),'Sketch to structure','Draw by hand, get a digital structure'))}}
-  $('#toolsMenu').addEventListener('click',e=>{const b=e.target.closest('[data-mi="sketchmol"]');if(b){e.stopPropagation();sketchMol()}},true);
+  {const _tm=renderToolsMenu;renderToolsMenu=function(){_tm();const g=document.querySelector('#toolsMenu [data-mi="predict"]');if(g&&!document.querySelector('#toolsMenu [data-mi="sketchmol"]'))g.insertAdjacentHTML('beforebegin',menuItem('sketchmol',ico('<path d="M4 17l5-9 5 9 4-7"/><path d="M17 20h4"/>'),'Draw by hand','Molecules, mechanisms and notes'))}}
+  $('#toolsMenu').addEventListener('click',e=>{const b=e.target.closest('[data-mi="sketchmol"]');if(b){e.stopPropagation();window.BLPenNew?window.BLPenNew():sketchMol()}},true);
   {const _am=renderAcctMenu;renderAcctMenu=function(){_am();const m=document.querySelector('#acctMenu [data-sub=""]')||$('#acctMenu'),at=m.querySelector('[data-msub]');const h='<button class="v7-mi" role="menuitem" data-v50="invite"><span class="v7-mt"><b>Invite a friend</b></span></button><button class="v7-mi" role="menuitem" data-v50="remind"><span class="v7-mt"><b>Reminders</b></span></button>';at?at.insertAdjacentHTML('beforebegin',h):m.insertAdjacentHTML('beforeend',h)}}
   $('#acctMenu').addEventListener('click',e=>{const b=e.target.closest('[data-v50]');if(!b)return;e.stopPropagation();b.dataset.v50==='invite'?openInvite():openRemind()},true);
   document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;let x;
@@ -14167,7 +14188,7 @@ CHANGELOG.unshift({v:'49',d:'21 December 2026',t:'A quieter, simpler Bondline',i
     if(x=t.closest('[data-ask]'))return ask(x.dataset.ask);
     if(x=t.closest('[data-wkno]')){v18set('bondline.recap',x.dataset.wkno);document.querySelectorAll('.wk-home').forEach(y=>y.remove());return}
     if(x=t.closest('[data-wkgo]')){const R=recap();if(R)v18set('bondline.recap',dayKey(R.m));setMode('course');return x.dataset.wkgo?coUnit(x.dataset.wkgo):coHome()}});
-  {const _ci=cmdItems;cmdItems=function(){const I=_ci();I.push({label:'Sketch to structure',kind:'Tools',fn:()=>sketchMol(),kw:'draw hand freehand stylus pen recognise convert digital bond-line skeletal structure'});I.push({label:'Invite a friend',kind:'Action',fn:openInvite,kw:'referral share free pro week'});I.push({label:'Study reminders',kind:'Settings',fn:openRemind,kw:'notification notify daily weekly nudge'});return I}}
+  {const _ci=cmdItems;cmdItems=function(){const I=_ci();I.push({label:'Draw by hand',kind:'Tools',fn:()=>window.BLPenNew(),kw:'draw hand freehand stylus pen recognise convert digital bond-line skeletal structure'});I.push({label:'Invite a friend',kind:'Action',fn:openInvite,kw:'referral share free pro week'});I.push({label:'Study reminders',kind:'Settings',fn:openRemind,kw:'notification notify daily weekly nudge'});return I}}
   {const _dl=v16DeepLinks;v16DeepLinks=function(){const q=new URLSearchParams(location.search);_dl();if(q.has('drawin'))setTimeout(drawIn,300);else if(q.has('sketch'))setTimeout(()=>sketchMol(),500);else if(q.has('invite'))setTimeout(openInvite,1500);else if(q.has('remind'))setTimeout(openRemind,700);setTimeout(claimInvite,9000);setTimeout(()=>remNote(false),12000)}}
   if(/[?&]bltest\b/.test(location.search))window.BLV50={recap,v50Home,openInvite,openRemind,sketchMol,putMol,answered,claimInvite};
 }
@@ -14195,6 +14216,92 @@ CHANGELOG.unshift({v:'51',n:'1.51',d:'23 December 2026',t:'Sit the practical exa
   ['Every mark explained','Later answers are marked from your own results, so one slip doesn’t cost every mark. The report shows which skill to work on. New unknowns every time.'],
   ['The lab’s new instrument wing is now part of Pro','The 11 benches in the main lab are still free.'],
   ['Better at reading your handwriting','Sketch to structure has learned from real people’s writing.']]});
+
+/* ---------- v1.52: the pen. Draw by hand straight on a drawing; it becomes an ordinary, editable structure ---------- */
+{
+  const PV='152',need=(src,ok)=>ok()?Promise.resolve():new Promise((y,n)=>{const e=document.createElement('script');e.src=src+'?v='+PV;e.onload=y;e.onerror=n;document.head.appendChild(e)});
+  let PL=null;const penLoad=()=>PL||(PL=need('assets/sketch2mol.js',()=>window.BLSketch).then(()=>need('assets/ink.js',()=>window.BLInk)).then(()=>{need('assets/inktext.js',()=>window.BLInkText).then(()=>BLInkText.load('assets/')).then(()=>{for(const ed of App.editors.concat(MP.ed||[]))if(ed&&ed.pen)penGo(ed,60)}).catch(()=>{})}).catch(e=>{PL=null;throw e}));
+  const isPen=t=>t==='pen'||t==='mark',isMP=ed=>MP.ed===ed;
+  const inkPath=p=>{let d='M'+f(p[0][0])+' '+f(p[0][1]);if(p.length<2)return d+'l.1 0';for(let i=1;i<p.length-1;i++)d+='Q'+f(p[i][0])+' '+f(p[i][1])+' '+f((p[i][0]+p[i+1][0])/2)+' '+f((p[i][1]+p[i+1][1])/2);return d+'L'+f(p[p.length-1][0])+' '+f(p[p.length-1][1])};
+  const copy=d=>JSON.parse(JSON.stringify({atoms:d.atoms,bonds:d.bonds,arrows:d.arrows,curls:d.curls,texts:d.texts,inks:d.inks||[]}));
+  function start(ed){if(ed.pen)return ed.pen;const old={};for(const k of['atoms','bonds','arrows','curls','texts','inks'])for(const x of ed.d[k]||[])old[x.id]=1;ed.pen={un:ed.undoS.length,before:JSON.stringify(ed.d),old,base:copy(ed.d),st:[],hist:[],redo:[],L:0,id:uid()};
+    if(!ed.gInk||!ed.gInk.isConnected){ed.gInk=document.createElementNS('http://www.w3.org/2000/svg','g');ed.gInk.setAttribute('class','l-ink');ed.svg.appendChild(ed.gInk)}
+    if(!ed.penBar||!ed.penBar.isConnected){const b=document.createElement('div');b.className='pen-bar';b.innerHTML=`<button type="button" data-pen="undo" title="Undo the last stroke (Ctrl+Z)">Undo</button><button type="button" data-pen="erase" aria-pressed="false">Rub out</button><button type="button" class="pri" data-pen="done">Done</button>`;b.addEventListener('pointerdown',e=>e.stopPropagation());b.addEventListener('click',e=>{const k=(e.target.closest('[data-pen]')||{dataset:{}}).dataset.pen;if(k==='undo')ed.undo();else if(k==='done')finish(ed);else if(k==='erase')setTool(App.tool==='erase'?'pen':'erase')});ed.wrap.appendChild(b);ed.penBar=b}
+    ed.penBar.hidden=false;return ed.pen}
+  const px=ed=>W/(ed.svg.getBoundingClientRect().width||W);
+  function paint(ed){const P=ed.pen;if(!ed.gInk)return;if(!P){ed.gInk.innerHTML='';return}ed.gInk.innerHTML=P.st.map(p=>`<path d="${inkPath(p)}" class="${p.seen?'seen':''}"/>`).join('')+(P.cur?`<path d="${inkPath(P.cur)}"/>`:'');ed.gInk.style.strokeWidth=f(2.1*Math.min(1.7,px(ed)))}
+  const memo=new Map();function readInk(S){if(!window.BLInkText||!BLInkText.ready())return null;const k=S.map(s=>s._k||(s._k=uid())).sort().join();if(!memo.has(k)){if(memo.size>600)memo.clear();memo.set(k,BLInkText.read(S))}return memo.get(k)}
+  const pickInk=S=>{if(!window.BLInkText||!BLInkText.ready())return null;const k='#'+S.map(s=>s._k||(s._k=uid())).sort().join();if(!memo.has(k))memo.set(k,BLInkText.pick(S,Object.keys(BLInk.groups)));return memo.get(k)};
+  function calc(ed){const P=ed.pen;if(!P||!window.BLInk)return;clearTimeout(P.t);P.t=0;let r;try{r=BLInk.run(P.st,{base:P.base,px:px(ed),id:'k'+P.id,text:window.BLInkText&&BLInkText.ready()?readInk:null,pick:window.BLInkText&&BLInkText.ready()?pickInk:null})}catch(e){console.warn(e);return}
+    P.L=r.L;P.info=r.info;P.st.forEach(s=>s.seen=1);for(const k of['atoms','bonds','arrows','curls','texts','inks'])ed.d[k]=r.d[k];if(!ed.d.inks.length)delete ed.d.inks;ed.sel.clear();ed.hover=null;paint(ed);ed.changed()}
+  function penGo(ed,ms){const P=ed.pen;if(!P)return;clearTimeout(P.t);P.t=setTimeout(()=>penLoad().then(()=>{if(ed.pen===P&&!P.cur)calc(ed)},()=>toast('The pen didn’t load. Check your connection and draw one more line.')),ms)}
+  // Keep what's there now as the starting point, so corrections stick and more ink joins on.
+  const push=P=>{P.hist.push({base:P.base,st:P.st.slice()});if(P.hist.length>200)P.hist.shift();P.redo=[]};
+  function bake(ed,quiet){const P=ed.pen;if(P.t||P.st.some(s=>!s.seen))calc(ed);if(!quiet)push(P);P.base=copy(ed.d);P.st=[];P.id=uid();paint(ed)}
+  function finish(ed){const P=ed&&ed.pen;if(!P)return;if(P.cur)P.cur=null;const fresh=P.st.some(s=>!s.seen);if(fresh&&!window.BLInk){penGo(ed,0);return}if(fresh)calc(ed);clearTimeout(P.t);const now=JSON.stringify(ed.d);ed.pen=null;paint(ed);ed.penBar.hidden=true;hint(ed);
+    if(now===P.before)return;try{if(P.L)BLInk.settle(ed.d,P.L,P.old)}catch(e){console.warn(e)}if(ed.penGrow){const b=bbox(ed.d);if(b)ed.d.h=Math.round(Math.max(170,Math.min(ed.d.h,b.y+b.h+46)));ed.penGrow=false}
+    ed.undoS.length=Math.min(ed.undoS.length,P.un);ed.undoS.push(P.before);if(ed.undoS.length>100)ed.undoS.shift();ed.redoS=[];ed.changed();try{act22feat('pen:used')}catch(e){}}
+  const finishAll=but=>{for(const ed of App.editors.concat(MP.ed||[]))if(ed&&ed.pen&&ed!==but)finish(ed)};
+  window.BLPenDone=()=>finishAll();
+  function hint(ed){let h=ed.wrap.querySelector('.pen-hint');const on=App.tool==='pen'&&App.active===ed&&!ed.pen&&!bbox(ed.d)&&!isMP(ed);if(on&&!h){h=document.createElement('div');h.className='pen-hint';h.innerHTML='<b>Draw here</b><span>Bonds, letters, curly arrows, dots, charges and short notes all become digital.</span>';ed.wrap.appendChild(h)}if(h)h.hidden=!on}
+
+  // ----- drawing -----
+  const _down=Editor.prototype.down,_move=Editor.prototype.move,_up=Editor.prototype.up,_undo=Editor.prototype.undo,_redo=Editor.prototype.redo,_erase=Editor.prototype.eraseAt;let stylus=0;
+  Editor.prototype.down=function(e){
+    if(!isPen(App.tool)||this.pan){if(this.pen&&App.tool==='erase')bake(this);return _down.call(this,e)}
+    if(e.button>0)return;if(e.pointerType==='pen')stylus=Date.now();else if(e.pointerType==='touch'&&Date.now()-stylus<4000)return;
+    if(this.pen&&this.pen.cur)return;App.setActive(this);const had=App.pop;closePop();if(document.activeElement&&document.activeElement!==document.body)document.activeElement.blur();e.preventDefault();try{this.svg.setPointerCapture(e.pointerId)}catch(x){}
+    penLoad().catch(()=>{});const P=start(this),p=this.pt(e);hint(this);clearTimeout(P.t);P.pid=e.pointerId;P.cur=[[p.x,p.y]];P.t0=Date.now();P.mv=0;P.had=!!had;this.hover=null;paint(this)};
+  Editor.prototype.move=function(e){const P=this.pen;if(!P||!P.cur){if(isPen(App.tool))return;return _move.call(this,e)}if(e.pointerId!==P.pid)return;let L=e.getCoalescedEvents?e.getCoalescedEvents():[];if(!L.length)L=[e];for(const v of L){const p=this.pt(v),q=P.cur[P.cur.length-1],a=P.cur[0];P.mv=Math.max(P.mv,Math.hypot(p.x-a[0],p.y-a[1]));if(Math.hypot(p.x-q[0],p.y-q[1])>.9)P.cur.push([p.x,p.y])}const n=this.gInk.lastChild;if(n)n.setAttribute('d',inkPath(P.cur))};
+  Editor.prototype.up=function(e){const P=this.pen;if(!P||!P.cur)return _up.call(this,e);if(e.pointerId!==P.pid)return;const c=P.cur;P.cur=null;if(P.mv<5*px(this)&&Date.now()-P.t0<500){if(P.had){paint(this);if(P.st.length)penGo(this,250);return}if(tap(this,c[0]))return}
+    push(P);if(App.tool==='mark')c.keep=1;P.st=P.st.concat([c]);paint(this);if(P.st.length>140){calc(this);bake(this,true)}else penGo(this,App.tool==='mark'?120:430)};
+  {const _ov=Editor.prototype.overlay;Editor.prototype.overlay=function(){_ov.call(this);if(isPen(App.tool)&&!this.pen)hint(this);else{const h=this.wrap&&this.wrap.querySelector('.pen-hint');if(h)h.hidden=true}}}
+  Editor.prototype.eraseAt=function(p){_erase.call(this,p);if(this.pen){this.pen.base=copy(this.d);if(this.erased){this.pen.hadErase=1}}};
+  Editor.prototype.undo=function(){const P=this.pen;if(!P)return _undo.call(this);if(!P.hist.length){finish(this);return}const h=P.hist.pop();P.redo.push({base:P.base,st:P.st});P.base=h.base;P.st=h.st;P.id=uid();paint(this);if(window.BLInk)calc(this);this.undoS.length=Math.min(this.undoS.length,100)};
+  Editor.prototype.redo=function(){const P=this.pen;if(!P)return _redo.call(this);if(!P.redo.length)return toast('Nothing to redo');const h=P.redo.pop();P.hist.push({base:P.base,st:P.st});P.base=h.base;P.st=h.st;P.id=uid();paint(this);calc(this)};
+
+  // While you draw, show the digital version in proportion to your ink; Done brings it down to normal size.
+  const live=ed=>{const P=ed.pen;return P&&P.L&&window.BLInk?Math.max(1,Math.min(5,P.L*.85/30)):1};
+  {const _rn=Editor.prototype.render;Editor.prototype.render=function(){_rn.call(this);const k=live(this);if(k>1.05)try{this.gC.innerHTML=`<g transform="scale(${f(k)})">${drawScheme(BLInk.shrink(this.d,k),THEME)}</g>`}catch(e){console.warn(e)}}}
+
+  // ----- tap to correct -----
+  function tap(ed,p){const P=ed.pen;if(!window.BLInk)return false;if(P.t||P.st.some(s=>!s.seen))calc(ed);const m=BLInk.menu(ed.d,p,{r:Math.max(9,7*px(ed)),w:t=>textW(t,FS)*live(ed),k:live(ed),info:P.info});if(!m){return false}paint(ed);closePop();
+    const src=m.src,apply=fn=>{closePop();if(src&&fn.keep){push(P);const S=new Set(src);P.st=P.st.map(s=>{if(!S.has(s))return s;const c=s.slice();c.keep=1;return c});calc(ed);return}bake(ed);fn(ed.d,uid);P.base=copy(ed.d);ed.changed()};
+    const sec=ed.host.closest('.block')||ed.host,r=ed.svg.getBoundingClientRect(),br=sec.getBoundingClientRect(),sc=r.width/W,pop=document.createElement('div');pop.className='pop pen-pop';pop.setAttribute('role','menu');pop.innerHTML=`<span class="pp-t">${esc(m.title)}</span><div class="pp-g">${m.items.map((i,k)=>`<button type="button" class="btn${i.on?' on':''}" data-pp="${k}">${esc(i.t)}</button>`).join('')}</div>`;sec.style.position=sec.style.position||'relative';sec.appendChild(pop);App.pop=pop;
+    const cx=r.left-br.left+m.x*sc,cy=r.top-br.top+m.y*sc;pop.style.left=Math.max(4,Math.min(cx-pop.offsetWidth/2,br.width-pop.offsetWidth-4))+'px';pop.style.top=(cy+22)+'px';
+    pop.addEventListener('pointerdown',e=>e.stopPropagation());pop.addEventListener('click',e=>{const b=e.target.closest('[data-pp]');if(!b)return;const it=m.items[+b.dataset.pp];if(!it.ask)return apply(it.fn);
+      pop.innerHTML=`<label>${esc(it.ask.label)}<input value="${esc(it.ask.value||'')}" autocomplete="off" spellcheck="false"></label><div class="row"><button class="btn" type="button" data-x>Cancel</button><button class="btn primary" type="button" data-ok>Done</button></div>`;const i=pop.querySelector('input');i.focus();i.select();const ok=()=>apply(it.ask.fn(i.value.trim()));pop.querySelector('[data-x]').onclick=closePop;pop.querySelector('[data-ok]').onclick=ok;i.addEventListener('keydown',ev=>{ev.stopPropagation();if(ev.key==='Enter'){ev.preventDefault();ok()}else if(ev.key==='Escape')closePop()})});return true}
+
+  // ----- when the pen starts and stops -----
+  {const _st=setTool;setTool=function(t){if(!isPen(t)&&t!=='erase')finishAll();_st(t);document.documentElement.classList.toggle('pen-on',isPen(t));if(isPen(t))penLoad().catch(()=>{});for(const ed of App.editors){hint(ed);if(ed.penBar){const b=ed.penBar.querySelector('[data-pen="erase"]');b.classList.toggle('on',t==='erase');b.setAttribute('aria-pressed',t==='erase')}}}}
+  {const _sa=App.setActive;App.setActive=function(ed){const was=this.active;_sa.call(this,ed);if(was!==ed){if(was&&was.pen)finish(was);if(was&&was.wrap)hint(was);if(ed&&ed.wrap)hint(ed)}}}
+  {const _on=openNote;openNote=function(){finishAll();return _on.apply(this,arguments)}}
+  {const _pa=paletteAct;paletteAct=function(a){if(a!=='undo'&&a!=='redo')finishAll();return _pa(a)}}
+  document.addEventListener('pointerdown',e=>{const t=e.target;if(!t.closest||t.closest('.canvas-wrap,.pop,#tools,#palStruct,.tp-pick,.tr-layer,.resize'))return;finishAll()},true);
+  addEventListener('pagehide',()=>finishAll());document.addEventListener('visibilitychange',()=>{if(document.hidden)finishAll()});
+  const room=ed=>{if(!ed)return;const w=px(ed);ed.d.h=Math.round(Math.max(260,Math.min(900,w*Math.min(380,innerHeight*.5))));ed.penGrow=true;ed.render()};
+  const fresh=ed=>{if(ed&&!bbox(ed.d)){room(ed);App.setActive(ed);setCtx('struct');setTool('pen')}};
+  {const _ab=addBlock;addBlock=function(type){const r=_ab.apply(this,arguments);if(type==='scheme'&&App.cur)fresh(App.editors[App.editors.length-1]);return r}}
+  {const _nn=newNote;newNote=function(){const r=_nn.apply(this,arguments);const ed=App.editors[0];if(ed&&!bbox(ed.d)){room(ed);App.setActive(ed);setTool('pen');$('#noteTitle').focus()}return r}}
+  // ----- the tour: three steps on drawing by hand, in the beginners' tour and in What's new -----
+  const DEMO=`<div class="pen-demo" role="img" aria-label="Hand-drawn hydroxide attacking bromoethane turns into a clean mechanism"><svg viewBox="0 0 300 120"><g class="pd-ink"><path d="M22 47c1 8-1 17 0 25M36 46c1 9 0 18 1 26M23 59c4-1 9 0 13-1" pathLength="100"/><path d="M55 48c-10-1-12 23-1 24 12 1 12-24 1-24" pathLength="100"/><path d="M68 53l.1.1M69 63l.1.1" pathLength="100"/><path d="M66 42l9 .5" pathLength="100"/><path d="M80 52c22-26 58-28 76 0" pathLength="100"/><path d="M144 46c4 2 9 4 12 7 1-4 0-10 2-14" pathLength="100"/><path d="M128 89c12-8 22-15 34-22 11 8 21 14 33 20" pathLength="100"/><path d="M187 70c8-20 28-20 32 4M211 67c3 2 6 5 8 8 1-4 4-7 6-10" pathLength="100"/><path d="M207 82c1 8 0 14 0 21M207 83c12-3 14 8 1 9 17-1 16 13-1 11M229 90c1 4 0 9 0 13M229 95c2-4 5-5 9-4" pathLength="100"/></g><g class="pd-dig"><path d="M128 88l34-20 32 19"/><path class="c" d="M66 50Q112 6 156 58"/><path class="c h" d="M158 61l-8-5 7-3z"/><path class="c" d="M182 74Q202 40 215 73"/><path class="c h" d="M216 77l-5-7 7-1z"/><text x="28" y="66">HO<tspan dy="-6" font-size="12">−</tspan></text><circle cx="46" cy="72" r="1.7"/><circle cx="53" cy="72" r="1.7"/><text x="197" y="96">Br</text></g></svg></div>`;
+  const CAN=`<ul class="pen-can"><li><svg viewBox="0 0 40 24"><path d="M5 19C10 3 27 2 33 14M27 12l6 3 2-7" class="c"/></svg>Curly and fishhook arrows</li><li><svg viewBox="0 0 40 24"><path d="M3 12h32M29 7l6 5-6 5"/></svg>Reaction arrows, with conditions written above or below</li><li><svg viewBox="0 0 40 24"><text x="12" y="18">O</text><circle cx="16" cy="3" r="1.6"/><circle cx="22" cy="3" r="1.6"/><path d="M30 6h7"/></svg>Dots for lone pairs and radicals, + and − for charges</li><li><svg viewBox="0 0 40 24"><path d="M3 15c3-7 6-7 6 0 0 5 3 2 5-2 2-5 4 4 7 2 2-1 2-7 5-6 2 1 0 7 3 7 3 0 4-3 6-6"/></svg>Short notes, which turn into typed text</li></ul>`;
+  const penSteps=(prep,tag)=>[
+    {sel:'#addbar [data-add="scheme"]',tag,t:'Draw by hand',b:'Press Add drawing and start drawing straight away, with a finger, a stylus or the mouse. Your ink turns into a clean, editable structure as you go.',html:DEMO,prep},
+    {center:true,tag,t:'More than bonds',b:'Write atoms as letters, then add the rest of the mechanism the way you would on paper.',html:CAN,prep},
+    {center:true,tag,t:'Fix, then finish',b:'If something is misread, tap it and choose the right one. Press Done to tidy it to normal size. After that it works like any other drawing: 3D view, names, curly arrows and export.',link:[()=>window.BLPenNew(true),'Try it now'],prep}];
+  {const _ts=tourSteps;tourSteps=function(){const S=_ts(),i=S.findIndex(x=>x.sel==='#addbar');if(i>0)S.splice(i+1,0,...penSteps(S[i].prep));return S}}
+  window.BLPenSteps=penSteps;
+  window.BLPenNew=own=>{closeMenus();if(own!==true&&App.mode==='notes'&&App.cur&&!App.cur.virtual&&!App.cur.example)addBlock('scheme');else{newNote();const ed=App.editors[0];if(ed)ed.wrap.scrollIntoView({block:'center'})}};
+}
+
+CHANGELOG.unshift({v:'52',n:'1.52',d:'23 December 2026',t:'Draw whole mechanisms by hand',items:[
+  ['Start drawing straight away','Press Add drawing and draw. There’s no second button, and your ink turns into a clean, editable structure in place.'],
+  ['Curly arrows, dots and charges','Draw curly and fishhook arrows, lone pairs, single electrons, + and −, and reaction, equilibrium, resonance and retrosynthesis arrows.'],
+  ['Handwritten notes become text','Write a short note or a reagent. Anything you write over a reaction arrow becomes its conditions.'],
+  ['Tap to correct','Tap anything that was misread and choose the right one. Use the marker for ink that should stay as you drew it.'],
+  ['A guide beside every lab instrument','What it is, how it works, how to use it and how to read the result, for every bench and instrument.'],
+  ['The tour shows you how','The beginners’ tour now covers drawing by hand.']]});
 
 boot().then(()=>{try{const q=new URLSearchParams(location.search);if(q.has('papers')){const c=q.get('papers');setTimeout(()=>ppOpen(COURSES[c]?c:''),300);history.replaceState(null,'',location.pathname+'?app')}}catch(e){}v16DeepLinks();v17AfterBoot();v18AfterBoot();v19AfterBoot();v21AfterBoot();v22AfterBoot();v24AfterBoot();v25AfterBoot();v26AfterBoot();v27AfterBoot()});
 })();

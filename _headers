@@ -51,6 +51,12 @@
   Cache-Control: no-cache
 /assets/sketch2mol.js
   Cache-Control: no-cache
+/assets/ink.js
+  Cache-Control: no-cache
+/assets/inktext.js
+  Cache-Control: no-cache
+/assets/inktext.bin
+  Cache-Control: no-cache
 /chemistry/*
   Cache-Control: no-cache
 /loader.js
@@ -72,6 +78,12 @@
 /assets/draw.js
   Cache-Control: no-cache
 /assets/sketch2mol.js
+  Cache-Control: no-cache
+/assets/ink.js
+  Cache-Control: no-cache
+/assets/inktext.js
+  Cache-Control: no-cache
+/assets/inktext.bin
   Cache-Control: no-cache
 /chemistry/*
   Cache-Control: no-cache

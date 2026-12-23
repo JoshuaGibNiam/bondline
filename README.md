@@ -24,6 +24,14 @@ To check the rules, use the **Rules Playground** button on the Rules page:
 - Signed in as any user, a `get` of `/users/<that user's id>/notes/test` is **allowed**, and of `/users/someone-else/notes/test` is **denied**.
 - A `create` of `/notebooks/abc` is **allowed** when the data has `owner` and `memberIds` set to your own id, and **denied** when `owner` is someone else.
 
+## New in version 1.52: draw whole mechanisms by hand, and guides in the lab
+
+- **Pen** (default for *Add drawing*): `assets/ink.js` sorts strokes into bonds, atoms, groups, charges, lone pairs, single electrons, curly/fishhook arrows, reaction/equilibrium/resonance/retro arrows, notes and plain ink, and returns an ordinary scheme. It uses `assets/sketch2mol.js` for the skeleton. The pen block near the end of `app.js` runs it inside `Editor`; `assets/draw.js` runs it on `/draw/` and in the lab.
+- **Handwriting reader**: `assets/inktext.js` + `inktext.bin` (a small convolutional network with 8-bit weights and a chemistry word list, run in plain JavaScript on the device). Trained on SIL Open Font License handwriting fonts and Omniglot letters (MIT).
+- **Scheme format**: atoms may have `rad` (0–2 unpaired electrons); drawings may have `inks: [{id, p: [x, y, …]}]` (kept ink). Rebuild `chem-core.js` after changing either.
+- **Lab guides**: `lab/sim/guide.js` holds one entry per station, the side panel and the stands in the room. Add an entry when you add a station.
+- **Tour**: three pen steps in the beginners' tour and in *Show me around*.
+
 ## New in version 1.51: practical exams
 
 No Firestore, Netlify or Stripe steps. Service worker version is `bondline-v51-1`.

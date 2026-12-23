@@ -250,7 +250,7 @@
     var hits = ray.intersectObjects(meshes, false);
     // walls and furniture block the view
     var block = ray.intersectObjects(LAB.blockers || [], false)[0];
-    var h = hits[0]; if (h && block && block.distance < h.distance - 0.05) h = null;
+    var h = hits.filter(function (x) { return x.object.userData.item.top; })[0] || hits[0]; if (h && block && block.distance < h.distance - 0.05) h = null;
     return h ? h.object.userData.item : null;
   }
   function use() {

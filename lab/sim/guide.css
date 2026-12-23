@@ -1,0 +1,17 @@
+/* Bondline lab: the guide beside each instrument (v1.52) */
+#guide{position:fixed;left:14px;top:70px;bottom:14px;width:min(320px,30vw);z-index:21;background:#0d1326;color:#e9edf6;border:1px solid #26314f;border-radius:4px;display:flex;flex-direction:column;font:15px/1.45 "Bricolage Grotesque",system-ui,sans-serif;box-shadow:0 10px 30px rgba(10,15,23,.22)}
+#guide[hidden],#guidetab[hidden]{display:none}
+#guide.read{left:50%;top:50%;bottom:auto;transform:translate(-50%,-50%);width:min(460px,calc(100vw - 24px));max-height:calc(100dvh - 40px);z-index:40}
+#guide .gh{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-bottom:1px solid #26314f;font-size:17px;line-height:1.2}
+#guide .gh button,#guidetab{font:600 14px "Bricolage Grotesque",system-ui,sans-serif;border:1px solid #2e3a60;border-radius:4px;background:#1c2648;color:#e9edf6;min-height:36px;padding:0 12px;cursor:pointer}
+#guide .gh button:hover,#guidetab:hover{border-color:#9db8ff}
+#guide .gb{overflow:auto;padding:4px 14px 14px;overscroll-behavior:contain}
+#guide h3{font-size:14.5px;margin:13px 0 3px;color:#9db8ff}
+#guide p{margin:0;overflow-wrap:anywhere}
+#guide ol{margin:0;padding-left:20px}
+#guide li{margin:0 0 5px}
+#guide .tip{margin-top:13px;padding-top:11px;border-top:1px solid #26314f}
+#guide .go{margin-top:14px;width:100%;min-height:42px;font:600 15px "Bricolage Grotesque",system-ui,sans-serif;border:1px solid #1f5fd1;background:#1f5fd1;color:#fff;border-radius:4px;cursor:pointer}
+#guidetab{position:fixed;left:14px;top:70px;z-index:21;box-shadow:0 4px 14px rgba(10,15,23,.2);min-height:40px}
+@media (max-width:999px){#guide{left:8px;right:8px;top:8px;bottom:8px;width:auto;z-index:40}#guidetab{top:auto;left:8px;top:8px}}
+@media (min-width:1000px){body.guide-on #toasts{left:calc(26px + min(320px,30vw))}}
