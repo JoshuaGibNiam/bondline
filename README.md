@@ -1,4 +1,4 @@
-# Bondline: chemistry notebook (version 1.50)
+# Bondline: chemistry notebook (version 1.51)
 
 An installable web app for organic chemistry:
 
@@ -24,9 +24,19 @@ To check the rules, use the **Rules Playground** button on the Rules page:
 - Signed in as any user, a `get` of `/users/<that user's id>/notes/test` is **allowed**, and of `/users/someone-else/notes/test` is **denied**.
 - A `create` of `/notebooks/abc` is **allowed** when the data has `owner` and `memberIds` set to your own id, and **denied** when `owner` is someone else.
 
+## New in version 1.51: practical exams
+
+No Firestore, Netlify or Stripe steps. Service worker version is `bondline-v51-1`.
+
+- **Practical exam** (`/practical/`, Pro only, checked by `assets/pro.js`): `papers.js` has the questions, `bench.js` the apparatus, `practical.js` runs, marks and reports. Papers are made from a random seed, so unknowns differ. A paper is saved on the device (`bondline.practical`) and can be resumed.
+- **Add a question:** write a function of `R` in `papers.js` that returns `{title, kind, intro, bench?, items}`, then add it to a paper in `BLPapers`. Item kinds are listed at the top of the file. Written answers are marked by key words, and people can tick a point themselves.
+- **Mark totals** follow the real papers: A Level Paper 3 is 40 (14 + 10 + 16), Paper 5 is 30, STPM 962/5 is 45, CBSE is 22 of the 30 (no project or viva) and IB Paper 1B is 25.
+- **The lab's instrument wing** is Pro (`lab/ana/pro.js`). The 11 main benches are free.
+- **Sketch reader:** letter shapes from eight writers in the Omniglot data set (MIT licence) were added to `assets/sketch2mol.js`.
+
 ## New in version 1.50: analytical lab, sketch to structure, growth features and deeper courses
 
-Shown to users as 1.50. `APP_VER` stays `50`, because "what's new" compares whole numbers. No Firestore rule changes and no new Netlify variables. Service worker version is `bondline-v50-3`.
+Shown to users as 1.50. `APP_VER` stays `50`, because "what's new" compares whole numbers. No Firestore rule changes and no new Netlify variables. Service worker version is `bondline-v50-1`.
 
 - **Lab** (`lab/ana/`): `chem.js` solves pH, precipitates, complexes, redox and colour for whatever is mixed; `lib.js` holds the chemicals (add new ones to `CH` or `O`); `wing.js` is the instrument room and the shared shelf; `spec.js`, `elem.js` and `sep.js` are the 20 instruments; `store.js` has the unknown samples and case files. `/lab/?mol=SMILES` puts a molecule on the shelf.
 - **The instrument wing needs Pro** (`lab/ana/pro.js`), by the same rule as the notebook (`enforce` in `pro-config.js`, then `entitlements`). The 11 benches in the main lab stay free.

@@ -7293,7 +7293,7 @@ function wireV16(){
 if(/[?&]bltest\b/.test(location.search))Object.assign(window.__bl||(window.__bl={}),{SYN,SYP,CL,LM,noteSlides,exportPPTX,openLecture,clRender,clRenderClass,synStart,routeScheme,structSVG,mechRow,RXN,smilesToScheme,schemeSVG,smilesSVG,drawScheme,PRINT,bbox,App,setMode,openNote,insertReaction,FB,Store,NM_TOPICS,SP_TOPICS,STUDY_TIPS,analyseDrawing});
 
 /* ---------- v17: grouped sidebar, focused Home, guided tour, What's new ---------- */
-const APP_VER='50';
+const APP_VER='51';
 const PX_MODES=['cards','naming','spectra','synth','orbitals'];
 const PX_LABEL={cards:'Flashcards',naming:'Naming',spectra:'Spectra',synth:'Synthesis',orbitals:'Orbitals'};
 function v17ls(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}}
@@ -7361,7 +7361,8 @@ function renderToolsMenu(){$('#toolsMenu').innerHTML=`<div class="v7-mh">Tools</
   menuItem('ref',ico('<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9.5h16M9.5 4v16"/>'),'Quick reference','Periodic table, pKa, IR and NMR tables')+
   `<div class="v7-msep"></div>`+
   menuItem('learn',ico('<path d="M4 6.5l8-3.5 8 3.5-8 3.5z"/><path d="M7 8.2v5c0 1.6 2.2 3 5 3s5-1.4 5-3v-5M20 6.5v6"/>'),'Interactive lessons','Spectroscopy, stereo, biochemistry, SN1/SN2')+
-  menuItem('vlab',ico('<path d="M9 3h6M10 3v6l-5 9a2 2 0 001.8 3h10.4a2 2 0 001.8-3l-5-9V3"/><path d="M7.5 15h9"/>'),'Virtual chemistry lab','Mix anything, then test it on 20 instruments')+
+  menuItem('pracexam',ico('<path d="M10 3v12.5a2.5 2.5 0 005 0V3M8.5 3h8M10 10h5"/><path d="M4 21h16"/>'),'Practical exam','Sit an A Level, STPM or CBSE style practical')+
+  menuItem('vlab',ico('<path d="M9 3h6M10 3v6l-5 9a2 2 0 001.8 3h10.4a2 2 0 001.8-3l-5-9V3"/><path d="M7.5 15h9"/>'),'Virtual chemistry lab','11 free benches, and 20 more instruments with Pro')+
   menuItem('nmrlab',ico('<rect x="7" y="7" width="10" height="13" rx="5"/><path d="M12 3v6M10 3h4"/>'),'Virtual NMR lab','Any molecule, ¹H, ¹³C and DEPT')+
   menuItem('allchem',ico('<circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="7" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8.3 7l7.3.4M7.2 8.2l3.8 7.6M16.9 9.3l-3.6 6.6"/>'),'All of chemistry','Every branch, and how the topics connect')+
   menuItem('toolkit',ico('<rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M3.5 10h17M9 5v14M14.5 5v14"/>'),'Chemistry toolkit','47 tools: physical, inorganic, analytical and more')+
@@ -7378,7 +7379,7 @@ function renderAcctMenu(){const u=FB&&FB.user,name=u?(u.displayName||u.email||'Y
   menuItem('settings',ico('<circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.4M12 18.8v2.4M21.2 12h-2.4M5.2 12H2.8M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7M18.5 18.5l-1.7-1.7M7.2 7.2L5.5 5.5"/>'),'Settings','Appearance, account, backups')}
 function menuGo(k){closeMenus();if(isMob())$('#side').classList.remove('open');
   ({predict:openPredictor,rxn:()=>openLibrary(),prac:()=>openPractice(),gloss:()=>openGlossary(),ref:()=>openRef(),cmd:openCmd,
-    learn:()=>{location.href='/learn/'},vlab:()=>{location.href='/lab/'},nmrlab:()=>{location.href='/lab/nmr/'},toolkit:()=>{location.href='/toolkit/'},allchem:()=>{location.href='/chemistry/'},aa:()=>{location.href='/guides/amino-acids/'},
+    learn:()=>{location.href='/learn/'},vlab:()=>{location.href='/lab/'},pracexam:()=>{location.href='/practical/'},nmrlab:()=>{location.href='/lab/nmr/'},toolkit:()=>{location.href='/toolkit/'},allchem:()=>{location.href='/chemistry/'},aa:()=>{location.href='/guides/amino-acids/'},
     new:openWhatsNew,tour:startTour,guide:()=>openGuide(),trash:openTrash,settings:()=>openSettings(),signin:()=>openSettings('#setAcctSec')}[k]||(()=>{}))()}
 function syncAcctBtn(){const b=$('#acctBtn');if(!b)return;const u=FB&&FB.user,name=u?(u.displayName||u.email||''):'';
   b.querySelector('.ab-av').innerHTML=u?`<span class="acct-av sm">${esc((name.trim()[0]||'?').toUpperCase())}</span>`:ico('<circle cx="12" cy="8.5" r="3.6"/><path d="M4.8 20c.8-3.9 3.6-6 7.2-6s6.4 2.1 7.2 6"/>');
@@ -14056,7 +14057,7 @@ CHANGELOG.unshift({v:'48',d:'21 December 2026',t:'Smart review, a starting point
   {const _cm=closeMenus;closeMenus=function(){_cm();sub=''}}
 
   // Tools menu: names only, in three short groups.
-  const GROUPS=[['Reactions',['predict','rxn','rxmap','prac']],['Look it up',['gloss','ref','sheets','aa']],['Labs and lessons',['learn','vlab','nmrlab','toolkit','allchem']]];
+  const GROUPS=[['Reactions',['predict','rxn','rxmap','prac']],['Look it up',['gloss','ref','sheets','aa']],['Labs and lessons',['learn','vlab','pracexam','nmrlab','toolkit','allchem']]];
   {const _tm=renderToolsMenu;renderToolsMenu=function(){_tm();const m=$('#toolsMenu'),I={};m.querySelectorAll('.v7-mi').forEach(x=>{I[x.dataset.mi]=x;x.remove()});m.innerHTML='';
     const find=I.cmd;delete I.cmd;const used=GROUPS.flatMap(g=>g[1]),rest=Object.keys(I).filter(k=>!used.includes(k));
     GROUPS.concat(rest.length?[['More',rest]]:[]).forEach(([t,L])=>{const h=document.createElement('div');h.className='v7-mh';h.textContent=t;const g=document.createElement('div');g.className='v49-g';L.forEach(k=>I[k]&&g.appendChild(I[k]));if(g.children.length)m.append(h,g)});
@@ -14180,6 +14181,20 @@ CHANGELOG.unshift({v:'50',n:'1.50',d:'22 December 2026',t:'A full analytical lab
   ['Study reminders','A short nudge on days you haven’t studied, at a time you choose.'],
   ['Your school on Bondle','Add your school after today’s Bondle and climb the weekly table together.'],
   ['Deeper courses and 24 new guides','A new unit on analytical chemistry, longer lessons on the topics people find hardest, and guides that answer the most-searched chemistry questions.']]});
+
+/* ---------- v1.51: practical exam (/practical/) ---------- */
+{
+  {const _ci=cmdItems;cmdItems=function(){const I=_ci();I.push({label:'Practical exam',kind:'Practice',fn:()=>{location.href='/practical/'},kw:'lab exam paper 3 paper 5 9701 stpm 962/5 cbse class 12 titration qualitative analysis salts ib paper 1b simulator'});return I}}
+  const FOR={cie:['p3','Paper 3 and Paper 5 style'],stpm:['stpm','962/5 style'],ib:['ib','Paper 1B style'],jee:['cbse','Class 12 style'],neet:['cbse','Class 12 style']};
+  {const _ch=coHome;coHome=function(){const r=_ch.apply(this,arguments);try{const A=document.querySelector('#coPage .co-home'),f=FOR[CO.c],at=A&&(A.querySelector(':scope>.nm-actions'));if(f&&at&&!A.querySelector('.px-link'))at.insertAdjacentHTML('beforeend',`<a class="btn px-link" href="/practical/">Practical exam, ${f[1]}${proOpen()?'':PRO_BADGE}</a>`)}catch(e){console.warn(e)}return r}}
+}
+PRO_FEATS.splice(2,0,['Practical exams','Sit a practical in the style of A Level Paper 3 and 5, STPM, CBSE or IB. Read the scales, fill in your own results and see every mark explained.']);
+CHANGELOG.unshift({v:'51',n:'1.51',d:'23 December 2026',t:'Sit the practical exam',items:[
+  ['Practical exam (Pro)','Do a titration, a second experiment and two unknown salts against the clock, in the style of A Level Paper 3 or CBSE Class 12. Read real scales and fill in your own tables and graphs.'],
+  ['Written practical papers (Pro)','Planning, analysis and evaluation in the style of A Level Paper 5, STPM 962/5 and IB Paper 1B.'],
+  ['Every mark explained','Later answers are marked from your own results, so one slip doesn’t cost every mark. The report shows which skill to work on. New unknowns every time.'],
+  ['The lab’s new instrument wing is now part of Pro','The 11 benches in the main lab are still free.'],
+  ['Better at reading your handwriting','Sketch to structure has learned from real people’s writing.']]});
 
 boot().then(()=>{try{const q=new URLSearchParams(location.search);if(q.has('papers')){const c=q.get('papers');setTimeout(()=>ppOpen(COURSES[c]?c:''),300);history.replaceState(null,'',location.pathname+'?app')}}catch(e){}v16DeepLinks();v17AfterBoot();v18AfterBoot();v19AfterBoot();v21AfterBoot();v22AfterBoot();v24AfterBoot();v25AfterBoot();v26AfterBoot();v27AfterBoot()});
 })();

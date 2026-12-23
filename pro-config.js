@@ -6,7 +6,7 @@
 //                  the reaction drill beyond substitution/elimination/addition, the route finder,
 //                  printable reaction packs and the exam study plan need Pro. From December 2026 the virtual
 //                  lab's instrument wing (free bench, 20 instruments, case files) needs Pro too.
-//                  The 11 benches in the main lab stay free.
+//                  The 11 benches in the main lab stay free. The practical exam (/practical/) needs Pro.
 //          The reaction map and achievements are free for everyone.
 //          Notes, drawing, practice, the daily lesson, sync and classes are never locked.
 // checkout: which plans are on sale. Payments go through Stripe; the price IDs live on Netlify
