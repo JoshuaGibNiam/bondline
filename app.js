@@ -7750,8 +7750,8 @@ function exSetup(){
     const nt=$('#exFmtNote');if(nt)nt.textContent=paper?`Section B uses ${S.areas.includes('pu')?COURSES[exSQCourse()].name:'IChO'}${S.areas.includes('pu')&&S.areas.includes('icho')?' and IChO':''} questions. You mark your written answers against the mark scheme after you hand in.`:''};
   document.querySelectorAll('input[name="exfmt"]').forEach(r=>r.onchange=()=>{S.fmt=r.value;sync()});
   $('#exAreas').onclick=e=>{const b=e.target.closest('[data-exa]');if(!b)return;const a=b.dataset.exa;S.areas=S.areas.includes(a)?S.areas.filter(x=>x!==a):[...S.areas,a];sync()};
-  const s=$('#exStart');if(s)s.onclick=()=>{S.len=+document.querySelector('input[name="exlen"]:checked').value;
-    const sq=exHasSQ(S.areas)&&S.fmt!=='mcq'?exSQItems(S.areas,EX_SQN[S.len]):[];exStart('exam',exBuild(exSample(S.areas,S.len)).concat(sq),S.len*90+sq.length*900)};
+  const s=$('#exStart');if(s)s.onclick=()=>coHold(()=>{S.len=+document.querySelector('input[name="exlen"]:checked').value;
+    const sq=exHasSQ(S.areas)&&S.fmt!=='mcq'?exSQItems(S.areas,EX_SQN[S.len]):[];exStart('exam',exBuild(exSample(S.areas,S.len)).concat(sq),S.len*90+sq.length*900)});
   sync();pgSide();$('#main').scrollTop=0;$('#side').classList.remove('open');
 }
 function exFix(){if(!proOpen())return openPro('fix');
@@ -10239,14 +10239,18 @@ for(const[id,x]of Object.entries(PU_EXT)){const u=PU_UNITS.find(v=>v.id===id);if
 (()=>{const X=window.BL_COURSE_X;if(!X)return;for(const u of X.units||[])if(!PU_UNITS.some(v=>v.id===u.id))PU_UNITS.push(u);
   for(const u of PU_UNITS){const x=X.pu&&X.pu[u.id];if(!x)continue;if(x.qs)u.qs.push(...x.qs);if(x.xp)u.xp=(u.xp||[]).concat(x.xp);if(x.dq)u.dq=(u.dq||[]).concat(x.dq)}})();
 // v37: deeper lesson sections from course-deep-*.js (window.BL_DEEP). Lessons only; questions are untouched.
-(()=>{const D=window.BL_DEEP;if(!D)return;const by=Object.fromEntries([...PU_UNITS,...CO_UNITS].map(u=>[u.id,u]));
+// The files arrive after app.js (see LATE in loader.js), so this runs then, and each course's own copy of the lessons is made again.
+const lateDo=f=>{const L=window.BL_LATE;if(!L||L.done)f();else L.q.push(f)},coLateTracks=[];
+function coDeep(){const D=window.BL_DEEP;if(!D)return;const by=Object.fromEntries([...PU_UNITS,...CO_UNITS].map(u=>[u.id,u]));
   for(const id of Object.keys(D)){const u=by[id];if(!u)continue;const last={};
     for(const s of D[id]){if(u.sections.some(x=>x.h===s.h))continue;const sec={h:s.h,html:s.html};if(s.only!=null)sec.only=s.only;
       if(s.first){const k=u.sections.filter(x=>x._first).length;sec._first=1;u.sections.splice(k,0,sec);continue} // v47: plain-words introductions go first
       const i=s.after?u.sections.findIndex(x=>x.h===s.after):-1;
       if(i<0){u.sections.push(sec);continue}
       let j=i+1;if(last[s.after]){const k=u.sections.indexOf(last[s.after]);if(k>=0)j=k+1}
-      u.sections.splice(j,0,sec);last[s.after]=sec}}})();
+      u.sections.splice(j,0,sec);last[s.after]=sec}}
+  coLateTracks.forEach(f=>f())}
+lateDo(coDeep);
 PU_UNITS.forEach(u=>{u.qs.forEach((q,k)=>{q.id=u.id+'-'+(k+1);q.t=u.id});(u.dq=u.dq||[]).forEach((q,k)=>{q.id=u.id+'-d'+(k+1);q.t=u.id})});
 // v31: the first 30% of every unit's questions are free; the rest need Pro.
 const CO_FREE_SHARE=.3;
@@ -10257,6 +10261,7 @@ const coOnly=(x,t)=>!x.only||x.only.includes(t);
 function coTrack(t,ids,groups){
   const t2=t==='n'?'j':t;const units=ids.map((id,i)=>{const b=PU_UBY[id];return{id,n:i+1,free:i<3,title:b.title,lede:b.lede,ref:b.ref[t]||b.ref[t2]||'',syl:b.syl[t]||b.syl[t2]||[],
     sections:b.sections.filter(s=>coOnly(s,t)),tools:b.tools,prob:b.prob,xp:(b.xp||[]).filter(x=>coOnly(x,t)),qs:b.qs.filter(q=>coOnly(q,t)),dq:(b.dq||[]).filter(q=>coOnly(q,t))}});
+  coLateTracks.push(()=>units.forEach(u=>{u.sections=PU_UBY[u.id].sections.filter(s=>coOnly(s,t))}));
   return{units,groups:groups.map(([h,a,z])=>[h,u=>u.n>a&&u.n<=z])}}
 const PU_ORDER=['pu-atom','pu-orb','pu-ie','pu-bond','pu-shape','pu-imf','pu-org','pu-iso','pu-alkane','pu-alkene','pu-arene','pu-halo','pu-oh','pu-phenol','pu-carbonyl','pu-acid','pu-deriv','pu-amine','pu-amino','pu-poly','pu-synth','pu-spec'];
 const CIE_T=coTrack('a',[...PU_ORDER,'pu-mole','pu-states','pu-energy','pu-redox','pu-equil','pu-kin','pu-lattice','pu-electro','pu-acidbase','pu-period','pu-g2','pu-g17','pu-ns','pu-trans','pu-anal'],[['Atoms, orbitals and bonding',0,6],['Organic chemistry',6,22],['Physical chemistry',22,31],['Inorganic chemistry',31,36],['Analytical chemistry',36,37]]);
@@ -13441,7 +13446,7 @@ function wireV33(){
   document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;
     const o=t.closest('[data-ppopen]');if(o){e.preventDefault();return ppOpen(o.dataset.ppopen)}
     const rp=t.closest('[data-pprep]');if(rp){e.preventDefault();v30Close('ppScrim');return ppReport()}
-    const pk=t.closest('[data-pppack]');if(pk)return ppPack(pk.dataset.pppack);
+    const pk=t.closest('[data-pppack]');if(pk)return coHold(()=>ppPack(pk.dataset.pppack));
     const xm=t.closest('[data-xpmark]');if(xm)return xpMarkOpen(xm.dataset.xpmark);
     if(t.closest('#ppScrim')){
       const c=t.closest('[data-ppc]');if(c){PP.c=c.dataset.ppc;return ppPick()}
@@ -14325,7 +14330,7 @@ function tryClaim(){const s=v18get('bondline.try',null);if(!s)return;lsDel('bond
     if(z){const K=COURSES[z.c],u=K.uby[z.unit],n=z.res.length,p=Math.round(100*n/(n+z.left));
       card.innerHTML=`<div class="cl-k">Unfinished quiz · ${esc(K.short||K.h1||'')}</div><b class="cl-t">${esc(u.title)}</b><div class="cl-bar" role="progressbar" aria-label="Quiz progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${p}"><i style="width:${Math.max(p,2)}%"></i></div><small class="cl-s">${n} answered, ${z.left} left</small><div class="cl-act"><button class="cl-go" data-uqgo>Finish your quiz</button><button class="cl-alt" data-clgo="${esc(z.unit)}" data-clc="${esc(z.c)}">Go to the unit</button></div>`;return}
     const c=v18get('bondline.course',''),g=COURSES[c]&&goalText(c),s=card.querySelector('.cl-s');if(g&&s)s.textContent=g+' · '+s.textContent}catch(e){console.warn(e)}};
-  document.addEventListener('click',e=>{if(e.target.closest('[data-uqgo]'))uqResume()});
+  document.addEventListener('click',e=>{if(e.target.closest('[data-uqgo]'))coHold(uqResume)});
 }
 
 CHANGELOG.unshift({v:'53',n:'1.53',d:'23 December 2026',t:'Pick up where you left off',items:[
@@ -14334,6 +14339,15 @@ CHANGELOG.unshift({v:'53',n:'1.53',d:'23 December 2026',t:'Pick up where you lef
   ['Free streak repair','Everyone can now repair a lost streak once every 30 days. If you have a streak freeze, Bondline tells you it will cover a missed day.'],
   ['Links open the right lesson','Links from guides and courses now take new visitors straight to the lesson.'],
   ['Terms updated','We made the promise about what stays free clearer: notes, drawing, practice, sync and classes. See bondline.site/terms.']]});
+
+/* v1.53: lessons, quizzes and exams wait for the late files (loader.js). Only the last thing asked for opens, and only if
+   the person is still on the same page. Keep this after every other wrapper of coUnit, coStart and coSQRun. */
+let coHeld=0;
+function coHold(f,course){const L=window.BL_LATE;if(!L||L.done)return f();const n=++coHeld,m=App.mode;
+  if(course&&m==='course')$('#coPage').innerHTML='<p class="hm-muted" role="status" style="padding:40px 0">Loading…</p>';
+  lateDo(()=>{if(n===coHeld&&(App.mode===m||course&&App.mode==='course'))f()})}
+{const _u=coUnit,_s=coStart,_q=coSQRun,_h=coHome,_p=coPick;coUnit=id=>coHold(()=>_u(id),true);coStart=cfg=>coHold(()=>_s(cfg),true);coSQRun=k=>coHold(()=>_q(k),true);
+  coHome=function(){coHeld++;return _h.apply(this,arguments)};coPick=function(){coHeld++;return _p.apply(this,arguments)}}
 
 boot().then(()=>{try{tryClaim()}catch(e){console.warn(e)}try{const q=new URLSearchParams(location.search);if(q.has('papers')){const c=q.get('papers');setTimeout(()=>ppOpen(COURSES[c]?c:''),300);history.replaceState(null,'',location.pathname+'?app')}}catch(e){}v16DeepLinks();v17AfterBoot();v18AfterBoot();v19AfterBoot();v21AfterBoot();v22AfterBoot();v24AfterBoot();v25AfterBoot();v26AfterBoot();v27AfterBoot()});
 })();

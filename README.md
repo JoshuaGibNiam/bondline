@@ -37,6 +37,10 @@ To check the rules, use the **Rules Playground** button on the Rules page:
 
 **Fixes (service worker `bondline-v53-3`):** the Back button on Bondle works again (the security header blocks inline `onclick`, so use `data-` attributes); landing page text spacing; wide tables on the biochemistry guide; an old Stripe subscription ending no longer switches off a newer one; new `404.html`, which Netlify shows for addresses that don't exist.
 
+**Faster start (service worker `bondline-v53-4`):** the longer lessons and structured questions (`LATE` in `loader.js`) load just after the notebook appears. Lessons, quizzes and mock exams wait for them (`coHold` in `app.js`). New `sq-*.js`, `course-easy-*.js` and `course-deep-*.js` files go in `LATE` and in the list in `sw.js`; files that add quiz questions (`course-x*.js`, `course-qn-*.js`) must stay in the first list, in the same order, because question ids depend on it.
+
+**Checks:** GitHub runs these on every push to `main` and every pull request (`.github/workflows/check.yml`). To run them yourself: `node tools/check/static.mjs`, `node tools/webhook-test.mjs` and `node tools/check/browser.mjs` (needs Playwright; see the top of the file).
+
 ## New in version 1.52: draw whole mechanisms by hand, and guides in the lab
 
 - **Pen** (default for *Add drawing*): `assets/ink.js` sorts strokes into bonds, atoms, groups, charges, lone pairs, single electrons, curly/fishhook arrows, reaction/equilibrium/resonance/retro arrows, notes and plain ink, and returns an ordinary scheme. It uses `assets/sketch2mol.js` for the skeleton. The pen block near the end of `app.js` runs it inside `Editor`; `assets/draw.js` runs it on `/draw/` and in the lab.
