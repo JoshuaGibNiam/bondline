@@ -34,7 +34,7 @@
     cells.push([e.c === t.c ? 'ok' : 'no', '<small>' + CAT[e.c] + '</small>']);
     var cz = cmpNum(e.z, t.z, 5); cells.push([cz[0], e.z + ' ' + cz[1]]);
     cells.push([state(e) === state(t) ? 'ok' : 'no', '<small>' + state(e) + '</small>']);
-    return '<div class="el-c name"><b>' + e.s + '</b><small>' + esc(name(e)) + '</small></div>' + cells.map(function (c) { return '<div class="el-c ' + c[0] + '">' + c[1] + '</div>'; }).join('');
+    return '<div class="el-r" role="row"><div class="el-c name" role="rowheader"><b>' + e.s + '</b><small>' + esc(name(e)) + '</small></div>' + cells.map(function (c) { return '<div class="el-c ' + c[0] + '" role="cell">' + c[1] + '</div>'; }).join('') + '</div>';
   }
   function emoRow(e) { var t = G.t; return [e.g && t.g ? (e.g === t.g ? '🟩' : Math.abs(e.g - t.g) <= 2 ? '🟨' : '⬛') : (e.g === t.g ? '🟩' : '⬛'), e.p === t.p ? '🟩' : Math.abs(e.p - t.p) <= 1 ? '🟨' : '⬛', e.b === t.b ? '🟩' : '⬛', e.c === t.c ? '🟩' : '⬛', e.z === t.z ? '🟩' : Math.abs(e.z - t.z) <= 5 ? '🟨' : '⬛', state(e) === state(t) ? '🟩' : '⬛'].join(''); }
   function hint() {
@@ -46,7 +46,7 @@
   function render() {
     var won = G.g.length && G.g[G.g.length - 1] === G.t, over = won || G.g.length >= MAX; G.done = over;
     $('elKick').textContent = G.mode === 'daily' ? 'Guess the element · #' + G.num : 'Guess the element · practice';
-    var html = '<div class="el-grid" role="table" aria-label="Your guesses"><div class="hd">Element</div><div class="hd">Group</div><div class="hd">Period</div><div class="hd">Block</div><div class="hd">Type</div><div class="hd">Atomic no.</div><div class="hd">State</div>' + G.g.map(row).join('') + '</div>';
+    var html = '<div class="el-grid" role="table" aria-label="Your guesses"><div class="el-r" role="row"><div class="hd" role="columnheader">Element</div><div class="hd" role="columnheader">Group</div><div class="hd" role="columnheader">Period</div><div class="hd" role="columnheader">Block</div><div class="hd" role="columnheader">Type</div><div class="hd" role="columnheader">Atomic no.</div><div class="hd" role="columnheader">State</div></div>' + G.g.map(row).join('') + '</div>';
     html += '<div class="el-keys"><span><i style="background:#22a06b"></i>right</span><span><i style="background:#e6b400"></i>close (group ±2, period ±1, Z ±5)</span><span><i style="background:#3a4a60"></i>no</span><span>↑ ↓ the answer is higher or lower</span></div>';
     if (!over) html += hint() + '<form class="el-form" id="elF" autocomplete="off"><input id="elI" list="elL" placeholder="Element name or symbol (' + (MAX - G.g.length) + ' left)" aria-label="Your guess" autofocus><button class="btn primary">Guess</button></form><datalist id="elL">' + E.map(function (e) { return '<option value="' + esc(name(e)) + '">'; }).join('') + '</datalist><p id="elM" class="muted" aria-live="polite"></p>';
     else {

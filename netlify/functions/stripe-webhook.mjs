@@ -106,6 +106,9 @@ export default async (req) => {
     else if (st === 'past_due') until = Math.max(start, now - 3 * DAY) + 3 * DAY; // a failed renewal: 3 days from the start of the unpaid month, not the whole month
     else if (st === 'unpaid' || st === 'incomplete_expired' || st === 'paused') until = 0;
     if (until == null) return ok('Ignored status ' + st); // "incomplete": the first payment hasn't gone through yet
+    // Someone who subscribes again has two subscriptions for a while. The old one ending (or failing) must not
+    // switch off the newer one, so another subscription's event only counts if it doesn't shorten what is recorded.
+    if (cur && cur[P.id] && cur[P.id] !== id && +(cur[P.until] || 0) > now && until < +cur[P.until]) return ok('Another subscription is active');
     const fields = { [P.until]: until, [P.status]: status, [P.id]: id, [P.at]: at, updated: now };
     if (o.trial_end && P.id === 'subId') fields.trialUsed = 1; // one free trial per account
     if (env('STRIPE_PORTAL_URL')) fields.portal = env('STRIPE_PORTAL_URL');

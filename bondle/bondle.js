@@ -278,6 +278,7 @@ function topicStats(s){
 
 /* ---------- events ---------- */
 document.addEventListener('click',e=>{
+  if(e.target.closest('[data-back]')){if(history.length>1&&document.referrer)history.back();else location.href='/?app';return}
   const go=e.target.closest('[data-go]');
   if(go){const a=go.dataset.go;({start:()=>begin('daily'),next:round,share,card,suggest:suggestDialog,challenge,archive,accept:()=>{const ch=G.pending;G.pending=null;if(ch)begin('practice',ch.kind,{seed:ch.seed,ch})},today:()=>{G.run=null;start()},leave:()=>{if(G.run&&G.run.mode==='practice'){G.run=null;clearInterval(G.timer);start();return}clearInterval(G.timer);G.run=null;start()}}[a]||(()=>{}))();return}
   const pr=e.target.closest('[data-practice]');if(pr){begin('practice',pr.dataset.practice);game().scrollIntoView({behavior:'smooth',block:'start'});return}
