@@ -90,6 +90,19 @@ test('the Back button on Bondle goes back', 'desktop', async p => {
   await p.locator('#help[open] .dlg-x button').click(); // first-time visitors get the rules, which cover the button
   await p.locator('[data-back]').click(); await p.waitForURL('**/guides/');
 });
+test('colours: black and orange by default, and a choice someone made is kept', 'desktop', async p => {
+  const look = async saved => {
+    await p.evaluate(v => { localStorage.setItem('bondline.welcomed', '1'); v ? localStorage.setItem('bondline.appearance', JSON.stringify(v)) : localStorage.removeItem('bondline.appearance'); }, saved);
+    await p.goto(BASE + '/?app', { waitUntil: 'commit' }); await p.locator('.h7-hero').waitFor();
+    return p.evaluate(() => [document.documentElement.dataset.scheme || 'copper', document.documentElement.dataset.mode || 'auto'].join(' '));
+  };
+  await p.goto(BASE + '/guides/');
+  assert.equal(await look(null), 'coral dark');
+  assert.equal(await look({ scheme: 'copper', mode: 'auto' }), 'coral dark');       // the old default, saved without being chosen
+  assert.equal(await look({ scheme: 'copper', mode: 'light' }), 'coral light');
+  assert.equal(await look({ scheme: 'malachite', mode: 'auto' }), 'malachite auto');
+  assert.equal(await look({ scheme: 'copper', mode: 'auto', v: 2 }), 'copper auto');
+});
 const returning = p => p.addInitScript(() => {
   if (sessionStorage.seeded) return; sessionStorage.seeded = 1; localStorage.setItem('bondline.welcomed', '1');
   localStorage.setItem('bondline.ann', JSON.stringify({ at: Date.now(), d: { on: true, id: 't', text: 'A test announcement' } }));

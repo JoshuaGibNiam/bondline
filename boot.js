@@ -1,4 +1,7 @@
-(function(){try{var a=JSON.parse(localStorage.getItem('bondline.appearance')||'{}'),r=document.documentElement;if(a.scheme&&a.scheme!=='copper')r.setAttribute('data-scheme',a.scheme);if(a.mode==='light'||a.mode==='dark')r.setAttribute('data-mode',a.mode)}catch(e){}})();
+// Colours, set before anything is drawn. The same rules as getAppearance() in app.js: Calcium Flame on black unless someone chose otherwise.
+(function(){var r=document.documentElement,a={};try{a=JSON.parse(localStorage.getItem('bondline.appearance')||'{}')||{}}catch(e){}
+var old=a.v!==2&&(!a.scheme||a.scheme==='copper'),s=old?'coral':a.scheme||'coral',m=a.mode==='light'||a.mode==='dark'?a.mode:old?'dark':'';
+if(s!=='copper')r.setAttribute('data-scheme',s);if(m)r.setAttribute('data-mode',m)})();
 (function(){try{if(localStorage.getItem('bondline.sidebar')==='off')document.documentElement.setAttribute('data-side','off')}catch(e){}})();
 // Landing page: shown to first-time visitors (and search engines). Returning users, the installed app,
 // share/invite links and ?app go straight to the notebook. Add ?about to the address to see it again.
