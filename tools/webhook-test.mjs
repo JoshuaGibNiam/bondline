@@ -127,4 +127,17 @@ await t('subscription event: active gets 3 days grace; cancel-at-period-end keep
   assert.equal(e.subStatus, 'cancelled'); assert.equal(e.subUntil, end * 1000);
 });
 
+await t('an old subscription ending does not switch off a newer one', async () => {
+  const uid = 'user_sub002', end = Math.floor(Date.now() / 1000) + 30 * 86400, old = Math.floor(Date.now() / 1000) + 2 * 86400;
+  await send('customer.subscription.updated', { id: 'sub_old', status: 'active', cancel_at_period_end: true, current_period_end: old, metadata: { uid } });
+  await send('customer.subscription.created', { id: 'sub_new', status: 'active', current_period_end: end, metadata: { uid } });
+  const r = await send('customer.subscription.deleted', { id: 'sub_old', status: 'canceled', ended_at: Math.floor(Date.now() / 1000), metadata: { uid } });
+  assert.match(r.text, /Another subscription/);
+  let e = get(`entitlements/${uid}`);
+  assert.equal(e.subId, 'sub_new'); assert.equal(e.subStatus, 'active'); assert.equal(e.subUntil, end * 1000 + 3 * DAY);
+  await send('customer.subscription.deleted', { id: 'sub_new', status: 'canceled', ended_at: Math.floor(Date.now() / 1000), metadata: { uid } });
+  e = get(`entitlements/${uid}`);
+  assert.equal(e.subStatus, 'cancelled'); assert.ok(e.subUntil <= Date.now()); // the current one still ends normally
+});
+
 console.log(`\nAll ${n} checks passed.`);

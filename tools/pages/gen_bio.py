@@ -60,7 +60,7 @@ body = f'''
  ['Competitive', 'The active site (it looks like the substrate)', 'K<sub>m</sub> rises, V<sub>max</sub> unchanged; overcome by adding more substrate'],
  ['Non-competitive', 'Another site (allosteric), changing the active site’s shape', 'V<sub>max</sub> falls, K<sub>m</sub> unchanged; more substrate does not help'],
 ])}
-<p>Try changing [S] and adding inhibitors yourself in the <a href="/learn/biochemistry/#enzymes">interactive biochemistry lesson</a>.</p>
+<p>Try changing [S] and adding inhibitors yourself in the <a href="/learn/biochemistry/#enzyme">interactive biochemistry lesson</a>.</p>
 
 <h2 id="carbohydrates">Carbohydrates</h2>
 <p>Glucose (C₆H₁₂O₆) is an aldohexose: an aldehyde with five OH groups. In water, the OH on carbon 5 adds to the aldehyde to form a six-membered ring (a cyclic hemiacetal). This creates a new stereocentre, the <b>anomeric carbon</b> (C1), so there are two ring forms, α and β.</p>

@@ -35,6 +35,8 @@ To check the rules, use the **Rules Playground** button on the Rules page:
 - **Streaks:** repair is free for everyone, once every 30 days.
 - **Promise and terms:** "Notes, drawing, practice, sync and classes stay free."
 
+**Fixes (service worker `bondline-v53-3`):** the Back button on Bondle works again (the security header blocks inline `onclick`, so use `data-` attributes); landing page text spacing; wide tables on the biochemistry guide; an old Stripe subscription ending no longer switches off a newer one; new `404.html`, which Netlify shows for addresses that don't exist.
+
 ## New in version 1.52: draw whole mechanisms by hand, and guides in the lab
 
 - **Pen** (default for *Add drawing*): `assets/ink.js` sorts strokes into bonds, atoms, groups, charges, lone pairs, single electrons, curly/fishhook arrows, reaction/equilibrium/resonance/retro arrows, notes and plain ink, and returns an ordinary scheme. It uses `assets/sketch2mol.js` for the skeleton. The pen block near the end of `app.js` runs it inside `Editor`; `assets/draw.js` runs it on `/draw/` and in the lab.

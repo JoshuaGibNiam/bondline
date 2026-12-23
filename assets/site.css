@@ -43,7 +43,7 @@ figure.step{margin:18px 0;background:var(--surf);border:1px solid var(--line);bo
 figure.step .sv svg{max-width:100%;height:auto}
 figure.step figcaption{font-size:15px;color:#26313f;margin-top:8px}
 figure.step figcaption b{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:0;text-transform:none;color:var(--curl);margin-right:8px}
-.tbl{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch;margin:16px 0;border:1px solid var(--line);border-radius:4px;background:var(--surf)}
+.tbl,.tw{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch;margin:16px 0;border:1px solid var(--line);border-radius:4px;background:var(--surf)}
 table{border-collapse:collapse;width:100%;font-size:15px}
 th,td{text-align:left;vertical-align:top;padding:11px 14px;border-bottom:1px solid var(--line)}
 tr:last-child th,tr:last-child td{border-bottom:0}
