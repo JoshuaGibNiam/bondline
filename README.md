@@ -30,6 +30,7 @@ To check the rules, use the **Rules Playground** button on the Rules page:
 - **Welcome screen** asks for a course. **Landing page:** "Try three questions" is the main button.
 - **Trial answers count:** `/try/` keeps answers in `bondline.try`; `tryClaim` adds them to the course.
 - **Unfinished quiz:** kept in `bondline.openquiz` on the device for 14 days (`uqSave`, `uqResume`).
+- **Install guide:** `/install/` (`install.js` picks the device, shows a one-tap button where the browser supports it, and warns inside Instagram and TikTok).
 - **Next goal:** Home shows "2 more units to finish ..." when 1 to 3 open units are left (`goalText`).
 - **Streaks:** repair is free for everyone, once every 30 days.
 - **Promise and terms:** "Notes, drawing, practice, sync and classes stay free."

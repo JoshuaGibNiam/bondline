@@ -4720,8 +4720,7 @@ window.addEventListener('appinstalled',()=>{installEvt=null;$('#installApp').hid
 if(isIOS&&!standalone())$('#installApp').hidden=false;
 $('#installApp').onclick=async()=>{
   if(installEvt){installEvt.prompt();const r=await installEvt.userChoice;if(r.outcome==='accepted'){installEvt=null;$('#installApp').hidden=true}}
-  else if(isIOS)toast('In Safari, tap the Share button, then “Add to Home Screen”.');
-  else toast('Use your browser menu and choose “Install app” or “Add to Home Screen”.');
+  else window.open('/install/','_blank','noopener');
 };
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
 if('serviceWorker' in navigator&&location.protocol!=='file:'){

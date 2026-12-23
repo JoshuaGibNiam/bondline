@@ -917,7 +917,7 @@ span[data-cmt].cm-on{background:var(--hl);border-bottom-color:var(--accent)}
 .set-sec{padding:4px 0 14px;border-bottom:1px solid var(--line);margin-bottom:12px}.set-sec:last-of-type{border-bottom:0}
 .set-sec h3{font-size:11.5px;text-transform:none;letter-spacing:0;color:var(--muted);margin:0 0 8px}
 .set-list{display:flex;flex-direction:column;gap:2px}
-.set-it{display:flex;flex-direction:column;align-items:flex-start;gap:1px;border:0;background:none;text-align:left;padding:9px 10px;border-radius:4px;color:var(--ink);cursor:pointer;font-size:14.5px;width:100%;box-sizing:border-box}
+.set-it{display:flex;flex-direction:column;align-items:flex-start;gap:1px;border:0;background:none;text-align:left;padding:9px 10px;border-radius:4px;color:var(--ink);cursor:pointer;font-size:14.5px;width:100%;box-sizing:border-box;text-decoration:none}
 .set-it:hover,.set-it:focus-visible{background:var(--paper)}.set-it small{color:var(--muted);font-size:12.5px}
 .set-dlg .appear-btn{display:none}
 .set-dlg .appear-pop{position:static;box-shadow:none;border:0;padding:0;background:none}
@@ -2700,7 +2700,7 @@ button.sd-card{cursor:pointer}button.sd-card:hover{border-color:var(--accent)}
     <section class="lp-study" aria-labelledby="lp-study-h">
       <h2 id="lp-study-h" class="rv">Made for how you <em>actually</em> study.</h2>
       <div class="lp-study-grid">
-        <div class="rv"><h3>Works offline</h3><p>Install it on your laptop, tablet or phone like an app. Notes, drawings and quizzes keep working without a connection.</p></div>
+        <div class="rv"><h3>Works offline</h3><p>Install it on your laptop, tablet or phone like an app. Notes, drawings and quizzes keep working without a connection. <a href="/install/">How to install</a></p></div>
         <div class="rv"><h3>Syncs when you sign in</h3><p>Sign in with Google or an email to keep notes and quiz progress in step across devices. Or don't: everything still saves on your device.</p></div>
         <div class="rv"><h3>Exports cleanly</h3><p>Print or save notes as PDFs with selectable text and sharp vector drawings, ready to hand in or revise from.</p></div>
       </div>
@@ -2966,6 +2966,7 @@ button.sd-card{cursor:pointer}button.sd-card:hover{border-color:var(--accent)}
     <input type="file" id="restoreFile" accept=".json,application/json" hidden>
   </div></section>
   <section class="set-sec"><h3>Help</h3><div class="set-list">
+    <a class="set-it" href="/install/" target="_blank" rel="noopener"><b>Install Bondline</b><small>Steps for your phone, tablet or computer</small></a>
     <button class="set-it" id="openGuide"><b>Guide and shortcuts</b><small>How everything works, and every keyboard shortcut</small></button>
     <button class="set-it" id="setTour"><b>Welcome tour</b><small>A two-minute introduction to Bondline</small></button>
     <button class="set-it" id="setCmd"><b>Command palette</b><small>Press Ctrl K (⌘K on a Mac) anywhere to jump to anything</small></button>
