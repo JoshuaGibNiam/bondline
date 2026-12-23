@@ -102,7 +102,10 @@ test('Home shows one message at a time, and other pages none', 'phone', async p 
   assert.deepEqual(await shown(p), []);
 });
 test('an achievement waits until the quiz question is out of the way', 'phone', async p => {
-  await returning(p); await p.goto(BASE + UNIT, { waitUntil: 'commit' }); await p.locator('[data-coquiz]').first().click();
+  await returning(p); await p.goto(BASE + UNIT, { waitUntil: 'commit' });
+  // The app records what's already earned, silently, before it announces anything new.
+  await p.waitForFunction(() => Object.values(localStorage).some(v => v.includes('"seeded"')));
+  await p.locator('[data-coquiz]').first().click();
   await p.locator('.qz-opts button, [data-coans]').first().click(); await p.locator('.qz-verdict').first().waitFor();
   await p.waitForTimeout(3000); assert.equal(await p.locator('.ach-pop.on').count(), 0); assert.deepEqual(await shown(p), []);
   await p.locator('[data-mb=home]').tap(); await p.locator('.ach-pop.on').waitFor({ timeout: 6000 });
@@ -128,6 +131,19 @@ test('phone navigation: one bar, and everything from the old rail is reachable',
   await p.locator('#acctMenu [data-mi=study]').tap(); assert.equal(await p.locator('#studyPage, #sdPage').first().isVisible(), true);
   await p.locator('[data-mb=practice]').tap(); assert.equal((await p.locator('#openSide').innerText()).trim(), 'Courses');
   await p.locator('#openSide').tap(); await p.locator('#coSide').waitFor(); assert.equal(await p.locator('.rail').isVisible(), false);
+});
+
+test('the landing page checks the arrows a visitor draws, then runs the reaction', 'desktop', async p => {
+  await p.goto(BASE + '/', { waitUntil: 'commit' }); const say = p.locator('.lp-say'); await p.getByText('lone pair on oxygen').waitFor();
+  const at = (x, y) => p.evaluate(([x, y]) => { const q = new DOMPoint(x, y).matrixTransform(document.querySelector('.lp-sn2').getScreenCTM()); return [q.x, q.y]; }, [x, y]);
+  const drag = async (a, b) => { await p.mouse.move(...await at(...a)); await p.mouse.down(); await p.mouse.move(...await at(...b), { steps: 4 }); await p.mouse.up(); };
+  const O = [-242, -20], C = [0, 0], BOND = [60, 0], BR = [114, 0];
+  await drag(C, O); assert.match(await say.innerText(), /start where the electrons are/);
+  await drag(O, BR); assert.match(await say.innerText(), /^Not there/);
+  await drag(O, C); assert.match(await say.innerText(), /^Yes/);
+  await p.mouse.click(...await at(...BOND)); await p.mouse.click(...await at(...BR));   // tapping works too
+  await p.getByText('You made methanol').waitFor({ timeout: 8000 });
+  await p.locator('.lp-nav [data-lp-open]').click(); await p.locator('.lp-off .app').waitFor();
 });
 
 await Promise.all(tests);
