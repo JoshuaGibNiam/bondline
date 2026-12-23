@@ -156,3 +156,6 @@ body.carrying #cross{width:16px;height:16px;margin:-8px 0 0 -8px;background:none
 .pb .sld b{color:#fff;font-weight:600}
 @media (max-width:760px){body[data-mode=station] #hudtop .score,body[data-mode=station] #hudtop .ppe{display:none}}
 body.touch .hbtn kbd,body.touch #panel .x kbd{display:none}
+
+.pt{font-style:normal;font-size:11.5px;font-weight:700;border:1px solid #ff9e8f;color:#ff9e8f;border-radius:4px;padding:0 5px;margin-left:4px}
+.pro-gate h3{font-size:19px;line-height:1.25;margin:2px 0 8px}.pro-gate p{margin:0 0 14px;line-height:1.5}.pro-gate a{color:#ffb8ad}.pro-gate a.pri{display:block;text-align:center;font-weight:700;font-size:15px;text-decoration:none;background:#ff9e8f;color:#0b1020;border-radius:4px;padding:11px 14px;margin:0 0 16px}

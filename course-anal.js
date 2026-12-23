@@ -4,7 +4,7 @@
 const X=window.BL_COURSE_X=window.BL_COURSE_X||{pu:{},ic:{},units:[]},D=window.BL_DEEP=window.BL_DEEP||{};
 const {T,E,N,W,M}=window.BL_DEEP_H;
 const big=(body,an,keys)=>`<div class="co-big">${body}<div class="co-analogy"><span>${an}</span></div><ul class="co-keys"><span class="co-keys-h">Key ideas</span>${keys.map(k=>`<li>${k}</li>`).join('')}</ul></div>`;
-const LAB=(t)=>N('Try it.',`${t} in the <a href="/lab/" target="_blank" rel="noopener">virtual lab</a>, where you can mix your own samples.`);
+const LAB=(t)=>N('Try it.',`${t} in the <a href="/lab/" target="_blank" rel="noopener">virtual lab</a>, in the instrument wing, which comes with Pro.`);
 X.units.push({id:'pu-anal',title:'Analytical chemistry',lede:'How chemists find out what is in a sample and how much: accuracy, volumetric and gravimetric analysis, chromatography, and the instruments behind real laboratories.',
  ref:{a:'Practical skills, 37.1–37.2',s:'Practical work and analysis',i:'Tools 1 and 3, Structure 3.2',j:'Unit 20 and practical chemistry'},
  syl:{a:['37.1 Thin-layer chromatography: phases and Rf','37.2 Gas chromatography: retention times and percentage composition','Papers 3 and 5: volumetric and gravimetric analysis, errors and improvements'],

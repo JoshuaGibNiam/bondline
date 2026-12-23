@@ -132,7 +132,7 @@
   ];
   LAB.renderMissions = function () {
     var el = $('#missions'); if (!el) return;
-    var n = 0; el.innerHTML = LAB.MISSIONS.map(function (m) { var d = !!S.done[m[0]]; if (d) n++; return (m[3] && !LAB.MISSIONS[LAB.MISSIONS.indexOf(m) - 1][3] ? '<li class="mh">Case files (solve them any way you like)</li>' : '') + '<li class="' + (d ? 'done' : '') + '"><b>' + m[1] + '</b><span>' + m[2] + '</span></li>'; }).join('');
+    var n = 0; el.innerHTML = LAB.MISSIONS.map(function (m) { var d = !!S.done[m[0]]; if (d) n++; return (m[3] && !LAB.MISSIONS[LAB.MISSIONS.indexOf(m) - 1][3] ? '<li class="mh">Case files (solve them any way you like)' + (LAB.pro && !LAB.pro.open() ? ' <i class="pt">Pro</i>' : '') + '</li>' : '') + '<li class="' + (d ? 'done' : '') + '"><b>' + m[1] + '</b><span>' + m[2] + '</span></li>'; }).join('');
     $('#mcount').textContent = n + '/' + LAB.MISSIONS.length;
   };
   LAB.renderNotebook = function () {
@@ -361,7 +361,8 @@
   // v42: free play, quick travel between benches and a printable lab report
   var NAMES = { titration: 'Titration', flame: 'Flame tests', tests: 'Organic tests', spectra: 'Spectroscopy', qual: 'Inorganic analysis', rates: 'Rates', cells: 'Electrochemistry', synth: 'Make aspirin', chrom: 'Food dyes (paper)', color: 'Colorimetry', distil: 'Distillation' };
   function renderJump() { var el = $('#jump'); if (!el) return; var by = {}; Object.keys(LAB.stations).forEach(function (k) { var gr = LAB.stations[k].group || 'Main lab'; (by[gr] = by[gr] || []).push(k); });
-    el.innerHTML = Object.keys(by).sort(function (a, b) { return (b === 'Make and mix') - (a === 'Make and mix'); }).map(function (gr) { return '<p class="jg">' + gr + '</p>' + by[gr].map(function (k) { return '<button type="button" data-jump="' + k + '">' + (NAMES[k] || LAB.stations[k].name) + '</button>'; }).join(''); }).join(''); }
+    el.innerHTML = Object.keys(by).sort(function (a, b) { return (b === 'Make and mix') - (a === 'Make and mix'); }).map(function (gr) { return '<p class="jg">' + gr + (LAB.pro && LAB.stations[by[gr][0]].wing && !LAB.pro.open() ? ' <i class="pt">Pro</i>' : '') + '</p>' + by[gr].map(function (k) { return '<button type="button" data-jump="' + k + '">' + (NAMES[k] || LAB.stations[k].name) + '</button>'; }).join(''); }).join(''); }
+  LAB.renderJump = renderJump;
   document.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('[data-jump]'); if (!b) return;
     toggleBook(false); $('#paused').hidden = true; if (cur) LAB.exitStation(); var id = b.dataset.jump; setTimeout(function () { LAB.enterStation(id); }, cur ? 700 : 50);

@@ -151,7 +151,7 @@
     LAB.mapMarks.push({ x: s.x + s.dx * .3, z: s.z + s.dz * .3, c: d.col });
     LAB.sign(d.short || d.name, d.sub, d.col, s.x + s.dx * .3, d.at[0].length > 1 ? 1.85 : 1.95, s.z + s.dz * .3, 5.5);
     var v = function (o, y, yy) { return { pos: [s.x + s.dx * o, H + y, s.z + s.dz * o], at: [s.x, H + yy, s.z] }; };
-    var st = LAB.station({ id: d.id, name: d.name, group: d.group, wing: 1, ppe: ['coat', 'goggles'], view: v(.95, .42, .12), mview: v(1.05, .6, -.12), build: function (root) { d.ui(UI(root), E, g); }, update: d.update, leave: d.leave });
+    var on = false, st = LAB.station({ id: d.id, name: d.name, group: d.group, wing: 1, ppe: ['coat', 'goggles'], view: v(.95, .42, .12), mview: v(1.05, .6, -.12), build: function (root) { on = LAB.pro.open(); if (on) d.ui(UI(root), E, g); else LAB.pro.gate(root, d.name, function () { if (LAB.current() === st) { root.innerHTML = ''; st.build(root); } }); }, update: d.update && function () { if (on) return d.update.apply(this, arguments); }, leave: function () { LAB.pro.left(); if (on && d.leave) d.leave.apply(this, arguments); } });
     return st;
   }
   // a simple instrument body with a name plate and a small screen

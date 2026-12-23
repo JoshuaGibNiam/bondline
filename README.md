@@ -26,9 +26,10 @@ To check the rules, use the **Rules Playground** button on the Rules page:
 
 ## New in version 1.50: analytical lab, sketch to structure, growth features and deeper courses
 
-Shown to users as 1.50. `APP_VER` stays `50`, because "what's new" compares whole numbers. No Firestore rule changes and no new Netlify variables. Service worker version is `bondline-v50-2`.
+Shown to users as 1.50. `APP_VER` stays `50`, because "what's new" compares whole numbers. No Firestore rule changes and no new Netlify variables. Service worker version is `bondline-v50-3`.
 
 - **Lab** (`lab/ana/`): `chem.js` solves pH, precipitates, complexes, redox and colour for whatever is mixed; `lib.js` holds the chemicals (add new ones to `CH` or `O`); `wing.js` is the instrument room and the shared shelf; `spec.js`, `elem.js` and `sep.js` are the 20 instruments; `store.js` has the unknown samples and case files. `/lab/?mol=SMILES` puts a molecule on the shelf.
+- **The instrument wing needs Pro** (`lab/ana/pro.js`), by the same rule as the notebook (`enforce` in `pro-config.js`, then `entitlements`). The 11 benches in the main lab stay free.
 - **Sketch to structure** (`/draw/`, and *Sketch a structure* in a note): `assets/sketch2mol.js` reads strokes on the device, `assets/draw.js` is the pad. `chem-core.js` is built from `app.js` by the script in `tools/`.
 - **Invites** (`/api/invite`): both people get 7 days once the new account has a verified email and five answers. Up to 10 friends each. Days are added to `grantUntil` in `entitlements`. Change `DAYS` and `MAX` in `netlify/functions/invite.mjs`.
 - **Reminders** (`/api/push`, and `push-send` every hour): web push with no message content; the service worker writes the text. The signing key makes itself on first use, in `serverKeys/vapid`. Deleting that record breaks every existing reminder.

@@ -4,7 +4,9 @@
 //          true  = mock exams, the full weak-spot list, every course unit after the first three,
 //                  the streak perks (extra daily lessons, more freezes, streak repair), and (from version 30)
 //                  the reaction drill beyond substitution/elimination/addition, the route finder,
-//                  printable reaction packs and the exam study plan need Pro.
+//                  printable reaction packs and the exam study plan need Pro. From December 2026 the virtual
+//                  lab's instrument wing (free bench, 20 instruments, case files) needs Pro too.
+//                  The 11 benches in the main lab stay free.
 //          The reaction map and achievements are free for everyone.
 //          Notes, drawing, practice, the daily lesson, sync and classes are never locked.
 // checkout: which plans are on sale. Payments go through Stripe; the price IDs live on Netlify

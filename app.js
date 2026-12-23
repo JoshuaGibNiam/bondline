@@ -14170,10 +14170,11 @@ CHANGELOG.unshift({v:'49',d:'21 December 2026',t:'A quieter, simpler Bondline',i
   {const _dl=v16DeepLinks;v16DeepLinks=function(){const q=new URLSearchParams(location.search);_dl();if(q.has('drawin'))setTimeout(drawIn,300);else if(q.has('sketch'))setTimeout(()=>sketchMol(),500);else if(q.has('invite'))setTimeout(openInvite,1500);else if(q.has('remind'))setTimeout(openRemind,700);setTimeout(claimInvite,9000);setTimeout(()=>remNote(false),12000)}}
   if(/[?&]bltest\b/.test(location.search))window.BLV50={recap,v50Home,openInvite,openRemind,sketchMol,putMol,answered,claimInvite};
 }
+PRO_FEATS.splice(1,0,['The lab’s instrument wing','Mix any of 270 chemicals, titrate anything, run 20 instruments and solve 18 case files in the virtual lab. The main lab is free for everyone.']);
 CHANGELOG.unshift({v:'50',n:'1.50',d:'22 December 2026',t:'A full analytical lab, sketch to structure, and studying with friends',items:[
-  ['Mix anything in the lab','The virtual lab has a new instrument wing. Mix any of 270 chemicals in any amounts, or type or draw your own molecule, then test what you made.'],
-  ['20 new instruments','UV–visible, fluorescence, infrared, Raman, exact-mass and GC–MS spectrometers, paper and thin-layer chromatography, HPLC, atomic absorption, ICP–MS, X-ray methods, electrodes and more.'],
-  ['18 case files','Is the ring really gold? Is the well safe to drink from? Solve them with any method you like. The samples are different for everyone.'],
+  ['Mix anything in the lab (Pro)','The virtual lab has a new instrument wing. Mix any of 270 chemicals in any amounts, or type or draw your own molecule, then test what you made.'],
+  ['20 new instruments (Pro)','UV–visible, fluorescence, infrared, Raman, exact-mass and GC–MS spectrometers, paper and thin-layer chromatography, HPLC, atomic absorption, ICP–MS, X-ray methods, electrodes and more.'],
+  ['18 case files (Pro)','Is the ring really gold? Is the well safe to drink from? Solve them with any method you like. The samples are different for everyone.'],
   ['Sketch to structure','Draw a molecule by hand and it becomes a tidy digital structure with its name and formula. Tap anything it misreads to fix it.'],
   ['Invite a friend','When a friend joins and answers five questions, you both get 7 days of Pro.'],
   ['Study reminders','A short nudge on days you haven’t studied, at a time you choose.'],
