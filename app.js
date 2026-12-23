@@ -3874,6 +3874,7 @@ function closeHello(){$('#hello').hidden=true;document.body.classList.remove('sk
 function wireHello(){
   $('#hello').addEventListener('click',e=>{
     const m=e.target.closest('[data-hmode]');if(m){applyAppearance({...getAppearance(),mode:m.dataset.hmode},true);syncHelloMode();return}
+    const hc=e.target.closest('[data-hcourse]');if(hc){closeHello();coGoCourse(hc.dataset.hcourse);return}
     const g=e.target.closest('[data-hgo]');if(!g)return;closeHello();const k=g.dataset.hgo;
     if(k==='blank'){setMode('notes');newNote()}
     else if(k==='sample'){const n=App.notes.find(x=>x.id==='lib-hybrid')||App.notes.find(x=>x.example)||App.notes[0];setMode('notes');if(n)openNote(n.id)}
@@ -3895,7 +3896,7 @@ function wireWelcome(){wireHello();
     if(e.target.closest('#wtSkip'))closeWelcome()});
   document.addEventListener('keydown',e=>{if($('#welcome').hidden)return;e.stopPropagation();if(e.key==='Escape')closeWelcome();else if(e.key==='ArrowRight'&&WT.i<welcomeSteps().length-1){WT.i++;renderWelcome()}else if(e.key==='ArrowLeft'&&WT.i>0){WT.i--;renderWelcome()}},true);
   let seen=false;try{seen=!!localStorage.getItem('bondline.welcomed')}catch(e){seen=true}
-  if((!seen&&!App.notes.some(n=>!n.example)&&!/[#&]share=/.test(location.hash)&&!/[?&](class|live|teach)=/.test(location.search))||/[?&]welcome\b/.test(location.search))openHello();
+  if((!seen&&!App.notes.some(n=>!n.example)&&!/[#&]share=/.test(location.hash)&&!/[?&](class|live|teach|course|practise|rx|synth|mode|stereo|drill|study|papers|examstart|redeem|streak|mock)\b/.test(location.search))||/[?&]welcome\b/.test(location.search))openHello();
   else if(!seen){try{localStorage.setItem('bondline.welcomed','1')}catch(e){}}
 }
 
@@ -7298,7 +7299,7 @@ function v16DeepLinks(){
     else if(q.has('class')){CL.pendingCode=clNorm(q.get('class'));try{sessionStorage.setItem('bondline.classCode',CL.pendingCode)}catch(e){}setMode('classes');used=true}
     else if(q.get('mode')&&['naming','spectra','orbitals','cards','synth','classes','home','course','stereo','drills','study'].includes(q.get('mode'))){setMode(q.get('mode'));used=true}
   }catch(e){console.warn(e)}
-  if(used||q.has('app')){try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}}
+  if(used||(q.has('app')&&!['course','drill','study'].some(k=>q.has(k)))){try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}}
   // keep classes in step with sign-in
   setInterval(()=>{if(clOn()&&!CL.started)clStart();else if(!clOn()&&CL.started){clStop();clRefresh()}},2000);
 }
@@ -12479,7 +12480,7 @@ function v27AfterBoot(){
   PRO_CFG.centre=Object.assign({checkout:'',price:'US$3',minSeats:10,days:150},c.centre||{});
   PRO_CFG.streak=Object.assign({freeLessons:3,freeFreezes:1,proFreezes:3,repairDays:30},c.streak||{}); }
 proSells=function(){return !!(PRO_CFG.checkout.monthly||PRO_CFG.checkout.semester||PRO_CFG.checkout.exam)};
-PRO_FEATS.push(['Streak perks','Hold up to three streak freezes, repair a broken streak once a month, and do as many daily lessons as you like.']);
+PRO_FEATS.push(['Streak perks','Hold up to three streak freezes and do as many daily lessons as you like.']);
 
 /* ---------- the streak store ----------
    Kept inside the quiz progress record (App.quiz.q._streak), so it syncs between devices with
@@ -12511,7 +12512,7 @@ function skTick(){if(!App.quiz||!App.quiz.q)return;const s=skGet(),miss=skMissin
     SK.note=`${miss.length>1?miss.length+' streak freezes':'A streak freeze'} kept your ${was}-day streak safe.`;toast(SK.note)}
   else if(was>=2&&(!s.lost||s.lost.from!==last)){s.lost={n:was,from:last,at:Date.now(),miss:miss.length};skPut(s)}}
 function skCanRepair(s){return !!(s.lost&&s.lost.n>=2&&skMissing(s).length&&skMissing(s).length<=3&&skLastDone(s)===s.lost.from&&Date.now()-(s.rep||0)>PRO_CFG.streak.repairDays*DAY)}
-function skRepair(){const s=skGet();if(!skCanRepair(s))return;if(!proOpen())return openPro('streak');
+function skRepair(){const s=skGet();if(!skCanRepair(s))return;
   skMissing(s).forEach(k=>{s.days[k]={n:0,x:0,f:1,r:1}});s.rep=Date.now();const n=s.lost.n;s.lost=null;skPut(s);skSfx('streak');skBurst();toast(`Streak repaired. Your ${n}-day streak is back.`);skHub()}
 function skMerge(a,b,bNewer){const base=JSON.parse(JSON.stringify(bNewer?b:a)),other=bNewer?a:b;base.days=base.days||{};
   for(const[k,r]of Object.entries(other.days||{})){const l=base.days[k];if(!l||((r.n||0)>(l.n||0)))base.days[k]=r;else if((r.x||0)>(l.x||0)&&(r.n||0)===(l.n||0))l.x=r.x}
@@ -12596,11 +12597,11 @@ function skFlame(){const R=SK.run,s=skGet(),n=R.len;SK.view='flame';
 
 /* ---------- the hub ---------- */
 function skHub(){SK.view='hub';SK.run=null;const s=skGet(),L=skLen(s),lv=skLevel(s.xp),td=skToday(s),left=skLeft(s),pro=proOpen(),rep=skCanRepair(s),late=new Date().getHours()>=18;
-  const sub=L.today?`Done for today. ${td.x||0} XP earned.`:rep?`You lost your ${s.lost.n}-day streak.`:L.n?(late?`Your streak ends at midnight. One lesson keeps it.`:`One lesson today keeps your streak.`):'Six questions, about three minutes. Start your streak today.';
+  const sub=L.today?`Done for today. ${td.x||0} XP earned.`:rep?`You lost your ${s.lost.n}-day streak.`:L.n?(late?(s.fz>0?`If you miss today, a streak freeze will cover you.`:`Your streak ends at midnight. One lesson keeps it.`):`One lesson today keeps your streak.`):'Six questions, about three minutes. Start your streak today.';
   const next=SK_MS.find(m=>m>L.n)||0;
   $('#skBody').innerHTML=`<div class="sk-top"><button class="sk-x" data-sk="close" aria-label="Close"><svg viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></svg></button><b class="sk-title">Daily practice</b><button class="sk-x${s.snd?'':' off'}" data-sk="snd" aria-label="Sound ${s.snd?'on':'off'}" aria-pressed="${!!s.snd}"><svg viewBox="0 0 16 16"><path d="M2.5 6.2h2.3L8 3.5v9L4.8 9.8H2.5z"/>${s.snd?'<path d="M10.3 5.6a3.3 3.3 0 0 1 0 4.8M12 3.9a5.7 5.7 0 0 1 0 8.2"/>':'<path d="M10.5 6l3.5 4M14 6l-3.5 4"/>'}</svg></button></div>
    <div class="sk-hub"><div class="sk-hero${L.today?' lit':L.n?'':' cold'}">${SK_FLAME}<b>${L.n}</b></div><span class="sk-big">${L.n===1?'1 day':L.n+' days'}</span><small>${sub}</small>${skWeek(s)}
-    ${rep?`<button class="btn sk-wide" data-sk="repair">${SK_ICE} Repair my ${s.lost.n}-day streak${pro?'':' '+PRO_BADGE}</button>`:''}
+    ${rep?`<button class="btn sk-wide" data-sk="repair">${SK_ICE} Repair my ${s.lost.n}-day streak</button>`:''}
     <button class="btn primary sk-wide sk-go" data-sk="start"${left?'':' data-lock="1"'}>${L.today?(left?'Practise again':'More lessons with Pro'):'Start today’s lesson'}</button>
     ${L.today&&!pro?`<small class="sk-lim">${left?`${left} more lesson${left>1?'s':''} today on the free plan.`:'You’ve done today’s free lessons. Your streak is safe.'}</small>`:''}
     <div class="sk-stats"><div><b>${lv.lv}</b><small>${lv.name}</small></div><div><b>${s.xp||0}</b><small>total XP</small></div><div><b>${Math.max(s.best||0,L.n)}</b><small>best streak</small></div><div class="fz"><b>${SK_ICE}${s.fz}<i>/${skCap()}</i></b><small>freezes</small></div></div>
@@ -12608,7 +12609,7 @@ function skHub(){SK.view='hub';SK.run=null;const s=skGet(),L=skLen(s),lv=skLevel
     <details class="sk-set"><summary>Lesson settings</summary>
      <p>Practise from</p><div class="qz-chips">${Object.keys(AREAS).map(a=>`<button class="qz-chip${skAreas(s).includes(a)?' on':''}" data-ska="${a}" aria-pressed="${skAreas(s).includes(a)}"><span>${esc(AREAS[a].full)}</span></button>`).join('')}</div>
      <p>Daily reminder</p><div class="sk-rem"><input type="time" id="skTime" value="20:00" aria-label="Reminder time"><button class="btn small" data-sk="ics">Add to my calendar</button></div>
-     <p class="hm-muted">A streak freeze is used automatically when you miss a day. You earn one every 7 days${pro?`, and can hold ${skCap()}`:`. <button class="linkbtn" data-sk="pro">Pro</button> holds ${PRO_CFG.streak.proFreezes}, repairs a lost streak and has no daily lesson limit`}.</p></details></div>`;
+     <p class="hm-muted">A streak freeze is used automatically when you miss a day. You earn one every 7 days${pro?`, and can hold ${skCap()}`:`. <button class="linkbtn" data-sk="pro">Pro</button> holds ${PRO_CFG.streak.proFreezes} and has no daily lesson limit`}. Lost your streak? You can repair it once every ${PRO_CFG.streak.repairDays} days, free.</p></details></div>`;
   skSync()}
 function skIcs(){const v=($('#skTime')&&$('#skTime').value)||'20:00',[h,m]=v.split(':'),d=new Date(),p=n=>String(n).padStart(2,'0'),day=`${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}`;
   const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Bondline//Daily practice//EN','BEGIN:VEVENT',`UID:bondline-streak-${Date.now()}@bondline.site`,`DTSTAMP:${day}T000000Z`,`DTSTART:${day}T${p(h)}${p(m)}00`,'DURATION:PT5M','RRULE:FREQ=DAILY','SUMMARY:Bondline: keep your streak','DESCRIPTION:Six questions\\, about three minutes. https://bondline.site/?app&streak=1','URL:https://bondline.site/?app&streak=1','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Bondline: keep your streak','TRIGGER:PT0M','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
@@ -12641,8 +12642,8 @@ function skKey(e){if(e.key==='Escape'){e.stopPropagation();if(SK.view==='lesson'
 /* ---------- home card and rail button ---------- */
 function skHomeCard(){const hp=$('#homePage');if(!hp||!hp.querySelector('.h7'))return;const old=hp.querySelector('.sk-home');if(old)old.remove();if(!App.quiz||!App.quiz.q)return;
   const s=skGet(),L=skLen(s),td=skToday(s),late=new Date().getHours()>=18,risk=!L.today&&L.n>0&&late;
-  const card=document.createElement('section');card.className='sk-home'+(L.today?' lit':risk?' risk':'');card.setAttribute('aria-label','Daily practice');
-  card.innerHTML=`<span class="sk-hf${L.n||L.today?'':' cold'}">${SK_FLAME}<b>${L.n}</b></span><div class="sk-ht"><div class="sk-hk">Daily practice${L.n?` · ${L.n}-day streak`:''}</div><div class="sk-hs">${L.today?`Done for today <span>+${td.x||0} XP</span>`:risk?'Your streak ends at midnight':L.n?'Keep your streak going':'Start a streak today'}</div>${skWeek(s)}</div><button class="btn${L.today?'':' primary'}">${L.today?'Practise more':'Start'}</button>`;
+  const card=document.createElement('section');card.className='sk-home'+(L.today?' lit':risk&&!(s.fz>0)?' risk':'');card.setAttribute('aria-label','Daily practice');
+  card.innerHTML=`<span class="sk-hf${L.n||L.today?'':' cold'}">${SK_FLAME}<b>${L.n}</b></span><div class="sk-ht"><div class="sk-hk">Daily practice${L.n?` · ${L.n}-day streak`:''}</div><div class="sk-hs">${L.today?`Done for today <span>+${td.x||0} XP</span>`:risk?(s.fz>0?'Miss today and a freeze covers you':'Your streak ends at midnight'):L.n?'Keep your streak going':'Start a streak today'}</div>${skWeek(s)}</div><button class="btn${L.today?'':' primary'}">${L.today?'Practise more':'Start'}</button>`;
   card.addEventListener('click',()=>openStreak());
   const hero=hp.querySelector('.h7-hero');if(hero)hero.insertAdjacentElement('afterend',card);else hp.querySelector('.h7').prepend(card)}
 function skSync(){const b=$('#railStreak');if(b&&App.quiz&&App.quiz.q){const L=skLen(skGet());b.classList.toggle('lit',L.today);b.classList.toggle('has-new',!L.today);const n=b.querySelector('.sk-rn');if(n)n.textContent=L.n||'';b.title=L.today?`${L.n}-day streak. Done for today.`:L.n?`${L.n}-day streak. Do today’s lesson to keep it.`:'Daily practice: start a streak'}
@@ -12678,13 +12679,13 @@ function v29Licence(){const side=document.querySelector('#classPage .tc-tpside')
 
 function wireV29(){
   // Pro window: a third plan (exam pass), and a link a parent can pay from.
-  { const _pr=proRender;proRender=function(){_pr();const B=$('#proBody');if(!B)return;const u=FB&&FB.user,act=proActive(),e=PRO.ent||{},wl=v18get('bondline.waitlist',null),wk=Math.round(PRO_CFG.examDays/7);
+  { const _pr=proRender;proRender=function(){_pr();const B=$('#proBody');if(!B)return;const u=FB&&FB.user,act=proActive(),e=PRO.ent||{},wl=v18get('bondline.waitlist',null),xd=PRO_CFG.examDays;
       const plans=B.querySelector('.pro-plans');
       if(plans&&!plans.querySelector('[data-x29]')){plans.classList.add('pro-plans3');
-        plans.insertAdjacentHTML('beforeend',`<div class="pro-plan" data-x29><span class="pro-tag pro-tag2">Exam soon?</span><b class="pro-pn">Exam pass</b><div class="pro-pr">${proWas('exam')}<b>${esc(PRO_CFG.price.exam)}</b><span>once</span></div><small>${wk} weeks of Pro for the run-up to your exam. No subscription, nothing renews.</small>${act?'':PRO_CFG.checkout.exam?`<button class="btn" data-proact="buy:exam">${u?'Continue to checkout':'Sign in to buy'}</button>`:`<button class="btn" data-proact="wait:exam"${wl?' disabled':''}>${wl?'You’re on the list':'Notify me'}</button>`}</div>`);
+        plans.insertAdjacentHTML('beforeend',`<div class="pro-plan" data-x29><span class="pro-tag pro-tag2">Exam soon?</span><b class="pro-pn">Exam pass</b><div class="pro-pr">${proWas('exam')}<b>${esc(PRO_CFG.price.exam)}</b><span>once</span></div><small>${xd} days of Pro for the run-up to your exam. No subscription, nothing renews.</small>${act?'':PRO_CFG.checkout.exam?`<button class="btn" data-proact="buy:exam">${u?'Continue to checkout':'Sign in to buy'}</button>`:`<button class="btn" data-proact="wait:exam"${wl?' disabled':''}>${wl?'You’re on the list':'Notify me'}</button>`}</div>`);
         if(!act&&proSells())plans.insertAdjacentHTML('afterend',`<div class="pro-parent"><div><b>Is a parent paying?</b><small>Send them a link. They pay on their own phone, and Pro switches on for your account.</small></div><button class="btn small" data-proact="parent">${u?'Send a link':'Sign in first'}</button></div>`)}
       if(act&&e.passPlan==='exam'&&+e.passUntil>Date.now()&&!(+e.subUntil>Date.now())){const sm=B.querySelector('.pro-status small');if(sm)sm.textContent=sm.textContent.replace('Semester pass','Exam pass')}
-      if(proWhy==='streak'&&!act&&PRO_CFG.enforce&&!B.querySelector('.pro-why'))B.insertAdjacentHTML('afterbegin','<p class="pro-why">Extra lessons, more streak freezes and streak repair are part of Bondline Pro.</p>')} }
+      if(proWhy==='streak'&&!act&&PRO_CFG.enforce&&!B.querySelector('.pro-why'))B.insertAdjacentHTML('afterbegin','<p class="pro-why">Extra lessons and more streak freezes are part of Bondline Pro.</p>')} }
   { const _pa=proAct;proAct=async function(a,btn){if(a==='parent')return v29AskParent();return _pa(a,btn)} }
   // Teachers: buy a centre licence on the teacher plan page.
   { const _tp=tpRender;tpRender=function(){_tp();try{v29Licence()}catch(e){console.warn(e)}} }

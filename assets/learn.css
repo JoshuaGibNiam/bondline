@@ -175,3 +175,5 @@
 .lxi-card:hover{transform:translateY(-3px)}
 .lxi-card b{font-size:19px}
 .lxi-card span{color:#b9c3da;font-size:14.5px;line-height:1.45}
+
+.lx-body .nav .brand{color:#fff}.lx-body .nav .open{color:#0a0f17}.lx-body .nav .open:hover{color:#fff}

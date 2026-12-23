@@ -117,6 +117,7 @@ body.carrying #cross{width:16px;height:16px;margin:-8px 0 0 -8px;background:none
 
 /* v42 */
 #intro .go.free{background:transparent;color:#fff;box-shadow:none;border:2px solid rgba(255,255,255,.5);margin-left:8px}
+@media(max-width:560px){#intro .go{display:block;width:100%}#intro .go.free{margin:12px 0 0}}
 .jump{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}
 .jump button{font:inherit;font-size:13px;font-weight:600;padding:6px 11px;border-radius:4px;border:1px solid #2e3a60;background:#1a2446;color:#e9edf6;cursor:pointer}
 .jump button:hover{border-color:#ff9e8f}

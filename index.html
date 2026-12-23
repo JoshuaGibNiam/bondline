@@ -1182,6 +1182,9 @@ span[data-cmt].cm-on{background:var(--hl);border-bottom-color:var(--accent)}
 .hello p{font-size:clamp(16px,2vw,18.5px);line-height:1.6;color:var(--muted);margin:0 0 38px;max-width:40ch}
 .hello-actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
 .hello .btn.big{padding:14px 26px;font-size:16px;border-radius:4px}
+.hello-courses{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:100%}
+.hello-courses .btn{min-height:48px;justify-content:center;text-align:center;font-size:15.5px;font-weight:600;border-radius:4px}
+@media(max-width:560px){.hello-courses{grid-template-columns:repeat(2,1fr)}}
 .hello-more{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 24px;margin-top:28px}
 .hello-more .linkbtn{font-size:14.5px;padding:6px 4px}
 .hello-more .linkbtn:hover{color:var(--accent);background:none}
@@ -1582,6 +1585,10 @@ html:not(.lp-off) body{overflow:hidden}
 .lp-btn:hover .lp-arrow{transform:translateX(5px)}
 .lp-ghost{font-weight:600;text-decoration:none;padding:14px 6px;border-bottom:1.5px solid var(--ln);transition:border-color .3s}
 .lp-ghost:hover{border-color:var(--w)}
+.lp a.lp-btn{text-decoration:none;color:var(--k)}
+.lp a.lp-btn:hover{color:#fff}
+button.lp-ghost{font:inherit;font-weight:600;color:inherit;background:none;border-width:0 0 1.5px;border-style:solid;cursor:pointer}
+.lp-lede.lp-exams{margin-top:14px;color:#fff;font-weight:600}
 
 /* hero */
 .lp-hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:120px max(24px,6vw) 100px;overflow:hidden}
@@ -2604,7 +2611,8 @@ button.sd-card{cursor:pointer}button.sd-card:hover{border-color:var(--accent)}
         <p class="lp-kicker"><span class="lp-dot"></span>Free organic chemistry notebook</p>
         <h1 class="lp-h1"><span class="lp-line"><span>Draw the</span></span><span class="lp-line"><span><em>mechanism.</em></span></span><span class="lp-line"><span>Get the chemistry.</span></span></h1>
         <p class="lp-lede">Bondline is a notebook for organic chemistry. Write notes, draw structures and curly-arrow mechanisms, watch them play in 3D, and practise IUPAC naming and spectra, all in your browser.</p>
-        <div class="lp-cta"><button type="button" class="lp-btn" data-lp-open data-cursor="Open">Start your first note <span class="lp-arrow" aria-hidden="true">→</span></button><a class="lp-ghost" href="/try/">Try three questions first</a></div>
+        <p class="lp-lede lp-exams">With courses for A Level, STPM, AP, IB, JEE, NEET and IChO.</p>
+        <div class="lp-cta"><a class="lp-btn" href="/try/" data-cursor="Try">Try three questions <span class="lp-arrow" aria-hidden="true">→</span></a><button type="button" class="lp-ghost" data-lp-open data-cursor="Open">Open the notebook</button></div>
       </div>
       <div class="lp-scroll" aria-hidden="true"><span></span>Scroll</div>
     </section>
@@ -2972,9 +2980,9 @@ button.sd-card{cursor:pointer}button.sd-card:hover{border-color:var(--accent)}
   <div class="hello-main">
     <span class="hello-logo" aria-hidden="true"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.5l10.8 6.25v12.5L16 28.5 5.2 22.25V9.75z" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/><path d="M9.5 19.5c1-6 6-9.5 12-8" fill="none" stroke="var(--curl)" stroke-width="2" stroke-linecap="round"/><path d="M19 8.3l3.1 3.1-3.6 2.3" fill="none" stroke="var(--curl)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
     <h2 id="helloTitle">Welcome to Bondline</h2>
-    <p>A calm place for your organic chemistry notes. Write, draw structures and mechanisms, and revise, all in one notebook.</p>
-    <div class="hello-actions"><button type="button" class="btn primary big" data-hgo="blank">Start your first note</button><button type="button" class="btn big" data-hgo="sample">Open an example</button></div>
-    <div class="hello-more"><button type="button" class="linkbtn" data-hgo="tour">Take a 1-minute tour</button><button type="button" class="linkbtn" data-hgo="skip">Skip for now</button></div>
+    <p id="helloAsk">What are you studying? Pick a course and start with a free unit.</p>
+    <div class="hello-courses" role="group" aria-labelledby="helloAsk"><button type="button" class="btn" data-hcourse="cie">A Level</button><button type="button" class="btn" data-hcourse="stpm">STPM</button><button type="button" class="btn" data-hcourse="ib">IB</button><button type="button" class="btn" data-hcourse="ap">AP</button><button type="button" class="btn" data-hcourse="jee">JEE</button><button type="button" class="btn" data-hcourse="neet">NEET</button><button type="button" class="btn" data-hcourse="icho">IChO</button><button type="button" class="btn" data-hgo="sample">University or other</button></div>
+    <div class="hello-more"><button type="button" class="linkbtn" data-hgo="blank">Start a blank note</button><button type="button" class="linkbtn" data-hgo="tour">Take a 1-minute tour</button><button type="button" class="linkbtn" data-hgo="skip">Skip for now</button></div>
   </div>
   <ul class="hello-feats"><li><b>Write</b><span>Notes with formulas and maths</span></li><li><b>Draw</b><span>Structures and curly arrows</span></li><li><b>Revise</b><span>Flashcards and a naming quiz</span></li></ul>
 </div>

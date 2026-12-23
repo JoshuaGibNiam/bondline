@@ -19,7 +19,7 @@ def head(url, title, desc, kind="Article", about="Chemistry", extra="", date="20
           "author": {"@type": "Organization", "name": "Bondline", "url": "https://bondline.site/"},
           "publisher": {"@type": "Organization", "name": "Bondline", "logo": {"@type": "ImageObject", "url": "https://bondline.site/icons/icon-512.png"}},
           "image": "https://bondline.site/og-image.png", "inLanguage": "en", "about": about}]}
-    t = f"{title} | Bondline"
+    t = f"{title} | Bondline" if len(title) <= 49 else title  # Google cuts titles at about 60 characters
     return f'''<!doctype html>
 <html lang="en">
 <head>

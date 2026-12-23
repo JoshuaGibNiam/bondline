@@ -3,7 +3,7 @@ var W=c.was||{},was=function(e,k){if(c.saleOn&&W[k]&&!(e.previousElementSibling&
 document.querySelectorAll('[data-price]').forEach(function(e){var k=e.getAttribute('data-price'),v=p[k];if(v)e.textContent=v;was(e,k)});
 document.querySelectorAll('[data-sale]').forEach(function(e){if(c.saleOn){e.innerHTML='<b>'+c.saleText+'.</b> '+(e.getAttribute('data-sale')||'');e.hidden=false}});
 var d=c.passDays||150;document.querySelectorAll('[data-days]').forEach(function(e){e.textContent=Math.round(d/30)+' months'});
-var x=c.examDays||60;document.querySelectorAll('[data-xweeks]').forEach(function(e){e.textContent=Math.round(x/7)+' weeks'});
+var x=c.examDays||60;document.querySelectorAll('[data-xdays]').forEach(function(e){e.textContent=x+' days'});
 var ce=c.centre||{};document.querySelectorAll('[data-cprice]').forEach(function(e){if(ce.price)e.textContent=ce.price;was(e,'centre')});
 document.querySelectorAll('[data-cmonths]').forEach(function(e){e.textContent=Math.round((ce.days||150)/30)+' months'});
 document.querySelectorAll('[data-sprice]').forEach(function(e){if(c.sheets&&c.sheets.price)e.textContent=c.sheets.price});document.querySelectorAll('[data-supprice]').forEach(function(e){if(c.supporter&&c.supporter.price)e.textContent=c.supporter.price});

@@ -18,8 +18,8 @@
         else { var gr = g.x.createLinearGradient(x0, 0, x0 + 113, 0); ['#ff3b3b', '#ffb03b', '#f6f23b', '#3bdc6a', '#3b8cff', '#8a3bff'].forEach(function (c, k) { gr.addColorStop(k / 5, c); }); g.x.fillStyle = gr; g.x.fillRect(x0, 60, 113, 34); }
         g.text(b[0], x0 + 56, 112, { size: 15, c: C.mut });
       });
-      g.text('longer wavelength, lower energy', 60, 36, { size: 14, c: C.mut, al: 'left' });
-      g.text('shorter wavelength, higher energy', 740, 36, { size: 14, c: C.mut, al: 'right' });
+      g.text('lower energy', 60, 36, { size: 14, c: C.mut, al: 'left' });
+      g.text('higher energy', 740, 36, { size: 14, c: C.mut, al: 'right' });
       g.arrow(330, 36, 470, 36, { c: C.mut, w: 1.5, head: 8 });
       var mk = { radio: 116, ir: 286, uv: 626 }[reg];
       g.rect(mk - 56, 56, 112, 42, { s: C.acc, w: 3, r: 6 });

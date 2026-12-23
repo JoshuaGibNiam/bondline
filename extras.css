@@ -527,7 +527,7 @@
 [data-theme="dark"] .sk-fb.ok,.dark .sk-fb.ok{background:#12301f;color:#9be3b9}[data-theme="dark"] .sk-fb.bad,.dark .sk-fb.bad{background:#3a1517;color:#f5a9ac}
 [data-theme="dark"] .sk-d.ice i,.dark .sk-d.ice i{background:#12303f;border-color:#2b7aa6}
 /* version 29: exam pass, ask a parent, centre licence */
-.pro-plans.pro-plans3{grid-template-columns:repeat(3,1fr)}.pro-tag2{background:#e8791a}
+.pro-plans.pro-plans3{grid-template-columns:repeat(3,1fr)}.pro-tag2{background:#b45309}
 .pro-parent{display:flex;align-items:center;gap:12px;margin-top:14px;padding:12px 16px;border:1px dashed var(--line);border-radius:4px}.pro-parent div{flex:1;display:flex;flex-direction:column;gap:2px}.pro-parent small{color:var(--muted)}
 @media (max-width:760px){.pro-plans.pro-plans3{grid-template-columns:1fr;gap:18px}}
 .tc-tpside{display:flex;flex-direction:column;gap:10px}.lc-sum{font-size:14px;color:var(--muted)}.lc-sum b{font-size:24px;color:var(--ink);margin-right:4px}

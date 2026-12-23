@@ -250,7 +250,7 @@ No Firebase rule changes. **Payments now use Stripe instead of Lemon Squeezy**: 
   - Sounds, vibration and confetti can be turned off with the speaker button; animations respect the device's reduced-motion setting.
   - "Add to my calendar" downloads a daily reminder. (The app can't send notifications while it is closed.)
   - The streak is stored with quiz progress, so it syncs between devices.
-- **Streak perks in Pro** (`streak` in `pro-config.js`): the free plan has 3 lessons a day and holds 1 freeze; Pro has no lesson limit, holds 3 freezes, and can repair a lost streak (up to 3 missed days) once every 30 days.
+- **Streak perks in Pro** (`streak` in `pro-config.js`): the free plan has 3 lessons a day and holds 1 freeze; Pro has no lesson limit, and holds 3 freezes. Everyone can repair a lost streak (up to 3 missed days) once every 30 days, free.
 - **Exam pass**: a third plan, US$9 for 60 days (`price.exam`, `examDays`).
 - **Launch prices** (`sale` in `pro-config.js`): until 29 November 2026 every plan is half price (US$4 a month, US$19 semester, US$9 exam, US$3 a student) with the full price crossed out and the end date shown. After that the app, pricing page and checkout switch to US$8, US$38, US$18 and US$6 by themselves. Set the `_LATER` price IDs on Netlify first (see `STRIPE_INTEGRATION_TODO.md`).
 - **Ask a parent**: in the Pro window, **Send a link** shares `bondline.site/gift/?for=<account>&n=<first name>`. The parent picks a semester pass or an exam pass and pays; Pro goes to the student's account. Parents can't buy the monthly plan, so nobody is left with a subscription they can't manage.
