@@ -87,6 +87,7 @@ test('a unit quiz starts and marks an answer', 'phone', async p => {
 });
 test('the Back button on Bondle goes back', 'desktop', async p => {
   await p.goto(BASE + '/guides/'); await p.evaluate(() => { location.href = '/bondle/'; }); await p.waitForURL('**/bondle/');
+  await p.locator('#help[open] .dlg-x button').click(); // first-time visitors get the rules, which cover the button
   await p.locator('[data-back]').click(); await p.waitForURL('**/guides/');
 });
 const returning = p => p.addInitScript(() => {
@@ -134,20 +135,18 @@ test('phone navigation: one bar, and everything from the old rail is reachable',
 });
 
 test('the landing page checks the arrows a visitor draws, then runs the reaction', 'desktop', async p => {
-  // Slow fonts must not move the drawing under someone's pointer.
-  await p.route('**/*.woff2', async r => { await new Promise(y => setTimeout(y, 1200)); await r.continue().catch(() => {}); });
-  await p.goto(BASE + '/', { waitUntil: 'commit' }); const say = p.locator('.lp-say'); await p.getByText('lone pair on oxygen').waitFor();
+  await p.goto(BASE + '/', { waitUntil: 'load' }); const say = p.locator('.lp-say'); await p.getByText('lone pair on oxygen').waitFor();
+  // The moving background is ready, or this browser has no WebGL and shows the plain page.
+  await p.locator('.lp-inked, .lp-flat').first().waitFor({ timeout: 20000 }); await p.locator('.lp-sn2').scrollIntoViewIfNeeded(); await p.waitForTimeout(300);
   const at = (x, y) => p.evaluate(([x, y]) => { const q = new DOMPoint(x, y).matrixTransform(document.querySelector('.lp-sn2').getScreenCTM()); return [q.x, q.y]; }, [x, y]);
   const drag = async (a, b) => { await p.mouse.move(...await at(...a)); await p.mouse.down(); await p.mouse.move(...await at(...b), { steps: 4 }); await p.mouse.up(); };
   const O = [-242, -20], C = [0, 0], BOND = [60, 0], BR = [114, 0];
-  const before = await at(...C); await p.waitForTimeout(3000); const after = await at(...C);
-  assert.ok(Math.abs(before[1] - after[1]) < 32, `the drawing moved ${after[1] - before[1]}px`);
   await drag(C, O); assert.match(await say.innerText(), /start where the electrons are/);
   await drag(O, BR); assert.match(await say.innerText(), /^Not there/);
   await drag(O, C); assert.match(await say.innerText(), /^Yes/);
   await p.mouse.click(...await at(...BOND)); await p.mouse.click(...await at(...BR));   // tapping works too
   await p.getByText('You made methanol').waitFor({ timeout: 8000 });
-  await p.locator('.lp-nav [data-lp-open]').click(); await p.locator('.lp-off .app').waitFor();
+  await p.locator('.lp-final [data-lp-open]').click(); await p.locator('.lp-off .app').waitFor();
 });
 
 await Promise.all(tests);

@@ -1536,51 +1536,66 @@ span[data-cmt].cm-on{background:var(--hl);border-bottom-color:var(--accent)}
 </style>
 <style id="lp-css">
 /* ---------- Landing page ----------
-   The first screen is a page of the notebook: visitors finish an SN2 mechanism themselves (landing.js).
-   Colours are the notebook's own tokens, so it follows light and dark. Red (--curl) is for electrons only. */
+   Coral, lilac and ink. One WebGL canvas (landing-ink.js) paints the background, the wordmark, the molecule, the small 3D objects
+   and the ink that follows the pointer. Until it is ready, or without WebGL, the plain colours and text below are what people see.
+   Layers: .lp-word 0, .lp-gl 1, everything else 2. The palette is fixed, so it does not follow the notebook's light and dark. */
 html.lp-off .lp{display:none}
 html:not(.lp-off) body{overflow:hidden}
-.lp{--gut:max(24px,6vw);--read:"Source Serif 4",Georgia,serif;
-  position:fixed;inset:0;z-index:200;overflow-y:auto;overflow-x:hidden;background:var(--paper);color:var(--ink);
-  font-family:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;font-size:17px;line-height:1.5;scroll-behavior:smooth;overscroll-behavior:contain}
+.lp{--gut:clamp(20px,4vw,64px);--read:"Source Serif 4",Georgia,serif;--coral:#ff5a3c;--lilac:#cdb4ff;--pearl:#f6f3ff;
+  --ink:#0e0f1a;--paper:var(--coral);--surface:var(--pearl);--line:rgba(14,15,26,.28);--muted:#34303f;--curl:#c0143c;--accent:#0e0f1a;--accent-ink:#fff;--grid:rgba(14,15,26,.13);
+  position:fixed;inset:0;z-index:200;overflow-y:auto;overflow-x:hidden;background:var(--coral);color:var(--ink);
+  font-family:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;font-size:18px;line-height:1.45;overscroll-behavior:contain}
 .lp *{box-sizing:border-box}
 :where(.lp) p{margin:0}
-.lp h1,.lp h2,.lp h3{margin:0;font-weight:700;letter-spacing:-.025em;line-height:1.08;text-wrap:balance}
-.lp h2{font-size:clamp(30px,3.6vw,46px)}
-:where(.lp a){color:var(--accent);text-underline-offset:3px}
-.lp :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
-.lp-read{font-family:var(--read);font-size:18.5px;line-height:1.6}
+.lp h1,.lp h2,.lp h3{margin:0;font-weight:700;letter-spacing:-.04em;line-height:1;text-wrap:balance}
+.lp h2{font-size:clamp(38px,5.6vw,88px)}
+:where(.lp a){color:inherit;text-underline-offset:3px}
+.lp :focus-visible{outline:3px solid currentColor;outline-offset:4px;border-radius:6px}
 .lp.lp-leave{clip-path:inset(0 0 100% 0);transition:clip-path .75s cubic-bezier(.76,0,.24,1)}
+.lp-gl{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.lp main>:not(.lp-hero),.lp-nav,.lp-bar,.lp .bf{position:relative;z-index:2}
 
-.lp-btn{font-family:inherit;font-weight:600;font-size:17px;line-height:1.2;display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 24px;border:0;border-radius:4px;background:var(--accent);color:var(--accent-ink);text-decoration:none;cursor:pointer}
-.lp-btn:hover{background:color-mix(in srgb,var(--accent) 86%,var(--ink))}
-.lp-text{font-family:inherit;font-weight:600;font-size:17px;line-height:1.2;display:inline-flex;align-items:center;min-height:50px;padding:0;border:0;background:none;color:var(--ink);text-decoration:underline;text-decoration-color:var(--line);text-decoration-thickness:2px;text-underline-offset:6px;cursor:pointer}
-.lp-text:hover{text-decoration-color:currentColor}
+.lp-btn,.lp-pill{font-family:inherit;font-weight:600;line-height:1.2;display:inline-flex;align-items:center;justify-content:center;border-radius:99px;text-decoration:none;cursor:pointer;transition:background .2s,color .2s}
+.lp-btn{font-size:18px;min-height:56px;padding:14px 30px;border:0;background:var(--ink);color:#fff}
+.lp-btn:hover{background:#fff;color:var(--ink)}
+.lp-pill{font-size:16px;min-height:44px;padding:8px 18px;border:1.5px solid currentColor;background:none;color:inherit}
+.lp-pill:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
 
-.lp-nav{display:flex;align-items:center;gap:28px;padding:16px var(--gut)}
-.lp-brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;color:var(--ink);text-decoration:none;letter-spacing:-.02em;min-height:44px}
-.lp-brand svg,.bf-logo svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.lp-brand svg .c,.bf-logo svg .c{stroke:var(--curl)}
-.lp-links{display:flex;gap:26px;margin-left:auto}
-.lp-links a{color:var(--ink);text-decoration:none;font-size:16px;padding:10px 0}.lp-links a:hover{text-decoration:underline}
-.lp-nav .lp-btn{min-height:44px;font-size:16px;padding:8px 18px}
+.lp-nav{display:flex;align-items:center;gap:8px;padding:18px var(--gut)}
+.lp-brand{display:flex;align-items:center;margin-right:auto;min-height:44px;min-width:44px;color:var(--ink)}
+.lp-brand svg{width:40px;height:40px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.bf-logo svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.lp-nav .lp-btn{min-height:44px;font-size:16px;padding:8px 20px}
 
-/* the page you draw on */
-.lp-hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;background:var(--surface);border-bottom:1px solid var(--line)}
-.lp-hero>*{position:relative}
-.lp-open{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px 6vw;align-items:end;padding:clamp(16px,4vh,48px) var(--gut) 0}
-.lp-h1{font-size:clamp(38px,5.3vw,76px);letter-spacing:-.04em!important;line-height:1!important}
-.lp-h1 span{display:block;white-space:nowrap} /* fixed lines, so the drawing below never jumps when the font loads */
-.lp-lede{max-width:44ch}
-.lp-draw{flex:1;display:flex;flex-direction:column;justify-content:center;padding:12px var(--gut) 0;min-height:0}
-.lp-draw::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,var(--grid) 1.2px,transparent 1.4px) 0 0/26px 26px;-webkit-mask:linear-gradient(transparent,#000 22%,#000 82%,transparent);mask:linear-gradient(transparent,#000 22%,#000 82%,transparent)}
-.lp-sn2{position:relative;display:block;width:min(100%,1040px);height:auto;max-height:52vh;margin:0 auto;overflow:visible;user-select:none;-webkit-user-select:none}
-.lp-bar{display:flex;flex-wrap:wrap;align-items:center;gap:14px 32px;padding:12px var(--gut) clamp(20px,4vh,36px)}
-.lp-say{flex:1 1 380px;min-height:3.2em;display:flex;align-items:center;max-width:62ch;font-size:19px;line-height:1.5}
-.lp-say b{font-weight:600}
-.lp-act{display:flex;flex-wrap:wrap;gap:8px 26px;align-items:center}
-.lp-show{color:var(--muted);font-size:16px}
+.lp-hero{position:relative;height:100vh;height:100svh;min-height:600px;display:flex;flex-direction:column;justify-content:space-between}
+.lp-word{position:absolute;z-index:0;left:0;right:0;top:44%;transform:translateY(-50%);display:flex;justify-content:center;font-weight:700;font-size:24.5vw;line-height:.8;letter-spacing:-.055em;white-space:nowrap;user-select:none;-webkit-user-select:none}
+.lp-word span{display:block}
+.lp-bar{display:flex;align-items:flex-end;justify-content:space-between;gap:20px 5vw;padding:0 var(--gut) clamp(20px,4vh,36px)}
+.lp-bar h1{font-size:clamp(30px,3.7vw,58px)}
+.lp-bar h1 span{display:block}
+.lp-act{display:flex;gap:10px;flex-wrap:wrap}.lp-act .lp-pill{min-height:56px;padding:14px 26px;font-size:18px}
 
+.lp-say-big{padding:clamp(90px,17vh,190px) var(--gut) clamp(50px,9vh,100px)}
+.lp-say-big p{font-weight:700;font-size:clamp(34px,6.1vw,104px);line-height:.98;letter-spacing:-.05em;text-indent:1.6em;text-wrap:pretty}
+.lp-objs{list-style:none;margin:0;padding:0 var(--gut) clamp(90px,16vh,180px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(36px,7vh,80px) clamp(12px,3vw,48px)}
+.lp-objs a{display:block;text-decoration:none}
+.lp-obj{display:block;height:clamp(180px,25vw,400px)}
+.lp-objs b{display:block;font-size:clamp(21px,2vw,30px);letter-spacing:-.03em;line-height:1.1}
+.lp-objs small{display:block;font-size:17px;line-height:1.4;margin-top:6px;max-width:32ch}
+.lp-objs a:hover b{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
+.lp:not(.lp-inked) .lp-lilac{background:var(--lilac)}
+.lp:not(.lp-inked) .lp-final{background:var(--ink)}
+.lp-flat .lp-obj{display:none}
+
+/* the exercise: a page from the notebook */
+.lp-page{margin:0 var(--gut);background:var(--pearl);border-radius:clamp(20px,3vw,44px);padding:clamp(24px,4vw,60px)}
+.lp-page h2{max-width:14ch}
+.lp-draw{position:relative;margin:clamp(10px,3vh,30px) 0}
+.lp-draw::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,var(--grid) 1.3px,transparent 1.5px) 0 0/26px 26px;-webkit-mask:radial-gradient(closest-side,#000 55%,transparent);mask:radial-gradient(closest-side,#000 55%,transparent)}
+.lp-sn2{position:relative;display:block;width:min(100%,1000px);height:auto;max-height:56vh;margin:0 auto;overflow:visible;user-select:none;-webkit-user-select:none}
+.lp-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px}
+.lp-say{flex:1 1 380px;min-height:3em;display:flex;align-items:center;max-width:60ch;font-size:20px;line-height:1.45}
+.lp-say b{font-weight:700}
 .sn2-b{stroke:var(--ink);stroke-width:3;stroke-linecap:round}
 .sn2-wedge{fill:var(--ink)}.sn2-hash{stroke-dasharray:3 5;stroke-width:6;stroke-linecap:butt}
 .sn2-atom>circle{fill:var(--surface)}
@@ -1598,13 +1613,13 @@ html:not(.lp-off) body{overflow:hidden}
 .lp-sn2.drag .sn2-hit{cursor:grabbing}.lp-sn2.done .sn2-hit{pointer-events:none}
 
 /* the same reaction in 3D: the one dark room on the page */
-.lp-3d{--k:#0a0f17;--rd:#ff5a5f;position:relative;height:520vh;background:var(--k);color:#fff}
+.lp-3d{--k:#0a0f17;position:relative;height:520vh;background:var(--k);color:#fff}
 .lp-3d-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .lp-3d-cv{position:absolute;inset:0;width:100%;height:100%;display:block}
 .lp-3d-chs{position:absolute;left:var(--gut);top:50%;transform:translateY(-50%);width:min(520px,42vw);z-index:2;pointer-events:none}
 .lp-3d-ch{position:absolute;top:0;left:0;transform:translateY(calc(-50% + 30px));opacity:0;visibility:hidden;transition:opacity .6s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1),visibility 0s .6s}
 .lp-3d-ch.on{opacity:1;visibility:visible;transform:translateY(-50%);pointer-events:auto;transition-delay:0s}
-.lp-3d-ch h2{font-size:clamp(34px,4.2vw,60px);margin-bottom:18px}
+.lp-3d-ch h2{font-size:clamp(36px,4.6vw,68px);margin-bottom:18px}
 .lp-3d-ch p{color:#c3ccda;max-width:44ch;margin:0 0 26px}
 .lp-3d .lp-btn{background:#fff;color:#0a0f17}
 .lp-3d-prog{position:absolute;right:max(20px,3vw);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:12px;z-index:2}
@@ -1620,31 +1635,36 @@ html:not(.lp-off) body{overflow:hidden}
 .lp-3d.flat .lp-3d-ch{position:relative;inset:auto;opacity:1;visibility:visible;transform:none}
 .lp-3d.flat .lp-3d-ch h2{font-size:clamp(28px,3vw,40px)}
 
-/* the rest reads like a page: heading on the left, content on the right */
-.lp-sec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:32px 6vw;padding:clamp(72px,12vh,128px) var(--gut) 0}
-.lp-sec>p,.lp-side p{color:var(--muted);margin-top:16px}
-.lp-shot{grid-column:1/-1;margin:0}
-.lp-shot img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:6px}
-.lp-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 5vw;margin:0}
-.lp-tools dt{font-weight:700;font-size:20px;letter-spacing:-.01em}
-.lp-tools dd{margin:6px 0 0;font-family:var(--read);font-size:17.5px;line-height:1.55}
-.lp-list{list-style:none;margin:0;padding:0}
-.lp-list a{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:15px 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}
-.lp-list li:first-child a{border-top:1px solid var(--line)}
-.lp-list b{font-size:clamp(20px,2vw,25px);letter-spacing:-.015em;line-height:1.25}
-.lp-list span{color:var(--muted);flex:none}
-.lp-list a:hover b{color:var(--accent);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
-.lp-more{margin-top:20px;display:flex;flex-wrap:wrap;gap:6px 26px}.lp-more a{padding:8px 0}
-.lp-faq details{border-bottom:1px solid var(--line)}.lp-faq details:first-of-type{border-top:1px solid var(--line)}
-.lp-faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:17px 0;font-size:20px;font-weight:600;letter-spacing:-.01em}
+/* lilac: exams, tools, guides, questions */
+.lp-lilac{padding-top:clamp(70px,13vh,150px)}
+.lp-sec{padding:clamp(90px,16vh,180px) var(--gut) 0}
+.lp-sec>p{max-width:46ch;margin-top:20px;font-size:20px}
+.lp-shot{margin:clamp(30px,6vh,60px) 0 0}
+.lp-shot img{display:block;width:100%;height:auto;border-radius:clamp(12px,1.6vw,24px)}
+.lp-tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px clamp(20px,4vw,60px);margin:clamp(30px,6vh,60px) 0 0}
+.lp-tools dt{font-weight:700;font-size:23px;letter-spacing:-.03em}
+.lp-tools dd{margin:6px 0 0}
+.lp-list{list-style:none;margin:clamp(24px,5vh,50px) 0 0;padding:0}
+.lp-list a{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:14px 0;border-bottom:2px solid var(--ink);text-decoration:none;transition:padding .35s cubic-bezier(.2,.8,.2,1),background .2s,color .2s}
+.lp-list li:first-child a{border-top:2px solid var(--ink)}
+.lp-list b{font-size:clamp(25px,3.7vw,56px);letter-spacing:-.045em;line-height:1.06}
+.lp-list span{flex:none;font-size:18px}
+.lp-list a:hover{background:var(--ink);color:#fff;padding-inline:22px}
+.lp-more{margin-top:26px;display:flex;flex-wrap:wrap;gap:10px}
+.lp-faq{margin-top:clamp(24px,5vh,50px)}
+.lp-faq details{border-bottom:2px solid var(--ink)}.lp-faq details:first-of-type{border-top:2px solid var(--ink)}
+.lp-faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:18px 0;font-size:clamp(21px,2.2vw,32px);font-weight:700;letter-spacing:-.03em;line-height:1.15}
 .lp-faq summary::-webkit-details-marker{display:none}
-.lp-faq summary::after{content:"+";font-weight:400;font-size:1.4em;line-height:1;color:var(--muted)}.lp-faq details[open] summary::after{content:"−"}
-.lp-faq details p{padding:0 0 22px;max-width:66ch;font-family:var(--read);font-size:18px;line-height:1.6}
-.lp-final{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:28px 6vw;margin:clamp(72px,12vh,128px) var(--gut);padding-top:40px;border-top:3px solid var(--ink)}
-.lp-final h2{font-size:clamp(34px,5vw,64px);letter-spacing:-.035em}
+.lp-faq summary::after{content:"+";font-weight:400;font-size:1.3em;line-height:1}.lp-faq details[open] summary::after{content:"−"}
+.lp-faq details p{padding:0 0 26px;max-width:64ch;font-size:19px;line-height:1.5}
+.lp-lilac{padding-bottom:clamp(100px,18vh,200px)}
+.lp-final{--ink:#fff;color:#fff;padding:clamp(90px,18vh,200px) var(--gut);display:flex;flex-direction:column;align-items:flex-start;gap:clamp(28px,5vh,56px)}
+.lp-final h2{font-size:clamp(64px,16.6vw,300px);line-height:.84;letter-spacing:-.06em}
+.lp-final .lp-btn{background:var(--coral);color:#0e0f1a;min-height:68px;padding:18px 38px;font-size:21px}
+.lp-final .lp-btn:hover{background:#fff}
 
 /* footer */
-.bf{background:var(--surface);color:var(--muted);border-top:1px solid var(--line);padding:52px var(--gut) calc(26px + env(safe-area-inset-bottom,0px));font-size:15.5px}
+.bf{--ink:#fff;--muted:#b9b6c9;--line:rgba(255,255,255,.2);background:#0e0f1a;color:var(--muted);padding:52px var(--gut) calc(26px + env(safe-area-inset-bottom,0px));font-size:15.5px}
 .bf a{color:var(--ink);text-decoration:none}.bf a:hover{text-decoration:underline}
 .bf-in{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,2fr);gap:40px}
 .bf-logo{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:20px;letter-spacing:-.02em}
@@ -1655,27 +1675,33 @@ html:not(.lp-off) body{overflow:hidden}
 .bf-base{margin:40px 0 0;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px 24px}
 
 @media (max-width:900px){
-  .lp-links{display:none}.lp-nav{justify-content:space-between}
-  .lp-open{grid-template-columns:1fr;gap:14px}
-  .lp-sec{grid-template-columns:1fr}
+  .lp-links{display:none}
+  .lp-tools{grid-template-columns:repeat(2,minmax(0,1fr))}
   .lp-3d-chs{left:0;right:0;top:auto;bottom:0;width:auto;height:48vh;transform:none;background:linear-gradient(transparent,rgba(10,15,23,.9) 30%)}
   .lp-3d-ch{left:20px;right:20px;top:auto;bottom:6vh;transform:translateY(30px)}.lp-3d-ch.on{transform:none}
-  .lp-3d-ch h2{font-size:clamp(28px,8vw,42px)}.lp-3d-ch p{font-size:16px;margin-bottom:18px}
+  .lp-3d-ch h2{font-size:clamp(30px,8.4vw,46px)}.lp-3d-ch p{font-size:17px;margin-bottom:18px}
   .lp-3d-prog{right:12px;top:22%}.lp-3d-ir{right:16px;left:16px;width:auto;bottom:auto;top:12vh}
 }
-@media (max-width:760px){.bf-in{grid-template-columns:1fr;gap:32px}.bf-cols{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){
+  .bf-in{grid-template-columns:1fr;gap:32px}.bf-cols{grid-template-columns:1fr 1fr}
+  .lp-bar{flex-direction:column;align-items:stretch}.lp-act>*{flex:1 1 auto}
+  .lp-objs{grid-template-columns:1fr 1fr}.lp-obj{height:44vw}.lp-objs small{font-size:16px}
+  .lp-page{margin:0 10px;padding:26px 18px}
+}
+@media (max-width:760px) and (orientation:portrait){
+  .lp-word{flex-direction:column;align-items:stretch;padding:0 var(--gut);top:42%;font-size:37.5vw;line-height:.86}
+  .lp-word span+span{text-align:right}
+}
 @media (max-width:560px){
-  .lp{--gut:16px}
-  .lp-nav{padding-block:10px}.lp-nav .lp-btn{padding:8px 14px}
-  .lp-h1{font-size:clamp(35px,10.4vw,48px)}.lp-lede{font-size:17px;line-height:1.5}
-  .lp-sn2{width:calc(100% + 16px);margin-inline:-8px}
-  .lp-say{flex-basis:100%;font-size:17.5px;min-height:4.5em}
-  .lp-act{flex:1 1 100%}.lp-act .lp-btn{width:100%}
+  .lp-nav{padding-block:12px}
+  .lp-act .lp-btn,.lp-act .lp-pill{padding:14px 18px;font-size:17px}
+  .lp-sn2{width:calc(100% + 24px);margin-inline:-12px}
+  .lp-say{flex-basis:100%;font-size:18px;min-height:4.4em}
   .lp-tools{grid-template-columns:1fr;gap:26px}
-  .lp-final .lp-btn{width:100%}
+  .lp-list span{font-size:16px}
 }
 @media (prefers-reduced-motion:reduce){
-  .lp,.lp *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .lp,.lp *{animation:none!important;transition:none!important}
   .lp-wait .sn2-ghost{stroke-dashoffset:0;opacity:.35}
 }
 </style>
@@ -2443,37 +2469,32 @@ button.sd-card{cursor:pointer}button.sd-card:hover{border-color:var(--accent)}
 <body>
 <!-- ===== Landing page (shown to first-time visitors and to search engines; returning users go straight to the app) ===== -->
 <div class="lp" id="landing">
+  <canvas class="lp-gl" aria-hidden="true"></canvas>
   <main id="top">
     <section class="lp-hero" data-snow aria-labelledby="lp-h">
+      <div class="lp-word" aria-hidden="true"><span>Bond</span><span>line</span></div>
       <header class="lp-nav">
-        <a class="lp-brand" href="#top" data-lp-top aria-label="Bondline, back to top"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.5l10.8 6.25v12.5L16 28.5 5.2 22.25V9.75z"/><path class="c" d="M9.5 19.5c1-6 6-9.5 12-8"/><path class="c" d="M19 8.3l3.1 3.1-3.6 2.3"/></svg>Bondline</a>
-        <nav class="lp-links" aria-label="Main"><a href="/courses/">Courses</a><a href="/guides/">Guides</a><a href="/reactions/">Reactions</a><a href="/pricing/">Pricing</a></nav>
+        <a class="lp-brand" href="#top" data-lp-top aria-label="Bondline, back to top"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.5l10.8 6.25v12.5L16 28.5 5.2 22.25V9.75z"/><path class="c" d="M9.5 19.5c1-6 6-9.5 12-8"/><path class="c" d="M19 8.3l3.1 3.1-3.6 2.3"/></svg></a>
+        <a class="lp-pill lp-links" href="/courses/">Courses</a><a class="lp-pill lp-links" href="/guides/">Guides</a><a class="lp-pill lp-links" href="/pricing/">Pricing</a>
         <button type="button" class="lp-btn" data-lp-open>Open the notebook</button>
       </header>
-      <div class="lp-open">
-        <h1 class="lp-h1" id="lp-h"><span>Draw the </span><span>mechanism. </span><span>Get the chemistry.</span></h1>
-        <p class="lp-lede lp-read">Bondline is a free notebook that understands organic chemistry. Draw a structure and it knows the name. Draw the arrows and it plays the reaction.</p>
-      </div>
-      <!-- landing.js draws the molecule and checks the visitor's arrows -->
-      <div class="lp-draw" id="lp-how">
-        <svg class="lp-sn2" viewBox="-300 -132 600 232" role="img" aria-label="Hydroxide next to bromomethane, ready for two curly arrows: from the lone pair on oxygen to carbon, and from the carbon–bromine bond to bromine.">
-          <defs><marker id="lpHead" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path class="sn2-head" d="M0 0L10 5L0 10z"/></marker></defs>
-          <g class="sn2-ts" style="opacity:0"><path d="M-190 -108h-14v200h14M190 -108h14v200h-14"/><text x="214" y="-92">‡</text></g>
-          <line class="sn2-b sn2-co"/><line class="sn2-b sn2-cbr"/><line class="sn2-b sn2-h1"/><polygon class="sn2-wedge"/><line class="sn2-b sn2-hash"/>
-          <g class="sn2-atom"><circle r="17"/><text>C</text></g>
-          <g class="sn2-atom sn2-h sn2-ha"><text>H</text></g><g class="sn2-atom sn2-h sn2-hb"><text>H</text></g><g class="sn2-atom sn2-h sn2-hc"><text>H</text></g>
-          <g class="sn2-atom sn2-o"><circle r="21"/><text>HO</text><text class="sn2-q" x="33" y="-14">−</text><g class="sn2-lp"><circle cx="2" cy="-22" r="3"/><circle cx="13" cy="-22" r="3"/></g></g>
-          <g class="sn2-atom sn2-br"><circle r="21"/><text>Br</text><text class="sn2-q" x="26" y="-15">−</text></g>
-          <ellipse class="sn2-from"/>
-          <path class="sn2-ghost" pathLength="1" d="M-240 -32C-196 -112 -80 -108 -24 -24"/>
-          <path class="sn2-arrow" marker-end="url(#lpHead)" style="display:none"/><path class="sn2-arrow" marker-end="url(#lpHead)" style="display:none"/>
-          <circle class="sn2-hit" cx="-250" cy="-6" r="50"/><circle class="sn2-hit" cx="0" cy="0" r="32"/><circle class="sn2-hit" cx="114" cy="0" r="34"/><circle class="sn2-hit" cx="60" cy="0" r="27"/>
-        </svg>
-      </div>
       <div class="lp-bar">
-        <p class="lp-say" role="status"></p>
-        <div class="lp-act"><button type="button" class="lp-text lp-show">Draw it for me</button><a class="lp-btn" href="/try/">Try three questions</a></div>
+        <h1 id="lp-h"><span>Draw the mechanism.</span> <span>Get the chemistry.</span></h1>
+        <div class="lp-act"><button type="button" class="lp-btn" data-lp-open>Start drawing</button><a class="lp-pill" href="/try/">Try three questions</a></div>
       </div>
+    </section>
+
+    <section class="lp-say-big" aria-label="What Bondline is"><p>Bondline is a free notebook that understands organic chemistry. Draw a structure and it knows the name. Draw the arrows and it plays the reaction.</p></section>
+
+    <section aria-label="What you can do" id="lp-features">
+      <ul class="lp-objs">
+        <li><a href="/reactions/"><span class="lp-obj" data-obj="arrow" aria-hidden="true"></span><b>Mechanisms</b><small>41 reactions, drawn arrow by arrow.</small></a></li>
+        <li><a href="/draw/"><span class="lp-obj" data-obj="molecule" aria-hidden="true"></span><b>Structures</b><small>Sketch one and get a clean drawing.</small></a></li>
+        <li><a href="/lab/"><span class="lp-obj" data-obj="flask" aria-hidden="true"></span><b>Virtual lab</b><small>Run the experiment without the fume hood.</small></a></li>
+        <li><a href="/guides/nmr-splitting-n-plus-1-rule/"><span class="lp-obj" data-obj="peaks" aria-hidden="true"></span><b>Spectra</b><small>Read NMR splitting like a sentence.</small></a></li>
+        <li><a href="/guides/hybridisation-sp-sp2-sp3/"><span class="lp-obj" data-obj="orbital" aria-hidden="true"></span><b>Orbitals</b><small>See where the electrons really are.</small></a></li>
+        <li><a href="/try/"><span class="lp-obj" data-obj="cards" aria-hidden="true"></span><b>Practice</b><small>Three questions, no account needed.</small></a></li>
+      </ul>
     </section>
 
     <!-- v31: scroll-driven 3D story (landing3d.js). Without WebGL or with reduced motion, the chapters show as plain text. -->
@@ -2491,8 +2512,30 @@ button.sd-card{cursor:pointer}button.sd-card:hover{border-color:var(--accent)}
       </div>
     </section>
 
+    <div class="lp-lilac">
+    <section class="lp-page" id="lp-how" aria-labelledby="lp-try-h">
+      <h2 id="lp-try-h">Go on, push some electrons.</h2>
+      <!-- landing.js draws the molecule and checks the visitor's arrows -->
+      <div class="lp-draw">
+        <svg class="lp-sn2" viewBox="-300 -132 600 232" role="img" aria-label="Hydroxide next to bromomethane, ready for two curly arrows: from the lone pair on oxygen to carbon, and from the carbon–bromine bond to bromine.">
+          <defs><marker id="lpHead" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path class="sn2-head" d="M0 0L10 5L0 10z"/></marker></defs>
+          <g class="sn2-ts" style="opacity:0"><path d="M-190 -108h-14v200h14M190 -108h14v200h-14"/><text x="214" y="-92">‡</text></g>
+          <line class="sn2-b sn2-co"/><line class="sn2-b sn2-cbr"/><line class="sn2-b sn2-h1"/><polygon class="sn2-wedge"/><line class="sn2-b sn2-hash"/>
+          <g class="sn2-atom"><circle r="17"/><text>C</text></g>
+          <g class="sn2-atom sn2-h sn2-ha"><text>H</text></g><g class="sn2-atom sn2-h sn2-hb"><text>H</text></g><g class="sn2-atom sn2-h sn2-hc"><text>H</text></g>
+          <g class="sn2-atom sn2-o"><circle r="21"/><text>HO</text><text class="sn2-q" x="33" y="-14">−</text><g class="sn2-lp"><circle cx="2" cy="-22" r="3"/><circle cx="13" cy="-22" r="3"/></g></g>
+          <g class="sn2-atom sn2-br"><circle r="21"/><text>Br</text><text class="sn2-q" x="26" y="-15">−</text></g>
+          <ellipse class="sn2-from"/>
+          <path class="sn2-ghost" pathLength="1" d="M-240 -32C-196 -112 -80 -108 -24 -24"/>
+          <path class="sn2-arrow" marker-end="url(#lpHead)" style="display:none"/><path class="sn2-arrow" marker-end="url(#lpHead)" style="display:none"/>
+          <circle class="sn2-hit" cx="-250" cy="-6" r="50"/><circle class="sn2-hit" cx="0" cy="0" r="32"/><circle class="sn2-hit" cx="114" cy="0" r="34"/><circle class="sn2-hit" cx="60" cy="0" r="27"/>
+        </svg>
+      </div>
+      <div class="lp-foot"><p class="lp-say" role="status"></p><button type="button" class="lp-pill lp-show">Draw it for me</button></div>
+    </section>
+
     <section class="lp-sec" aria-labelledby="lp-co-h">
-      <div class="lp-side"><h2 id="lp-co-h">Find your exam</h2><p>Every unit has a lesson, worked problems and a quiz. The first units of every course are free.</p></div>
+      <h2 id="lp-co-h">Find your exam</h2><p>Every unit has a lesson, worked problems and a quiz. The first units of every course are free.</p>
       <ul class="lp-list">
         <li><a href="/courses/a-level-chemistry-9701/"><b>Cambridge A Level</b><span>37 units</span></a></li>
         <li><a href="/courses/stpm-chemistry-962/"><b>STPM</b><span>37 units</span></a></li>
@@ -2504,15 +2547,13 @@ button.sd-card{cursor:pointer}button.sd-card:hover{border-color:var(--accent)}
       </ul>
     </section>
 
-    <section class="lp-sec" id="lp-features" aria-labelledby="lp-feat-h">
-      <div class="lp-side"><h2 id="lp-feat-h">What’s in the notebook</h2><p>It all opens in your browser. You don’t need an account.</p></div>
+    <section class="lp-sec" aria-labelledby="lp-feat-h">
+      <h2 id="lp-feat-h">All in one notebook</h2><p>It opens in your browser. You don’t need an account.</p>
+      <figure class="lp-shot"><picture><source srcset="assets/notebook-phone-dark.webp" media="(max-width:560px) and (prefers-color-scheme:dark)" width="780" height="1000"><source srcset="assets/notebook-phone-light.webp" media="(max-width:560px)" width="780" height="1000"><source srcset="assets/notebook-dark.webp" media="(prefers-color-scheme: dark)"><img src="assets/notebook-light.webp" width="1770" height="1080" loading="lazy" decoding="async" alt="A Bondline note about hydroxide and bromoethane, with the drawing tools above and the mechanism drawn between the paragraphs."></picture></figure>
       <dl class="lp-tools">
         <div><dt>Notes that draw</dt><dd>Type notes with proper formulas and maths, then draw structures and mechanisms right in the page. Open any drawing in 3D.</dd></div>
         <div><dt>Reaction predictor</dt><dd>Give it a starting material and reagents. It weighs S<sub>N</sub>1, S<sub>N</sub>2, E1 and E2, draws the products and explains the choice.</dd></div>
-        <div><dt>Naming</dt><dd>Type a name and Bondline draws it. Draw a structure and it gives you the name, with R/S and E/Z.</dd></div>
-        <div><dt>Spectra</dt><dd>Lessons on IR, ¹H and ¹³C NMR and mass spectrometry, with hundreds of questions from real compounds.</dd></div>
         <div><dt>Synthesis problems</dt><dd>Plan a route and pick each reagent. A wrong choice tells you what it would have made instead.</dd></div>
-        <div><dt>Orbitals in 3D</dt><dd>MO diagrams, Hückel π orbitals and orbitals you can turn round.</dd></div>
         <div><dt>Flashcards</dt><dd>Turn any line of a note into a card. Spaced repetition decides what to show you next.</dd></div>
         <div><dt>Glossary</dt><dd>Over 300 terms are highlighted in your notes. Tap one for a definition and a structure.</dd></div>
         <div><dt>Shared notebooks</dt><dd>Invite classmates by email or link, then edit together or leave comments.</dd></div>
@@ -2520,12 +2561,11 @@ button.sd-card{cursor:pointer}button.sd-card:hover{border-color:var(--accent)}
         <div><dt>Present and export</dt><dd>Show a note full screen one arrow at a time, or save it as a PDF or PowerPoint.</dd></div>
         <div><dt>Works offline</dt><dd>Install it like an app and keep working without a connection. Sign in if you want your notes on every device. <a href="/install/">How to install</a></dd></div>
       </dl>
-      <figure class="lp-shot"><picture><source srcset="assets/notebook-phone-dark.webp" media="(max-width:560px) and (prefers-color-scheme:dark)" width="780" height="1000"><source srcset="assets/notebook-phone-light.webp" media="(max-width:560px)" width="780" height="1000"><source srcset="assets/notebook-dark.webp" media="(prefers-color-scheme: dark)"><img src="assets/notebook-light.webp" width="1770" height="1080" loading="lazy" decoding="async" alt="A Bondline note about hydroxide and bromoethane, with the drawing tools above and the mechanism drawn between the paragraphs."></picture></figure>
     </section>
 
     <section class="lp-sec" aria-labelledby="lp-learn-h">
-      <div class="lp-side"><h2 id="lp-learn-h">Stuck on something?</h2><p>These guides are free to read, with no sign-up.</p></div>
-      <div><ul class="lp-list">
+      <h2 id="lp-learn-h">Stuck on something?</h2><p>These guides are free to read, with no sign-up.</p>
+      <ul class="lp-list">
         <li><a href="/guides/sn1-sn2-e1-e2/"><b>SN1, SN2, E1 or E2?</b><span>Mechanisms</span></a></li>
         <li><a href="/guides/how-to-draw-curly-arrows/"><b>Drawing curly arrows</b><span>Mechanisms</span></a></li>
         <li><a href="/guides/how-to-name-alkenes/"><b>How to name alkenes</b><span>Naming</span></a></li>
@@ -2533,7 +2573,7 @@ button.sd-card{cursor:pointer}button.sd-card:hover{border-color:var(--accent)}
         <li><a href="/guides/nmr-splitting-n-plus-1-rule/"><b>NMR splitting and the n+1 rule</b><span>Spectra</span></a></li>
         <li><a href="/guides/organic-reagents-cheat-sheet/"><b>Reagents cheat sheet</b><span>Reactions</span></a></li>
       </ul>
-      <p class="lp-more"><a href="/guides/">All 87 guides</a><a href="/reactions/">41 reactions, step by step</a><a href="/lab/">Virtual lab</a><a href="/draw/">Sketch to structure</a></p></div>
+      <p class="lp-more"><a class="lp-pill" href="/guides/">All 87 guides</a><a class="lp-pill" href="/reactions/">41 reactions, step by step</a><a class="lp-pill" href="/lab/">Virtual lab</a><a class="lp-pill" href="/draw/">Sketch to structure</a></p>
     </section>
 
     <section class="lp-sec" id="lp-faq" aria-labelledby="lp-faq-h">
@@ -2547,9 +2587,10 @@ button.sd-card{cursor:pointer}button.sd-card:hover{border-color:var(--accent)}
         <details><summary>What happens to my notes?</summary><p>They stay yours. Read the <a href="/privacy/">privacy policy</a> for what is stored, where, and how to delete it.</p></details>
       </div>
     </section>
+    </div>
 
     <section class="lp-final" aria-labelledby="lp-final-h">
-      <h2 id="lp-final-h">Start your first page.</h2>
+      <h2 id="lp-final-h">Start drawing.</h2>
       <button type="button" class="lp-btn" data-lp-open>Open the notebook</button>
     </section>
   </main>

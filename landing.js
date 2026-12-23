@@ -36,8 +36,25 @@
   $$('[data-lp-open]').forEach(function (b) { b.addEventListener('click', openApp); });
   $$('[data-lp-top]').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); lp.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); }); });
 
+  // ---------- the moving background (landing-ink.js) ----------
+  // window.BL_three(ok, fail) fetches three.js once, for this and for the 3D story (landing3d.js).
+  function script(src, ok, fail) { var s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = fail; document.head.appendChild(s); }
+  var three = null;
+  window.BL_three = function (ok, fail) {
+    three = three || new Promise(function (y, n) { if (window.THREE) y(); else script('vendor/three.min.js', y, n); });
+    three.then(ok, fail);
+  };
+  function plain() { lp.classList.add('lp-flat'); }
+  var font = new Promise(function (ok) { // the wordmark is drawn on the canvas, so its font has to be there first (but not for ever)
+    setTimeout(ok, 4000); if (!document.fonts || !document.fonts.load) return ok();
+    (function ask(n) { document.fonts.load('700 100px "Bricolage Grotesque"', 'Bondline').then(function (f) { if (f.length || !n) ok(); else setTimeout(function () { ask(n - 1); }, 100); }, ok); })(30);
+  });
+  window.BL_three(function () { script('landing-ink.js', function () {
+    font.then(function () { if (!root.classList.contains('lp-off') && !window.BL_ink(lp, window.THREE, reduce)) plain(); });
+  }, plain); }, plain);
+
   // ---------- the mechanism ----------
-  var sn = $('.lp-sn2'), say = $('.lp-say'), show = $('.lp-show'), hero = $('.lp-hero');
+  var sn = $('.lp-sn2'), say = $('.lp-say'), show = $('.lp-show'), hero = $('.lp-page');
   if (!sn) return;
   var S = {
     co: $('.sn2-co', sn), cbr: $('.sn2-cbr', sn), h1: $('.sn2-h1', sn), wedge: $('.sn2-wedge', sn), hash: $('.sn2-hash', sn),

@@ -23,6 +23,8 @@
   Cache-Control: no-cache
 /landing.js
   Cache-Control: no-cache
+/landing-ink.js
+  Cache-Control: no-cache
 /firebase-config.js
   Cache-Control: no-cache
 /bondle-core.js
