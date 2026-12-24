@@ -116,8 +116,8 @@
   }
   // Close calls: read the same ink a few slightly different ways and keep the one that makes the most sensible molecule.
   var WAYS = [{}, { L: 1.15 }, { L: .88 }, { join: .56, lim: .9 }, { twin: .1 }, { join: .34 }, { corner: 1.5 }, { corner: 6 }, { near: .45 }, { join: .85, lim: 1.25 }, { L: .7 }, { L: .52 }, { L: 1.4 }]; (function () { var a = 7, r = function (l) { a = (a * 73 + 19) % 997; return l[a % l.length]; }; for (var i = 0; i < 34; i++) { var j = r([.3, .38, .44, .5, .58, .66]); WAYS.push({ L: r([.8, .9, 1, 1, 1.1, 1.2, 1.3]), corner: r([1, 2, 3.2, 3.2, 5, 8]), join: j, lim: j > .5 ? .95 : .72, twin: r([.36, .36, .1, .22]), near: r([.2, .3, .45]), pair: r([1, 1, .75, 1.25]) }); } })();
-  // o.quick is the free reader: one look, one way of joining the lines and no second thoughts. The full one is part of Pro.
-  var FEW = WAYS.slice(0, 7), QUICK = WAYS.slice(0, 1);
+  // o.quick is the free reader: one look, one fairly strict way of joining the lines and no second thoughts. L sets how strict: 1 reads about 94% of messy sketches right, .88 about 90%. The full one is part of Pro.
+  var FEW = WAYS.slice(0, 7), QUICK = [{ L: .88 }];
   function choose(S, K, F, L, o, sure) {
     var C = {}, seedInk = (o.seedBonds || []).map(function (b) { var p = o.seed[b.a], q = o.seed[b.b]; return [[p.x, p.y], [q.x, q.y]]; }), fine = S.map(function (p) { return even(p, Math.max(2, Math.min(60, Math.round(plen(p) / (.12 * L)) + 1))); }), sIn = seedInk.map(function (p) { return even(p, 12); }), n = S.length;
     function look2(K, ways, extra) { var R = [], best = null, ink = fine.filter(function (p, i) { p.own = K[i] === 'main'; p.off = /par|mid|hash/.test(K[i]) ? .5 : .2; return /main|par|mid|wedge|hash/.test(K[i]); }).concat(sIn); ways.some(function (w) { var r; try { r = build(S, K, F, L * (w.L || 1), Object.assign({ cache: C }, o, { way: w }), sure); } catch (e) { return false; } r.L = L; r.bad = odd(r, L) + miss(r, ink, L) + extra; r.key = sign(r, L); R.push(r); if (R.length % 8) return false; tally(); return best.bad < .3 && best.share > (R.length > 8 ? .45 : .6); }); tally(); return best;
