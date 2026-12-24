@@ -1,0 +1,598 @@
+# gas-ideal.2
+11 NH3 can hydrogen bond, which is a lot stronger than the van der Waals forces between N2 molecules
+10 because of hydrogen bonding in ammonia
+00 nitrogen has a triple bond so its molecules attract each other more
+# gas-partial.4
+11 the molecules are squashed together so they take up a real amount of the space and they attract each other
+01 there are attractions between the particles now
+00 some of the gas escaped from the container
+# en-neut.3
+11 some heat escapes to the air. put a lid on it
+10 heat was lost through the cup
+00 the acid was too concentrated. use less
+# en-neut.4
+11 it's a weak acid so some of the energy is needed to make it ionise fully
+10 ethanoic acid only partially ionises
+00 ethanoic acid is a strong acid so releases less
+# energy-formation.3
+100 it produces lots of gas
+011 you can store them as liquids in tanks and they ignite as soon as they touch
+000 it is cheap and doesn't pollute
+# lattice-compare.3
+11 it's partly covalent as the cation distorts the anion
+10 it is not purely ionic, there is some covalent character
+00 it's completely ionic
+# redox-iron.1
+11 iron(II) is oxidised because it goes from +2 to +3
+01 it loses an electron
+00 the manganate is oxidised because it gains electrons
+# redox-balance.2
+100 times the top one by 2 and the ethanol one by 3 so both have 12e-
+011 2Cr2O7^2- + 16H+ + 3CH3CH2OH → 4Cr3+ + 11H2O + 3CH3COOH after taking away the H+ and water that are on both sides
+000 I added up the charges
+# el-cell.3
+111 there are fewer copper ions so the equilibrium goes to the left, its E gets less positive and the voltage drops
+001 the cell voltage decreases
+000 the voltage goes up because the copper electrode becomes more positive
+# electro-predict.4
+11 it might have a big activation energy, or it isn't under standard conditions
+10 the reaction could be too slow to see
+00 the reactants are both solids and don't conduct
+# eq-ester.2
+11 it's a catalyst so it doesn't affect Kc
+10 it speeds up the reaction as a catalyst
+00 it's a reactant and it makes Kc bigger
+# eq-ester.4
+11 when you put in more acid the equilibrium moves right to use it up so you get more ester
+01 the amount of ester goes up
+00 the equilibrium moves left to make more reactants
+# eq-haber.4
+11 they cool the mixture so the ammonia liquefies, and the gases that didn't react go round again
+10 the ammonia is condensed out
+00 they add more catalyst each time
+# ab-weak.3
+11 the ethanoate ions mop up the extra H+ and there's plenty of them so the pH stays nearly the same
+01 the pH doesn't change much because there's an excess of the salt
+00 the OH- ions neutralise the acid and the pH drops a lot
+# sol-raoult.4
+11 both are non-polar with London forces of nearly the same strength, so a hexane-heptane attraction is like a hexane-hexane one
+10 both are straight chain alkanes with only London forces
+00 they form hydrogen bonds with each other
+# sol-conc.3
+11 a lot of heat is released so the water could boil and make the acid spit out
+01 it could splash acid at you
+00 because the acid is less dense than water and will float
+# per-p3.1
+11 it has a giant covalent lattice and lots of strong bonds need breaking
+10 macromolecular structure
+00 it has strong metallic bonds
+# per-p3.3
+11 Na2O + H2O → 2NaOH pH 14; SO3 + H2O → H2SO4 pH 1
+00 Na2O + H2O → Na2O2 + H2, pH 7
+01 SO3 + H2O → H2SO4, about pH 0
+# per-oxides.3
+100 it can act as an acid or a base
+111 reacts with acid and alkali. HCl gives aluminium chloride + water. NaOH gives sodium aluminate
+000 it doesn't react with acids or bases
+# per-chlorides.5
+11 the Al3+ has a high charge density so it pulls electrons from the water, weakening the O-H bond and letting go of H+
+01 H+ ions are given off
+00 the chloride ions react with water to make HCl
+# per-radius.0
+101 more protons pull the electrons in more tightly
+011 the electrons are going in the same shell so shielding is the same but they're attracted more
+000 there are more shells across the period
+# per-radius.1
+11 it's lost its outer shell and what's left is pulled in more strongly by the nucleus
+10 there's one less shell
+00 it has gained electrons so they repel
+# per-radius.2
+10 P3- has three full shells but Al3+ only has two
+11 phosphide has an extra shell of electrons and only 15 protons pulling on them, so they're held more loosely
+00 Al3+ has more electrons than P3-
+# g2-solub.1
+111 add sodium sulfate: white ppt with BaCl2, nothing with MgCl2
+011 the barium one goes cloudy white but the magnesium one stays clear
+000 add silver nitrate, only one gives a white precipitate
+# g17-halide.3
+100 iodide is a better reducing agent than chloride
+011 The iodide reduces the sulfuric acid to H2S and makes iodine. Chloride isn't strong enough to reduce it so you only get HCl
+000 chloride is a stronger reducing agent so it makes more gas
+# g17-chlorine.2
+11 2NaOH + Cl2 → NaClO + NaCl + H2O. In NaClO the chlorine is +1
+01 +1
+00 Cl2 + NaOH → NaCl + OH, 0
+# g17-hx.1
+11 the number of electrons goes up so there are bigger van der Waals forces
+01 London forces get stronger
+00 the covalent bond between H and the halogen gets stronger
+# g17-hx.2
+11 it's got hydrogen bonding which is stronger than van der Waals or dipole-dipole forces
+10 because it hydrogen bonds
+00 the H-F covalent bond is very strong
+# ns-contact.3
+110 nitrogen and oxygen from the air react because it's so hot in the engine. then NO2 + SO2 → SO3 + NO
+100 high temperatures make the N2 and O2 in air combine
+000 the nitrogen comes from the petrol burning
+# ns-nox.0
+11 it has a strong triple bond and it isn't polar
+10 lots of energy is needed to break the N≡N bond
+00 it has a full outer shell like a noble gas and weak bonds
+# ns-nox.3
+11 NO2 + SO2 → SO3 + NO; then 2NO + O2 → 2NO2
+01 SO2 + NO2 → SO3 + NO
+00 N2 + O2 → 2NO
+# pb-inert.2
+11 +4 is a more stable state for tin so Sn2+ gives away two electrons to become Sn4+
+01 Sn2+ gets oxidised to Sn4+
+00 +2 is more stable than +4 for tin so it gains electrons
+# pb-noble.0
+11 xenon's first ionisation energy is about the same as that of O2, so PtF6 ought to be able to oxidise it as well
+10 the ionisation energies are nearly equal
+00 xenon has a much higher ionisation energy than O2
+# tr-colour.1
+110 the d orbitals split and electrons jump up to the higher ones by absorbing light
+011 it absorbs red light when an electron gets promoted, so the blue that's left is what we see
+000 electrons fall down and give out blue light
+# tr-catalyst.0
+11 two negative ions repel each other so it needs a lot of energy for them to collide
+10 they are both negatively charged
+00 there aren't enough particles
+# coord-cft.3
+11 cyanide is a strong field ligand so the gap is big, and it takes less energy to pair up electrons in the lower level
+10 CN- splits the d orbitals more
+00 water splits the d orbitals more than cyanide
+# coord-name.2
+11 cisplatin, it sticks to the DNA of cancer cells so they can't replicate
+10 the cis isomer
+00 the trans one because it is more stable
+# at-ms.2
+11 electrons are fired at the sample and knock one electron off each atom. They have to be charged so the electric field can accelerate them
+01 neutral atoms wouldn't be affected by the electric field
+00 the atoms gain a proton so they weigh more
+# at-ms.3
+11 lighter ions travel faster when they have the same KE, so they get there in a shorter time
+10 they have a smaller mass so a higher speed
+00 they have more kinetic energy
+# atom-tof.3
+11 it gets there first as it's lighter and moves faster
+10 before
+00 after, as it is lighter
+# orb-spectrum.0
+11 the energy levels are quantised so only certain energies of light are emitted when electrons drop down
+10 electrons are only allowed in certain energy levels
+00 because the light is split up by the prism
+# ie-succ.4
+111 there are more protons but the same number of shells so the shielding hardly changes and the electrons are held tighter
+100 increasing proton number
+000 there is more shielding so electrons are harder to remove
+# ie-period.1
+11 more protons with the same amount of shielding means a stronger pull on the outer electron
+10 the nuclear charge gets bigger
+00 the atoms get bigger so it's harder to take an electron
+# ie-period.3
+11 two of sulfur's 3p electrons share an orbital so they repel and one's easier to take off
+10 S has a paired electron in the 3p subshell
+00 phosphorus has more protons than sulfur
+# bd-alcl3.0
+11 the Al3+ ion is tiny with a big charge so it pulls the chloride's electron cloud towards it and distorts it
+10 Al3+ has a very high charge density
+00 aluminium and chlorine are both non-metals
+# bd-alcl3.3
+11 NaCl needs its strong ionic bonds broken, whereas in AlCl3 you only need to overcome weak forces between molecules
+01 AlCl3 is a simple molecular substance
+00 NaCl has strong covalent bonds
+# bond-metal.0
+11 a lattice of positive ions surrounded by delocalised electrons that hold them together
+01 attraction to the sea of electrons
+00 electrons are transferred from the metal to a non-metal
+# bond-metal.2
+11 metal layers can slide over each other without breaking the bonding, but in ionic ones like charges line up and repel so it cracks
+01 the same charges end up beside each other and repel
+00 ionic bonds are weaker than metallic bonds
+# bond-dative.3
+11 a sigma bond is when orbitals overlap directly between the two atoms, a pi bond is when p orbitals overlap above and below
+10 sigma is end to end overlap
+00 pi bonds are made when s orbitals overlap end on
+# sh-vsepr.0
+11 electron pairs repel so they get as far away from each other as they can
+10 pairs of electrons repel one another
+00 atoms attract each other to make a shape
+# shape-expanded.3
+11 tetrahedral and octahedral
+10 PCl4+ is tetrahedral
+00 PCl4+ is square planar and PCl6- is trigonal bipyramidal
+# shape-expanded.4
+11 N can't have more than 8 outer electrons as it has no d orbitals in its second shell
+10 it can't expand its octet
+00 nitrogen doesn't have enough protons
+# imf-bp.1
+101 water has hydrogen bonds and these are a lot stronger than van der Waals forces
+110 the O is electronegative so the H is slightly positive and it hydrogen bonds to other molecules
+000 water has strong covalent bonds
+# imf-water.0
+11 the H is delta positive as oxygen pulls the electrons, so it's attracted to a lone pair on another water's oxygen
+01 between a hydrogen and the lone pair on the O of a neighbouring molecule
+00 the two hydrogens share electrons
+# imf-isomers.0
+11 it's a long straight molecule so more of it touches its neighbours and the van der Waals forces are bigger
+10 pentane has a larger surface area
+00 2,2-dimethylpropane has stronger London forces
+# org-cracking.2
+111 Cl2 → 2Cl•; CH4 + Cl• → CH3• + HCl; CH3• + Cl2 → CH3Cl + Cl•
+100 Cl2 -> 2Cl. in UV
+010 CH4 + Cl → CH3 + HCl
+000 CH4 + Cl2 → CH3Cl + HCl
+# org-cracking.4
+11 the chloromethane reacts again to make CH2Cl2 and so on, and radicals can join together to make ethane
+10 more than one H can get replaced
+00 the reaction is too slow
+# org-classify.4
+11 a nucleophile is an electron pair donor and an electrophile is an electron pair acceptor
+10 a nucleophile gives a lone pair
+00 a nucleophile accepts electrons and an electrophile donates them
+# org-homolog.2
+1100 they have the same functional group and general formula
+0011 each one has an extra CH2 and the boiling points increase steadily
+0000 they have the same molecular formula and boiling point
+# iso-c4h8.1
+11 the double bond can't rotate, and each C in but-2-ene has two different groups on it but in but-1-ene one of them has two H's
+10 because C=C bonds can't twist
+00 but-1-ene has a chiral centre
+# iso-c4h8.4
+10 only one of them will fit in the receptor
+01 the other might be harmful
+00 it makes the drug dissolve better
+# iso-count.3
+11 one turns plane polarised light left and the other right, and they react differently with other chiral things like enzymes
+10 they rotate polarised light in different directions
+00 they have different boiling points and densities
+# iso-drug.2
+11 the enzyme's active site is a certain shape and only one of them fits in
+01 only one is the right shape to fit
+00 the other one is not soluble
+# iso-drug.3
+011 less waste and fewer side effects
+100 you can take a lower dose
+000 it is faster to make
+# alk-combust.2
+10 there isn't enough oxygen so the fuel doesn't burn completely
+11 it forms when there's limited oxygen, and it's toxic because it sticks to haemoglobin so oxygen can't
+00 it is made when there's too much oxygen and it causes acid rain
+# alk-combust.3
+11 2NO + 2CO → N2 + 2CO2 using platinum
+01 rhodium
+00 CO + NO → CO2 + N, iron
+# alkane-fuel.3
+11 it bonds to haemoglobin better than O2 so your blood can't carry as much oxygen
+01 your body gets less oxygen
+00 it burns your lungs because it is acidic
+# alkane-fuel.4
+11 they have strong bonds with no polarity so nothing is attracted to them
+01 the C-H bonds aren't polar
+00 they have weak bonds between the molecules
+# alkene-oxid.1
+11 the side with two methyls can't be oxidised past a ketone because there's no H on it, the other side has an H so gives an aldehyde then the acid
+10 there's no hydrogen on that carbon so it stays as a ketone
+00 one of them is reduced and one is oxidised
+# ar-nitration.2
+1 H2SO4 + HNO3 → NO2+ + HSO4- + H2O
+0 HNO3 → NO2 + OH
+# ar-nitration.3
+110 electrophilic substitution. The ring electrons attack the NO2+ and then H+ comes off to get the ring back
+001 addition would mean losing the delocalised ring
+000 nucleophilic addition where NO2- attacks
+# arene-friedel.3
+1 H+ + AlCl4- → HCl + AlCl3
+0 AlCl3 + Cl- → AlCl4-
+# arene-friedel.4
+11 it'd lose its delocalisation, which makes it stable, but in substitution it's kept
+10 an addition reaction would break the stable ring of electrons
+00 benzene has no double bonds or electrons to attack with
+# arene-tnt.3
+11 CH3 pushes electrons into the ring, so NO2+ is attracted more
+01 it attracts electrophiles better
+00 the CH3 group pulls electrons out of the ring
+# hal-rates.0
+11 ethanol dissolves both. water breaks the C-X bond and the halide ions form a ppt with silver ions
+10 it lets the halogenoalkane and the water mix
+00 ethanol is a catalyst and silver is the precipitate
+# hal-rates.1
+11 the C-I bond is weakest so it breaks fastest, it doesn't matter that C-Cl is more polar
+10 C-I has the lowest bond enthalpy
+00 C-Cl is the most polar so it's fastest
+# halo-sn.3
+11 there are three bulky groups in the way, and the carbocation it makes is stable so it goes SN1
+10 steric hindrance stops the nucleophile getting to the carbon
+00 tertiary ones have stronger C–Br bonds
+# halo-elim.4
+11 Cl• + O3 → ClO• + O2, ClO• + O3 → 2O2 + Cl•, so the radical is made again
+01 the Cl• is reformed each time
+00 Cl + O2 → ClO2
+# oh-oxid.0
+111 primary, secondary, tertiary
+100 butan-1-ol is primary
+000 butan-1-ol tertiary, butan-2-ol primary, 2-methylpropan-2-ol secondary
+# oh-oxid.2
+110 distil it straight away since the aldehyde boils at a lower temperature
+101 use distillation instead of reflux and don't use too much oxidising agent
+000 heat under reflux with excess dichromate
+# oh-tests.0
+11 orange to green for the first two, no change for the tertiary one
+10 the primary and secondary turn it green
+00 they all go green
+# oh-tests.4
+11 it fizzes and sodium butoxide is made
+10 bubbles of gas
+00 it goes orange to green and butanal is made
+# ph-bromine.1
+110 oxygen's lone pair goes into the ring so there's more electron density
+001 the ring is better at attracting electrophiles
+000 the OH group takes electrons out of the ring
+# phenol-compare.3
+11 the C2H5 pushes electrons onto the O so the ethoxide ion is less stable
+10 the alkyl group is electron-donating
+00 ethanol has more hydrogen atoms so is a stronger acid
+# phenol-compare.4
+11 FeCl3 goes purple with phenol
+10 add bromine water
+00 add sodium, only phenol fizzes
+# phenol-synth.0
+11 sodium nitrite + HCl at less than 10°C
+10 NaNO2 and hydrochloric acid
+00 conc HNO3 and H2SO4 at 55 °C
+# phenol-synth.1
+11 warm it with water, gives nitrogen
+01 N2
+00 ice cold, gives hydrogen
+# cb-hcn.0
+100 it's nucleophilic addition
+011 the CN- attacks the slightly positive carbon and the double bond breaks onto the oxygen. Then the O- picks up an H+
+000 electrophilic addition, H+ attacks the oxygen
+# cb-hcn.1
+11 HCN hardly dissociates so there wouldn't be enough CN- to act as the nucleophile
+10 HCN is only a weak acid
+00 KCN is less toxic than HCN
+# cb-hcn.3
+110 you get an orange solid, which you recrystallise and find the melting point of
+001 look up the value in a table of known melting points
+000 it goes silver
+# dv-aspirin.1
+010 the oxygen's lone pair attacks the carbonyl carbon
+101 addition-elimination by a nucleophile, chloride leaves at the end
+000 nucleophilic substitution SN1 with a carbocation
+# dv-aspirin.2
+100 it's cheaper
+011 not as violent and doesn't give off HCl
+000 it has a higher atom economy and is more reactive
+# deriv-ester.3
+11 the acid one is an equilibrium but the alkali one goes all the way
+10 with acid the reaction is reversible
+00 alkaline hydrolysis is reversible
+# deriv-ester.4
+11 the non-polar tail goes in the grease and the charged end stays in the water, lifting it off as little drops
+01 the ionic head is attracted to water
+00 it reacts with the fat to form a salt
+# deriv-amide.3
+11 the N lone pair is pulled towards the C=O so it can't pick up H+
+10 its lone pair is delocalised
+00 amides don't have a nitrogen lone pair because it's bonded to three H's
+# amine-base.4
+1 use lots more ammonia than bromoethane
+0 use an excess of bromoethane
+0 heat it for longer
+# amine-nitrile.3
+11 K: LiAlH4 in dry ether. L: reflux with HCl(aq)
+10 reduce it with hydrogen and nickel
+00 J to K with KMnO4 and J to L with LiAlH4
+# aa-zwit.2
+111 alanine doesn't move, lysine goes towards the negative electrode, and aspartic acid goes towards the positive
+010 lysine has a positive charge so moves to the cathode
+000 they all move to the anode because amino acids are negative
+# amino-peptide.3
+11 boil it with 6 M HCl, you get them with NH3+ groups
+10 reflux with hydrochloric acid
+00 cold NaOH and they form as neutral molecules
+# amino-peptide.4
+011 spray it with ninhydrin and compare the Rf values with known ones
+100 spot known amino acids on the same paper
+000 look at which one is the heaviest
+# po-nylon.2
+10 there's hydrogen bonding between the chains
+11 the chains are long and lined up with lots of H bonds between NH and CO groups
+00 it has strong ionic bonds
+# sy-route.3
+11 reflux with dilute hydrochloric acid
+10 aqueous H2SO4
+00 LiAlH4 then distil
+# sy-route.5
+11 do it in a fume hood because cyanide is poisonous
+10 wear gloves
+00 wear a lab coat as ethanol is flammable
+# synth-aromatic.2
+11 conc nitric acid + conc sulfuric acid
+10 concentrated HNO3
+00 dilute HCl and NaNO2
+# synth-route.1
+11 steam, H3PO4 catalyst
+10 react it with steam
+00 NaOH(aq) and reflux
+# synth-route.4
+11 there wouldn't be a broad OH absorption around 3300, only the C=O at about 1740
+01 you'd see a strong peak at 1740 for the ester carbonyl
+00 there'd be a broad O-H peak in the ester
+# spec-nmr.1
+11 there's an oxygen next to it that pulls electrons away so it's deshielded
+10 because it's attached to an O
+00 because it has two hydrogens
+# pf-recryst.0
+1010 dissolve in as little hot water as you can and let it cool down slowly
+0101 filter it while it's hot to get rid of the insoluble bits, then at the end filter under suction and dry the crystals
+0000 distil it and collect the fraction at 100 degrees
+# pf-recryst.1
+11 otherwise some product would stay dissolved and you wouldn't get as much back. You want it saturated
+01 using too much lowers the yield
+00 so that it dissolves faster
+# pur-lassaigne.0
+11 the N, S and halogens are covalently bonded so they have to be turned into ions first
+01 it makes ions like CN- which dissolve in water
+00 to remove the water from the compound
+# bi-sugar.2
+100 starch is made from alpha glucose and cellulose from beta
+011 cellulose is straight chains with hydrogen bonds between them, and we don't have an enzyme that can break its beta links
+000 starch has beta glucose and cellulose has alpha
+# bio-nucleic.2
+11 DNA is a double helix and RNA is a single strand; the sugar is deoxyribose in DNA but ribose in RNA
+01 RNA has only one strand
+00 DNA has uracil and RNA has thymine
+# nr-grignard.0
+11 it would react with water to give methane instead
+10 water destroys the reagent
+00 water makes the ether evaporate
+# nr-grignard.3
+11 phenylmethanol and sodium benzoate. one molecule gets oxidised and another gets reduced
+01 it's a disproportionation, one is oxidised and the other is reduced
+00 benzoic acid and water by hydrolysis
+# apg-beer.3
+11 less light gets through so it reads too high an absorbance, so the concentration is overestimated
+10 the fingerprint absorbs some of the light making absorbance higher
+00 it makes the concentration too low
+# apg-beer.4
+10 the volume of the particles matters as they are so close together
+01 attractive forces between them become important when they move slowly
+00 the particles move faster so hit the walls more
+# apg-collect.3
+11 too high, because you'd be using a pressure for H2 that is larger than it really is
+10 it would be too high
+00 too low since the water vapour takes up moles
+# apg-solution.0
+11 hexane, since both are nonpolar and have London dispersion forces
+10 hexane
+00 water because iodine is polar
+# apr-titr.4
+11 the water adds to the mass so it looks like there's more AgCl, and the percent Cl is too high
+01 the percentage of chlorine would be too large
+00 the percent would be too low since water has no chlorine
+# apr-net.2
+11 KCl and NaNO3 both dissolve so all the ions just stay in the water
+10 all of the products are soluble
+00 because the solutions are too cold to react
+# apr-redoxt.3
+11 it stays pink because there's no more H2O2 to react with the permanganate
+10 when it turns a pale pink that doesn't go away
+00 when the bubbles start
+# apk-graph.3
+11 the slow step has just one N2O5, so rate = k[N2O5] which agrees with it being first order
+01 yes, it gives a first order rate law which matches
+00 no, because it would be second order
+# apk-mechanism.1
+111 rate = k2[N2O2][O2] from the slow step; [N2O2] = K[NO]^2 from the first step; so rate = k[NO]^2[O2]
+100 rate = k2[N2O2][O2]
+000 add the two steps together to get 2NO + O2
+# apt-metal.4
+1 the same, because they've reached the same temperature
+0 the metal's is higher since it started hotter
+# ape-ice.3
+11 no change, because there are 2 moles of gas on both sides
+10 the amount of HI stays the same
+00 there would be more HI as the pressure is higher
+# apa-buffer.2
+10 HC2H3O2 + OH- → H2O + C2H3O2-
+11 OH- + CH3COOH → CH3COO- + H2O. the strong base gets used up and the acid/base ratio barely changes
+00 OH- + C2H3O2- → HC2H3O2 + O
+# apa-salt.4
+11 HClO2 has one more oxygen which pulls electrons away from the O-H bond so H+ comes off more easily
+10 there's an extra electronegative O in HClO2
+00 HClO has more oxygens
+# app-nernst.2
+11 Q is bigger than 1 so the voltage goes down
+10 Q = 2
+00 Q is less than 1 so the voltage goes up
+# ic1-amide.1
+11 there's some double bond character in the C-N bond, and rotating it would lose the overlap of the N lone pair with the C=O
+10 the CN bond is partly double
+00 nitrogen is bigger than carbon so the bond is short
+# ic1-amide.3
+11 one methyl is cis to the O and the other's trans, and the C-N bond rotates too slowly to average them
+01 rotation round the C–N bond is slow
+00 the two methyls are split by each other
+# ic1-mo.2
+11 the extra electrons go in pi* so the bond order gets lower and the bond gets longer
+01 bond order goes down
+00 the bond order goes up so it's longer
+# ic2-stereo.2
+11 there's a mirror plane in it so it's superimposable on its mirror image
+01 the rotations of the two halves cancel
+00 it doesn't have any chiral carbons
+# ic2-stereo.3
+11 Br > CHClCH3 > CH3 > H
+10 bromine is top since it has the biggest atomic number
+00 H is highest and Br is lowest
+# ic2-meso.2
+11 it's meso, with a plane of symmetry, so it's identical to its mirror image
+10 one half is the mirror image of the other half
+00 because it's a racemic mixture
+# ic4-sn.1
+11 it's SN1 so it forms a flat carbocation which is attacked from both sides, giving a racemate
+01 the optical activity is lost since you get a racemic mixture
+00 it's SN2 so it is inverted
+# ic5-redox.1
+10 the sodium gives an electron to the alkyne to form a radical anion
+01 the trans one is more stable as the big groups are far apart
+00 hydrogen adds to both carbons from the same face
+# ic6-eas.2
+11 Br2 and FeBr3 then HNO3 and H2SO4. Recrystallise to get the para one
+10 first bromine with an iron catalyst, second nitrate it with conc HNO3 + H2SO4
+00 nitrate it first then add bromine
+# ic7-aldol.0
+11 hydroxide takes an alpha H to make an enolate
+10 the base removes the proton next to the C=O
+00 the OH- attacks the carbonyl carbon
+# ic7-claisen.2
+11 the product has an acidic H between the two carbonyls. ethoxide takes it off to form a stable enolate
+01 it makes an enolate which drives it to the right
+00 ethanol evaporates off
+# ic10-pyr.2
+10 it goes by addition-elimination via a Meisenheimer complex
+11 SNAr: OH- adds to form an anion that is stabilised by the two nitro groups
+00 chlorobenzene has a weaker C-Cl bond
+# ic10-snar.1
+11 only at ortho or para can the negative charge be spread onto the NO2, at meta it can't
+10 so that the charge can go onto the nitro group
+00 because meta positions are too crowded
+# ic11-chair.0
+11 if they're axial they clash with the other axial H's; equatorial ones point outwards with more room
+10 to avoid 1,3-diaxial interactions
+00 axial groups have more space
+# ic11-chair.2
+11 cis-1,4 means one axial one equatorial. The big tBu goes equatorial so the methyl is axial
+01 the methyl is axial since tert-butyl is bigger
+00 tert-butyl is axial because it is heavier
+# ic11-newman.4
+11 if it's axial there's an axial H on the next carbon anti to it; if it's equatorial it's only anti to ring bonds
+10 it has to be axial to be antiperiplanar to a hydrogen
+00 axial groups are smaller so leave easily
+# ic12-nmr.1
+11 a ketone carbonyl that's conjugated to the ring
+10 C=O group
+00 an alcohol
+# ic12-nmr.4
+11 the ring is symmetrical so only gives 4 signals, plus C=O and two CH3's
+10 because of symmetry some of the ring carbons are the same
+00 two of the carbons are too weak to see
+# ic12-dbe.3
+11 it's trans, because cis would be about 10 Hz
+10 the hydrogens are trans to each other
+00 it's the Z isomer
+# ic14-dna.2
+11 C is also 21%, which leaves 58% for A and T, so A is 29%
+10 cytosine is the same as guanine, 21%
+00 A = 79%
+# ic15-host.0
+10 K+ is the right size for the hole
+11 K+ fits the cavity so it touches all six oxygens, but Na+ and Li+ are too small to
+00 K+ has the biggest charge
+# ic15-crown.4
+11 the crown ether wraps round the K+ with its non-polar side facing out so it dissolves. used to oxidise organic compounds
+10 it surrounds the K+ and takes MnO4- into the benzene
+00 the crown ether reduces the KMnO4

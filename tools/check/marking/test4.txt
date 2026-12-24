@@ -1,0 +1,380 @@
+# sp-unknown.3
+110 the CH3 peak is split into 3 by the 2 H's on the carbon next to it, and the CH2 is split into 4 by the neighbouring CH3
+011 the quartet is a CH2 joined to oxygen and next to a methyl, so it's an ethoxy OCH2CH3
+000 the peak at 4.1 is from an aldehyde H
+# sy-route.2
+11 KCN in ethanol and heat it
+10 sodium cyanide
+00 concentrated ammonia in a sealed tube
+# energy-formation.0
+11 It's the heat change when you make 1 mole of a compound from its elements under standard conditions
+01 elements in their standard states react to form the compound
+00 energy released when a fuel burns completely in oxygen
+# pb-noble.4
+10 xenon has more shells so it's easier to take its electrons away
+11 Xe's outer electrons are further out and held weakly, and fluorine is electronegative enough to pull on them
+00 neon is bigger than xenon and holds its electrons loosely
+# eq-haber.0
+11 there are 4 moles of gas on the left and only 2 on the right so it moves to the right
+01 it pushes the equilibrium towards ammonia
+00 the molecules hit each other more often so it's faster
+# ic3-pka.2
+11 NO2 pulls electron density from the ring and the negative charge on the O can be shared with the nitro oxygens
+01 the anion's charge is delocalised over the nitro group as well
+00 the nitro group makes the molecule bigger so it loses H+ more slowly
+# ic3-pka.0
+11 chlorine atoms pull electrons away, so the more there are the more stable the anion is
+10 more electron-withdrawing Cl atoms
+00 Cl is a strong acid by itself
+# apa-titr.2
+11 F- ions from NaF react with water and make OH- ions
+00 because NaOH is a stronger base than HF... there is still HF left
+01 it's because the conjugate base hydrolyses to give hydroxide ions
+# nr-grignard.4
+11 it has alpha hydrogens so it does an aldol reaction instead
+10 there are H atoms on the carbon next to the carbonyl
+00 it has no alpha hydrogens
+# electro-aq.4
+11 water is reduced there giving H2 and OH-, and OH- is alkaline
+10 OH- ions are formed
+00 it becomes acidic because H+ is made
+# acid-strength.1
+11 It's weaker. The chlorine is one carbon further along so it can't pull on the O-H bond as much
+01 the inductive effect gets smaller with distance
+00 they are the same strength since both have one Cl
+# deriv-ester.1
+11 a white precipitate forms because benzoic acid doesn't dissolve well in water
+10 white solid
+00 the solution turns from colourless to pink
+# ic4-ngp.1
+11 The sulfur uses its lone pair to attack the C-Cl carbon in its own molecule, making a 3 membered ring and kicking out chloride
+01 it forms a cyclic sulfonium ion
+00 water attacks the carbon and Cl- leaves
+# pb-boron.1
+11 B only has 6 outer electrons so it's got room to accept an electron pair
+01 it's an electron pair acceptor
+00 it donates a proton to a base
+# apap-cell.4
+11 Q goes up as the reaction happens until it equals K, then it is at equilibrium and E is zero
+01 because it has reached equilibrium (Q = K)
+00 the electrodes have got too hot
+# halo-elim.3
+11 reflux with ethanolic KCN. It lets you add a carbon to the chain
+01 it increases the length of the carbon chain by one
+00 NaOH in water. it makes an alcohol
+# spec-nmr.0
+11 CH3CH2: the CH3 has 2 neighbours so 3 peaks, CH2 has three neighbours so 4 peaks
+10 it's an ethyl group
+00 that there are 3 + 4 = 7 carbons
+# acid-special.2
+10 The manganese(II) ions that are made speed it up
+11 it's autocatalytic, the Mn2+ product acts as the catalyst
+00 the concentration of the acid increases
+# ic10-snar.3
+11 It goes via benzyne. Both carbons of the triple bond can be attacked by NH2- equally
+10 the amide ion removes HCl to make a benzyne
+00 the NH2 replaces the Cl directly
+# apt-heating.3
+11 all the heat goes into breaking hydrogen bonds, not making the molecules move faster
+10 the energy is being used to break the forces between water molecules
+00 the ice stops absorbing heat while it melts
+# tr-ligand.3
+11 ligand substitution. it's reversible so more water pushes the equilibrium back to the blue complex
+10 ligand exchange
+00 redox. the copper is oxidised by the water
+# ns-nox.4
+10 it reacts with rain water to make sulfuric acid
+11 SO3 + H2O → H2SO4, and this kills trees
+00 it traps heat in the atmosphere and melts ice caps
+# aa-zwit.3
+11 a peptide bond is made by condensation
+10 amide link
+00 ester link, made by hydrolysis
+# pb-boron.3
+11 chlorine's lone pair is shared with the aluminium on the other AlCl3 as a coordinate bond
+01 dative covalent bonds from Cl to Al
+00 ionic bonds between Al3+ and Cl-
+# g17-chlorine.1
+11 It disinfects the water, but it is toxic
+10 stops people getting diseases like cholera
+00 benefit: it makes the water softer. risk: it is expensive
+# equil-kp.4
+100 the volume is smaller so there's a higher concentration of NO2
+111 darker because the brown NO2 gets more concentrated, then paler because the equilibrium moves to the N2O4 side which has fewer moles. Kp stays the same
+000 it goes darker because more NO2 is made, and Kp increases
+# kin-rate.5
+10 three particles colliding all at once is really rare
+11 a three-way collision is very unlikely so it must have more than one step
+00 the reaction is zero order so it must be one step
+# states-structure.3
+11 D has delocalised electrons that can carry charge, A's ions can only move when it's molten
+10 metals have free electrons
+00 A has delocalised electrons and D doesn't
+# spec-gc.1
+11 its boiling point and how much it sticks to the stationary phase
+01 how volatile it is
+00 the colour of the compound
+# ic1-amide.0
+11 1) C=O with N having a lone pair 2) negative charge on O and a double bond between C and N with a + on N
+01 the other form has C=N+ and O-
+00 the N has a negative charge and the O a positive charge
+# redox-disprop.4
+11 the acid makes the bleach react to release poisonous chlorine gas
+01 you'd make chlorine gas
+00 they neutralise each other so it won't clean anything
+# ns-ammonia.4
+11 it washes into rivers and algae grow all over the surface. The plants underneath die, and decomposers use up the oxygen so fish suffocate
+10 algal blooms in lakes
+00 it makes the soil too alkaline
+# ape-ice.4
+11 since it's exothermic, a higher temperature moves it backwards, so Kc goes down
+01 heating favours the endothermic reverse reaction
+00 Kc stays the same because only a catalyst changes it
+# apt-heating.4
+11 in a gas the molecules are totally separated but in a liquid most of the forces are still there
+10 only some of the hydrogen bonds break on melting
+00 it takes more energy to melt than to boil
+# carb-reduce.0
+11 oxygen's more electronegative and draws the electrons in the bond to itself so the carbon is partially positive
+10 because O is very electronegative
+00 because the C has a lone pair
+# ape-ksp.3
+11 NaCl already has Cl- in it, and by Le Chatelier this pushes the dissolving equilibrium back towards solid AgCl
+10 there's already some chloride there
+00 there is more water so more AgCl can dissolve
+# ie-period.2
+11 the electron lost from Al is in the 3p subshell, which is higher energy than the 3s
+01 It's easier to remove since it is shielded by the 3s electrons
+00 Al has one less proton than Mg
+# ph-bromine.4
+11 it can lose H+ to a strong base like NaOH but it's not a strong enough acid to give CO2 with hydrogencarbonate
+01 it is a very weak acid
+00 phenol is a stronger acid than ethanoic acid
+# ic3-logk.2
+11 The enolate has its charge spread over two carbonyl oxygens, which makes it much more stable than with just one
+10 there are 2 C=O groups to delocalise the negative charge
+00 it has a longer carbon chain
+# oh-ferment.3
+11 a lower temperature would shift the equilibrium to ethanol because it's exothermic, but the reaction would be too slow
+10 the reaction is exothermic so high temperatures decrease the yield
+00 the reaction is endothermic so needs a high temp for a good yield
+# amino-protein.4
+11 the heat breaks the hydrogen bonds so the protein unravels, then the strands tangle up and it can't go back
+10 the protein gets denatured
+00 the water boils off and leaves the protein
+# ph-bromine.0
+11 It loses its orange colour and a white solid is made
+01 a white precipitate
+00 it goes from colourless to orange
+# ic6-eas.3
+11 NO2 takes electrons from the ring so it's deactivated and isn't nucleophilic enough to attack the electrophile
+10 the nitro group deactivates the benzene ring
+00 the nitro group activates the ring so it reacts too many times
+# redox-thio.4
+111 add starch when it's gone a pale yellow colour. it goes from blue-black to colourless
+101 starch, goes from blue black to clear
+000 phenolphthalein, goes pink to colourless
+# carb-reduce.1
+11 The two methyls push electrons onto the C=O carbon in propanone, making it less positive. They also get in the way of the nucleophile
+01 propanone is more sterically hindered
+00 propanone is an acid and ethanal is a base
+# ic15-crown.2
+11 K+ fits perfectly in the hole so all six O atoms can touch it
+10 potassium ion is just the right size for the cavity
+00 K+ has a higher charge than Na+
+# ic4-ngp.2
+11 oxygen isn't as good a nucleophile as sulfur because it's less polarisable, and an O+ three-ring is really unstable
+10 S is a better nucleophile than O
+00 the C–Cl bond is stronger in the oxygen compound
+# poly-add.2
+11 chlorine makes the bonds polar, so the chains attract each other with dipole-dipole forces which are stronger than van der Waals
+01 there are stronger intermolecular forces between the PVC chains
+00 PVC has cross links between its chains
+# ab-ksp.3
+11 it goes cloudy white because of the common ion effect
+10 a white solid appears
+00 bubbles of gas are given off
+# apt-metal.3
+11 too low because the water's temperature doesn't go up as much as it should
+10 it would be too low
+00 too high because the metal loses more heat
+# ic8-carothers.3
+11 you need the same number of moles of both or you don't get long chains
+01 if there's extra of one the polymer chains will be short
+00 because the salt is easier to weigh
+# spec-nmr.4
+10 there'd be a singlet from the CH3 next to the oxygen
+11 OCH3 singlet at 3.7ppm and a quartet at 2.3ppm for the CH2 by the C=O
+00 it would only have two peaks and no splitting
+# ale-hbr.0
+111 Electrophilic addition. Electrons in the C=C are attracted to the slightly positive H, the HBr bond breaks, then the Br- attacks the carbocation
+001 the bromide ion attacks the carbocation
+000 nucleophilic addition starting with Br- attacking the double bond
+# amine-base.0
+11 the ethyl group pushes electrons to the N, so its lone pair can grab a proton more easily
+10 alkyl groups are electron donating
+00 the ethyl group pulls electrons away from the N so it is a stronger base
+# per-p3.4
+11 Al2O3 + 6HCl → 2AlCl3 + 3H2O and Al2O3 + 2NaOH + 3H2O → 2NaAl(OH)4
+10 Al2O3 + 6H+ → 2Al3+ + 3H2O
+00 Al2O3 + H2O → 2AlOH + O2
+# el-faraday.4
+11 pure silver so that the silver ions in the solution get replaced
+01 the anode needs to dissolve to top up the Ag+
+00 copper because it's cheaper and conducts well
+# oh-oxid.4
+111 heat with Tollens': silver mirror with butanal and nothing with butanone
+100 Benedict's solution
+000 2,4-DNPH. Only butanal gives an orange precipitate
+# pb-boron.4
+11 it accepts an OH- from a water molecule to form B(OH)4- and that leaves H+
+01 H3BO3 + H2O → B(OH)4- + H+... it releases a proton
+00 it donates three protons one after the other
+# bio-glucose.3
+11 it's nearly all in the cyclic form so there's hardly any aldehyde there to react
+10 because it exists as a ring
+00 glucose is a ketone
+# g2-metal.4
+11 Ba has more electron shells so the outer electrons are more shielded and easier to lose
+01 less energy is needed to remove its outer electrons
+00 barium is higher in the reactivity series as it has a stronger nucleus attraction
+# cb-hcn.2
+11 the carbon is trigonal planar so CN- can come from either side with the same chance
+01 there's a 50/50 chance of attack from each side
+00 because HCN is a weak acid
+# sy-route.1
+11 HBr at room temp
+10 hydrogen bromide
+00 Br2 in UV light
+# g17-chlorine.0
+11 Cl2: 0, HCl: -1, HClO: +1, so Cl goes both up and down in oxidation number, it's oxidised and reduced
+10 0, -1 and +1
+00 0 in Cl2, -1 in both of the others so it is only reduced
+# kin-halflife.0
+11 0.4 to 0.2 takes 1200s and 0.2 to 0.1 also takes 1200s so the half life doesn't change
+10 because the half-life is always the same
+00 because the concentration falls by the same amount every 1200 s... the rate is constant
+# redox-disprop.2
+11 Chlorine goes from 0 to +1 and from 0 to -1, so it's both oxidised and reduced
+10 chlorine is oxidised and reduced at the same time
+00 because sodium is oxidised and chlorine is reduced
+# ic6-huckel.0
+11 it needs to be a flat ring that's fully conjugated with 4n+2 pi electrons
+10 planar and cyclic with p orbitals all the way round
+00 it needs to have 4n pi electrons and be tetrahedral
+# apr-titr.0
+1 Ag+ + Cl- → AgCl
+0 AgNO3 + NaCl → AgNO3 + Cl
+0 Ag+ + Cl2 → AgCl2
+# synth-aromatic.3
+11 methanol with a few drops of conc sulfuric acid, reflux
+10 CH3OH
+00 ethanoic acid and NaOH
+# ic14-dna.0
+11 all of the big groups are equatorial in the beta form so there's less steric strain
+10 because the OH on C1 is equatorial
+00 the OH on C1 is axial which is more stable
+# ns-contact.2
+01 make oleum first and then dilute it with water
+11 SO3 and water react violently giving a fog of acid, so it's absorbed in H2SO4 to form oleum and then water is added
+00 because SO3 is not soluble in anything else
+# ale-hbr.2
+11 it's formed from a secondary carbocation and these are more stable than primary ones
+10 the intermediate is a secondary carbocation
+00 because bromine is attracted to the end carbon
+# electro-predict.3
+11 chlorine's E is higher than 0.77 so it can oxidise Fe2+ to Fe3+ but iodine's is lower so it can't
+01 iodine is too weak an oxidising agent to oxidise Fe2+
+00 iodine is a stronger oxidising agent than chlorine
+# ac-ester.3
+11 it's an equilibrium so doesn't go to completion, and some gets lost when you purify it
+01 some of it is left behind in the separating funnel
+00 the reaction was done for too long
+# apt-cal.2
+11 more energy goes into pulling the ions apart than you get back from hydrating them
+01 the hydration enthalpy is smaller than the lattice energy
+00 the reaction makes strong bonds so it takes in heat
+# po-nylon.3
+11 polyethene's C-C bonds are non-polar and can't be attacked, but nylon has amide links which get hydrolysed
+01 the amide bonds in nylon can be broken by water
+00 nylon has only carbon-carbon bonds
+# coord-name.3
+11 no plane of symmetry so its mirror image can't be superimposed on it
+10 it doesn't have a plane of symmetry
+00 it has cis and trans forms
+# hal-rates.4
+11 hot ethanol; the OH- takes off a H+ instead of attacking the carbon
+10 use ethanol as the solvent and heat it
+00 cold and in water
+# ic10-pyr.0
+11 pyridine's lone pair sticks out in the plane of the ring so it's free to take H+, but pyrrole's is part of the aromatic system
+01 in pyrrole the lone pair is delocalised in the ring
+00 pyrrole is more basic since it has more H atoms
+# hal-rates.2
+111 SN1 mechanism. The C-Br bond breaks slowly to form a carbocation, and then the OH- attacks it quickly
+100 nucleophilic substitution, SN1
+000 SN2 with a transition state with five groups
+# ic6-huckel.2
+11 The cyclopentadienyl anion has 6 pi electrons so it's aromatic and stable, but the other anion would have 8 so isn't aromatic
+10 cyclopentadiene becomes aromatic when it loses H+
+00 cycloheptatriene has more carbon atoms so is more acidic
+# lattice-hydration.1
+10 disorder goes up when the solid dissolves
+11 ΔS is positive and TΔS is larger than ΔH making ΔG less than zero
+00 because the enthalpy change is negative
+# en-hess.1
+10 carbon and hydrogen don't react directly to form propane
+01 you'd get lots of different hydrocarbons
+00 because propane is a gas so can't be weighed
+# ic8-mn.3
+11 They have a charged head that likes water and a long tail that hates it. The tails group together in the middle with the heads outside
+10 one end is hydrophilic and the other is hydrophobic
+00 the ions attract each other to make a crystal
+# coord-werner.1
+11 only the Cl- ions outside the brackets are free to react with Ag+. The ones bonded to the cobalt don't come off
+01 some chlorines are ligands so they aren't released
+00 AgCl is soluble so some dissolves
+# acid-strength.0
+11 the Cl draws electrons away so the COO- is more stable
+01 the O-H bond is weaker
+00 CH3COOH is stronger as the methyl group pushes electrons
+# ac-ester.5
+11 with sodium hydrogencarbonate the ethanoic acid gives off bubbles, ethanol doesn't
+00 acidified dichromate; ethanoic acid goes green
+10 add sodium carbonate
+# orb-ions.4
+10 s = sphere, p = dumbbell
+11 the s orbital is a sphere (1 of them) and the p orbitals are dumbbells (3 of them)
+00 s has three and p has one
+# aa-zwit.0
+11 H3N+CH(CH3)COO-, there are strong ionic attractions between the molecules
+01 the oppositely charged ends attract each other strongly so it takes a lot of energy to separate them
+00 H2NCH(CH3)COOH, it has weak van der Waals forces
+# imf-water.2
+11 hydrogen bonds hold the molecules apart in an open structure so it's less dense
+01 it is less dense than water
+00 it has air trapped inside it
+# apk-arrhenius.3
+10 a much larger number of particles have more than the activation energy
+11 more particles have E > Ea, so there are more successful collisions
+00 the particles collide with less energy
+# bio-nucleic.3
+10 CG has 3 hydrogen bonds but AT only has 2
+11 because there's an extra H bond in each GC pair so it's harder to separate them
+00 because GC pairs are held by covalent bonds
+# ns-smog.4
+11 its N has a lone pair that can form a dative bond with an H+
+01 it accepts a H+ using its electrons
+00 it loses electrons to become N2
+# ie-succ.2
+11 the 7th comes from a shell that's nearer the nucleus so there's less shielding and stronger attraction
+10 it's coming from a new inner shell
+00 the 7th electron is further from the nucleus
+# ic15-host.3
+11 every chain starts growing at the same moment and none of them terminate
+10 fast initiation
+00 chains keep terminating at random
+# pf-recryst.3
+10 put it under UV light
+11 use a UV lamp or put it in iodine vapour
+00 heat it until it melts
