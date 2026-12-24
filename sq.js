@@ -193,7 +193,7 @@ const css=`
 .sq-why{font-size:14.5px}.sq-why p{margin:6px 0}
 .sq-ms{margin:6px 0 8px;font-size:14.5px}.sq-ms ul{list-style:none;padding:0;margin:6px 0}.sq-ms li{margin:4px 0}
 .sq-ms label{display:flex;gap:8px;align-items:flex-start;cursor:pointer}.sq-ms input{margin-top:4px;accent-color:#16a34a}
-.sq-ms .sq-opp{display:block;color:#b45309}html[data-theme="dark"] .sq-ms .sq-opp{color:#fbbf24}.sq-ms small{color:var(--muted,#5a6878);font-weight:400}
+.sq-ms .sq-opp{display:block;color:var(--bad,#c2410c)}.sq-ms small{color:var(--muted,#5a6878);font-weight:400}
 .sq-mine{margin-left:34px;padding:8px 12px;border-radius:10px;background:var(--surface,#f7f8fa);border:1px solid var(--line,#dfe3ea)}
 .sq-mine small{display:block;color:var(--muted,#5a6878);font:600 12px var(--font-ui,system-ui);margin-bottom:2px}
 .sq-left{color:var(--muted,#5a6878);font-size:13.5px;margin:4px 0 0}
