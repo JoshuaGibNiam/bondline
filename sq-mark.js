@@ -55,6 +55,7 @@ function tidy(s){
   s=s.replace(/[Δ∆]\s*([GHST])/g,(m,x)=>'d'+x).replace(/δ\s*\+/g,' delta+').replace(/δ\s*-/g,' delta-').replace(/[δΔ∆]/g,' delta ').replace(/[αβπσλνμθ]/g,c=>GREEK[c]).toLowerCase();
   s=s.replace(/°\s*c?\b|\bdegrees?( celsius| centigrade| c)?\b/g,' c ').replace(/°/g,'');
   s=s.replace(/(\d)c\b/g,'$1 c');
+  s=s.replace(/([a-z][\d)\]]+) (\d[+-])(?=[\s,.)]|$)/g,'$1$2');
   for(const[r,t]of SUBS)s=s.replace(r,t);
   s=s.replace(/\b(two|three|four|five|six|seven|eight|nine|ten|twelve)\b/g,m=>NUM[m]);
   return s.replace(/[ \t]+/g,' ').trim()}
@@ -95,7 +96,7 @@ function negatedAt(s,i,len,no){
   return/^\S*\s+(\S+\s+)?((is|are|do|does|was|were|has|have|can|will|did) not|never)\s+(\S+\s+)?(present|form(ed)?|exist|involved|needed|happen|occur|there|made|produced|possible)/.test(s.slice(i+len))}
 
 /* ---------- rules ---------- */
-function split(s,sep){const out=[];let d=0,a=0;for(let i=0;i<s.length;i++){const c=s[i];if(c==='\\'){i++;continue}if(c==='('||c==='[')d++;else if(c===')'||c===']')d--;else if(!d&&s.startsWith(sep,i)){out.push(s.slice(a,i));i+=sep.length-1;a=i+1}}out.push(s.slice(a));return out.map(x=>x.trim()).filter(Boolean)}
+function split(s,sep){const out=[];let d=0,a=0,k=0;for(let i=0;i<s.length;i++){const c=s[i];if(c==='\\'){i++;continue}if(k){if(c===']')k=0;continue}if(c==='['&&/^\[[^\]]*\](?!\d*[+-])/.test(s.slice(i))&&/[-^:=]/.test(s.slice(i,s.indexOf(']',i)))){k=1;continue}if(c==='(')d++;else if(c===')')d--;else if(!d&&s.startsWith(sep,i)){out.push(s.slice(a,i));i+=sep.length-1;a=i+1}}out.push(s.slice(a));return out.map(x=>x.trim()).filter(Boolean)}
 const cache=new Map();
 function compile(rule){if(cache.has(rule))return cache.get(rule);
   const r=split(rule,' OR ').map(alt=>split(alt,' & ').map(g=>{const not=g[0]==='!';if(not)g=g.slice(1).trim();return{not,all:split(g,' + ').map(a=>atom(a,not))}}));
@@ -105,16 +106,17 @@ function atom(a,not){let m;
   if((m=/^cmp\((.*)\)$/.exec(a))){const[A,B,k,n]=split(m[1],';');return{t:'cmp',A:word(A),B:word(B),kind:k.slice(0,-1),up:k.slice(-1)==='+',noun:n?word(n):null}}
   if((m=/^eqn\((.*)\)$/.exec(a)))return{t:'eqn',eq:parseEq(m[1])};
   if(a.startsWith('raw:'))return{t:'raw',re:new RegExp(a.slice(4))};
-  return{t:'re',re:word(a,not)}}
+  return{t:'re',re:word(a,not),no:/^(.*\|)?(no|not|without)(\\b)?(\||$)/.test(a)}}
 // Matches have to start a word: "ion" must not be found in "reaction". A number in front is fine, as in 2NaOH.
+// A single letter (o, s, n) has to be the whole word.
 // (\w+ ){0,3} in a rule skips up to three words of any kind, commas, brackets and charges included (but not in a !rule).
-function word(s,tight){return split(s,'|').map(a=>{const r=new RegExp('(^|[^a-z])(?:'+(tight?a:a.replace(/\( \\w\+/g,'([,:)]* [^\\s]+').replace(/\(\\w\+ /g,'([^\\s]+ '))+')','g');
+function word(s,tight){return split(s,'|').map(a=>{if(/^[a-z]$/.test(a))a+='(?![a-z])';const r=new RegExp('(^|[^a-z])(?:'+(tight?a:a.replace(/\( \\w\+/g,'([,:)]* [^\\s]+').replace(/\(\\w\+ /g,'([^\\s]+ '))+')','g');
   r.no=/\b(not|no|never|without|none|nor)\b/.test(a.replace(/\\b/g,' '));return r})}
 function finds(res,s){const out=[];for(const re of res){let m;re.lastIndex=0;while((m=re.exec(s))){const k=m[1].length,i=m.index+k;out.push({i,n:m[0].length-k,e:i+m[0].length-k,no:re.no});re.lastIndex=m.index+k+1}}return out.sort((a,b)=>a.i-b.i)}
 
 const W={size:['larger?|largest|bigg?(?:er|est)?|greater|huge|bulk(?:y|ier)|expand\\w*','small(?:er|est)?|tiny|compact|shrink\\w*|contract\\w*'],
   str:['strong(?:er|est|ly)?|greater|more|higher|larger|increas\\w*','weak(?:er|est|ly)?|less|lower|smaller|decreas\\w*|reduc\\w*'],
-  more:['more|most|greater|high(?:er|est|ly)?|larger|bigger|extra|additional|increas\\w*|doubled?|twice|longer|stronger','less|least|fewer|low(?:er|est)?|smaller|decreas\\w*|reduc\\w*|half|shorter|weaker'],
+  more:['more|most|greater|high(?:er|est|ly)?|larger|bigger|better|extra|additional|increas\\w*|doubled?|twice|longer|stronger','less|least|fewer|worse|poor(?:er)?|bad|low(?:er|est)?|smaller|decreas\\w*|reduc\\w*|half|shorter|weaker'],
   fast:['fast(?:er|est)?|quick\\w*|rapid\\w*|sooner|first|higher|greater','slow(?:er|est|ly)?|later|last|lower|longer']};
 const UP=word('increas\\w*|ris(?:es?|ing)|rose|go(?:es|ing)? up|larg(?:er|e)|bigg?(?:er)?|great(?:er)?|grow\\w*|high(?:er)?|more|strong(?:er)?|stronger|longer|rais\\w*|gain\\w*|faster|speeds? up|double[sd]?|positive ds|climb\\w*|expand\\w*|too (?:high|large|big|much)|overestimate\\w*|bulk\\w*|increment\\w*');
 const DOWN=word('decreas\\w*|fall(?:s|ing)?|fell|go(?:es|ing)? down|small(?:er)?|low(?:er|ers|ered|ering)?|less|weak(?:er|ens|ened)?|fewer|drop\\w*|reduc\\w*|shorter|declin\\w*|slower|diminish\\w*|lost|too (?:low|small|little)|underestimate\\w*|halved?|shrink\\w*|minimis\\w*');
@@ -147,7 +149,7 @@ function cmpOf(a,s){let ok=0,bad=0;const[U,D]=W[a.kind]||W.more,wu=word(U),wd=wo
   return{ok,bad}}
 
 /* ---------- equations ---------- */
-function species(x){x=x.replace(/\((aq|s|l|g)\)/g,'').replace(/\b(heat|light|uv|energy|hv)\b/g,'').replace(/[•\s*^]/g,'').replace(/\.+$/,'').replace(/^\.(?=[a-z])/,'');const m=/^(\d+(?:\.\d+)?|n(?=[a-z]{2}|[A-Z]))?(.*)$/.exec(x);return{n:m[1]?parseFloat(m[1])||1:1,f:m[2]}}
+function species(x){x=x.replace(/\((aq|s|l|g)\)/g,'').replace(/\b(heat|light|uv|energy|hv)\b/g,'').replace(/[•\s*^]/g,'').replace(/\.+$/,'').replace(/^\.(?=[a-z])/,'');const m=/^(\d+(?:\.\d+)?|n(?=c[h\d]))?(.*)$/.exec(x);return{n:m[1]?parseFloat(m[1])||1:1,f:m[2]}}
 function side(x){return x.replace(/\((aq|s|l|g)\)/g,'').split(/\+(?=\s*[\d.•]*\s*[a-z[(])/).map(species).filter(o=>o.f)}
 function parseEq(s){const[l,r]=s.toLowerCase().split('->');return[side(l),side(r)]}
 function sideOk(want,got,k){return want.length===got.length&&want.every(w=>got.some(g=>w.f.split('/').includes(g.f)&&Math.abs(g.n-w.n*k)<1e-6))}
@@ -163,8 +165,8 @@ function trimWords(part,sp,first){const bits=part.replace(/\((aq|s|l|g)\)/g,'').
 
 /* ---------- marking ---------- */
 // 1 claimed, 0 not there, -1 said the opposite
-function test(a,s){
-  if(a.t==='re'){let neg=0;for(const h of finds(a.re,s)){if(!negatedAt(s,h.i,h.n,h.no))return 1;neg=1}return neg?-1:0}
+function test(a,s,deny){
+  if(a.t==='re'){let neg=0;for(const h of finds(a.re,s)){if(deny||!negatedAt(s,h.i,h.n,h.no))return 1;neg=1}return neg?-1:0}
   if(a.t==='raw')return a.re.test(s)?1:0;
   if(a.t==='dir'){const d=dirOf(a.re,s);const y=a.up?d.up:d.down,n=a.up?d.down:d.up;return y&&y>=n?1:n?-1:0}
   if(a.t==='cmp'){const c=cmpOf(a,s);return c.ok&&!c.bad?1:c.bad?-1:0}
@@ -173,7 +175,9 @@ function groupOn(g,S,whole){let opp=0;
   if(g.all.length===1&&(g.all[0].t==='eqn'||g.all[0].t==='raw'))return test(g.all[0],whole);
   if(g.all[0].t==='cmp'&&g.all.length===1){let y=0,n=0;for(const s of S){const r=test(g.all[0],s);if(r>0)y++;else if(r<0)n++}return n?-1:y?1:0}
   if(g.all[0].t==='dir'&&g.all.length===1){let y=0,n=0;for(const s of S){const r=test(g.all[0],s);if(r>0)y++;else if(r<0)n++}return y&&y>=n?1:n?-1:0}
-  for(const s of S){let ok=true;for(const a of g.all){const r=a.t==='eqn'?test(a,whole):test(a,s);if(r<=0){ok=false;if(r<0)opp=1;break}}if(ok)return 1}
+  // In "no|without + forces" the student is meant to deny the second part.
+  const deny=g.all.some(a=>a.no);
+  for(const s of S){let ok=true;for(const a of g.all){const r=a.t==='eqn'?test(a,whole):test(a,s,deny);if(r<=0){ok=false;if(r<0)opp=1;break}}if(ok)return 1}
   return opp?-1:0}
 function point(rule,text){const S=sentences(text);let opp=false;
   for(const alt of compile(rule)){let ok=true;for(const g of alt){const r=groupOn(g,S,text);if(g.not?r>0:r<=0){ok=false;if(g.not||r<0)opp=true;break}}if(ok)return 1}
