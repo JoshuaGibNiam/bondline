@@ -14260,7 +14260,7 @@ CHANGELOG.unshift({v:'51',n:'1.51',d:'23 December 2026',t:'Sit the practical exa
   function paint(ed){const P=ed.pen;if(!ed.gInk)return;if(!P){ed.gInk.innerHTML='';return}ed.gInk.innerHTML=P.st.map(p=>`<path d="${inkPath(p)}" class="${p.seen?'seen':''}"/>`).join('')+(P.cur?`<path d="${inkPath(P.cur)}"/>`:'');ed.gInk.style.strokeWidth=f(2.1*Math.min(1.7,px(ed)))}
   const memo=new Map();function readInk(S){if(!window.BLInkText||!BLInkText.ready())return null;const k=S.map(s=>s._k||(s._k=uid())).sort().join();if(!memo.has(k)){if(memo.size>600)memo.clear();memo.set(k,BLInkText.read(S))}return memo.get(k)}
   const pickInk=S=>{if(!window.BLInkText||!BLInkText.ready())return null;const k='#'+S.map(s=>s._k||(s._k=uid())).sort().join();if(!memo.has(k))memo.set(k,BLInkText.pick(S,Object.keys(BLInk.groups)));return memo.get(k)};
-  function calc(ed){const P=ed.pen;if(!P||!window.BLInk)return;clearTimeout(P.t);P.t=0;let r;try{r=BLInk.run(P.st,{base:P.base,px:px(ed),id:'k'+P.id,text:window.BLInkText&&BLInkText.ready()?readInk:null,pick:window.BLInkText&&BLInkText.ready()?pickInk:null})}catch(e){console.warn(e);return}
+  function calc(ed){const P=ed.pen;if(!P||!window.BLInk)return;clearTimeout(P.t);P.t=0;let r;try{r=BLInk.run(P.st,{quick:!proOpen(),base:P.base,px:px(ed),id:'k'+P.id,text:window.BLInkText&&BLInkText.ready()?readInk:null,pick:window.BLInkText&&BLInkText.ready()?pickInk:null})}catch(e){console.warn(e);return}
     P.L=r.L;P.info=r.info;P.st.forEach(s=>s.seen=1);for(const k of['atoms','bonds','arrows','curls','texts','inks'])ed.d[k]=r.d[k];if(!ed.d.inks.length)delete ed.d.inks;ed.sel.clear();ed.hover=null;paint(ed);ed.changed()}
   function penGo(ed,ms){const P=ed.pen;if(!P)return;clearTimeout(P.t);P.t=setTimeout(()=>penLoad().then(()=>{if(ed.pen===P&&!P.cur)calc(ed)},()=>toast('The pen didn’t load. Check your connection and draw one more line.')),ms)}
   // Keep what's there now as the starting point, so corrections stick and more ink joins on.
@@ -14362,6 +14362,17 @@ CHANGELOG.unshift({v:'53',n:'1.53',d:'23 December 2026',t:'Pick up where you lef
   ['Free streak repair','Everyone can now repair a lost streak once every 30 days. If you have a streak freeze, Bondline tells you it will cover a missed day.'],
   ['Links open the right lesson','Links from guides and courses now take new visitors straight to the lesson.'],
   ['Terms updated','We made the promise about what stays free clearer: notes, drawing, practice, sync and classes. See bondline.site/terms.']]});
+
+/* ---------- v1.55: two markers and two sketch readers, free and Pro ---------- */
+BLSQ.full=proOpen;
+document.addEventListener('click',e=>{if(e.target.closest('[data-sqpro]'))openPro('marker')});
+{const _pr=proRender;proRender=function(){_pr();const B=$('#proBody');if(B&&proWhy==='marker'&&!proActive()&&PRO_CFG.enforce&&!B.querySelector('.pro-why'))B.insertAdjacentHTML('afterbegin','<p class="pro-why">The full written-answer examiner is part of Bondline Pro.</p>')}}
+PRO_FEATS.splice(3,0,['The better examiner','Written answers are marked on what they mean, not just key words. It copes with your own wording and spelling slips, and notices when an answer says the opposite.'],
+  ['The better sketch reader','Reads messy hand-drawn molecules in many ways and keeps the one that makes sense. The free reader reads your drawing once.']);
+CHANGELOG.unshift({v:'55',n:'1.55',d:'24 December 2026',t:'Better marking, and better at messy drawing',items:[
+  ['Hand-drawn molecules read better','Everyone gets a new reader that copes much better with messy bonds and letters.'],
+  ['A second look at messy sketches (Pro)','Pro compares many ways of reading your drawing and picks the one that makes chemical sense.'],
+  ['A new examiner for written answers (Pro)','It understands your own wording and spelling slips, and tells you when an answer says the opposite of the mark scheme. Key-word marking stays free, and you can still change any tick.']]});
 
 /* v1.53: lessons, quizzes and exams wait for the late files (loader.js). Only the last thing asked for opens, and only if
    the person is still on the same page. Keep this after every other wrapper of coUnit, coStart and coSQRun. */

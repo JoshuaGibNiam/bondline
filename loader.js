@@ -7,7 +7,7 @@
   // Longer lessons (window.BL_DEEP) and structured questions (window.BL_SQ): fetched once the notebook is on screen.
   // app.js adds them to the courses when they arrive (lateDo), and holds a lesson, quiz or mock exam until then.
   // course-deep-1.js stays above because the course-new files use its helpers.
-  var LATE=['course-deep-2.js', 'course-deep-3.js', 'course-deep-4.js', 'course-deep-5.js', 'course-deep-6.js', 'course-easy-1.js', 'course-easy-2.js', 'course-easy-3.js', 'course-easy-4.js', 'course-easy-5.js', 'course-easy-6.js', 'course-deep-7.js', 'sq-1.js', 'sq-2.js', 'sq-3.js', 'sq-4.js', 'sq-5.js', 'sq-6.js', 'sq-7.js', 'sq-8.js', 'sq-9.js', 'sq-10.js', 'sq-11.js', 'sq-12.js'];
+  var LATE=['course-deep-2.js', 'course-deep-3.js', 'course-deep-4.js', 'course-deep-5.js', 'course-deep-6.js', 'course-easy-1.js', 'course-easy-2.js', 'course-easy-3.js', 'course-easy-4.js', 'course-easy-5.js', 'course-easy-6.js', 'course-deep-7.js', 'sq-1.js', 'sq-2.js', 'sq-3.js', 'sq-4.js', 'sq-5.js', 'sq-6.js', 'sq-7.js', 'sq-8.js', 'sq-9.js', 'sq-10.js', 'sq-11.js', 'sq-12.js', 'sq-kw.js'];
   var late=window.BL_LATE={done:false,q:[]};
   var root=document.documentElement,started=false;
   function go(){

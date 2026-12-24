@@ -229,5 +229,8 @@ function mark(ms,answer,context){if(!String(answer||'').trim())return ms.map(()=
   if(context){const q=tidy(context).replace(/[.?!]+(?=\s|$)/g,' ').replace(/\s+/g,' ');t=sentences(t).filter(x=>x.split(' ').length<6||!q.includes(x)).join('. ')}
   const all=tidy((context||'')+' '+ms.map(m=>Array.isArray(m)?m[0]:m).join(' '));
   return ms.map(m=>{const r=Array.isArray(m)&&m[1];if(!r)return 0;try{const v=point(r,t);return v>0&&(reversed(tidy(m[0]),t)||weakened(tidy(m[0]),t)||wrongBond(tidy(m[0]),all,t))?-1:v}catch(e){return 0}})}
-root.BLMark={mark,point,tidy,prepare,compile};
+// The free marker: looks for each point's key words (sq-kw.js) and nothing more. A point without key words uses its rule.
+function quick(ms,kw,answer,context){const a=String(answer||'');if(!a.trim())return ms.map(()=>0);const forms=[a,a.replace(/[⁰¹²³⁴-⁹⁻⁺₀-₉₊₋]/g,c=>SUP[c]||c),tidy(a)];let full=null;
+  return ms.map((m,i)=>{if(!kw||!kw[i]){full=full||mark(ms,answer,context);return full[i]>0?1:0}try{const r=new RegExp(kw[i],'i');return forms.some(s=>r.test(s))?1:0}catch(e){return 0}})}
+root.BLMark={mark,quick,point,tidy,prepare,compile};
 })(typeof window!=='undefined'?window:globalThis);

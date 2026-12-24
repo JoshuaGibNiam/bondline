@@ -58,7 +58,7 @@ const run = async (name, size, fn) => {
   try { await fn(p); console.log('ok  ', name); } catch (e) { bad.push(`${name}: ${e.message.split('\n').slice(0, 4).join(' ')}`); }
   await p.context().close();
 };
-const LATE = /\/(sq-\d+|course-easy-\d|course-deep-[2-7])\.js$/, UNIT = '/?app&course=cie&unit=pu-atom', FIRST = '.co-unit .nm-sec h2';
+const LATE = /\/(sq-\d+|sq-kw|course-easy-\d|course-deep-[2-7])\.js$/, UNIT = '/?app&course=cie&unit=pu-atom', FIRST = '.co-unit .nm-sec h2';
 test('a lesson waits for its late files, then shows all of it', 'phone', async p => {
   let go; const gate = new Promise(y => { go = y; });
   await p.route(LATE, async r => { await gate; await r.continue(); });
@@ -84,6 +84,24 @@ test('a unit quiz starts and marks an answer', 'phone', async p => {
   await p.goto(BASE + UNIT, { waitUntil: 'commit' }); await p.locator('[data-coquiz]').first().click();
   await p.locator('.qz-opts button, [data-coans]').first().click();
   await p.locator('.qz-verdict').first().waitFor();
+});
+const pass = p => p.addInitScript(() => { localStorage.setItem('bondline.welcomed', '1'); localStorage.setItem('bondline.ent', JSON.stringify({ passUntil: Date.now() + 864e5 })); });
+for (const pro of [false, true]) test(`written answers use the ${pro ? 'Pro' : 'free'} marker`, 'phone', async p => {
+  if (pro) await pass(p); await p.goto(BASE + UNIT, { waitUntil: 'commit' }); await p.locator('.co-unit').waitFor();
+  const r = await p.evaluate(() => {
+    const q = Object.values(window.BL_SQ).flat().find(q => q.parts.some(x => x.kw)), i = q.parts.findIndex(x => x.kw), el = document.body.appendChild(document.createElement('div')), st = window.BLSQ.newState(q);
+    st.ans[i] = 'It is insoluble so the reaction is slow'; window.BLSQ.markAll(q, st); window.BLSQ.markView(el, q, st); return { by: st.by[i], note: !!el.querySelector('[data-sqpro]') };
+  });
+  assert.deepEqual(r, pro ? { by: 'full', note: false } : { by: 'kw', note: true });
+  if (!pro) { await p.evaluate(() => document.querySelector('[data-sqpro]').click()); await p.locator('#proBody .pro-why').waitFor(); }
+});
+for (const pro of [false, true]) test(`the drawing page uses the ${pro ? 'Pro' : 'free'} sketch reader`, 'desktop', async p => {
+  if (pro) await pass(p); await p.goto(BASE + '/draw/'); await p.waitForFunction(() => window.BLInkMol && window.BLInkMol.ready());
+  await p.evaluate(() => { const run = window.BLInk.run; window.BLInk.run = (s, o) => { window.wasQuick = o.quick; return run(s, o); }; });
+  const b = await p.locator('.dw-pad svg').first().boundingBox(), at = [[90, 200], [150, 165], [210, 200]];
+  for (let k = 0; k < 2; k++) { await p.mouse.move(b.x + at[k][0], b.y + at[k][1]); await p.mouse.down(); await p.mouse.move(b.x + at[k + 1][0], b.y + at[k + 1][1], { steps: 8 }); await p.mouse.up(); }
+  await p.locator('.dw-out h2', { hasText: /propane/i }).waitFor({ timeout: 8000 });
+  assert.equal(await p.evaluate(() => window.wasQuick), !pro); assert.equal(await p.locator('.dw-out a[href*=pricing]').count(), pro ? 0 : 1);
 });
 test('the Back button on Bondle goes back', 'desktop', async p => {
   await p.goto(BASE + '/guides/'); await p.evaluate(() => { location.href = '/bondle/'; }); await p.waitForURL('**/bondle/');

@@ -40,7 +40,9 @@ function textOk(p,s){const n=norm(s);if(!n)return false;return(p.a||[]).some(x=>
   return norm(x)===n})}
 const msText=x=>Array.isArray(x)?x[0]:x;
 // 1 for each marking point the answer makes, 0 if it isn't there, -1 if the answer seems to say the opposite (sq-mark.js).
-function autoMarks(p,a){const M=window.BLMark;return M?M.mark(p.ms||[],a,p.q):(p.ms||[]).map(()=>0)}
+// Pro has the full examiner; the free marker looks for key words (sq-kw.js). app.js sets BLSQ.full to say which.
+function full(){const f=window.BLSQ&&window.BLSQ.full;return f?!!f():true}
+function autoMarks(p,a){const M=window.BLMark;return!M?(p.ms||[]).map(()=>0):full()?M.mark(p.ms||[],a,p.q):M.quick(p.ms||[],p.kw,a,p.q)}
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 
 /* ---------- questions ---------- */
@@ -53,7 +55,7 @@ function markPart(q,st,i){const p=q.parts[i],a=st.ans[i];
   if(p.k==='num')return st.got[i]=numOk(p,parseNum(a))?p.m:0;
   if(p.k==='mcq')return st.got[i]=String(a)==='0'?p.m:0;
   if(p.k==='text')return st.got[i]=textOk(p,a)?p.m:0;
-  if(!st.ticks[i]){const r=autoMarks(p,a);st.ticks[i]=r.map(x=>x>0);(st.opp=st.opp||[])[i]=r.map(x=>x<0)}
+  if(!st.ticks[i]){const r=autoMarks(p,a);st.ticks[i]=r.map(x=>x>0);(st.opp=st.opp||[])[i]=r.map(x=>x<0);(st.by=st.by||[])[i]=full()?'full':'kw'}
   const t=st.ticks[i];return st.got[i]=Math.min(p.m,t.filter(Boolean).length)}
 
 /* ---------- storage ---------- */
@@ -73,7 +75,7 @@ function inputHTML(q,st,i,dis){const p=q.parts[i],a=st.ans[i],d=dis?' disabled':
 function answerOf(p){if(p.k==='num')return`${fmtN(p.a)}${p.unit?' '+p.unit:''}`;if(p.k==='mcq')return p.o[0];if(p.k==='text')return esc(String(p.a[0]).replace(/^\/.*\/\w*$/,''))||'';return''}
 function fmtN(x){x=+x;if(x===0)return'0';const a=Math.abs(x);if(a>=1e-3&&a<1e5)return String(+x.toPrecision(4));const e=Math.floor(Math.log10(a)),m=+(x/Math.pow(10,e)).toPrecision(3);return`${m} × 10<sup>${e}</sup>`}
 function msHTML(q,st,i,editable){const p=q.parts[i],t=st.ticks[i]||[],o=st.opp&&st.opp[i]||[],own=(p.ms||[]).some(x=>Array.isArray(x)&&x[1]),blank=!String(st.ans[i]||'').trim();
-  return`<div class="sq-ms"><b>Mark scheme</b>${editable?` <small>${own&&!blank?'Ticked by key words. Change any tick that looks wrong.':'Tick each point your answer makes.'}</small>`:''}<ul>${(p.ms||[]).map((x,k)=>`<li><label><input type="checkbox" data-sqtick="${i}.${k}"${t[k]?' checked':''}${editable?'':' disabled'}><span>${msText(x)}${o[k]&&!t[k]?'<small class="sq-opp">Check this one: your answer may say the opposite.</small>':''}</span></label></li>`).join('')}</ul>${(p.ms||[]).length>p.m?`<small>Up to ${p.m} mark${p.m>1?'s':''}.</small>`:''}</div>`}
+  return`<div class="sq-ms"><b>Mark scheme</b>${editable?` <small>${own&&!blank?(st.by&&st.by[i]==='kw'?'Ticked by key words. Change any tick that looks wrong.':'Marked by the Pro examiner. Change any tick that looks wrong.'):'Tick each point your answer makes.'}</small>`:''}<ul>${(p.ms||[]).map((x,k)=>`<li><label><input type="checkbox" data-sqtick="${i}.${k}"${t[k]?' checked':''}${editable?'':' disabled'}><span>${msText(x)}${o[k]&&!t[k]?'<small class="sq-opp">Check this one: your answer may say the opposite.</small>':''}</span></label></li>`).join('')}</ul>${(p.ms||[]).length>p.m?`<small>Up to ${p.m} mark${p.m>1?'s':''}.</small>`:''}${own&&!blank&&editable&&st.by&&st.by[i]==='kw'?'<p class="sq-pro">The Pro examiner also understands your own wording and spelling slips, and notices when an answer says the opposite. <button type="button" class="linkbtn" data-sqpro>See Pro</button></p>':''}</div>`}
 function verdictHTML(q,st,i){const p=q.parts[i],g=st.got[i]||0,ok=g===p.m;
   const cls=ok?'ok':g>0?'part':'bad';
   let v=p.k==='open'?`${g} out of ${p.m} mark${p.m>1?'s':''}.`:ok?'Correct.':`Not quite. The answer is: <b>${answerOf(p)}</b>`;
@@ -193,6 +195,7 @@ const css=`
 .sq-why{font-size:14.5px}.sq-why p{margin:6px 0}
 .sq-ms{margin:6px 0 8px;font-size:14.5px}.sq-ms ul{list-style:none;padding:0;margin:6px 0}.sq-ms li{margin:4px 0}
 .sq-ms label{display:flex;gap:8px;align-items:flex-start;cursor:pointer}.sq-ms input{margin-top:4px;accent-color:#16a34a}
+.sq-ms .sq-pro{margin:8px 0 0;font-size:13.5px;color:var(--muted,#5a6878)}
 .sq-ms .sq-opp{display:block;color:var(--bad,#c2410c)}.sq-ms small{color:var(--muted,#5a6878);font-weight:400}
 .sq-mine{margin-left:34px;padding:8px 12px;border-radius:10px;background:var(--surface,#f7f8fa);border:1px solid var(--line,#dfe3ea)}
 .sq-mine small{display:block;color:var(--muted,#5a6878);font:600 12px var(--font-ui,system-ui);margin-bottom:2px}
