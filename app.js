@@ -14247,8 +14247,8 @@ CHANGELOG.unshift({v:'51',n:'1.51',d:'23 December 2026',t:'Sit the practical exa
 
 /* ---------- v1.52: the pen. Draw by hand straight on a drawing; it becomes an ordinary, editable structure ---------- */
 {
-  const PV='152',need=(src,ok)=>ok()?Promise.resolve():new Promise((y,n)=>{const e=document.createElement('script');e.src=src+'?v='+PV;e.onload=y;e.onerror=n;document.head.appendChild(e)});
-  let PL=null;const penLoad=()=>PL||(PL=need('assets/sketch2mol.js',()=>window.BLSketch).then(()=>need('assets/ink.js',()=>window.BLInk)).then(()=>{need('assets/inktext.js',()=>window.BLInkText).then(()=>BLInkText.load('assets/')).then(()=>{for(const ed of App.editors.concat(MP.ed||[]))if(ed&&ed.pen)penGo(ed,60)}).catch(()=>{})}).catch(e=>{PL=null;throw e}));
+  const PV='155',need=(src,ok)=>ok()?Promise.resolve():new Promise((y,n)=>{const e=document.createElement('script');e.src=src+'?v='+PV;e.onload=y;e.onerror=n;document.head.appendChild(e)});
+  let PL=null;const penLoad=()=>PL||(PL=need('assets/sketch2mol.js',()=>window.BLSketch).then(()=>need('assets/ink.js',()=>window.BLInk)).then(()=>{const again=()=>{for(const ed of App.editors.concat(MP.ed||[]))if(ed&&ed.pen)penGo(ed,60)};need('assets/inkmol.js',()=>window.BLInkMol).then(()=>BLInkMol.load('assets/')).then(again).catch(()=>{});need('assets/inktext.js',()=>window.BLInkText).then(()=>BLInkText.load('assets/')).then(again).catch(()=>{})}).catch(e=>{PL=null;throw e}));
   const isPen=t=>t==='pen'||t==='mark',isMP=ed=>MP.ed===ed;
   const inkPath=p=>{let d='M'+f(p[0][0])+' '+f(p[0][1]);if(p.length<2)return d+'l.1 0';for(let i=1;i<p.length-1;i++)d+='Q'+f(p[i][0])+' '+f(p[i][1])+' '+f((p[i][0]+p[i+1][0])/2)+' '+f((p[i][1]+p[i+1][1])/2);return d+'L'+f(p[p.length-1][0])+' '+f(p[p.length-1][1])};
   const copy=d=>JSON.parse(JSON.stringify({atoms:d.atoms,bonds:d.bonds,arrows:d.arrows,curls:d.curls,texts:d.texts,inks:d.inks||[]}));

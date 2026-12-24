@@ -1,9 +1,9 @@
 /* Bondline drawing pad (v1.52). BLDraw.mount(element, {use: [[label, fn(result)]]}) or BLDraw.open({...}) for an overlay.
    Draw with a finger, stylus or mouse. ink.js sorts the strokes into bonds, letters, arrows, dots, charges and notes, and
-   inktext.js reads the words, all in the browser. Tap anything on the pad to correct it. */
+   inkmol.js reads the molecule and inktext.js the words, all in the browser. Tap anything on the pad to correct it. */
 (function () {
   'use strict';
-  var NS = 'http://www.w3.org/2000/svg', V = '152';
+  var NS = 'http://www.w3.org/2000/svg', V = '155';
   function el(t, c, h) { var e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; }
   function esc(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function s(t, a) { var e = document.createElementNS(NS, t); for (var k in a) e.setAttribute(k, a[k]); return e; }
@@ -11,6 +11,7 @@
   function css() { if (document.querySelector('link[data-dw]')) return; var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = '/assets/draw.css?v=' + V; l.setAttribute('data-dw', ''); document.head.appendChild(l); }
   function ready() { return Promise.all([load('/assets/sketch2mol.js', function () { return window.BLSketch; }).then(function () { return load('/assets/ink.js', function () { return window.BLInk; }); }), load('/chem-core.js', function () { return window.BondlineChem && window.BondlineChem.draw; })]); }
   function reader() { return load('/assets/inktext.js', function () { return window.BLInkText; }).then(function () { return window.BLInkText.load('/assets/'); }); }
+  function seer() { return load('/assets/inkmol.js', function () { return window.BLInkMol; }).then(function () { return window.BLInkMol.load('/assets/'); }); }
   function empty() { return { h: 240, atoms: [], bonds: [], arrows: [], curls: [], texts: [], inks: [] }; }
   function copy(d) { return JSON.parse(JSON.stringify(d)); }
   var uidN = 0; function uid() { return 'q' + (uidN++).toString(36) + Math.random().toString(36).slice(2, 5); }
@@ -61,7 +62,7 @@
     function save(sv, name) { var vb = (/viewBox="([^"]+)"/.exec(sv) || [0, '0 0 200 150'])[1].split(/\s+/).map(Number), im = new Image(); im.onload = function () { var c = document.createElement('canvas'), q = Math.max(3, 900 / vb[2]); c.width = vb[2] * q + 80; c.height = vb[3] * q + 80; var x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 40, 40, vb[2] * q, vb[3] * q); c.toBlob(function (bl) { var a = document.createElement('a'); a.href = URL.createObjectURL(bl); a.download = name.replace(/[^\w-]+/g, '-').slice(0, 60) + '.png'; a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000); }); }; im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(sv); }
     if (opt.strokes) { P.st = opt.strokes.map(function (q) { return q.slice(); }); fit(); }
     function fit() { var x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; P.st.forEach(function (q) { q.forEach(function (p) { x0 = Math.min(x0, p[0]); y0 = Math.min(y0, p[1]); x1 = Math.max(x1, p[0]); y1 = Math.max(y1, p[1]); }); }); var w = pad.clientWidth || 340, h = svg.getBoundingClientRect().height || 360, k = Math.min(2, (w - 50) / (x1 - x0 || 1), (h - 50) / (y1 - y0 || 1)), ox = (w - (x1 - x0) * k) / 2, oy = (h - (y1 - y0) * k) / 2; P.st = P.st.map(function (q) { return q.map(function (p) { return [ox + (p[0] - x0) * k, oy + (p[1] - y0) * k]; }); }); }
-    paint(); show(); if (P.st.length) go(0); setTimeout(function () { ready().then(reader).then(function () { memo = {}; if (P.st.length && !cur) calc(); }).catch(function () {}); }, 200);
+    paint(); show(); if (P.st.length) go(0); setTimeout(function () { ready().then(function () { seer().then(function () { if (P.st.length) go(60); }, function () {}); return reader(); }).then(function () { memo = {}; if (P.st.length && !cur) calc(); }).catch(function () {}); }, 200);
     return { strokes: function () { return P.st; }, drawing: function () { return d; }, result: function () { return out; }, set: function (q) { keep(); go2({ base: empty(), st: q }); } };
   }
   function open(opt) { css(); var o = el('div', 'dw-ov'), b = el('div', 'bx'), h = el('div', 'hd', '<span>' + esc(opt.title || 'Draw it by hand') + '</span>'), x = el('button', '', 'Close'), foc = document.activeElement; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('aria-label', opt.title || 'Draw it by hand'); x.type = 'button'; h.appendChild(x); b.appendChild(h); o.appendChild(b); document.body.appendChild(o); function close() { o.remove(); removeEventListener('keydown', key, true); if (foc && foc.focus) foc.focus(); } function key(e) { if (e.target && e.target.tagName === 'INPUT') return; e.stopPropagation(); if (e.key === 'Escape') { e.preventDefault(); close(); } } addEventListener('keydown', key, true); x.onclick = close; ['pointerdown', 'mousemove', 'touchstart', 'touchmove'].forEach(function (n) { o.addEventListener(n, function (e) { e.stopPropagation(); }); }); var u = Object.assign({}, opt, { use: (opt.use || []).map(function (q) { return [q[0], function (r) { close(); q[1](r); }, q[2]]; }) }); setTimeout(function () { mount(b, u); }, 30); x.focus(); return close; }
