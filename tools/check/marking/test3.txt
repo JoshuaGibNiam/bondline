@@ -1,0 +1,328 @@
+# kin-arr.0
+101 the particles move faster so they collide more frequently. But the main reason is loads more particles have energy bigger than the activation energy
+010 the curve moves to the right and gets flatter
+000 it lowers the activation energy so more particles react
+# oh-ferment.4
+11 fermentation uses renewable sugar, hydration is a continuous process and much faster
+10 Fermentation can be done at a low temperature
+00 route 1 is quick and route 2 uses plants
+# ic14-periodate.2
+01 C6 is a CH2OH so it's cut off as methanal
+11 the ring O is attached to C4 so carbon 5 and 6 both have free OHs, and cleaving between them gives off C6 as methanal
+00 a five membered ring is more strained so it burns
+# lattice-compare.1
+11 All the ions in MgO have twice the charge so they attract each other much more strongly
+01 the electrostatic forces between the ions are much stronger
+00 the ions in MgO have a lower charge so are attracted more weakly
+00 Na and F are held together by covalent bonds
+# ic9-pep.0
+11 It cuts off the N-terminal amino acid and tells you what it is, and you can keep doing it to work out the sequence
+10 it tells you what the N terminal residue is
+00 it breaks every peptide bond at once to give all the amino acids
+# apa-salt.3
+11 % ionisation goes up as the equilibrium moves to the side with more moles, but pH increases since there's less H3O+ per litre
+01 the pH goes up since the H+ concentration drops
+00 percent ionization goes down and the pH goes down
+# alk-combust.0
+1 2C8H18 + 25O2 → 16CO2 + 18H2O
+0 C8H18 + 8O2 → 8CO2 + 9H2
+1 C8H18 + 12.5O2 = 8CO2 + 9H2O
+# am-azo.2
+11 sodium nitrite with HCl, kept under 10 degrees since the diazonium salt breaks down if it gets warmer
+10 NaNO2 + hydrochloric acid
+00 HNO3 and H2SO4 at 50 degrees, because the reaction is slow
+# named-aldol.2
+11 when it's removed you get an enolate that's stabilised since the negative charge is spread onto the O
+10 it forms a stable enolate ion
+00 the hydrogen is joined directly to an oxygen
+# deriv-amide.2
+11 O and Cl both pull electrons away from the C making it more delta positive, so water attacks it more easily
+01 nucleophiles can attack the carbon more easily
+00 the C in the acyl chloride is delta negative so it attracts nucleophiles less
+# orb-quantum.5
+11 electrons go in singly before they pair up. In N the three 2p electrons are in separate orbitals
+01 each 2p orbital has one electron in it
+00 electrons pair up in the first p orbital before going into the next one
+# ic1-amide.0
+11 One has C=O and a lone pair on the nitrogen, the other has C-O- and C=N+
+10 a normal carbonyl with the lone pair sat on the N
+00 one has a triple bond between C and O
+# apa-titr.2
+11 only NaF is left, and the F- takes H+ from water to make OH-, so it's alkaline
+01 fluoride is a weak base so it reacts with water to produce hydroxide
+00 there's extra NaOH left over
+# po-nylon.4
+11 the heat can be used to make electricity but it makes toxic gases
+10 less goes into landfill
+01 it releases CO2 which is a greenhouse gas
+00 it is quick and it is loud
+# sy-route.1
+11 hydrogen bromide gas at room temp
+10 HBr
+00 bromine water
+# carb-tests.0
+111 2,4-DNPH shows that it's a carbonyl, the iodine test shows a CH3CO group, and the Tollens test shows it isn't an aldehyde
+001 it's a ketone because Tollens didn't react
+000 V is an aldehyde because nothing happened with Tollens
+# ac-ester.5
+11 add NaHCO3 to both: the acid bubbles but the alcohol does nothing
+10 use sodium carbonate
+00 add bromine water, ethanol turns it colourless
+# imf-isomers.1
+11 there are dipole-dipole attractions between butanal molecules due to the polar carbonyl group
+10 the C=O makes it polar
+00 butanal can hydrogen bond with itself through its OH
+# ic14-dna.3
+11 there are 3 H-bonds in a GC pair instead of 2 so it takes more energy to split them
+10 GC pairs have an extra hydrogen bond
+00 A–T pairs have more hydrogen bonds
+# ic10-snar.0
+11 First the hydroxide attacks the C with the Cl on to make a negative intermediate. Second, chloride leaves and it goes back to being aromatic
+01 the chloride leaves in the second step
+00 the Cl leaves first to make a carbocation
+# sp-unknown.3
+100 1.3 is a triplet so the CH3 has 2 hydrogens next door
+010 the quartet comes from a CH2 that's next to a CH3
+001 it has an O-CH2CH3 group
+000 there are four CH3 groups and three CH2 groups
+# ic8-carothers.3
+11 so that there's exactly the same amount of each, otherwise the chains would be shorter
+10 it makes sure it is exactly 1:1
+00 the salt makes it react faster because it's ionic
+# sh-vsepr.5
+11 it's sp2. the leftover p orbitals overlap side-on above and below the plane
+10 sp2
+00 sp3, and the pi bond is made by head-on overlap
+# g2-lime.4
+1 it's less soluble so it lasts longer in the soil
+1 Ca(OH)2 is too alkaline and could make the soil pH too high
+0 CaCO3 is more soluble so it works faster
+# ns-smog.0
+1 the reactions need UV light
+0 because it is hot people drive more
+# poly-cond.2
+11 the chains are straight so they line up closely, with lots of hydrogen bonds between them
+01 lots of H-bonding between the chains
+00 it has ionic bonds between chains
+# ns-contact.2
+11 the reaction with water is too exothermic and makes a mist. Instead you make oleum then add water to it
+10 it would make a fog of sulfuric acid
+00 SO3 doesn't react with water
+# carb-tests.4
+11 recrystallise it and take the melting point, then look it up in a database
+10 find its melting point
+00 weigh it
+# kin-mech.2
+11 it isn't in the slow step, it must react after in a quick step
+10 the rate determining step doesn't involve iodine
+00 iodine reacts in the slow step
+# sol-osmotic.3
+11 osmosis makes water go in, and they swell until they burst
+10 water enters by osmosis
+00 water moves out by osmosis and the cells shrink
+# sol-raoult.3
+11 there is more hexane in the vapour because it's more volatile, and each time it condenses and evaporates it gets purer
+10 hexane is more volatile so the vapour has more of it
+00 heptane boils first so it comes off at the top
+# g2-solub.0
+11 hydroxides become more soluble and sulfates become less soluble
+10 the solubility of the hydroxides increases
+00 hydroxides get less soluble and sulfates more soluble
+01 sulphate solubility decreases
+# bd-alcl3.1
+110 the Al-Cl bonds are covalent and a chlorine donates its lone pair to the other aluminium in a dative bond
+011 Al only has 6 electrons in its outer shell so it accepts a lone pair from a Cl on the other AlCl3
+000 it's an ionic lattice of Al3+ and Cl-
+# poly-add.3
+11 the small molecules get in between the chains and separate them so they can slide past each other
+01 it makes the plastic more flexible
+00 it makes cross links between chains so the plastic is harder
+# oh-ferment.0
+111 yeast, 35C, no air
+100 needs yeast
+000 300 degrees with phosphoric acid and steam
+010 at about 37 degrees
+# bi-sugar.3
+11 vitamin C has lots of OH groups so can hydrogen bond to water, but vitamin A is mainly a non-polar hydrocarbon chain
+10 C has lots of -OH groups that make hydrogen bonds with water
+00 vitamin A has lots of OH groups and vitamin C is nonpolar
+# g17-hx.0
+11 HI, the bond is weaker so it breaks down into H2 and I2
+10 HI because the H-I bond is weak
+00 HCl because it has the weakest bond
+# ic5-redox.2
+111 CH4 = -4, CH3OH = -2, HCHO = 0, HCOOH = +2, CO2 = +4
+100 methane is -4
+000 CH4 +4, CH3OH +2, HCHO 0, HCOOH -2, CO2 -4
+# g17-chlorine.1
+11 it kills germs but chlorine gas is poisonous
+10 it kills bacteria in the water
+01 it may react with organic compounds to make things that cause cancer
+00 it makes teeth stronger but tastes bad
+# g17-displace.4
+11 the halogens dissolve better in it and the colours are brighter so you can see them more clearly
+01 so it's easier to see the colour difference
+00 it is a catalyst for the reaction
+# ic15-host.3
+11 initiation is quick so they all start together, and there is no termination so they grow to the same length
+01 there's no termination step so every chain grows equally
+00 the chains terminate at random times
+# ie-group.3
+11 because the ion gets more and more positive so it pulls on the electrons harder
+10 you're taking an electron off an ion which is already positive
+00 because there are more electrons repelling each other each time
+# lat-gibbs.0
+11 a gas is made, and gases are more disordered than solids
+10 CO2 gas is given off
+00 the reaction takes in heat
+# co-edta.0
+11 a ligand that can form 6 dative bonds to one metal ion from its 6 lone pairs
+10 it makes six coordinate bonds
+00 it has six metal ions around it
+# g2-carb.4
+11 because it doesn't dissolve, so no barium ions get into your body
+10 it is insoluble
+00 it dissolves and is then flushed out quickly
+# ab-curve.1
+11 it's the half-equivalence point so the concentrations of HA and A- are equal, therefore Ka = [H+]
+10 half the acid has been neutralised
+00 all of the acid has reacted
+# ale-hbr.2
+11 it goes via the secondary carbocation. this is more stable as it has 2 alkyl groups giving electrons
+01 the carbocation is more stable since there are more methyl groups that donate electron density
+00 the primary carbocation is more stable
+# apg-solution.1
+11 it's surrounded by water molecules with their O atoms pointing at it
+10 there are water molecules all around it
+00 it is surrounded by chloride ions
+# ns-nox.4
+11 it dissolves in water to form H2SO4 which damages buildings
+01 it kills fish in lakes
+00 it makes a hole in the ozone layer
+# g2-carb.1
+111 they get more stable going down. The ions get bigger so the charge density is lower and they distort the carbonate less
+100 thermal stability increases
+000 it gets less stable as the ions get smaller
+# phenol-compare.2
+11 because the phenoxide ion is stabilised by the charge being delocalised around the ring
+01 the negative charge is spread out so the ion is more stable
+00 phenol has more carbon atoms so is a bigger molecule
+# per-p3.0
+111 it's metallic bonding. each one has one more delocalised electron than the last and a higher ion charge, so stronger attraction between ions and electrons
+010 more electrons are delocalised
+000 the London forces get stronger
+# apap-cell.3
+11 K is bigger than 1 because the cell potential is positive
+10 greater than 1
+00 K is less than 1 as E is positive
+# alkane-radical.3
+11 the other hydrogens can get swapped for chlorine too. use lots of ethane
+01 use an excess of ethane
+00 use an excess of chlorine
+# apt-cal.3
+11 entropy increases when it dissolves, so TΔS is bigger than ΔH which makes ΔG negative
+10 ΔS is positive
+00 ΔS is negative so ΔG is positive
+# g17-halide.1
+111 silver chloride dissolves in dilute NH3, silver bromide only dissolves in conc NH3, silver iodide won't dissolve at all
+001 AgI is insoluble in concentrated ammonia
+000 they all dissolve in dilute ammonia
+# energy-bond.3
+11 bond energies are mean values from lots of different compounds, and the standard value has water as a liquid not a gas
+10 the bond enthalpies are only averages
+00 some heat was lost to the surroundings
+# imf-bp.0
+11 more electrons as you go down so stronger van der Waals forces
+01 the London forces get stronger
+00 the hydrogen bonds get stronger
+00 the covalent bonds get stronger
+# deriv-amide.0
+11 White misty fumes. CH3CH2COCl + H2O → CH3CH2COOH + HCl
+10 it gives off steamy fumes
+00 a yellow precipitate, CH3CH2COCl + H2O → CH3CH2COO + Cl2
+# ape-combine.4
+11 endothermic because more products are made when it's hotter
+10 endothermic
+00 exothermic because K gets bigger with temperature
+# tr-colour.4
+11 NH3 splits the d orbitals more than water, so it absorbs a different wavelength
+01 a different colour of light is absorbed
+00 the ammonia is blue so the solution goes blue
+# ab-curve.4
+11 phenolphthalein, it changes at a pH that's in the vertical bit of the curve
+10 use phenolphthalein
+00 universal indicator because it has more colours
+# equil-partition.4
+11 there's no change as the forward and reverse reactions both get faster by the same amount
+10 it doesn't affect it
+00 it shifts it to the right because it speeds up the forward reaction
+# pb-inert.3
+11 Si has empty 3d orbitals so water can bond to it, but carbon hasn't got any d orbitals
+10 carbon doesn't have d orbitals
+00 the C-Cl bond is much stronger than hydrogen bonds
+# gas-ideal.0
+010 the particles don't attract each other
+101 the particles take up no space and they move randomly
+000 the particles are attracted to one another
+# imf-isomers.2
+11 it's got an OH so it can hydrogen bond, which is stronger than the other intermolecular forces
+10 it has hydrogen bonding
+00 it has the strongest covalent bonds
+# am-azo.4
+11 the N=N joins the two rings into one big delocalised system which absorbs visible light
+01 they absorb some of the visible light
+00 they give out light when electrons drop down
+# kin-arr.2
+11 It gives a different pathway that has a lower Ea so more particles have enough energy to react
+10 it lowers the activation energy by providing another route
+00 it gives the particles more kinetic energy
+00 it makes the activation energy higher
+# ic9-pep.2
+10 use carboxypeptidase to find out the C-terminal amino acid
+01 carry on with Edman degradation
+00 measure its melting point
+# equil-kp.4
+110 It's darker at first as the NO2 is more concentrated. Then it shifts to the side with fewer moles so some of the NO2 is used up
+010 the equilibrium moves to the left to reduce the pressure
+000 it gets darker because the temperature goes up
+# co-edta.1
+110 there are more particles on the right (7 vs 2) so entropy increases
+010 the entropy change is positive so ΔG is negative
+001 the same number of bonds are broken and formed so ΔH is about 0
+000 the entropy goes down because EDTA wraps round the ion
+# iso-c4h8.2
+100 one carbon has 4 different groups attached
+111 there's a chiral carbon, so there are two non superimposable mirror images. One rotates plane polarised light clockwise, the other anticlockwise
+000 they have different boiling points
+# pb-ammonia.4
+11 P is bigger and less electronegative so the bonding pairs are further out and repel less
+01 there is less repulsion between the bonding pairs
+00 PH3 has two lone pairs
+# orb-ions.2
+11 Fe3+ is 3d5 which is half full so it's more stable
+10 Fe3+ has a half filled d subshell
+00 Fe3+ has a full d subshell
+# coord-name.3
+11 it hasn't got a plane of symmetry so you can't superimpose its mirror image on it
+01 its mirror image is non-superimposable
+00 it has a plane of symmetry
+# alkene-stability.1
+110 it forms the secondary carbocation which is more stable than a primary one
+001 more alkyl groups donate electrons to the C+
+000 the primary carbocation is more stable so it forms faster
+# energy-formation.0
+11 the enthalpy change when 1 mol of a compound is made from its elements in their standard states
+10 the energy change when one mole of a substance is formed
+00 the energy needed to break one mole of bonds
+# tr-vanadium.4
+11 the gap between the d orbitals changes so it absorbs a different wavelength of light
+01 it absorbs a different colour of light
+00 the vanadium atoms get bigger
+# pb-ammonia.1
+11 the molecules have more electrons so the van der Waals forces are stronger
+01 the dispersion forces get stronger
+00 the hydrogen bonds get stronger
+# ic15-host.1
+11 the crown ether holds the potassium so it dissolves in benzene and brings the fluoride with it, and the fluoride isn't solvated so it's really reactive
+01 the fluoride is naked so very reactive
+00 the crown ether reacts with the fluoride to make HF

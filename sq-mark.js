@@ -168,18 +168,25 @@ function trimWords(part,sp,first){const bits=part.replace(/\((aq|s|l|g)\)/g,'').
 // Only words that can't depend on which substance is meant: "stronger/weaker" is left to cmp() in the rules.
 const OPP=[['strong(?:ly)?','weak(?:ly)?'],['positive(?:ly)?|delta\\+','negative(?:ly)?|delta-'],['stable','unstable'],['high','low'],['acidic','alkaline|basic'],['polar','non ?polar'],['planar|flat','tetrahedral|non ?planar'],
   ['soluble','insoluble'],['fast|quick(?:ly)?|rapid(?:ly)?','slow(?:ly)?'],['electrophilic','nucleophilic'],['exothermic','endothermic'],['right','left'],['anode','cathode'],['reactive','unreactive'],['forwards?','backwards?|reverse'],['endothermic','exothermic']];
-const DULL=/^(that|this|with|from|than|into|have|been|very|more|less|most|much|which|there|their|they|them|these|when|where|because|side|will|would|makes?|only|also|each|both|other|same|so|to|of|in|on|at|the|and|or|is|are|it|a|an|as|by|for|no|not|be|has|if|but|its|up|one|even|just|value|reading|enough|electro|electrode|terminal|end|plate|pressures?)$/;
+const ATOM=/^[hcon]$/,DULL=/^(that|this|with|from|than|into|have|been|very|more|less|most|much|which|there|their|they|them|these|when|where|because|side|will|would|makes?|only|also|each|both|other|same|so|to|of|in|on|at|the|and|or|is|are|it|a|an|as|by|for|no|not|be|has|if|but|its|up|one|even|just|value|reading|enough|electro|electrode|terminal|end|plate|pressures?)$/;
 // [word, the words it describes]
 function sayings(re,s){const out=[],r=new RegExp('(?<![a-z+-])(?<!non )(?:'+re+')(?![a-z])','g');let m;while((m=r.exec(s))){
-    if(/\b(not|no|never|without|instead of|rather than|than|less|least|if|were|too|very)\s+(\S+\s+)?$/.test(s.slice(0,m.index)))continue;
+    if(/\b(not|no|never|without|instead of|rather than|than|less|least|if|were|too)\s+(\S+\s+)?$/.test(s.slice(0,m.index)))continue;
     const after=s.slice(m.index+m[0].length).split(/[,.;:()]|\b(?:and|so|but|because|than|which)\b/)[0].trim().split(/\s+/).slice(0,2),b=s.slice(0,m.index).split(/[,.;:()]|\b(?:so|but|because|which)\b/).pop().trim();
-    const set=new Set();for(const w of after)if(w.length>2&&!DULL.test(w))set.add(stem(w).slice(0,6));
-    const k=/(\S+)\s+(?:\S+\s+)?(?:is|are|be|becomes?|was|were|being|has a|have a|(?:shift|mov|go)\w* to the)(?:\s+(?:so|really|quite|slightly|partially|extra|extremely))*$/.exec(b);if(k&&!(/ to the$/.test(k[0])&&!/right|left|forward|back|reverse/.test(re))&&k[1].length>2&&!DULL.test(k[1]))set.add(stem(k[1]).slice(0,6));
+    const set=new Set();for(const w of after)if((w.length>2||ATOM.test(w))&&!DULL.test(w))set.add(stem(w).slice(0,6));
+    const k=/(\S+\s+)?(\S+)\s+(?:is|are|be|becomes?|was|were|being|has a|have a|(?:shift|mov|go)\w* to the)(?:\s+(?:so|really|quite|slightly|partially|extra|extremely|very|strongly|highly|more|especially|well|a bit))*$/.exec(b);if(k&&!(/ to the$/.test(k[0])&&!/right|left|forward|back|reverse/.test(re)))for(const w of[k[1],k[2]]){const v=(w||'').trim();if((v.length>2||ATOM.test(v))&&!DULL.test(v))set.add(stem(v).slice(0,6))}
     out.push(set)}
   return out}
 function reversed(model,ans){for(const[a,b]of OPP)for(const[x,y]of[[a,b],[b,a]]){const M=sayings(x,model);if(!M.length)continue;const N=new Set(M.flatMap(z=>[...z]));for(const z of sayings(y,model))for(const n of z)N.delete(n);if(!N.size)continue;
     const good=sayings(x,ans);if(good.some(z=>[...z].some(n=>N.has(n))))continue;if(sayings(y,ans).some(z=>[...z].some(n=>N.has(n))))return true}
   return false}
+
+// "The covalent bonds get stronger" is not a point about London forces: the kind of bond named has to be one the mark scheme (or question) is about.
+const KIND={covalent:[/\bcovalent bonds?/,/covalent|[a-z]\d*[ =≡][a-z]+ (bond|link)|c c\b|c h\b|c=c/],ionic:[/\bionic (bonds?|attractions?|forces?)/,/ionic|\bions?\b|lattice|\d[+-]/],metallic:[/\bmetallic (bonds?|attractions?)/,/metal|sea of|delocalised electrons|cations/],
+  hydrogen:[/(?<!no )\bhydrogen bonds?/,/hydrogen bond|h bond/],london:[/\b(london|dispersion|van der waals)( \w+)?/,/london|dispersion|van der waals|intermolecular|dipole/]};
+function wrongBond(model,all,ans){if(!/attract|forces?\b|bonds?\b|strong|weak/.test(model))return false;let bad=false;
+  for(const k in KIND){const[r,ok]=KIND[k];const m=r.exec(ans);if(!m)continue;if(ok.test(all))return false;if(!negatedAt(ans,m.index,m[0].length)&&/\b(strong|weak|break|broken|hold|held|more|less|get)/.test(ans))bad=true}
+  return bad}
 
 /* ---------- marking ---------- */
 // 1 claimed, 0 not there, -1 said the opposite
@@ -206,6 +213,7 @@ function mark(ms,answer,context){if(!String(answer||'').trim())return ms.map(()=
   let t=prepare(answer,(context||'')+' '+ms.map(m=>Array.isArray(m)?m[0]:m).join(' '));
   // Copying the question out earns nothing.
   if(context){const q=tidy(context).replace(/[.?!]+(?=\s|$)/g,' ').replace(/\s+/g,' ');t=sentences(t).filter(x=>x.split(' ').length<6||!q.includes(x)).join('. ')}
-  return ms.map(m=>{const r=Array.isArray(m)&&m[1];if(!r)return 0;try{const v=point(r,t);return v>0&&reversed(tidy(m[0]),t)?-1:v}catch(e){return 0}})}
+  const all=tidy((context||'')+' '+ms.map(m=>Array.isArray(m)?m[0]:m).join(' '));
+  return ms.map(m=>{const r=Array.isArray(m)&&m[1];if(!r)return 0;try{const v=point(r,t);return v>0&&(reversed(tidy(m[0]),t)||wrongBond(tidy(m[0]),all,t))?-1:v}catch(e){return 0}})}
 root.BLMark={mark,point,tidy,prepare,compile};
 })(typeof window!=='undefined'?window:globalThis);
