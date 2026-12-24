@@ -103,6 +103,22 @@ test('colours: black and orange by default, and a choice someone made is kept', 
   assert.equal(await look({ scheme: 'malachite', mode: 'auto' }), 'malachite auto');
   assert.equal(await look({ scheme: 'copper', mode: 'auto', v: 2 }), 'copper auto');
 });
+test('pricing: the cheapest plan is worked out from the real prices, and course sizes match the app', 'phone', async p => {
+  await p.goto(BASE + '/pricing/');
+  assert.equal(await p.locator('[name=months]:checked').count(), 0);   // nothing is chosen for the visitor
+  const P = await p.evaluate(() => { const c = window.BONDLINE_PRO, n = k => +c.price[k].slice(3); return { m: n('monthly'), x: n('exam'), s: n('semester'), xm: c.examDays / 30, sm: c.passDays / 30 }; });
+  for (let n = 1; n <= 5; n++) {
+    await p.locator(`.pick-o label:nth-child(${n})`).click();
+    const cost = { monthly: P.m * n, exam: n <= P.xm ? P.x : 1e9, semester: n <= P.sm ? P.s : 1e9 };
+    const tag = p.locator('.plan:has(.low)'); assert.equal(await tag.count(), 1);
+    assert.equal(cost[await tag.getAttribute('data-plan')], Math.min(...Object.values(cost)), `${n} months`);
+  }
+  const page = await p.evaluate(() => [...document.querySelectorAll('[data-course]')].map(e => `${e.dataset.course} ${e.dataset.units} units · ${e.dataset.questions} questions`).sort());
+  await p.evaluate(() => localStorage.setItem('bondline.welcomed', '1'));
+  await p.goto(BASE + '/?app&course', { waitUntil: 'commit' }); await p.locator('.co-ccard').first().waitFor();
+  await p.waitForFunction(() => window.BL_LATE && window.BL_LATE.done);
+  assert.deepEqual(page, await p.evaluate(() => [...document.querySelectorAll('.co-ccard')].map(e => e.dataset.coc + ' ' + e.querySelector('.co-cm').textContent.trim()).sort()));
+});
 const returning = p => p.addInitScript(() => {
   if (sessionStorage.seeded) return; sessionStorage.seeded = 1; localStorage.setItem('bondline.welcomed', '1');
   localStorage.setItem('bondline.ann', JSON.stringify({ at: Date.now(), d: { on: true, id: 't', text: 'A test announcement' } }));

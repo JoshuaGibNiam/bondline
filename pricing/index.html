@@ -1,90 +1,110 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="js-off">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pricing: Bondline Free and Pro</title>
-<meta name="description" content="Bondline is free: notes, drawing, practice, sync and classes. Pro adds timed mock exams and weak-spot analytics, from US$8 a month with a 3-day free trial, or US$38 a semester.">
+<meta name="description" content="Bondline is free: notes, drawing, practice, sync and classes. Pro adds every course unit, mock exams and marking, from US$8 a month with a 3-day free trial, or US$38 a semester.">
 <link rel="canonical" href="https://bondline.site/pricing/">
 <meta name="robots" content="index,follow">
 <meta property="og:title" content="Pricing: Bondline Free and Pro">
-<meta property="og:description" content="Bondline is free: notes, drawing, practice, sync and classes. Pro adds timed mock exams and weak-spot analytics, from US$8 a month with a 3-day free trial, or US$38 a semester.">
+<meta property="og:description" content="Bondline is free: notes, drawing, practice, sync and classes. Pro adds every course unit, mock exams and marking, from US$8 a month with a 3-day free trial, or US$38 a semester.">
 <meta property="og:image" content="https://bondline.site/og-image.png">
-<meta name="theme-color" content="#0a0f17">
+<meta name="theme-color" content="#ff5a3c">
 <link rel="icon" type="image/png" sizes="32x32" href="/icons/icon-32.png">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <style>
 @font-face{font-family:'Bricolage Grotesque';font-weight:400;font-display:swap;src:url(/fonts/bricolage-grotesque-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Bricolage Grotesque';font-weight:600;font-display:swap;src:url(/fonts/bricolage-grotesque-latin-600-normal.woff2) format('woff2')}
 @font-face{font-family:'Bricolage Grotesque';font-weight:700;font-display:swap;src:url(/fonts/bricolage-grotesque-latin-700-normal.woff2) format('woff2')}
-@font-face{font-family:'Source Serif 4';font-style:italic;font-weight:400;font-display:swap;src:url(/fonts/source-serif-4-latin-400-italic.woff2) format('woff2')}
 @font-face{font-family:'JetBrains Mono';font-weight:400;font-display:swap;src:url(/fonts/jetbrains-mono-latin-400-normal.woff2) format('woff2')}
-:root{--k:#0a0f17;--pp:#f3f4f7;--ink:#121a24;--mut:#5a6878;--line:#d8dfe8;--bl:#1f5fd1;--rd:#ff5a5f;color-scheme:light}
+/* the landing page's colours: coral and ink, with the five tile colours */
+:root{--ink:#0e0f1a;--coral:#ff5a3c;--pearl:#f6f3ff;--mut:#b4b0c6;--line:#2d2e42;--mint:#7de8c0;--lilac:#cdb4ff;--yellow:#ffd36b;--sky:#8fccff;--pink:#ffadd1;--gut:clamp(18px,5vw,72px);color-scheme:dark}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--pp);color:var(--ink);font:17px/1.65 "Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-a{color:var(--bl)}
-header{background:var(--k);color:#fff;padding:22px max(16px,5vw) clamp(60px,10vh,110px);position:relative;overflow:hidden}
-header nav{display:flex;justify-content:space-between;align-items:center;gap:16px}
-.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:700;font-size:20px;letter-spacing:-.02em}
-.brand svg{width:28px;height:28px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.brand svg .c{stroke:var(--rd)}
-.open{color:#0a0f17;background:#fff;text-decoration:none;font-weight:700;font-size:14.5px;padding:10px 18px;border-radius:4px;transition:background .3s,color .3s}
-.open:hover{background:var(--rd);color:#fff}
-.label{font-family:"JetBrains Mono",monospace;font-size:12.5px;letter-spacing:0;text-transform:none;color:#8b97a8;margin:clamp(60px,10vh,110px) 0 14px}
-h1{font-size:clamp(46px,8vw,120px);line-height:.92;letter-spacing:-.055em;margin:0}
-h1 em{font-family:"Source Serif 4",Georgia,serif;font-weight:400;color:var(--rd)}
-.updated{color:#c7d0dd;margin:22px 0 0}
-main{display:grid;grid-template-columns:240px minmax(0,760px);gap:clamp(30px,6vw,90px);padding:clamp(50px,8vh,90px) max(16px,5vw) 90px}
-.toc{position:sticky;top:24px;align-self:start;font-size:14.5px}
-.toc ol{list-style:none;margin:0;padding:0;display:grid;gap:6px;counter-reset:t}
-.toc li{counter-increment:t}
-.toc a{color:var(--mut);text-decoration:none;display:block;padding:2px 0;transition:color .2s,transform .2s}
-.toc a::before{content:counter(t,decimal-leading-zero) "  ";font-family:"JetBrains Mono",monospace;font-size:12px}
-.toc a:hover{color:var(--ink);transform:translateX(3px)}
-article h2{font-size:clamp(26px,3vw,36px);letter-spacing:-.03em;line-height:1.1;margin:56px 0 14px;scroll-margin-top:24px}
-article h2:first-child{margin-top:0}
-article h3{font-size:19px;margin:26px 0 6px}
-article p,article li{color:#2b3644}
-article ul{padding-left:22px}
-article li{margin:6px 0}
-.summary{background:#fff;border:1px solid var(--line);border-radius:4px;padding:24px 28px}
-.summary ul{margin:10px 0 0}
-table{width:100%;border-collapse:collapse;font-size:15.5px;margin:14px 0}
-th,td{text-align:left;vertical-align:top;padding:12px 12px 12px 0;border-top:1px solid var(--line)}
-th{font-weight:700;width:34%}
-mark{background:#fff3a3;padding:0 4px;border-radius:4px}
-@media (max-width:860px){main{grid-template-columns:1fr;padding-top:28px;gap:28px}.toc{display:none}}
-@media (prefers-reduced-motion:no-preference){
-  h1,.updated,.label{animation:rise .9s cubic-bezier(.16,1,.3,1) backwards}.label{animation-delay:.05s}h1{animation-delay:.1s}.updated{animation-delay:.25s}
-  @keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
-}
+html{scroll-behavior:smooth;background:var(--ink)}
+body{margin:0;background:var(--ink);color:var(--pearl);font:18px/1.5 "Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+h1,h2,h3,p{margin:0}
+h2{font-size:clamp(38px,6vw,84px);line-height:.95;letter-spacing:-.055em;font-weight:700;max-width:16ch}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:13px 26px;border-radius:99px;font-weight:600;font-size:17px;line-height:1.2;text-align:center;text-decoration:none;background:var(--ink);color:#fff;border:2px solid var(--ink);transition:background .2s,color .2s}
+.b:hover{background:#fff;color:var(--ink);border-color:#fff}
+.b.line{background:none;color:inherit;border-color:currentColor}.b.line:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+section{padding:clamp(56px,10vh,120px) var(--gut) 0}
 
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin:18px 0}
-.card{background:#fff;border:1px solid var(--line);border-radius:4px;padding:20px 22px;display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--ink);transition:border-color .2s,transform .2s}
-a.card:hover{border-color:var(--bl);transform:translateY(-2px)}
-.card b{font-size:17px}.card span{color:var(--mut);font-size:15px;line-height:1.5}
-.card .k{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:0;text-transform:none;color:var(--bl)}
-.btn{display:inline-flex;align-items:center;gap:8px;background:var(--k);color:#fff;text-decoration:none;font-weight:700;font-size:15px;padding:12px 20px;border-radius:4px;border:0;transition:background .3s}
-.btn:hover{background:var(--rd)}
-.btn.alt{background:#fff;color:var(--ink);border:1px solid var(--line)}.btn.alt:hover{border-color:var(--ink);background:#fff}
-.row{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0}
-.plans{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0}
-.plan{background:#fff;border:1px solid var(--line);border-radius:4px;padding:24px;position:relative;display:flex;flex-direction:column;gap:8px}
-.plan.best{border:2px solid var(--bl)}
-.plan .tag{position:absolute;top:-12px;left:20px;background:var(--bl);color:#fff;font-size:12.5px;font-weight:700;padding:5px 10px;border-radius:4px}
-.plan .pr{font-size:44px;font-weight:700;letter-spacing:-.04em;line-height:1}.plan .pr small{font-size:16px;color:var(--mut);font-weight:400;letter-spacing:0}
-.plan ul{margin:6px 0 0;padding-left:20px}
-.note{background:#e8f1ff;border:1px solid #c6dafc;border-radius:4px;padding:16px 20px;margin:18px 0}
-table.cmp td:nth-child(n+2),table.cmp th:nth-child(n+2){text-align:center;width:22%}
-table.cmp th{width:auto}
-.yes{color:#16824a;font-weight:700}.no{color:#a0aab6}
-dl.faq dt{font-weight:700;margin-top:18px}dl.faq dd{margin:4px 0 0;color:#2b3644}
-.plans3{grid-template-columns:repeat(3,1fr)}
-.was{color:var(--mut);font-weight:400;font-size:.55em;margin-right:6px;text-decoration-thickness:2px}.sale{background:#fff4e8;border:1px solid #f3c99a;color:#7a3d06}.tag2{background:#b45309!important}
-@media (max-width:860px){.plans3{grid-template-columns:1fr}}
-@media (max-width:700px){.plans{grid-template-columns:1fr}}
+.hero{background:var(--coral);color:var(--ink);padding:18px var(--gut) clamp(34px,6vh,64px)}
+.hero nav{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:21px;letter-spacing:-.03em;min-height:44px}
+.brand svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.hero nav .b{min-height:46px;padding:10px 20px;font-size:16px}
+.hero h1{font-size:clamp(58px,12.4vw,196px);line-height:.84;letter-spacing:-.07em;font-weight:700;margin:clamp(44px,10vh,110px) 0 clamp(26px,5vh,48px)}
+.hero h1 span{display:block}
+.hero-b{display:flex;align-items:flex-end;justify-content:space-between;gap:24px 5vw;flex-wrap:wrap}
+.hero-b p{font-size:clamp(18px,1.7vw,23px);line-height:1.35;max-width:42ch}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.sale{background:var(--yellow);color:var(--ink);border-radius:20px;padding:16px 20px;margin-bottom:20px}.pvn{background:var(--mint);color:var(--ink);border-radius:20px;padding:16px 20px;margin-bottom:20px}
 
-.bf{background:#0a0f17;color:#8b97a8;padding:56px max(20px,5vw) calc(26px + env(safe-area-inset-bottom,0px));font:15px/1.55 "Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;border-top:1px solid #1c2633}
+/* pick a time, see the cost */
+.pick{border:0;padding:0;margin:0 0 clamp(20px,3vh,30px);min-width:0}
+.pick legend{padding:0;margin-bottom:24px}.pick h2{max-width:none}
+.pick-o{display:flex;flex-wrap:wrap;gap:8px}
+.pick-o label{position:relative;cursor:pointer}
+.pick-o input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.pick-o span{display:flex;align-items:center;min-height:52px;padding:10px 24px;border:2px solid #726f8c;border-radius:99px;font-weight:600;font-size:18px;transition:background .2s,color .2s,border-color .2s}
+.pick-o label:hover span{border-color:var(--pearl)}
+.pick-o input:checked+span{background:var(--coral);border-color:var(--coral);color:var(--ink)}
+.pick-o input:focus-visible+span{outline:3px solid var(--pearl);outline-offset:3px}
+.ans{font-size:clamp(20px,2vw,27px);line-height:1.35;letter-spacing:-.02em;max-width:52ch;min-height:2.7em;margin-bottom:22px}
+.js-off .pick-o,.js-off .ans{display:none}
+.plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.plan{color:var(--ink);background:var(--c);border-radius:28px;padding:24px;display:flex;flex-direction:column;align-items:flex-start;gap:12px;position:relative}
+.plan h3{font-size:24px;letter-spacing:-.04em;line-height:1.1}
+.plan .pr{font-size:clamp(46px,4.7vw,74px);font-weight:700;letter-spacing:-.065em;line-height:.9}
+.plan .was{font-size:.42em;letter-spacing:-.03em;margin-right:8px;font-weight:600}
+.plan .per{display:block;font-size:17px;font-weight:600;letter-spacing:-.01em;line-height:1.3;margin-top:10px}
+.plan p{font-size:16.5px;line-height:1.42}
+.plan .tot{font-weight:700;border-top:2px solid var(--ink);padding-top:12px;width:100%;min-height:62px;font-size:16.5px;line-height:1.35}
+.plan .b{margin-top:auto;width:100%;padding-inline:12px;font-size:16.5px}
+.low{background:var(--coral);color:var(--ink);font-size:15px;font-weight:600;border-radius:99px;padding:5px 13px;position:absolute;top:-20px;left:18px;border:4px solid var(--ink)}
+.small{color:var(--mut);font-size:16.5px;max-width:74ch;margin-top:22px}
+
+/* what each course opens */
+.open-c{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:32px 6vw;align-items:start}
+.open-c .l p{font-size:20px;line-height:1.45;max-width:36ch;margin:22px 0}
+.crs{list-style:none;margin:0;padding:0}
+.crs li{display:grid;grid-template-columns:1fr auto;gap:6px 16px;padding:14px 0;border-top:1px solid var(--line);align-items:baseline}
+.crs b{font-size:21px;letter-spacing:-.03em}.crs li>span:last-child{color:var(--mut);font-size:16.5px;grid-row:1;grid-column:2}
+.bar{grid-column:1/-1;height:12px;border-radius:99px;background:var(--coral);overflow:hidden;display:block}.bar i{display:block;height:100%;background:var(--mint);border-right:3px solid var(--ink)}
+.key{display:flex;gap:20px;flex-wrap:wrap;font-size:16.5px;margin-bottom:12px}.key i{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:8px;vertical-align:-1px}
+
+table{width:100%;border-collapse:collapse;margin-top:30px;font-size:18px}
+th,td{text-align:left;vertical-align:top;padding:15px 22px 15px 0;border-top:1px solid var(--line);font-weight:400;line-height:1.35}
+thead th{border:0;font-weight:700;font-size:21px;letter-spacing:-.03em}
+tbody th{font-weight:600;width:36%}td{color:var(--mut);width:28%}td:last-child{color:var(--pearl);width:36%;padding-right:0}
+thead th:last-child{color:var(--coral)}
+.both{font-size:18px;color:var(--mut);max-width:80ch;margin-top:24px}.both b{color:var(--pearl)}
+
+.terms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 4vw;margin-top:34px}
+.terms b{display:block;font-size:clamp(28px,3vw,42px);line-height:1;letter-spacing:-.05em;margin-bottom:12px}
+.terms p{color:var(--mut)}
+.who{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:32px}
+.who article{background:var(--c);color:var(--ink);border-radius:28px;padding:26px;display:flex;flex-direction:column;gap:12px}
+.who h3{font-size:clamp(25px,2.4vw,34px);letter-spacing:-.045em;line-height:1.02}
+.who p{font-size:17px;line-height:1.42}.who .b{margin-top:auto;align-self:flex-start}
+.faq{margin-top:28px;max-width:980px}
+.faq details{border-top:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;padding:20px 0;font-weight:600;font-size:21px;letter-spacing:-.025em;line-height:1.25}
+.faq summary::-webkit-details-marker{display:none}.faq summary::after{content:"+";font-size:28px;line-height:1;color:var(--coral)}.faq details[open] summary::after{content:"–"}
+.faq p{color:var(--mut);max-width:68ch;padding:0 0 24px}
+.end{margin-top:clamp(70px,12vh,140px);padding-block:clamp(56px,10vh,110px);background:var(--coral);color:var(--ink)}
+.end h2{font-size:clamp(46px,8.4vw,130px);max-width:none;margin-bottom:30px}
+@media (max-width:1080px){.plans{grid-template-columns:1fr 1fr;row-gap:24px}.who{grid-template-columns:1fr}.who .b{margin-top:6px}}
+@media (max-width:760px){.open-c,.terms{grid-template-columns:1fr}.pick-o label{flex:1 1 28%}.pick-o span{justify-content:center;padding:10px 12px}
+  table,tbody,tr,th,td{display:block;width:auto!important}thead{display:none}tr{border-top:1px solid var(--line);padding:15px 0}th,td{border:0;padding:2px 0}tbody th{font-size:19px;margin-bottom:4px}
+  td::before{content:"Free: "}td:last-child::before{content:"Pro: ";color:var(--coral);font-weight:700}}
+@media (max-width:560px){.plans{grid-template-columns:1fr}.plan .tot{min-height:0}.hero-b .b{flex:1}.plan .pr{font-size:60px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+.bf{background:#0e0f1a;color:#aaa6bd;padding:56px max(20px,5vw) calc(26px + env(safe-area-inset-bottom,0px));font:15px/1.55 "Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;border-top:1px solid #2d2e42}
 .bf a{color:#c7d0dd;text-decoration:none;transition:color .2s}.bf a:hover,.bf a:focus-visible{color:#fff}
 .bf a:focus-visible{outline:2px solid #ff5a5f;outline-offset:3px;border-radius:4px}
 .bf-in{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,2fr);gap:40px;max-width:1200px;margin:0 auto}
@@ -94,62 +114,67 @@ dl.faq dt{font-weight:700;margin-top:18px}dl.faq dd{margin:4px 0 0;color:#2b3644
 .bf-brand p{margin:12px 0 10px;max-width:340px}
 .bf-mail{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13.5px}
 .bf-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
-.bf-col h2{font:600 12.5px/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:0;text-transform:none;color:#8b97a8;margin:6px 0 14px}
+.bf-col h2{font:600 12.5px/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:0;text-transform:none;color:#aaa6bd;margin:6px 0 14px}
 .bf-col ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
-.bf-base{max-width:1200px;margin:44px auto 0;padding-top:20px;border-top:1px solid #1c2633;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px 24px;font-size:13.5px}
+.bf-base{max-width:1200px;margin:44px auto 0;padding-top:20px;border-top:1px solid #2d2e42;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px 24px;font-size:13.5px}
 @media (max-width:760px){.bf-in{grid-template-columns:1fr;gap:32px}.bf-cols{grid-template-columns:1fr 1fr}.bf{padding-top:44px}}
 </style>
 </head>
 <body>
-<header>
-  <nav><a class="brand" href="/?about"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.5l10.8 6.25v12.5L16 28.5 5.2 22.25V9.75z"/><path class="c" d="M9.5 19.5c1-6 6-9.5 12-8"/><path class="c" d="M19 8.3l3.1 3.1-3.6 2.3"/></svg>Bondline</a><a class="open" href="/?app">Open the notebook</a></nav>
-  <p class="label">Pricing</p>
-  <h1>Free, with <em>Pro</em> for exams.</h1>
-  <p class="updated">Everything you need is free. Pro adds extras for exam season.</p>
+<header class="hero">
+  <nav aria-label="Main"><a class="brand" href="/?about"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.5l10.8 6.25v12.5L16 28.5 5.2 22.25V9.75z"/><path d="M9.5 19.5c1-6 6-9.5 12-8"/><path d="M19 8.3l3.1 3.1-3.6 2.3"/></svg>Bondline</a><a class="b" href="/?app">Open the notebook</a></nav>
+  <h1><span>Free to learn.</span><span>Pro for exams.</span></h1>
+  <div class="hero-b"><p>Notes, drawing, practice and classes cost nothing, and there are no ads. Pro opens every course unit, with timed exam papers and marking.</p>
+  <div class="row"><a class="b" href="/?app">Start free</a><a class="b line" href="#plans">See what Pro costs</a></div></div>
 </header>
-
 <main>
-  <aside class="toc" aria-label="Contents"><ol><li><a href="#plans">Plans</a></li><li><a href="#compare">Free and Pro</a></li><li><a href="#faq">Questions</a></li></ol></aside>
-  <article>
-
-    <div class="note" id="pv" hidden><b>Pro is in preview.</b> Every Pro feature is free for everyone right now, so you can try it all before deciding.</div>
-    <h2 id="plans">Plans</h2>
-    <div class="note sale" data-sale="Every plan is half price. Subscribe monthly before then and you keep US$4 a month." hidden></div>
-    <div class="plans plans3">
-      <div class="plan"><b>Monthly</b><div class="pr"><span data-price="monthly">US$8</span> <small>per month</small></div><span>3 days free, then monthly. Cancel before the trial ends and you pay nothing. Cancel any time after that and Pro stays on until the end of the month you paid for.</span></div>
-      <div class="plan best"><span class="tag">Best for exam season</span><b>Semester pass</b><div class="pr"><span data-price="semester">US$38</span> <small>once</small></div><span><span data-days>5 months</span> of Pro. No subscription, nothing renews.<span data-perday> About 25 US cents a day.</span></span></div>
-      <div class="plan"><span class="tag tag2">Exam soon?</span><b>Exam pass</b><div class="pr"><span data-price="exam">US$18</span> <small>once</small></div><span><span data-xdays>60 days</span> of Pro for the run-up to your exam. Nothing renews.</span></div>
+  <section id="plans">
+    <div class="pvn" id="pv" hidden><b>Pro is in preview.</b> Every Pro feature is free for everyone right now, so you can try it all before deciding.</div>
+    <div class="sale" data-sale="Subscribe monthly before then and you keep that price." hidden></div>
+    <fieldset class="pick" id="pick"><legend><h2>How long until your exam?</h2></legend><div class="pick-o"><label><input type="radio" name="months" value="1"><span>1 month</span></label><label><input type="radio" name="months" value="2"><span>2 months</span></label><label><input type="radio" name="months" value="3"><span>3 months</span></label><label><input type="radio" name="months" value="4"><span>4 months</span></label><label><input type="radio" name="months" value="5"><span>5 months</span></label></div></fieldset>
+    <p class="ans" id="ans" aria-live="polite">Pick a time and we’ll show what each plan would cost you, and which is cheapest.</p>
+    <div class="plans">
+      <article class="plan" style="--c:var(--mint)"><h3>Free</h3><div class="pr">US$0<span class="per">for as long as you like</span></div><p>All the notes, drawing and practice, and the first 3 units of every course. No card needed.</p><p class="tot" data-tot="free" hidden></p><a class="b" href="/?app">Start free</a></article>
+      <article class="plan" data-plan="monthly" style="--c:var(--lilac)"><h3>Pro, monthly</h3><div class="pr"><span data-price="monthly">US$8</span><span class="per">a month, until you cancel</span></div><p>New subscribers get <span data-trial>3 days</span> free. A card is needed, and it isn’t charged until the trial ends.</p><p class="tot" data-tot="monthly" hidden></p><a class="b" href="/?app&amp;pro=plans">Start the free trial</a></article>
+      <article class="plan" data-plan="exam" style="--c:var(--yellow)"><h3>Exam pass</h3><div class="pr"><span data-price="exam">US$18</span><span class="per">once, for <span data-xdays>60 days</span></span></div><p>All of Pro for the run-up to your exam. It ends by itself, so there’s nothing to cancel.</p><p class="tot" data-tot="exam" hidden></p><a class="b" href="/?app&amp;pro=plans">Get the exam pass</a></article>
+      <article class="plan" data-plan="semester" style="--c:var(--sky)"><h3>Semester pass</h3><div class="pr"><span data-price="semester">US$38</span><span class="per">once, for <span data-days>5 months</span></span></div><p>All of Pro for a whole semester. It ends by itself, so there’s nothing to cancel.<span data-perday> About 25 US cents a day.</span></p><p class="tot" data-tot="semester" hidden></p><a class="b" href="/?app&amp;pro=plans">Get the semester pass</a></article>
     </div>
-    <p>Prices are in US dollars. Payments are handled securely by Stripe. <b>Is a parent paying?</b> In the app, open Bondline Pro and choose “Send a link”: they pay on their own phone and Pro switches on for the student. <a href="/gift/">How it works</a>.</p>
-    <div class="row"><a class="btn" href="/?app&amp;pro=plans">Get Pro in the app</a><a class="btn alt" href="/?app">Start free</a></div>
+    <p class="small">All three paid plans unlock the same Pro features. Prices are in US dollars, and Stripe takes the payment, so we never see your card. If you’re under 18, ask a parent or guardian before you buy.</p>
+  </section>
 
-    <h2 id="compare">Free and Pro</h2>
-    <table class="cmp"><thead><tr><th>Feature</th><th>Free</th><th>Pro</th></tr></thead><tbody>
-    <tr><td>Notes, drawing and curly-arrow mechanisms</td><td><span class="yes" aria-label="Included">✓</span></td><td><span class="yes" aria-label="Included">✓</span></td></tr><tr><td>Reaction library, predictor and 3D</td><td><span class="yes" aria-label="Included">✓</span></td><td><span class="yes" aria-label="Included">✓</span></td></tr><tr><td>Naming, stereochemistry, spectra, synthesis and drills practice</td><td><span class="yes" aria-label="Included">✓</span></td><td><span class="yes" aria-label="Included">✓</span></td></tr><tr><td>Flashcards with spaced repetition</td><td><span class="yes" aria-label="Included">✓</span></td><td><span class="yes" aria-label="Included">✓</span></td></tr><tr><td>Sync across devices</td><td><span class="yes" aria-label="Included">✓</span></td><td><span class="yes" aria-label="Included">✓</span></td></tr><tr><td>Classes for lecturers and students</td><td><span class="yes" aria-label="Included">✓</span></td><td><span class="yes" aria-label="Included">✓</span></td></tr><tr><td>Your own quizzes, printable worksheets with answer keys, and live class quizzes</td><td><span class="yes" aria-label="Included">✓</span></td><td><span class="yes" aria-label="Included">✓</span></td></tr><tr><td>Question-by-question insights for teachers</td><td><span class="yes" aria-label="Included">✓</span></td><td><span class="yes" aria-label="Included">✓</span></td></tr><tr><td>Lecture mode and PDF / PowerPoint export</td><td><span class="yes" aria-label="Included">✓</span></td><td><span class="yes" aria-label="Included">✓</span></td></tr><tr><td>Progress overview and last 14 days</td><td><span class="yes" aria-label="Included">✓</span></td><td><span class="yes" aria-label="Included">✓</span></td></tr><tr><td>Courses: IChO, Cambridge A Level, STPM, AP, IB, JEE Main and NEET UG</td><td>First 3 units of each</td><td><span class="yes" aria-label="Included">✓</span> All units</td></tr><tr><td>Virtual lab: titration, flame tests, spectroscopy and 8 more benches</td><td><span class="yes" aria-label="Included">✓</span></td><td><span class="yes" aria-label="Included">✓</span></td></tr><tr><td>Virtual lab: the instrument wing, with 20 instruments, 270 chemicals to mix and 18 case files</td><td><span class="no" aria-label="Not included">–</span></td><td><span class="yes" aria-label="Included">✓</span></td></tr><tr><td>Practical exams, in the style of A Level Paper 3 and 5, STPM, CBSE and IB</td><td><span class="no" aria-label="Not included">–</span></td><td><span class="yes" aria-label="Included">✓</span></td></tr><tr><td>Every topic ranked by accuracy</td><td>Top weak spot</td><td><span class="yes" aria-label="Included">✓</span></td></tr><tr><td>Fix-my-weak-spots practice</td><td><span class="no" aria-label="Not included">–</span></td><td><span class="yes" aria-label="Included">✓</span></td></tr><tr><td>Timed mock exams with full review</td><td><span class="no" aria-label="Not included">–</span></td><td><span class="yes" aria-label="Included">✓</span></td></tr><tr><td>Exam history</td><td><span class="no" aria-label="Not included">–</span></td><td><span class="yes" aria-label="Included">✓</span></td></tr><tr><td>Full papers in your exam’s format, timed and marked (A Level, STPM, AP, IB, JEE, NEET)</td><td><span class="no" aria-label="Not included">–</span></td><td><span class="yes" aria-label="Included">✓</span></td></tr><tr><td>Self-marking for written questions, point by point</td><td><span class="no" aria-label="Not included">–</span></td><td><span class="yes" aria-label="Included">✓</span></td></tr><tr><td>Predicted grade from your papers (an estimate)</td><td><span class="no" aria-label="Not included">–</span></td><td><span class="yes" aria-label="Included">✓</span></td></tr><tr><td>Progress report for parents and tutors</td><td><span class="no" aria-label="Not included">–</span></td><td><span class="yes" aria-label="Included">✓</span></td></tr><tr><td>Printable revision pack for every unit</td><td><span class="no" aria-label="Not included">–</span></td><td><span class="yes" aria-label="Included">✓</span></td></tr><tr><td>Printable cheat sheets (12 double-sided sheets)</td><td>1 free, or <span data-sprice>US$5</span> for all</td><td><span class="yes" aria-label="Included">✓</span></td></tr>
-    </tbody></table>
+  <section id="courses"><div class="open-c">
+    <div class="l"><h2>The first 3 units are free</h2><p>Work through them before you decide. If they help, Pro opens the rest of your course.</p><div class="row"><a class="b" style="background:var(--coral);border-color:var(--coral);color:var(--ink)" href="/try/">Try 3 questions now</a><a class="b line" href="/courses/">See the courses</a></div></div>
+    <div><p class="key"><span><i style="background:var(--mint)"></i>Free</span><span><i style="background:var(--coral)"></i>Opens with Pro</span></p><ul class="crs"><li data-course="cie" data-units="37" data-questions="1901"><b>A Level (9701)</b><span class="bar" aria-hidden="true"><i style="width:8.1%"></i></span><span>37 units, 1,901 questions</span></li><li data-course="stpm" data-units="37" data-questions="1928"><b>STPM (962)</b><span class="bar" aria-hidden="true"><i style="width:8.1%"></i></span><span>37 units, 1,928 questions</span></li><li data-course="ib" data-units="30" data-questions="1572"><b>IB Diploma</b><span class="bar" aria-hidden="true"><i style="width:10.0%"></i></span><span>30 units, 1,572 questions</span></li><li data-course="ap" data-units="13" data-questions="695"><b>AP Chemistry</b><span class="bar" aria-hidden="true"><i style="width:23.1%"></i></span><span>13 units, 695 questions</span></li><li data-course="jee" data-units="34" data-questions="1907"><b>JEE Main</b><span class="bar" aria-hidden="true"><i style="width:8.8%"></i></span><span>34 units, 1,907 questions</span></li><li data-course="neet" data-units="34" data-questions="1907"><b>NEET UG</b><span class="bar" aria-hidden="true"><i style="width:8.8%"></i></span><span>34 units, 1,907 questions</span></li><li data-course="icho" data-units="15" data-questions="804"><b>IChO</b><span class="bar" aria-hidden="true"><i style="width:20.0%"></i></span><span>15 units, 804 questions</span></li></ul></div>
+  </div></section>
 
-    <h2 id="gifts">Gifts and support</h2>
-    <p><b>Gift codes:</b> buy a semester or exam pass for someone else, with no account needed, and send them the code. <a href="/gifts/">Buy a gift code</a>.</p>
-    <p><b>Bondline Supporter:</b> <span data-supprice>US$3</span> a month to help keep Bondline free, with a supporter heart, two extra colour schemes and all the cheat sheets. It doesn't include Pro. <a href="/?app&supporter">Become a supporter</a>.</p>
+  <section id="compare">
+    <h2>What Pro adds</h2>
+    <table><thead><tr><th scope="col">For your exam</th><th scope="col">Free</th><th scope="col">Pro</th></tr></thead><tbody><tr><th scope="row">Course units</th><td>First 3 of each course</td><td>Every unit</td></tr><tr><th scope="row">Unit quizzes</th><td>Some free questions in every unit</td><td>Every question</td></tr><tr><th scope="row">Full papers in your exam’s format, timed and marked</th><td><span class=no>Not included</span></td><td>A Level, STPM, AP, IB, JEE and NEET</td></tr><tr><th scope="row">Mock exams of mixed questions</th><td><span class=no>Not included</span></td><td>Timed, every answer explained</td></tr><tr><th scope="row">Written answers</th><td><span class=no>Not included</span></td><td>Marked point by point</td></tr><tr><th scope="row">Predicted grade</th><td><span class=no>Not included</span></td><td>An estimate from your papers</td></tr><tr><th scope="row">Practical exams</th><td><span class=no>Not included</span></td><td>A Level Paper 3 and 5, STPM, CBSE and IB styles</td></tr><tr><th scope="row">Weak topics</th><td>Your weakest one</td><td>All of them, ranked, with practice built from your mistakes</td></tr><tr><th scope="row">Virtual lab</th><td>11 benches</td><td>Plus 20 instruments, 270 chemicals and 18 case files</td></tr><tr><th scope="row">Printable cheat sheets</th><td>1 of 12, or <span data-sprice>US$5</span> for all</td><td>All 12</td></tr><tr><th scope="row">Printable revision packs</th><td><span class=no>Not included</span></td><td>One for every unit</td></tr><tr><th scope="row">Exam history, and a progress report for a parent or tutor</th><td><span class=no>Not included</span></td><td>Included</td></tr></tbody></table>
+    <p class="both"><b>Free for everyone:</b> notes, structure drawing and curly arrows, the reaction library, predictor and 3D, naming, stereochemistry, spectra, synthesis and drills, flashcards, sync, classes, your own quizzes and worksheets, lecture mode, and PDF and PowerPoint export.</p>
+  </section>
 
-    <h2 id="teachers">For teachers, schools and tuition centres</h2>
-    <p>Classes, your own quizzes, worksheets, live quizzes and insights are free for everyone. <b>Verified teachers, lecturers and tutors get Pro free</b>: ask from Classes → Bondline for teachers in the app.</p>
-    <p>A <b>centre licence</b> gives the students in your classes Pro while they're enrolled, from <b><span data-cprice>US$6</span> a student</b> for <span data-cmonths>5 months</span>. It covers every class you teach, up to the number of students you choose in each. Buy it by card in the app (Classes → Bondline for teachers), or <a href="mailto:bondlinenotes@gmail.com?subject=Bondline%20centre%20licence">ask for an invoice</a> and pay by bank transfer.</p>
+  <section id="promise">
+    <h2>If it’s not for you</h2>
+    <div class="terms">
+      <div><b>Cancel in the trial, pay nothing</b><p>Monthly starts with <span data-trial>3 days</span> free for new subscribers. After that it renews each month until you stop it.</p></div>
+      <div><b>Cancel yourself, any time</b><p>Go to account menu, Bondline Pro, Manage subscription. You don’t have to email or explain, and Pro stays on for the month you paid for.</p></div>
+      <div><b>Refunds for 14 days</b><p>Email us and we’ll refund any plan, no reason needed, minus the payment processing fee that Stripe keeps. <a href="/terms/#refunds">Read the policy</a>.</p></div>
+    </div>
+  </section>
 
-    <h2 id="faq">Questions</h2>
-    <dl class="faq">
-      <dt>Is Bondline really free?</dt><dd>Yes. Notes, drawing, all the practice, sync and classes are free, with no ads. Pro is an optional extra for exam season.</dd>
-      <dt>Will free features ever move to Pro?</dt><dd>Notes, drawing, practice, sync and classes stay free. Some extras, such as the lab's instrument wing, are part of Pro.</dd>
-      <dt>Can I cancel?</dt><dd>Any time, in two clicks: account menu → Bondline Pro → Manage subscription. You keep Pro until the end of the month you paid for.</dd>
-      <dt>What if it's not for me?</dt><dd>Email us within 14 days of paying for a refund, no questions asked. The refund is what you paid minus the payment processing fee. See the <a href="/terms/#refunds">refund policy</a>.</dd>
-      <dt>Do I need an account?</dt><dd>For Pro, yes, so it works on all your devices. You can sign in with Google or an email address.</dd>
-      <dt>Is there a deal for a whole class or department?</dt><dd>Yes: a <a href="#teachers">centre licence</a> covers the students in your classes, by card or by invoice.</dd>
-      <dt>Can a parent pay?</dt><dd>Yes. The student sends a link from the app, and the parent pays for a semester pass or an exam pass on their own phone. See <a href="/gift/">paying for a student</a>.</dd>
-    </dl>
+  <section id="others">
+    <h2>Paying for someone else?</h2>
+    <div class="who">
+      <article style="--c:var(--pink)"><h3>Parents</h3><p>Your child sends you a link from the app. You pay once on your own phone for a pass that never renews, and Pro switches on for them.</p><a class="b" href="/gift/">How it works</a></article>
+      <article style="--c:var(--lilac)" id="gifts"><h3>A gift</h3><p>Buy a semester or exam pass as a code and send it to anyone. You don’t need an account, and the code doesn’t expire.</p><a class="b" href="/gifts/">Buy a gift code</a></article>
+      <article style="--c:var(--mint)" id="teachers"><h3>Teachers and centres</h3><p>Classes, quizzes, worksheets and insights are free, and verified teachers get Pro free. A centre licence gives your students Pro for <b><span data-cprice>US$6</span> each</b> for <span data-cmonths>5 months</span>, from <span data-cmin>10</span> students. Ask for either in the app under Classes, Bondline for teachers.</p><a class="b" href="mailto:bondlinenotes@gmail.com?subject=Bondline%20centre%20licence">Ask for an invoice</a></article>
+    </div>
+    <p class="small"><b>Just want to help?</b> Bondline Supporter is <span data-supprice>US$3</span> a month and helps keep Bondline free. You get a supporter heart, two extra colour schemes and all the cheat sheets, but it doesn’t include Pro. <a href="/?app&amp;supporter">Become a supporter</a></p>
+  </section>
 
-  </article>
+  <section id="faq"><h2>Questions</h2><div class="faq"><details><summary>Is Bondline really free?</summary><p>Yes. Notes, drawing, naming, spectra and synthesis practice, sync and classes are free, with no ads. You only need Pro for the extras in the table above.</p></details><details><summary>What happens in the 3-day trial?</summary><p>You choose Monthly and add a card, and Pro switches on. Nothing is charged for <span data-trial>3 days</span>. If you cancel before then you pay nothing. If you don’t, the first <span data-price="monthly">US$8</span> is taken when the trial ends, and again each month until you cancel. The trial is for new subscribers, once per account.</p></details><details><summary>How do I cancel?</summary><p>Open the account menu, then Bondline Pro, then Manage subscription. You keep Pro until the end of the month you paid for. The two passes have nothing to cancel.</p></details><details><summary>Can I get my money back?</summary><p>Yes, if you email us within 14 days of your first payment or of buying a pass. You don’t need a reason. You get back what you paid minus the payment processing fee, which Stripe keeps. See the <a href="/terms/#refunds">refund policy</a>.</p></details><details><summary>What happens to my notes when Pro ends?</summary><p>They stay yours, and you can keep writing, drawing and practising on the free plan. Only the Pro extras lock.</p></details><details><summary>Will free features ever move to Pro?</summary><p>Notes, drawing, practice, sync and classes stay free. Some extras, such as the lab’s instruments, are part of Pro.</p></details><details><summary>Do I need an account?</summary><p>For Pro, yes, so it works on all your devices. You can sign in with Google or an email address.</p></details><details><summary>I’m under 18. Can I buy Pro?</summary><p>Ask a parent or guardian first. The easiest way is to send them a link from the app, so they can pay on their own phone.</p></details></div></section>
+  <section class="end"><h2>Start with the free part.</h2><div class="row"><a class="b" href="/?app">Open the notebook</a><a class="b line" href="#plans">Compare the plans</a></div></section>
 </main>
-
 <footer class="bf">
   <div class="bf-in">
     <div class="bf-brand"><a class="bf-logo" href="/?about"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.5l10.8 6.25v12.5L16 28.5 5.2 22.25V9.75z"/><path class="c" d="M9.5 19.5c1-6 6-9.5 12-8"/><path class="c" d="M19 8.3l3.1 3.1-3.6 2.3"/></svg>Bondline</a><p>A free notebook for organic chemistry: notes, curly-arrow mechanisms, spectra and naming practice.</p><a class="bf-mail" href="mailto:bondlinenotes@gmail.com">bondlinenotes@gmail.com</a></div>

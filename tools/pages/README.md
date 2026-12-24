@@ -9,3 +9,4 @@ Run them from this folder; each writes into the site folder two levels up.
 - `gen_nmr.py` → `lab/nmr/data.js` (samples, shifts and couplings; checks every H count)
 - `gen_courses.py` → `/courses/` from `courses.json`, a snapshot of the app's course units. To refresh it, open `/?app&bltest`, run `copy(JSON.stringify(...))` over `window.__bl.COURSES` as in the script's field list, and save it here.
 - `newrx.py` checks the 36 v39 reactions with RDKit and writes `newrx.json` (already merged into `guide-data.js`).
+- `gen_guides54.py` → the 14 guides added in version 54, their cards on `/guides/`, the sitemap and the links back from older guides. It checks its own sums, isomer counts and bond counts.
