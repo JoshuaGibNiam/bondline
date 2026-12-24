@@ -1,0 +1,5 @@
+// node mkcheck.cjs N seed split out : sketches for the repo's check
+const [,,N,seed,ws,out]=process.argv,fs=require('fs'),{C}=require('./load.cjs')(),G=require('./gen.cjs');const cp=fs.readFileSync('smi.txt','utf8').trim().split('\n').filter(s=>s.length<45&&!/\.|\[Na|\[K|\[2H|Mg|Si|\[Li/.test(s));const R=[];
+for(let i=0;R.length<+N;i++){const r=G.rng(+seed*100003+i*7919),opt={writers:require('./split.cjs')[ws],test:true,mess:.8+1.2*r()};const smi=r()<.45?cp[Math.floor(r()*cp.length)]:G.randMol(r),s=G.sketch(C,smi,r,opt);if(!s||s.truth.atoms.length<2||s.truth.atoms.length>24)continue;const f=v=>Math.round(v*2);
+R.push({m:smi,L:Math.round(s.L*10)/10,s:s.strokes.map(q=>{const o=[];let a=0,b=0;q.forEach(p=>{const x=f(p[0]),y=f(p[1]);o.push(x-a,y-b);a=x;b=y});return o}),a:s.truth.atoms.map(a=>[a.el,f(a.x),f(a.y),a.q||0]),b:s.truth.bonds.map(b=>[b.a,b.b,b.o,b.s||0,b.circ?1:0])})}
+fs.writeFileSync(out,'[\n'+R.map(x=>JSON.stringify(x)).join(',\n')+'\n]\n');console.log(R.length,fs.statSync(out).size)

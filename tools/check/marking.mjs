@@ -33,7 +33,7 @@ for (const f of fs.readdirSync(DIR).filter(f => f.endsWith('.txt') && (!only || 
   console.log(`${f}: ${right}/${n} marking points agree (${pct(right, n)}); ${exact}/${A} answers get the same mark (${pct(exact, A)}); ${over} given wrongly, ${under} missed; ${pct(yes, n)} of points were earned`);
   if (right / n < 0.95) bad++;
 }
-console.log(`Free marker (key words): ${freeOK}/${freeN} marking points agree (${pct(freeOK, freeN)}).`);
-if (freeOK / freeN < 0.85) bad++;
+console.log(`Free marker: ${freeOK}/${freeN} marking points agree (${pct(freeOK, freeN)}).`);
+if (freeOK / freeN < 0.88) bad++;
 if (bad) { console.error('Marking check failed.'); process.exit(1); }
 console.log(`Marking check passed (${points} marking points have a rule).`);

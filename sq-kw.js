@@ -1,5 +1,5 @@
 /* Bondline: key words for the free marker, by question id and part number (0 is part a), one regular expression for each marking point in order.
-   '' means the point has none, and its rule in sq-*.js is used instead. Pro marks with the rules (sq-mark.js). Load this after every sq-*.js.
+   '' means the point has none, and its rule in sq-*.js is used instead. Pro marks with the rules (sq-mark.js), and so does the free marker for the harder kinds of point (BOTH in sq-mark.js). Load this after every sq-*.js.
    Add a line here when you add a written part; node tools/check/marking.mjs says if one is missing or out of step. */
 (function(){'use strict';const K={
 'anal-bleach':{4:['chlorine|cl2|cl₂','toxic|poison|harmful|lung|(clo|ocl).*->']},

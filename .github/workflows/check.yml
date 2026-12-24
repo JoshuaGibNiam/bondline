@@ -16,6 +16,7 @@ jobs:
       - run: node tools/check/static.mjs
       - run: node tools/webhook-test.mjs
       - run: node tools/check/marking.mjs
+      - run: node tools/check/sketch.mjs
   browser:
     runs-on: ubuntu-latest
     timeout-minutes: 15

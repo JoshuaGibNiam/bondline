@@ -2,7 +2,7 @@
    Two small networks (inkmol.bin) do the seeing: one looks at all the strokes together and says what each is (bond, second
    line of a double bond, wedge, letter, charge, arrow, note…) and which strokes belong to the same label; the other spells
    the labels out. Ordinary geometry then joins the bonds up, and simple valence rules settle the close calls.
-   The free reader does that once. Pro (no o.quick) tries many ways of joining the lines, second-guesses doubtful strokes and keeps
+   The free reader looks once. Pro (no o.quick) looks again at the right size, tries many ways of joining the lines, second-guesses doubtful strokes and keeps
    the reading that makes the most sense.
    The networks learned from molecules put together out of real strokes: letters from UJI Pen Characters (Llorens and others, 2008,
    UCI Machine Learning Repository, CC BY 4.0) and Omniglot (Lake, Salakhutdinov and Tenenbaum, 2015, MIT licence), lines from Google's
@@ -94,7 +94,8 @@
   }
   function meet(a, b, c, d) { var x1 = b[0] - a[0], y1 = b[1] - a[1], x2 = d[0] - c[0], y2 = d[1] - c[1], k = x1 * y2 - y1 * x2; if (Math.abs(k) < .1 * Math.hypot(x1, y1) * Math.hypot(x2, y2)) return null; var t = ((c[0] - a[0]) * y2 - (c[1] - a[1]) * x2) / k; return [a[0] + t * x1, a[1] + t * y1]; }
   function read(S, o) {
-    o = o || {}; S = S.map(function (p) { var q = p.length > 1 ? p : [p[0], [p[0][0] + .3, p[0][1]]]; return q; }); if (!S.length) return null; var ctx = o.context || []; S = S.concat(ctx); var L = o.L || scale(S), F = sort(look(S, L)); if (!o.L) { L *= Math.exp(Math.max(-.7, Math.min(.7, F.scale))); F = sort(look(S, L)); L *= Math.exp(Math.max(-.4, Math.min(.4, F.scale))); }
+    o = o || {}; S = S.map(function (p) { var q = p.length > 1 ? p : [p[0], [p[0][0] + .3, p[0][1]]]; return q; }); if (!S.length) return null; var ctx = o.context || []; S = S.concat(ctx); var L = o.L || scale(S), F = sort(look(S, L)); if (!o.L && !o.quick) { L *= Math.exp(Math.max(-.7, Math.min(.7, F.scale))); F = sort(look(S, L)); L *= Math.exp(Math.max(-.4, Math.min(.4, F.scale))); }
+    if (!o.L && o.quick) L *= Math.exp(Math.max(-1, Math.min(1, F.scale)));
     var n = S.length, K = F.kind.map(function (p, i) { var b = 0; p.forEach(function (v, i) { if (v > p[b]) b = i; }); return i < n - ctx.length ? KIND[b] : 'skip'; }), sure = Math.min.apply(0, F.kind.map(function (p) { return Math.max.apply(0, p); })); if (o.kinds) { K = o.kinds.slice(); o.ids.forEach(function (g, i) { o.ids.forEach(function (h, j) { F.same[i * n + j] = g === h ? 9 : -9; }); }); }
     // writing that sits on the end of a bond, or finishes a label, and spells a group is part of the molecule, not a note
     if (!o.kinds && !o.quick && K.indexOf('note') >= 0 && /main|par/.test(K.join())) (function () {
@@ -115,7 +116,7 @@
   }
   // Close calls: read the same ink a few slightly different ways and keep the one that makes the most sensible molecule.
   var WAYS = [{}, { L: 1.15 }, { L: .88 }, { join: .56, lim: .9 }, { twin: .1 }, { join: .34 }, { corner: 1.5 }, { corner: 6 }, { near: .45 }, { join: .85, lim: 1.25 }, { L: .7 }, { L: .52 }, { L: 1.4 }]; (function () { var a = 7, r = function (l) { a = (a * 73 + 19) % 997; return l[a % l.length]; }; for (var i = 0; i < 34; i++) { var j = r([.3, .38, .44, .5, .58, .66]); WAYS.push({ L: r([.8, .9, 1, 1, 1.1, 1.2, 1.3]), corner: r([1, 2, 3.2, 3.2, 5, 8]), join: j, lim: j > .5 ? .95 : .72, twin: r([.36, .36, .1, .22]), near: r([.2, .3, .45]), pair: r([1, 1, .75, 1.25]) }); } })();
-  // o.quick is the free reader: one way of joining the lines and no second thoughts. The full one is part of Pro.
+  // o.quick is the free reader: one look, one way of joining the lines and no second thoughts. The full one is part of Pro.
   var FEW = WAYS.slice(0, 7), QUICK = WAYS.slice(0, 1);
   function choose(S, K, F, L, o, sure) {
     var C = {}, seedInk = (o.seedBonds || []).map(function (b) { var p = o.seed[b.a], q = o.seed[b.b]; return [[p.x, p.y], [q.x, q.y]]; }), fine = S.map(function (p) { return even(p, Math.max(2, Math.min(60, Math.round(plen(p) / (.12 * L)) + 1))); }), sIn = seedInk.map(function (p) { return even(p, 12); }), n = S.length;
