@@ -1,0 +1,401 @@
+# ic6-huckel.2
+11 cyclopentadiene forms an anion with 6 pi electrons which is aromatic. the other one forms an anion with 8 which is antiaromatic
+10 The cyclopentadienyl anion is aromatic
+00 cycloheptatriene has a bigger ring so it holds the H more
+# shape-expanded.3
+11 PCl4+ tetrahedral, PCl6- octahedral
+10 PCl4+ is tetrahedral and PCl6- is trigonal bipyramidal
+00 PCl4+ is square planar and PCl6- is hexagonal
+# ic7-aldol.3
+11 The alpha hydrogen is acidic and the product is conjugated so it's more stable
+01 the double bond is conjugated with the carbonyl
+00 water is a good leaving group so it leaves by SN1
+# hal-rates.0
+11 ethanol dissolves both the haloalkane and the aqueous silver nitrate. The halide ion is released by hydrolysis and reacts with Ag+
+10 it's a solvent they both mix in
+01 silver ions react with the halide ions to make silver halide
+00 ethanol is a catalyst that speeds it up
+# amine-base.4
+1 use a large excess of ammonia
+1 put in lots of NH3
+0 use excess bromoethane
+0 heat it for longer
+# g2-solub.0
+11 hydroxides become more soluble and sulfates become less soluble
+10 the solubility of the hydroxides increases
+00 hydroxides get less soluble and sulfates more soluble
+# named-aldol.2
+11 the enolate ion formed is stable since the negative charge is delocalised onto oxygen
+10 its conjugate base is stabilised
+00 the hydrogen is bonded to oxygen
+# bio-glucose.3
+11 it is mostly in the ring form so there are hardly any aldehyde groups
+10 glucose exists as a cyclic structure
+00 because it is a ketone
+# tr-vanadium.4
+11 the d orbital splitting is different so different wavelengths of light get absorbed
+01 it absorbs a different colour of light
+00 the ions change size
+# ic7-aldol.0
+11 the base takes off a hydrogen from the carbon next to the C=O, forming an enolate
+10 hydroxide removes the alpha proton
+00 OH- attacks the carbonyl carbon
+# phenol-compare.4
+11 iron(III) chloride turns purple with phenol
+11 add bromine water: phenol decolourises it and gives a white precipitate
+10 FeCl3
+00 add sodium, phenol fizzes
+# apap-cell.3
+11 greater than 1 because Ecell is positive
+10 K is bigger than 1
+00 less than 1 as E is negative
+01 delta G is negative
+# nr-grignard.3
+11 phenylmethanol and sodium benzoate; one benzaldehyde is oxidised and another is reduced
+01 the benzaldehyde is both oxidised and reduced
+00 benzoic acid only, because it is oxidised by the air
+# iso-drug.1
+11 a 50:50 mix of both enantiomers. The rotations cancel out
+01 one rotates it left and the other rotates it right by the same amount so they cancel
+10 equal amounts of each optical isomer
+00 a mixture that has no chiral centres
+# oh-oxid.0
+111 butan-1-ol = primary, butan-2-ol = secondary, 2-methylpropan-2-ol = tertiary
+110 butan-1-ol is primary, butan-2-ol is secondary and 2-methylpropan-2-ol is primary
+000 butan-1-ol secondary, butan-2-ol primary
+111 primary, secondary, tertiary
+# ns-contact.2
+11 It reacts too violently with water and makes a mist of sulfuric acid. It forms oleum which is then added to water
+10 because the reaction with water is very exothermic
+00 SO3 is insoluble in water
+# gas-partial.4
+11 at high pressure the volume of the particles themselves matters, and there are attractions between them
+01 there are intermolecular forces
+00 the temperature was not measured
+# ns-smog.0
+1 because UV light starts off the reactions
+1 the sunlight provides energy
+0 because it's hot so more people drive
+# kin-halflife.0
+11 The half-life is always 1200 s
+10 it has a constant half life
+00 the concentration goes down over time
+# alk-combust.0
+1 2C8H18 + 25O2 → 16CO2 + 18H2O
+1 C8H18 + 12.5 O2 = 8 CO2 + 9 H2O
+0 C8H18 + O2 → CO2 + H2O
+0 C8H18 + 8O2 → 8CO2 + 9H2
+# ape-ice.4
+11 K goes down since the reaction is exothermic so heating shifts it backwards
+10 Kc decreases
+00 Kc increases because higher temperature gives more product
+00 K stays the same
+# alk-combust.3
+11 2NO + 2CO → N2 + 2CO2, platinum
+01 rhodium
+10 CO + NO → CO2 + ½N2 using iron
+00 CO + NO → CO2 + N2, nickel
+# deriv-amide.3
+11 the lone pair on the nitrogen in the amide is delocalised with the C=O so it can't accept a proton as easily
+01 The lone pair isn't available
+00 amides have no nitrogen lone pair because it is an NH3
+# electro-predict.3
+11 chlorine has a higher E value than Fe3+/Fe2+ so can oxidise Fe2+ to Fe3+, but iodine's is lower so it can't
+01 iodine is not a strong enough oxidising agent to oxidise Fe2+
+10 Cl2 is a strong enough oxidising agent to make Fe3+
+00 iodine is bigger so only two fit around the iron
+# at-ms.3
+11 because they are lighter they travel faster so take less time to reach the detector
+10 lighter ions have a higher velocity
+00 they have more charge
+00 heavier ions move faster
+# bond-dative.0
+11 a covalent bond where both of the electrons are donated by one atom
+10 a shared pair of electrons
+00 when an electron is transferred from one atom to another
+# ns-smog.1
+1 car exhaust fumes
+1 petrol evaporating at petrol stations
+0 from volcanoes
+# acid-special.2
+11 it makes Mn2+ which catalyses it so it's autocatalytic
+10 the manganese ions act as a catalyst
+00 because the temperature goes up as it's exothermic
+# imf-water.0
+11 the H is delta positive because O is more electronegative, and it is attracted to the lone pair of an O on another water molecule
+10 the hydrogen has a partial positive charge
+00 the hydrogen and oxygen share electrons between the two molecules
+# ale-hbr.2
+11 it goes through the secondary carbocation, which is more stable than the primary one
+01 because the carbocation is stabilised by two alkyl groups
+00 the primary carbocation is more stable
+# ns-contact.3
+111 At high temperatures nitrogen and oxygen react to give NO. NO + ½O2 → NO2 and then NO2 + SO2 → SO3 + NO
+100 N2 and O2 from the air combine because of the heat of the engine
+010 NO2 + SO2 → NO + SO3
+000 the petrol contains nitrogen
+# bi-sugar.2
+111 Starch is alpha glucose and cellulose is beta. Cellulose has straight chains whereas starch is coiled. We don't have the enzyme to break beta links
+101 starch has α-glucose but cellulose has β-glucose, and our enzymes can only digest the alpha one
+000 starch is a protein and cellulose is a fat
+001 humans don't have cellulase
+# iso-count.3
+11 they rotate polarised light in opposite directions but have the same boiling points
+10 one rotates light clockwise and the other anticlockwise
+00 they have different melting points and densities
+# ic1-amide.0
+11 one with C=O and the lone pair on nitrogen, the other with C-O- and C=N+
+10 C=O and a neutral N with a lone pair
+00 C-N single bond only with no other structure and a triple bond
+# oh-oxid.4
+111 warm with Tollens reagent. butanal gives a silver mirror but butanone has no reaction
+100 use Fehling's solution
+000 add bromine water, butanal decolourises it
+111 Fehling's. Butanal goes brick red and the ketone stays blue
+# ab-weak.0
+11 it only partially dissociates in water. CH3COOH ⇌ CH3COO- + H+
+10 an acid that is partially ionised in solution
+00 an acid with a low concentration
+00 it fully dissociates in water
+# ic15-host.1
+11 the crown ether holds the K+ and lets it dissolve in benzene, leaving a naked fluoride ion which is very reactive
+10 it makes KF soluble in benzene
+00 it reacts with fluoride to make HF
+# apk-graph.3
+11 yes it's consistent because the slow step has one N2O5 molecule so it is first order
+10 only one N2O5 is in the rate determining step
+00 It isn't consistent because the slow step should have two N2O5
+# pur-lassaigne.0
+11 N, S and halogens are covalently bonded so sodium converts them to ionic salts that can be tested
+01 to turn them into ions like CN-
+00 to make the compound pure and dry
+# alkane-fuel.3
+11 it bonds to haemoglobin so the blood can't carry as much oxygen
+01 less oxygen gets to the cells
+00 it causes global warming and asthma
+10 it binds irreversibly with haemoglobin
+# g17-halide.1
+111 silver chloride dissolves in dilute ammonia, silver bromide only in conc ammonia and silver iodide is insoluble in both
+100 AgCl dissolves in dilute NH3
+000 all of them dissolve in dilute ammonia
+001 AgI doesn't dissolve
+# ic11-newman.4
+11 when it's axial there is an anti-periplanar H next to it, but when it's equatorial it's anti to the ring carbons
+10 only axial groups have an H at 180° to them
+00 axial groups are more stable
+# ns-smog.4
+11 It has a lone pair on N that can accept a proton
+10 there's a lone pair of electrons on the nitrogen
+00 it gives away an H+
+# synth-aromatic.2
+11 conc nitric and conc sulfuric acids
+10 concentrated nitric acid
+00 nitrogen gas and iron
+00 dilute HNO3
+# apr-titr.0
+1 Ag+ + Cl- → AgCl
+1 Cl-(aq) + Ag+(aq) -> AgCl(s)
+0 AgNO3 + NaCl → AgCl + NaNO3
+# apt-cal.2
+11 it takes energy to break the ionic lattice and this is more than the energy given out when the ions are hydrated
+10 the ionic bonds need energy to break
+00 because making bonds takes in energy
+# org-cracking.1
+11 there's more demand for short chains like petrol, and it makes alkenes for plastics
+01 to get ethene to make polymers
+10 smaller molecules are more useful as fuels
+00 to remove sulfur from the oil
+# ic8-mn.3
+11 The heads are hydrophilic and the tails are hydrophobic, so the tails cluster in the middle away from water
+10 they have a polar head and a non-polar tail
+00 because they react with water to form a gel
+# oh-ferment.4
+11 fermentation uses renewable resources. hydration is a lot faster
+10 route 1: uses sugar cane which is renewable
+01 Hydration of ethene gives purer ethanol
+00 both of them make ethanol
+# ic11-chair.0
+11 axial groups clash with the other axial hydrogens, whereas equatorial ones point outwards and have more space
+10 to avoid 1,3-diaxial interactions
+00 equatorial bonds are stronger than axial
+# app-gibbs.3
+11 It is thermodynamically favourable but has a high activation energy so it is really slow
+01 the reaction is slow
+00 because delta G is positive so it doesn't happen
+# org-cracking.2
+111 Cl2 → 2Cl•; CH4 + Cl• → CH3• + HCl; CH3• + Cl2 → CH3Cl + Cl•
+110 Cl2 → 2Cl then CH4 + Cl → CH3 + HCl
+100 Cl2 → 2Cl
+000 CH4 + Cl2 → CH3Cl + HCl
+# apa-salt.3
+11 the percent ionization goes up and the pH goes up too as H+ is less concentrated
+10 percentage ionisation increases but the pH falls
+00 % ionisation decreases and pH decreases
+01 the pH increases
+# ns-nox.4
+11 it dissolves in rainwater making sulfuric acid which kills fish in lakes
+10 SO3 + H2O → H2SO4
+01 it erodes limestone statues
+00 it makes a hole in the ozone layer
+# sy-route.3
+11 reflux with dilute sulfuric acid
+10 HCl(aq)
+00 LiAlH4 in ether
+# apr-titr.4
+11 there would still be water in it so it'd weigh more, and the % of chlorine calculated would be too high
+01 the percentage would be higher than the real value
+00 the percent would be too low since the mass is smaller
+# states-structure.2
+111 it's made of I2 molecules with weak van der Waals forces between them. only these break, not the covalent bonds
+010 the forces between the molecules are weak
+000 the covalent bonds are weak and easily broken
+110 iodine is simple molecular with weak intermolecular forces
+# ie-group.3
+11 the ion gets more positive each time so it attracts the electrons more
+10 you're taking an electron from a positive ion
+00 there are more electrons so they repel more
+# cb-hcn.1
+11 HCN doesn't dissociate much, so KCN gives more CN- ions to act as the nucleophile
+10 HCN is a weak acid
+00 KCN is less toxic
+# arene-friedel.2
+111 the pi electrons in the ring attack the CH3CO+ to form an intermediate with a + charge, then an H+ is lost and the ring is reformed
+001 a hydrogen ion is lost to restore the delocalised ring
+000 the electrophile gives electrons to the ring and chlorine leaves
+# equil-kp.4
+110 It gets darker because NO2 is more concentrated. Then equilibrium shifts to the side with fewer moles, making N2O4
+100 the concentration goes up as the volume is smaller
+001 Kp stays the same as temperature hasn't changed
+000 it gets darker as it heats up
+# g2-lime.4
+1 it doesn't dissolve so it stays in the soil for longer
+1 Ca(OH)2 is too alkaline and could harm plants
+0 CaCO3 gives the plants carbon dioxide
+# imf-isomers.2
+11 It can hydrogen bond, which is the strongest intermolecular force
+10 it has an OH group so forms hydrogen bonds
+00 it has the most electrons
+00 the O-H covalent bond is strong
+# ph-bromine.1
+111 the oxygen's lone pair is delocalised into the ring so the electron density is higher and it can polarise the bromine
+010 the ring is more electron rich
+000 phenol has lower electron density so bromine attacks it easily
+# apk-mechanism.2
+11 three molecules would have to collide at the same time, which is very unlikely
+10 it needs a three-body collision
+00 it has too low an activation energy
+# apr-redoxt.0
+11 oxygen, -1 to 0
+10 O is oxidised
+00 Mn, +7 to +2
+00 hydrogen from 0 to +1
+# iso-c4h8.1
+11 there's no rotation around the double bond, and but-1-ene has two hydrogens on one of its C=C carbons
+10 the C=C can't rotate
+00 but-1-ene is not an alkene
+# deriv-amide.0
+11 white misty fumes. CH3CH2COCl + H2O → CH3CH2COOH + HCl
+10 steamy fumes are given off
+00 a white precipitate forms
+01 C2H5COCl + H2O → C2H5COOH + HCl
+# pb-boron.1
+11 boron only has 6 electrons in its outer shell so can accept a pair
+01 it's an electron pair acceptor
+00 it donates a lone pair from fluorine
+# ic2-stereo.2
+11 it has a mirror plane so it's the same as its mirror image
+10 there is a plane of symmetry in the molecule
+00 it has no chiral carbons
+01 the rotation of one half cancels out the other half
+# apa-buffer.2
+11 CH3COOH + OH- → CH3COO- + H2O. The OH- is used up by the acid so the pH hardly changes
+10 HC2H3O2 + OH- → C2H3O2- + H2O
+01 the ratio of acid to salt barely changes
+00 NaOH + HCl → NaCl + H2O
+# g17-halide.3
+111 iodide is a stronger reducing agent so it reduces the sulfuric acid to H2S and itself becomes iodine. chloride isn't strong enough to reduce it
+100 I- is a better reducing agent than Cl-
+000 chloride ions are a stronger reducing agent than iodide
+# tr-colour.1
+111 the d orbitals split into two energy levels. electrons absorb light to jump up to the higher level. The colour we see is the light that isn't absorbed
+010 electrons absorb visible light and get excited
+000 electrons fall down to a lower level and give out blue light
+100 The ligands cause the d subshell to split
+# ic10-snar.0
+11 OH- attacks the C-Cl carbon forming a negative intermediate, then Cl- leaves
+10 the hydroxide adds to the ring to form a Meisenheimer complex
+00 Cl- leaves first to form a carbocation
+# amino-protein.3
+11 they are oxidised to form a disulfide bridge
+10 a S-S bond forms between them
+00 by hydrogen bonds between the SH groups
+# mole-limiting.4
+11 titanium would react with oxygen in the air but argon is inert
+01 because argon is unreactive
+00 argon helps the reaction go faster
+10 so the magnesium doesn't get oxidised by the air
+# ic14-dna.3
+11 GC has 3 hydrogen bonds instead of 2 so it needs more energy to break
+10 There are three H-bonds between G and C
+00 A–T pairs have three hydrogen bonds
+# eq-ester.2
+11 it's a catalyst and has no effect on Kc
+10 catalyst
+00 it is a reactant and increases Kc
+01 Kc doesn't change
+# phenol-synth.1
+11 heat it with water, nitrogen
+01 N2
+00 cool to 5 °C, hydrogen
+10 warm it
+# shape-hybrid.4
+11 it goes from sp to sp3 so the angle changes from 180 to 109.5
+01 It decreases to about 109°
+00 it goes from sp3 to sp so increases to 180
+# oh-ferment.0
+111 yeast, 35 degrees, no oxygen
+101 yeast, anaerobic conditions
+011 37 °C without air
+000 300 °C, 60 atm, phosphoric acid
+# lat-bh.0
+11 the electron is being added to a negative ion so it is repelled
+01 energy is needed to overcome the repulsion
+00 oxygen wants to lose electrons
+# apg-beer.0
+11 the dye absorbs the most at this wavelength so the readings are more accurate
+10 it's the peak absorbance
+00 it is the wavelength that passes through the dye the most
+# pb-inert.3
+11 Si has empty 3d orbitals that can accept a lone pair from water, carbon doesn't
+10 carbon has no d orbitals
+00 C-Cl bonds are weaker than Si-Cl
+# ac-ester.5
+11 add sodium hydrogencarbonate. The acid fizzes but ethanol does nothing
+10 add Na2CO3
+00 add water and see which one dissolves
+# sol-conc.3
+11 it's really exothermic so the water could boil and splash acid everywhere
+10 a lot of heat is released
+00 the acid is less dense so it would float
+# apg-solution.0
+11 hexane because both are non-polar and have London forces
+10 hexane
+00 water because it is polar like iodine
+# ape-ksp.3
+11 NaCl already contains Cl- ions so the equilibrium shifts to the left and less dissolves
+10 because of the common ion effect
+00 NaCl makes the water hotter so more dissolves
+# pf-recryst.0
+1111 dissolve in the least amount of hot water, filter hot, let it cool so it crystallises, then filter using a Buchner funnel and dry
+1010 dissolve it in a small amount of boiling water and let it cool to form crystals
+0000 distil it and collect at 249 °C
+1011 dissolve in minimum hot solvent, cool in ice, filter under vacuum and wash with cold water
+# kin-arr.0
+101 particles have more kinetic energy so collide more often, and many more have energy above Ea
+100 the particles move faster so there are more collisions
+000 the activation energy is lowered
+111 the molecules move faster and collide more frequently. The curve moves to the right so a larger fraction have more than the activation energy
+# tr-ligand.3
+11 ligand substitution. it's reversible so adding water pushes the equilibrium back
+10 ligand exchange
+00 redox; the water oxidises it
