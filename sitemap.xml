@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://bondline.site/</loc><lastmod>2026-11-15</lastmod></url>
-  <url><loc>https://bondline.site/guides/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://bondline.site/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://bondline.site/guides/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://bondline.site/guides/how-to-name-alkenes/</loc><lastmod>2026-11-03</lastmod></url>
   <url><loc>https://bondline.site/guides/sn1-sn2-e1-e2/</loc><lastmod>2026-11-03</lastmod></url>
   <url><loc>https://bondline.site/guides/e-z-vs-cis-trans/</loc><lastmod>2026-11-05</lastmod></url>
@@ -69,7 +69,7 @@
   <url><loc>https://bondline.site/reactions/lialh4/</loc><lastmod>2026-11-03</lastmod></url>
   <url><loc>https://bondline.site/reactions/aldolcond/</loc><lastmod>2026-11-03</lastmod></url>
   <url><loc>https://bondline.site/reactions/acylhydrolysis/</loc><lastmod>2026-11-03</lastmod></url>
-  <url><loc>https://bondline.site/pricing/</loc><lastmod>2026-11-15</lastmod></url>
+  <url><loc>https://bondline.site/pricing/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://bondline.site/past-papers/</loc><lastmod>2026-11-15</lastmod></url>
   <url><loc>https://bondline.site/about/</loc><lastmod>2026-11-05</lastmod></url>
   <url><loc>https://bondline.site/install/</loc><lastmod>2026-12-23</lastmod></url>
@@ -164,4 +164,18 @@
   <url><loc>https://bondline.site/try/</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://bondline.site/teach/</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://bondline.site/practical/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://bondline.site/guides/1h-nmr-chemical-shifts/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://bondline.site/guides/nucleophiles-and-electrophiles/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://bondline.site/guides/carbocation-stability/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://bondline.site/guides/degrees-of-unsaturation/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://bondline.site/guides/structural-isomers/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://bondline.site/guides/oxidation-of-alcohols/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://bondline.site/guides/directing-groups-benzene/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://bondline.site/guides/aromaticity-huckels-rule/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://bondline.site/guides/pka-table-organic-chemistry/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://bondline.site/guides/solubility-rules/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://bondline.site/guides/flame-test-colours/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://bondline.site/guides/nernst-equation/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://bondline.site/guides/sigma-and-pi-bonds/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://bondline.site/guides/ligands-and-complex-ions/</loc><lastmod>2026-12-24</lastmod></url>
 </urlset>

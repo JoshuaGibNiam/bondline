@@ -75,9 +75,9 @@ aside.side a:hover{color:var(--bl)}
 
 .faq{margin:10px 0 0;display:grid;gap:10px}
 .faq details{background:var(--surf);border:1px solid var(--line);border-radius:4px;padding:12px 16px}
-.faq summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary{cursor:pointer;font-weight:700;list-style:none;position:relative;padding-right:28px}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";color:var(--bl);font-weight:700}
+.faq summary::after{content:"+";position:absolute;right:0;top:0;color:var(--bl);font-weight:700}
 .faq details[open] summary::after{content:"−"}
 .faq p{margin:8px 0 0;color:var(--ink)}
 .mol.res{grid-column:1/-1}
@@ -105,3 +105,8 @@ aside.side a:hover{color:var(--bl)}
 @media (max-width:760px){.bf-in{grid-template-columns:1fr;gap:32px}.bf-cols{grid-template-columns:1fr 1fr}.bf{padding-top:44px}}
 /* v41 polish: phones don't need the desktop gap between the header and the article. */
 @media (max-width:700px){main.wrap{padding-top:28px;gap:36px}}
+/* v54: small drawings sit two to a row on phones, and tables fit more of themselves on the screen */
+.figs.sm{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+@media (min-width:701px){.figs.sm{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}}
+@media (max-width:560px){.tbl th,.tbl td{padding:10px 9px;font-size:14.5px}.figs.sm figure.mol{padding:10px}.figs.sm .sv{min-height:0}}
+.tbl:focus-visible{outline:2px solid var(--bl);outline-offset:2px}
