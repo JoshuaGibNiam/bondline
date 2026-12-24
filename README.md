@@ -32,7 +32,7 @@ Service worker version is `bondline-v55-2`. No Firebase, Netlify or Stripe steps
 |---|---|---|---|
 | Written answers: marking points judged right | 90.6% | 95.5% | 88% |
 | One messy hand-drawn molecule read exactly right | 94.3% | 96.4% | 41% |
-| A whole messy page read exactly right | 88% | 92% | 5% |
+| Every molecule on a messy page read exactly right (arrows not counted; 152 of 184 reaction arrows are found) | 88% | 92% | 5% |
 
 - **Who gets what:** Pro is decided by the usual rule (`enforce` in `pro-config.js`, then `entitlements`). `app.js` sets `BLSQ.full` for the marker and passes `quick` to `BLInk.run` for the pen; `assets/draw.js` asks `BLPro`. Like the other Pro features this is checked in the browser, so it can be bypassed by someone determined.
 - **Free marker:** key words (`sq-kw.js`), plus the real rules for equations, comparisons and two-part points (`BOTH` in `sq-mark.js`). Add key words there when you add a written part; the marking check tells you if you forget.
