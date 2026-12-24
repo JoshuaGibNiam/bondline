@@ -163,6 +163,24 @@ function trimWords(part,sp,first){const bits=part.replace(/\((aq|s|l|g)\)/g,'').
   if(first){const m=/(?:^|\s)((?:\d+(?:\.\d+)?\s*)?\S+)$/.exec(b);return m?m[1]:b}
   const m=/^((?:\d+(?:\.\d+)?\s*)?\S+)/.exec(b);return m?m[1].replace(/[,:]$/,''):b}
 
+/* ---------- the opposite of the marking point's own words ---------- */
+// If the point says "strong covalent bonds" and the answer only ever says "weak covalent bonds", it is not the same point.
+// Only words that can't depend on which substance is meant: "stronger/weaker" is left to cmp() in the rules.
+const OPP=[['strong(?:ly)?','weak(?:ly)?'],['positive(?:ly)?|delta\\+','negative(?:ly)?|delta-'],['stable','unstable'],['high','low'],['acidic','alkaline|basic'],['polar','non ?polar'],['planar|flat','tetrahedral|non ?planar'],
+  ['soluble','insoluble'],['fast|quick(?:ly)?|rapid(?:ly)?','slow(?:ly)?'],['electrophilic','nucleophilic'],['exothermic','endothermic'],['right','left'],['anode','cathode'],['reactive','unreactive'],['forwards?','backwards?|reverse'],['endothermic','exothermic']];
+const DULL=/^(that|this|with|from|than|into|have|been|very|more|less|most|much|which|there|their|they|them|these|when|where|because|side|will|would|makes?|only|also|each|both|other|same|so|to|of|in|on|at|the|and|or|is|are|it|a|an|as|by|for|no|not|be|has|if|but|its|up|one|even|just|value|reading|enough|electro|electrode|terminal|end|plate|pressures?)$/;
+// [word, the words it describes]
+function sayings(re,s){const out=[],r=new RegExp('(?<![a-z+-])(?<!non )(?:'+re+')(?![a-z])','g');let m;while((m=r.exec(s))){
+    if(/\b(not|no|never|without|instead of|rather than|than|less|least|if|were|too|very)\s+(\S+\s+)?$/.test(s.slice(0,m.index)))continue;
+    const after=s.slice(m.index+m[0].length).split(/[,.;:()]|\b(?:and|so|but|because|than|which)\b/)[0].trim().split(/\s+/).slice(0,2),b=s.slice(0,m.index).split(/[,.;:()]|\b(?:so|but|because|which)\b/).pop().trim();
+    const set=new Set();for(const w of after)if(w.length>2&&!DULL.test(w))set.add(stem(w).slice(0,6));
+    const k=/(\S+)\s+(?:\S+\s+)?(?:is|are|be|becomes?|was|were|being|has a|have a|(?:shift|mov|go)\w* to the)(?:\s+(?:so|really|quite|slightly|partially|extra|extremely))*$/.exec(b);if(k&&!(/ to the$/.test(k[0])&&!/right|left|forward|back|reverse/.test(re))&&k[1].length>2&&!DULL.test(k[1]))set.add(stem(k[1]).slice(0,6));
+    out.push(set)}
+  return out}
+function reversed(model,ans){for(const[a,b]of OPP)for(const[x,y]of[[a,b],[b,a]]){const M=sayings(x,model);if(!M.length)continue;const N=new Set(M.flatMap(z=>[...z]));for(const z of sayings(y,model))for(const n of z)N.delete(n);if(!N.size)continue;
+    const good=sayings(x,ans);if(good.some(z=>[...z].some(n=>N.has(n))))continue;if(sayings(y,ans).some(z=>[...z].some(n=>N.has(n))))return true}
+  return false}
+
 /* ---------- marking ---------- */
 // 1 claimed, 0 not there, -1 said the opposite
 function test(a,s,deny){
@@ -176,8 +194,8 @@ function groupOn(g,S,whole){let opp=0;
   if(g.all[0].t==='cmp'&&g.all.length===1){let y=0,n=0;for(const s of S){const r=test(g.all[0],s);if(r>0)y++;else if(r<0)n++}return n?-1:y?1:0}
   if(g.all[0].t==='dir'&&g.all.length===1){let y=0,n=0;for(const s of S){const r=test(g.all[0],s);if(r>0)y++;else if(r<0)n++}return y&&y>=n?1:n?-1:0}
   // In "no|without + forces" the student is meant to deny the second part.
-  const deny=g.all.some(a=>a.no);
-  for(const s of S){let ok=true;for(const a of g.all){const r=a.t==='eqn'?test(a,whole):test(a,s,deny);if(r<=0){ok=false;if(r<0)opp=1;break}}if(ok)return 1}
+  const no=g.all.some(a=>a.no);
+  for(const s of S){const deny=no||g.all.length>1&&g.all.some(a=>a.t==='re'&&finds(a.re,s).some(h=>h.no&&/\b(not|no|without)\b/.test(s.slice(h.i,h.e))));let ok=true;for(const a of g.all){const r=a.t==='eqn'?test(a,whole):test(a,s,deny);if(r<=0){ok=false;if(r<0)opp=1;break}}if(ok)return 1}
   return opp?-1:0}
 function point(rule,text){const S=sentences(text);let opp=false;
   for(const alt of compile(rule)){let ok=true;for(const g of alt){const r=groupOn(g,S,text);if(g.not?r>0:r<=0){ok=false;if(g.not||r<0)opp=true;break}}if(ok)return 1}
@@ -188,6 +206,6 @@ function mark(ms,answer,context){if(!String(answer||'').trim())return ms.map(()=
   let t=prepare(answer,(context||'')+' '+ms.map(m=>Array.isArray(m)?m[0]:m).join(' '));
   // Copying the question out earns nothing.
   if(context){const q=tidy(context).replace(/[.?!]+(?=\s|$)/g,' ').replace(/\s+/g,' ');t=sentences(t).filter(x=>x.split(' ').length<6||!q.includes(x)).join('. ')}
-  return ms.map(m=>{const r=Array.isArray(m)&&m[1];if(!r)return 0;try{return point(r,t)}catch(e){return 0}})}
+  return ms.map(m=>{const r=Array.isArray(m)&&m[1];if(!r)return 0;try{const v=point(r,t);return v>0&&reversed(tidy(m[0]),t)?-1:v}catch(e){return 0}})}
 root.BLMark={mark,point,tidy,prepare,compile};
 })(typeof window!=='undefined'?window:globalThis);
