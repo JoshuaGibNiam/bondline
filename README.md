@@ -31,13 +31,13 @@ Service worker version is `bondline-v55-1`. No Firebase, Netlify or Stripe steps
 | | Free | Pro | Before 1.55 |
 |---|---|---|---|
 | Written answers: marking points judged right | 90.6% | 95.5% | 88% |
-| One messy hand-drawn molecule read exactly right | 94% | 97.7% | 39% |
-| A whole messy page read exactly right | 89% | 96% | 10% |
+| One messy hand-drawn molecule read exactly right | 94.7% | 96.4% | 39% |
+| A whole messy page read exactly right | 89% | 93% | 10% |
 
 - **Who gets what:** Pro is decided by the usual rule (`enforce` in `pro-config.js`, then `entitlements`). `app.js` sets `BLSQ.full` for the marker and passes `quick` to `BLInk.run` for the pen; `assets/draw.js` asks `BLPro`. Like the other Pro features this is checked in the browser, so it can be bypassed by someone determined.
 - **Free marker:** key words (`sq-kw.js`), plus the real rules for equations, comparisons and two-part points (`BOTH` in `sq-mark.js`). Add key words there when you add a written part; the marking check tells you if you forget.
 - **Sketch reader** (`assets/inkmol.js`, `inkmol.bin`): one small network says what each stroke is, another spells the labels, and geometry joins the bonds. Free looks once. Pro looks again at the right size, tries up to 47 ways of joining the lines, second-guesses doubtful strokes and keeps the reading that makes the most sense. Arrows, dots and notes still go through `assets/ink.js`.
-- **How it was measured:** the marker on 4,845 marking points, using the rules as they were before each set of answers was first seen. The sketch reader on 1,000 molecules (free: 500) and 120 pages, built from the letters of three people the networks never saw and from real hand-drawn lines, with uneven lengths, gaps, overshoots and slants. These are put together by a program. They aren't photographs of students' work, so expect real results to differ, and check with real drawings when you can.
+- **How it was measured:** the marker on 4,845 marking points, using the rules as they were before each set of answers was first seen. The sketch reader on 1,960 molecules and 200 pages, built from the letters of 49 people the networks never saw (UJI Pen Characters 2) and from real hand-drawn lines, with uneven lengths, gaps, overshoots and slants. These are put together by a program. They aren't photographs of students' work, so expect real results to differ. Very looping, joined-up letters are the weak spot: one of the 49 people caused a fifth of Pro's misses. The "before" figures are from 400 molecules and 40 pages by three other people. Check with real drawings when you can.
 - **Checks:** `node tools/check/sketch.mjs -v` reads 300 saved sketches with both readers and runs on GitHub. Don't tune the reader on them.
 - **Training code** is in `tools/ink/` for reference. The data isn't included: UJI Pen Characters (UCI, CC BY 4.0), Omniglot (MIT), Quick, Draw! (Google, CC BY 4.0) and handwriting fonts (SIL Open Font License or Apache).
 
