@@ -1,0 +1,340 @@
+# deriv-amide.2
+11 it's got O and Cl on the same carbon, both electronegative, so the carbon is much more δ+ and water can attack it more easily
+10 the carbon has a bigger partial positive charge
+00 because acyl chlorides are ionic
+# orb-quantum.5
+11 fill each orbital with one electron before you double up. nitrogen has 1 in each 2p orbital
+10 electrons would rather be alone in an orbital than paired up
+00 no two electrons can have the same four quantum numbers
+# g17-halide.0
+111 chloride is white, bromide is cream and iodide is yellow
+010 silver bromide is a creamy colour
+000 chloride is yellow, iodide is white
+# ac-ester.5
+11 put some sodium carbonate in each, only the acid will fizz
+01 the acid one gives off carbon dioxide which turns limewater cloudy
+00 smell them
+# ic3-logk.3
+11 the negative charge in the ethynide anion sits in an sp orbital which is nearer to the nucleus, so it's more stable than the sp2 one
+10 the C in ethyne is sp and in ethene it's sp2
+00 the triple bond is weaker than the double bond
+# pb-boron.4
+11 the boron takes a hydroxide from water leaving a H+ behind
+10 it acts as a Lewis acid
+00 one of its O-H bonds breaks and it becomes H2BO3-, like any other acid with three protons to give away
+# ic4-ngp.1
+11 S attacks the carbon with the chlorine on from behind using its lone pair and makes a three membered ring
+10 the lone pair on the sulfur attacks the C-Cl carbon
+00 the C-Cl bond breaks first to give a primary carbocation
+# g2-solub.3
+11 it hardly dissolves so the Ba2+ can't be absorbed
+01 the barium doesn't get into the blood
+00 the dose is very small and the body can break it down
+# am-azo.2
+11 NaNO2 + HCl on ice (below 10) because diazonium ions decompose when warm
+01 it has to be under 10°C otherwise the diazonium salt breaks down to phenol and nitrogen
+00 tin and HCl, heated so that it goes faster
+# ape-ice.4
+11 K goes down, because the reaction gives out heat so heating it makes it go backwards
+10 it would get smaller
+00 it goes up since the reaction is endothermic
+# g17-halide.1
+111 dilute ammonia dissolves the chloride. The bromide needs concentrated ammonia. The iodide doesn't dissolve in either
+100 the white one dissolves in dilute NH3... that's silver chloride
+000 AgI dissolves in dilute ammonia and AgCl never dissolves
+# ie-succ.2
+11 after six electrons you start on the next shell in, which is closer to the nucleus and less shielded
+10 because you are now taking it from an inner shell
+00 because the 7th electron is paired with another one
+# g2-lime.4
+1 it doesn't dissolve easily so it neutralises the soil slowly
+0 it reacts faster than calcium hydroxide
+1 calcium hydroxide could make the soil too alkaline for plants
+# el-cell.2
+11 it's filter paper soaked in KNO3 solution and it lets the ions move so the circuit is complete
+01 it completes the circuit
+00 it's made of copper wire so electrons can flow through it
+# ic4-ngp.2
+11 oxygen doesn't share its lone pair as well as sulfur, and having a positive charge on oxygen in a small ring is unfavourable
+10 O is less nucleophilic
+00 O is less electronegative than S
+# ie-group.3
+11 the positive charge on the ion goes up each time so the electrons left are held more tightly
+01 there's less repulsion between the electrons that are left
+00 each electron is further from the nucleus than the last
+# ic13-inhibit.3
+11 both want the same active site and if there's much more substrate then it'll get there first
+10 the inhibitor and the substrate are competing for the active site
+00 the substrate binds to the inhibitor and removes it
+# acid-special.2
+11 one of the products (Mn2+) catalyses the reaction, which is called autocatalysis
+10 Mn2+ builds up and it's a catalyst
+00 the ethanedioic acid takes time to dissolve
+# ic6-eas.3
+11 nitro is strongly electron withdrawing, making the ring so unreactive that it can't attack the carbocation
+10 the ring has been deactivated by the NO2
+00 there isn't a catalyst
+# oh-ferment.4
+11 route 1 uses crops that can be regrown and route 2 makes pure ethanol quickly
+01 the second one is a continuous process
+00 route 1 has 100% atom economy
+# pb-ammonia.0
+11 ammonia's got hydrogen bonds, but phosphine has just van der Waals and dipole forces, which are weaker
+10 NH3 has H-bonding
+00 because PH3 is a bigger molecule with stronger forces
+# spec-gc.1
+11 how volatile it is and how well it dissolves in the stationary phase
+10 how much it's attracted to the stationary phase
+00 how much of it you inject
+# en-hess.1
+11 C and H2 don't react easily at room temperature, and if they did you'd make other alkanes too
+01 you'd get a mixture of products
+00 it is too dangerous to burn hydrogen
+# apt-metal.3
+11 it'd be too low, since less of the metal's heat ends up in the water so you work out a smaller q
+01 the temperature change of the water is less than it should be
+00 it doesn't matter as it cancels out
+# amino-protein.4
+11 it denatures: the weak bonds holding its shape break and the chains get tangled, and this can't be undone
+10 heating breaks the hydrogen bonds
+00 the peptide bonds are broken so it becomes amino acids
+# arene-tnt.4
+11 concentrated nitric acid with concentrated sulfuric acid. HNO3 + H2SO4 → NO2+ + HSO4- + H2O
+01 HNO3 + 2H2SO4 -> NO2+ + 2HSO4- + H3O+
+00 NaNO2 and HCl. HNO2 + H+ → NO+ + H2O
+# ic6-huckel.2
+11 the anion from cyclopentadiene is aromatic (6 pi electrons), but cycloheptatriene's anion has 8 so it's antiaromatic
+10 when cyclopentadiene loses a proton you get a stable aromatic ion
+00 both anions are aromatic but one is larger
+# ic15-crown.2
+11 it fits in the ring just right so all 6 oxygens can hold on to it. Sodium's too small
+10 K+ is the same size as the hole in the middle
+00 K+ is smaller than Na+ so gets in more easily
+# el-faraday.4
+11 it should be silver, so that it dissolves to replace the silver ions that are used
+10 Ag
+00 carbon, because it won't react
+# acid-strength.1
+11 weaker, since the Cl is further away its electron-withdrawing effect is less
+10 weaker
+00 stronger, the Cl has more space
+# g17-hx.0
+11 hydrogen iodide - it has the weakest bond so the hot wire splits it into hydrogen and iodine
+01 the violet fumes are iodine, made when HI decomposes
+00 HCl, chlorine gas is violet
+# ab-weak.0
+11 it doesn't completely split up into ions, there's an equilibrium: CH3COOH ⇌ CH3COO- + H+
+10 only some of its molecules ionise
+00 it's an acid with a pH of 7
+# lat-bh.0
+11 the O- ion repels the electron because they are both negative so you have to put energy in
+10 it's adding an electron to something that's already negative
+00 oxygen's nucleus attracts the electron strongly so energy is released
+# lattice-compare.1
+11 the charges on magnesium and oxide are both 2, twice that of sodium and fluoride, giving a much stronger attraction
+10 the ions are 2+ and 2- instead of 1+ and 1-
+00 NaF is covalent
+# phenol-compare.2
+11 the O- lone pair overlaps with the ring's electrons, which spreads out the charge and stabilises the ion
+10 the negative charge gets delocalised into the benzene ring
+00 the ring pushes electrons onto the oxygen so it holds H+ more tightly
+# dv-aspirin.0
+11 CH3COCl + H2O → CH3COOH + HCl; steamy fumes are given off
+01 white fumes of hydrogen chloride
+00 it dissolves slowly without any visible change
+# am-azo.1
+110 N's lone pair gets pulled into the benzene ring so it can't bond with H+ as well
+001 ethylamine has an electron donating alkyl group which makes the lone pair more available
+000 phenylamine is an acid because it contains benzene
+# ic10-snar.0
+11 OH- attacks the C–Cl carbon giving an intermediate with a negative charge, then Cl- comes off and the ring is aromatic again
+10 step one is the addition of hydroxide to form a Meisenheimer complex
+00 the hydroxide takes a proton and makes benzyne
+# ic1-amide.0
+11 in one there's a C=O and the N has its lone pair, in the other there's a C=N with N+ and the O is O-
+10 C=O, C-N single bond, lone pair on N
+00 the N has two lone pairs and a negative charge
+# ic14-periodate.2
+11 The ring closes through C4's oxygen so C5 and C6 have OH groups next to each other. When that bond is cleaved C6 leaves as HCHO
+01 the CH2OH end is cut off as formaldehyde
+00 methanal is made by oxidising methanoic acid
+# lattice-hydration.1
+11 there's a big increase in entropy when the ions spread out, so TΔS is bigger than ΔH and ΔG is negative
+01 delta G is negative because T delta S outweighs delta H
+00 the lattice energy is smaller than the hydration energy so it gives out heat
+# bio-nucleic.3
+11 a GC pair has 3 H-bonds rather than 2, so more heat is needed to pull the strands apart
+01 it's harder to separate the strands
+00 G and C are bonded covalently
+# ale-hbr.3
+11 bromine water turns from brown to colourless
+10 shake it with some bromine water
+00 bromine water turns from colourless to orange
+# cb-hcn.2
+11 because the C=O part is flat, the nucleophile can attack from above or below, so you get half and half
+01 it's equally likely to attack from either side
+00 because cyanide attacks from one side only
+# imf-isomers.2
+11 the O-H group lets it make hydrogen bonds which are stronger than dipole-dipole and van der Waals
+10 hydrogen bonds form between the molecules
+00 it's the longest molecule so has the most van der Waals forces
+# ie-succ.3
+11 sulfur's 3p4 so one orbital has two electrons in it, and they repel so one comes off more easily
+10 one of its 3p orbitals has a pair of electrons
+00 sulfur's electron is in a higher shell than phosphorus's
+# amine-base.0
+11 C2H5 pushes electron density to the N which makes its lone pair better at attracting protons
+10 because of the inductive effect of the ethyl group
+00 ammonia's lone pair is delocalised
+# ns-contact.1
+11 V2O5 + SO2 → SO3 + V2O4, V2O4 + 0.5O2 → V2O5
+01 2V2O4 + O2 → 2V2O5
+00 V2O5 + SO3 → V2O6 + SO2
+# am-azo.0
+11 heat under reflux with Sn and conc HCl then add NaOH
+10 tin and concentrated HCl
+00 NaBH4 in water
+# ie-period.2
+11 Mg loses a 3s electron but Al loses a 3p one, which is higher in energy so it takes less to remove
+10 Al's outer electron is in a p orbital
+00 Al has a smaller radius so its electron's easier to remove
+# apk-arrhenius.3
+11 the fraction of particles with energy above Ea goes up a lot so many more collisions are successful
+01 there are a lot more successful collisions every second
+00 the activation energy is lower at higher temperatures
+# sh-vsepr.4
+11 there are 2 lone pairs on O but 1 on N, and because lone pairs push more, the bonds in water get closer
+10 water has one more lone pair than ammonia
+00 hydrogen atoms in water repel each other less because they are smaller
+# ic14-dna.0
+11 every OH is in an equatorial position so there's the least steric hindrance
+01 it has less strain so is more stable
+00 because alpha has all its groups equatorial
+# ar-nitration.1
+100 it releases 152 less than you'd expect from three double bonds
+011 it's more stable than cyclohexatriene because of its delocalised electrons
+000 benzene has three double bonds and reacts like an alkene
+# ab-curve.4
+11 phenolphthalein. it changes between about pH 8 and 10 which is on the steep section of the graph
+10 phenolphthalein because it goes pink
+00 methyl orange because the equivalence point is below 7
+# sol-coll.3
+11 the salt makes the freezing point of water lower so ice will melt even when it's under 0 degrees
+10 it lowers the freezing point
+00 it raises the freezing point so the ice melts
+# synth-aromatic.1
+11 heat with KMnO4 and NaOH under reflux, then add dilute H2SO4
+10 reflux with alkaline potassium permanganate
+00 add chlorine with UV light
+# apt-cal.2
+11 it takes more energy to break up the lattice than is given out when water molecules surround the ions
+10 you have to put in energy to pull apart the NH4+ and Cl- ions
+00 more energy is released making bonds than is used breaking them
+# ape-combine.4
+11 it's endothermic because more product is made when it's heated, like heat is a reactant
+01 heating pushes it towards the products
+00 it's exothermic because the products are favoured
+# ic6-eas.0
+11 bromine is electronegative so it draws electrons out of the ring making it less reactive, but its lone pairs help stabilise the carbocation for ortho and para attack
+10 inductively it withdraws electrons
+00 bromine donates electrons by induction so the ring's more reactive
+# ac-ester.3
+11 not all of it reacts because it's reversible, and you lose some while separating and distilling
+10 the reaction reaches an equilibrium
+00 the catalyst was used up
+# oh-ferment.0
+111 needs yeast, no oxygen and a temp of around 35 °C
+101 yeast in anaerobic conditions
+000 high pressure and a nickel catalyst
+# coord-name.3
+11 it doesn't have a mirror plane, so it can't be superimposed on its mirror image
+01 its mirror images are not superimposable
+00 it can be superimposed on its mirror image
+# energy-formation.0
+11 when one mole of a compound forms from its elements in their standard states at 298K
+10 enthalpy change for making 1 mole of a compound
+00 the energy change when 1 mole of a substance reacts with oxygen
+# pb-ammonia.1
+11 Sb has way more electrons than P so the London forces between SbH3 molecules are stronger
+01 stronger van der Waals forces
+00 SbH3 has stronger hydrogen bonds
+# energy-bond.3
+11 1) bond energies are averages 2) the water should be a liquid but here it's a gas
+01 the real value is for liquid methanol and water, not gases
+00 the methanol was impure
+# ab-ksp.3
+11 you'd see a white solid form because there is now too much Ca2+ so the equilibrium shifts to make solid
+10 the solution goes milky
+00 the white solid that was there dissolves
+# ic2-meso.5
+111 add a single enantiomer of an amine which gives diastereomeric salts. Separate them by crystallisation since one is less soluble. Then use HCl to get back the acid
+010 the salts have different solubilities so one crystallises out
+000 use a polarimeter to pull them apart
+# ic4-sn.0
+11 you get (S)-2-iodobutane by an SN2 mechanism with inversion
+10 the S isomer of 2-iodobutane
+00 but-2-ene by E2
+# ic3-pka.0
+11 more Cl atoms means more electron withdrawal so the negative charge on the carboxylate is stabilised more and the acid is stronger
+01 the anion is stabilised
+00 chlorine donates electrons which stabilises the H
+# bi-sugar.3
+11 the OH groups on vitamin C can H-bond with water. vitamin A is nearly all hydrocarbon so it's non-polar like fat
+01 vitamin A has a long non-polar chain
+00 vitamin C is ionic
+# ac-ester.4
+11 it gets rid of any acid that's left and you see bubbles of CO2
+10 to neutralise the sulfuric acid catalyst
+00 it removes the water and nothing is seen
+# sh-vsepr.5
+11 sp2, and the p orbital left on each carbon overlaps with the other one sideways
+01 p orbitals overlap above and below the plane
+00 sp, by overlapping two s orbitals
+# app-gibbs.3
+11 it's thermodynamically favourable as ΔG is negative but the activation energy is so high that it decomposes really slowly
+01 it's kinetically stable, since the rate is slow
+00 it means ΔG must be positive
+# deriv-amide.0
+11 CH3CH2COCl + H2O → CH3CH2COOH + HCl and you see misty fumes
+10 steamy white fumes
+00 a silver mirror and CH3CH2CHO
+# ic11-newman.2
+11 anti-periplanar H and Br so that the orbitals line up (C-H sigma with C-Br sigma star) and a pi bond can form
+10 180 degrees apart, anti
+00 they have to be eclipsed so they can leave together
+# gas-mr.4
+10 there are forces between the molecules so it's not ideal
+01 some of the gas may have escaped or condensed back to liquid
+00 the calculator was rounded
+# imf-water.2
+11 the hydrogen bonds keep the molecules further apart than in liquid water so the density is lower
+01 since ice is less dense
+00 the molecules in ice are closer together
+# spec-nmr.4
+11 the OCH3 group gives a singlet around 3.7 and the quartet is now at about 2.3 as it's next to the carbonyl
+10 there would be a 3H singlet for the methoxy group at 3.7
+00 all the peaks would be singlets because there's no O
+# aa-zwit.3
+11 it's an amide bond made in a condensation reaction where water is lost
+01 condensation
+00 hydrogen bond, addition
+# amino-protein.1
+11 hydrogen bonding between N-H and C=O groups on different peptide links
+10 it's hydrogen bonds
+00 ionic bonds between R groups
+# ic7-claisen.1
+11 OH- would hydrolyse the ester to a carboxylate, but if EtO- attacks you get the same ester
+01 ethoxide just swaps with the ethoxy group so nothing changes
+00 hydroxide is too weak a base
+# g2-metal.4
+11 it has more shells so its outer electrons are further away and more shielded, which means it loses them easily
+10 barium atoms are bigger with more shielding
+00 barium has a higher ionisation energy
+# per-oxides.1
+11 silicon dioxide is a giant covalent structure but P4O10 is made of small molecules with weak forces between them
+10 lots of strong covalent bonds have to be broken in SiO2
+00 the covalent bonds in P4O10 are weaker than in SiO2 so melt easily
+# ns-contact.0
+11 the yield is already 99% or so and going to a high pressure would cost a lot more
+10 almost all the SO2 is converted at low pressure anyway
+00 high pressure moves the equilibrium to the left

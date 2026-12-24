@@ -86,14 +86,14 @@ function fixTypos(s,own){const L=lexicon();return s.replace(/[a-z]{6,}/g,w=>{if(
 /* ---------- sentences, clauses and "not" ---------- */
 function sentences(s){return s.split(/[\n;]+|[.!?]+(?=\s|$)/).map(x=>x.trim()).filter(Boolean)}
 const STOP=/(,|:|\(|\)|\b(but|whereas|while|because|so|since|hence|therefore|although|though|however|instead|and|or else|unlike|then|which|when|if|as|only|rather|->)\b)/g;
-const NEG=/\b(not|no|never|without|none|neither|nor|lacks?|lacking|cease|stops?|prevents?|absence of|instead of|rather than|less likely)\b(?! (only|just|doubt|matter|longer than))/g;
+const NEG=/\b(not|no|never|without|none|neither|nor|lacks?|lacking|cease|stops?|prevents?|absence of|instead of(?! \d)|rather than(?! \d)|less likely)\b(?! (only|just|doubt|matter|longer than))/g;
 function lastEnd(re,s){let m,e=0;re.lastIndex=0;while((m=re.exec(s)))e=m.index+m[0].length;return e}
 function negatedAt(s,i,len,no){
   const hit=s.slice(i,i+len);if(/\b(not|no|never|without|none|nor)\b/.test(hit))return!no;if(/^(stop|prevent|lack)/.test(hit))return false;
   const b=s.slice(0,i).replace(/\b(that|which|who) (has|have|had|did|do|does|is|are|was|were) not (been )?\S+/g,'');   // "the gases that did not react are recycled"
   const cl=b.slice(lastEnd(STOP,b));NEG.lastIndex=0;let m,at=-1,w='';while((m=NEG.exec(cl))){at=m.index+m[0].length;w=m[0]}
   if(at>=0&&(cl.slice(at).match(/\S+/g)||[]).length<=(w==='no'?3:5))return true;
-  if(/\b(instead of|rather than)\s+(\S+\s+){0,3}$/.test(b))return true;
+  if(/\b(instead of|rather than)\s+(?!\d+[ ,.])(\S+\s+){0,3}$/.test(b))return true;
   return/^\S*\s+(\S+\s+)?((is|are|do|does|was|were|has|have|can|will|did) not|never)\s+(\S+\s+)?(present|form(ed)?|exist|involved|needed|happen|occur|there|made|produced|possible)/.test(s.slice(i+len))}
 
 /* ---------- rules ---------- */
@@ -168,7 +168,8 @@ function trimWords(part,sp,first){const bits=part.replace(/\((aq|s|l|g)\)/g,'').
 // If the point says "strong covalent bonds" and the answer only ever says "weak covalent bonds", it is not the same point.
 // Only words that can't depend on which substance is meant: "stronger/weaker" is left to cmp() in the rules.
 const OPP=[['strong(?:ly)?','weak(?:ly)?'],['positive(?:ly)?|delta\\+','negative(?:ly)?|delta-'],['stable','unstable'],['high','low'],['acidic','alkaline|basic'],['polar','non ?polar'],['planar|flat','tetrahedral|non ?planar'],
-  ['soluble','insoluble'],['fast|quick(?:ly)?|rapid(?:ly)?','slow(?:ly)?'],['electrophilic','nucleophilic'],['exothermic','endothermic'],['right','left'],['anode','cathode'],['reactive','unreactive'],['forwards?','backwards?|reverse'],['endothermic','exothermic']];
+  ['soluble','insoluble'],['fast|quick(?:ly)?|rapid(?:ly)?','slow(?:ly)?'],['electrophilic','nucleophilic'],['exothermic','endothermic'],['right','left'],['anode','cathode'],['reactive','unreactive'],['forwards?','backwards?|reverse'],['endothermic','exothermic'],
+  ['donat\\w*|push\\w*|releas\\w*|giv(?:es?|ing)','withdraw\\w*|pull\\w*|draws?|tak(?:es?|ing)'],['lower(?:s|ed|ing)|decreas\\w*|reduc(?:es|ed|ing)','rais(?:es?|ed|ing)|increas\\w*']];
 const ATOM=/^[hcon]$/,DULL=/^(reaction|direction|that|this|with|from|than|into|have|been|very|more|less|most|much|which|there|their|they|them|these|when|where|because|side|will|would|makes?|only|also|each|both|other|same|so|to|of|in|on|at|the|and|or|is|are|it|a|an|as|by|for|no|not|be|has|if|but|its|up|one|even|just|value|reading|enough|electro|electrode|terminal|end|plate|pressures?)$/;
 // [word, the words it describes]
 function sayings(re,s){const out=[],r=new RegExp('(?<![a-z+-])(?<!non )(?:'+re+')(?![a-z])','g');let m;while((m=r.exec(s))){
