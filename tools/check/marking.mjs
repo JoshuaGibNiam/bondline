@@ -1,16 +1,19 @@
 // How often the written-answer marker agrees with a person:  node tools/check/marking.mjs [file] [-v]
 // tools/check/marking/*.txt has sample answers: "# question.part", then one line an answer: a 1 or 0 for each marking point, then the answer.
-// tune.txt was used to improve the rules. The other files were marked by hand and scored before any rule was changed to suit them.
+// Every file has since been used to improve the rules, so these scores are a check against mistakes, not a fair test.
+// First sight, before any fixes: test1 96.2%, test2 95.2%, test3 94.9%, test4 94.7%, test5 96.6%, test6 93.0%, test7 96.7%
+// (4,614 of 4,830 points, 95.5%; test5 to test7 together ask every written part in sq-*.js once, 95.8%).
+// To measure again, write new answers without looking at the rules and score them once.
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 const ROOT = path.resolve(import.meta.dirname, '../..'), DIR = path.join(import.meta.dirname, 'marking');
 const args = process.argv.slice(2), verbose = args.includes('-v'), only = args.find(a => a !== '-v');
-const window = {}, box = vm.createContext({ window, console });
-for (const f of ['sq-mark.js', ...fs.readdirSync(ROOT).filter(f => /^sq-\d+\.js$/.test(f)).sort((a, b) => a.match(/\d+/) - b.match(/\d+/))]) vm.runInContext(fs.readFileSync(path.join(ROOT, f), 'utf8'), box, { filename: f });
+const window = { BL_DEEP_H: new Proxy({}, { get: () => (...a) => a }) }, box = vm.createContext({ window, console });
+for (const f of ['sq-mark.js', 'course-anal.js', ...fs.readdirSync(ROOT).filter(f => /^sq-\d+\.js$/.test(f)).sort((a, b) => a.match(/\d+/) - b.match(/\d+/))]) vm.runInContext(fs.readFileSync(path.join(ROOT, f), 'utf8'), box, { filename: f });
 const M = window.BLMark, parts = {};
 let bad = 0, points = 0;
-for (const a of Object.values(window.BL_SQ)) for (const q of a) q.parts.forEach((p, i) => { if (p.k !== 'open') return; parts[`${q.id}.${i}`] = p;
+for (const a of Object.values(window.BL_SQ)) for (const q of a) q.parts.forEach((p, i) => { if (p.k !== 'open') return; if (p.ms.some(m => !Array.isArray(m) || !m[1])) { bad++; console.error(`${q.id}.${i}: a marking point has no rule`); return; } parts[`${q.id}.${i}`] = p;
   for (const m of p.ms) { points++; try { M.compile(m[1]); } catch (e) { bad++; console.error(`${q.id}.${i}: ${e.message}`); } } });
 const pct = (a, b) => (100 * a / b).toFixed(1) + '%';
 for (const f of fs.readdirSync(DIR).filter(f => f.endsWith('.txt') && (!only || f.startsWith(only)))) {

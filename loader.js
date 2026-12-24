@@ -3,7 +3,7 @@
    app scripts wait until the landing page has loaded and the browser is idle, or until the visitor opens the app.
    Scripts are added with async=false, so they still run in this order. Add new data files to the lists below. */
 (function(){
-  var L=['pro-config.js', 'guide-data.js', 'course-x1.js', 'course-x2.js', 'course-x3.js', 'course-x4.js', 'course-x5.js', 'course-x6.js', 'course-x7.js', 'course-x8.js', 'course-x9.js', 'course-x10.js', 'course-x11.js', 'course-x12.js', 'diagrams.js', 'course-deep-1.js', 'course-new-1.js', 'course-new-2.js', 'course-new-3.js', 'course-qn-1.js', 'course-qn-2.js', 'course-qn-3.js', 'course-qn-4.js', 'course-qn-5.js', 'course-qn-6.js', 'course-anal.js', 'syllabus-data.js', 'mistakes.js', 'sq.js', 'app.js'];
+  var L=['pro-config.js', 'guide-data.js', 'course-x1.js', 'course-x2.js', 'course-x3.js', 'course-x4.js', 'course-x5.js', 'course-x6.js', 'course-x7.js', 'course-x8.js', 'course-x9.js', 'course-x10.js', 'course-x11.js', 'course-x12.js', 'diagrams.js', 'course-deep-1.js', 'course-new-1.js', 'course-new-2.js', 'course-new-3.js', 'course-qn-1.js', 'course-qn-2.js', 'course-qn-3.js', 'course-qn-4.js', 'course-qn-5.js', 'course-qn-6.js', 'course-anal.js', 'syllabus-data.js', 'mistakes.js', 'sq-mark.js', 'sq.js', 'app.js'];
   // Longer lessons (window.BL_DEEP) and structured questions (window.BL_SQ): fetched once the notebook is on screen.
   // app.js adds them to the courses when they arrive (lateDo), and holds a lesson, quiz or mock exam until then.
   // course-deep-1.js stays above because the course-new files use its helpers.

@@ -9,7 +9,7 @@
      num  { k:'num', q, a: number, tol: relative tolerance (default 0.02), unit, m, why }
      mcq  { k:'mcq', q, o: ['right answer first', …], m, why }
      text { k:'text', q, a: ['accepted', 'answers', '/regex/'], m, why }       short answers: names, formulae, words
-     open { k:'open', q, m, ms: ['marking point', ['marking point', 'keyword regex'], …], why }   written answers, self-marked
+     open { k:'open', q, m, ms: [['marking point', 'rule'], …], why }   written answers, marked by sq-mark.js (rules explained there); people can change the ticks
    Any part can have ctx: 'html' (new information shown before it, as in real papers), and m (marks, default 1).
    why is the worked answer, shown after the part is marked. */
 (function(){
@@ -39,10 +39,8 @@ function textOk(p,s){const n=norm(s);if(!n)return false;return(p.a||[]).some(x=>
   if(x.length>2&&x[0]==='/'&&x.lastIndexOf('/')>0){const i=x.lastIndexOf('/');try{return new RegExp(x.slice(1,i),x.slice(i+1)||'i').test(String(s))}catch(e){return false}}
   return norm(x)===n})}
 const msText=x=>Array.isArray(x)?x[0]:x;
-const msKw=x=>Array.isArray(x)&&x[1]?x[1]:null;
-// H₂SO₄ and H2SO4, or Mg²⁺ and Mg2+, count as the same when looking for keywords.
-const plainS=s=>String(s).replace(/[₀-₉]/g,c=>SUB[c]).replace(/[⁰¹²³⁴-⁹⁻⁺]/g,c=>SUP[c]);
-function autoTicks(p,s){return(p.ms||[]).map(x=>{const k=msKw(x);if(!k||!s)return false;try{const r=new RegExp(k,'i');return r.test(s)||r.test(plainS(s))}catch(e){return false}})}
+// 1 for each marking point the answer makes, 0 if it isn't there, -1 if the answer seems to say the opposite (sq-mark.js).
+function autoMarks(p,a){const M=window.BLMark;return M?M.mark(p.ms||[],a,p.q):(p.ms||[]).map(()=>0)}
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 
 /* ---------- questions ---------- */
@@ -55,7 +53,8 @@ function markPart(q,st,i){const p=q.parts[i],a=st.ans[i];
   if(p.k==='num')return st.got[i]=numOk(p,parseNum(a))?p.m:0;
   if(p.k==='mcq')return st.got[i]=String(a)==='0'?p.m:0;
   if(p.k==='text')return st.got[i]=textOk(p,a)?p.m:0;
-  const t=st.ticks[i]||(st.ticks[i]=autoTicks(p,a));return st.got[i]=Math.min(p.m,t.filter(Boolean).length)}
+  if(!st.ticks[i]){const r=autoMarks(p,a);st.ticks[i]=r.map(x=>x>0);(st.opp=st.opp||[])[i]=r.map(x=>x<0)}
+  const t=st.ticks[i];return st.got[i]=Math.min(p.m,t.filter(Boolean).length)}
 
 /* ---------- storage ---------- */
 function load(){try{return JSON.parse(localStorage.getItem(STORE)||'{}')}catch(e){return{}}}
@@ -73,8 +72,8 @@ function inputHTML(q,st,i,dis){const p=q.parts[i],a=st.ans[i],d=dis?' disabled':
   return`<div class="sq-line"><input class="sq-in${p.k==='num'?' num':''}" type="text" inputmode="${p.k==='num'?'decimal':'text'}" autocomplete="off" spellcheck="false" data-sqin="${i}" value="${esc(a)}" placeholder="${p.k==='num'?'Your answer':'Your answer'}"${d}>${p.unit?`<span class="sq-unit">${p.unit}</span>`:''}</div>${p.k==='num'?'<small class="sq-hint">Numbers like 0.0125, 1.25e-2 or 1.25 × 10^-2 all work.</small>':''}`}
 function answerOf(p){if(p.k==='num')return`${fmtN(p.a)}${p.unit?' '+p.unit:''}`;if(p.k==='mcq')return p.o[0];if(p.k==='text')return esc(String(p.a[0]).replace(/^\/.*\/\w*$/,''))||'';return''}
 function fmtN(x){x=+x;if(x===0)return'0';const a=Math.abs(x);if(a>=1e-3&&a<1e5)return String(+x.toPrecision(4));const e=Math.floor(Math.log10(a)),m=+(x/Math.pow(10,e)).toPrecision(3);return`${m} × 10<sup>${e}</sup>`}
-function msHTML(q,st,i,editable){const p=q.parts[i],t=st.ticks[i]||[];
-  return`<div class="sq-ms"><b>Mark scheme</b>${editable?' <small>Tick each point your answer makes.</small>':''}<ul>${(p.ms||[]).map((x,k)=>`<li><label><input type="checkbox" data-sqtick="${i}.${k}"${t[k]?' checked':''}${editable?'':' disabled'}><span>${msText(x)}</span></label></li>`).join('')}</ul>${(p.ms||[]).length>p.m?`<small>Up to ${p.m} mark${p.m>1?'s':''}.</small>`:''}</div>`}
+function msHTML(q,st,i,editable){const p=q.parts[i],t=st.ticks[i]||[],o=st.opp&&st.opp[i]||[],own=(p.ms||[]).some(x=>Array.isArray(x)&&x[1]),blank=!String(st.ans[i]||'').trim();
+  return`<div class="sq-ms"><b>Mark scheme</b>${editable?` <small>${own&&!blank?'Ticked by key words. Change any tick that looks wrong.':'Tick each point your answer makes.'}</small>`:''}<ul>${(p.ms||[]).map((x,k)=>`<li><label><input type="checkbox" data-sqtick="${i}.${k}"${t[k]?' checked':''}${editable?'':' disabled'}><span>${msText(x)}${o[k]&&!t[k]?'<small class="sq-opp">Check this one: your answer may say the opposite.</small>':''}</span></label></li>`).join('')}</ul>${(p.ms||[]).length>p.m?`<small>Up to ${p.m} mark${p.m>1?'s':''}.</small>`:''}</div>`}
 function verdictHTML(q,st,i){const p=q.parts[i],g=st.got[i]||0,ok=g===p.m;
   const cls=ok?'ok':g>0?'part':'bad';
   let v=p.k==='open'?`${g} out of ${p.m} mark${p.m>1?'s':''}.`:ok?'Correct.':`Not quite. The answer is: <b>${answerOf(p)}</b>`;
@@ -194,7 +193,7 @@ const css=`
 .sq-why{font-size:14.5px}.sq-why p{margin:6px 0}
 .sq-ms{margin:6px 0 8px;font-size:14.5px}.sq-ms ul{list-style:none;padding:0;margin:6px 0}.sq-ms li{margin:4px 0}
 .sq-ms label{display:flex;gap:8px;align-items:flex-start;cursor:pointer}.sq-ms input{margin-top:4px;accent-color:#16a34a}
-.sq-ms small{color:var(--muted,#5a6878);font-weight:400}
+.sq-ms .sq-opp{display:block;color:#b45309}html[data-theme="dark"] .sq-ms .sq-opp{color:#fbbf24}.sq-ms small{color:var(--muted,#5a6878);font-weight:400}
 .sq-mine{margin-left:34px;padding:8px 12px;border-radius:10px;background:var(--surface,#f7f8fa);border:1px solid var(--line,#dfe3ea)}
 .sq-mine small{display:block;color:var(--muted,#5a6878);font:600 12px var(--font-ui,system-ui);margin-bottom:2px}
 .sq-left{color:var(--muted,#5a6878);font-size:13.5px;margin:4px 0 0}

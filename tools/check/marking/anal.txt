@@ -1,0 +1,19 @@
+# anal-bleach.4
+11 it makes chlorine gas which is poisonous
+10 chlorine is given off
+11 ClO- + Cl- + 2H+ → Cl2 + H2O
+11 the acid reacts with the hypochlorite and releases toxic chlorine
+00 it makes the bleach weaker so it doesn't clean as well
+00 it neutralises the acid and makes salt
+# anal-caffeine.3
+11 HPLC separates them first. Measured directly they'd both absorb so you'd get too high a value
+10 they come out at different retention times
+01 the preservative would add to the absorbance and give a value that's too high
+00 HPLC is faster and cheaper
+00 caffeine doesn't absorb at 273 nm
+# anal-hydrate.3
+11 you keep heating and weighing until the mass stays the same, so you know all the water has been driven off
+10 heat it, let it cool and weigh it, repeating until two readings are the same
+01 to make sure there's no water left in it
+00 heat it at the same temperature all the time
+00 so that the salt melts

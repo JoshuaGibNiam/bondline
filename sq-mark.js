@@ -183,6 +183,18 @@ function reversed(model,ans){for(const[a,b]of OPP)for(const[x,y]of[[a,b],[b,a]])
     const good=sayings(x,ans);if(good.some(z=>[...z].some(n=>N.has(n))))continue;if(sayings(y,ans).some(z=>[...z].some(n=>N.has(n))))return true}
   return false}
 
+// "stronger London forces" against "so weaker London forces". Which substance is meant matters here ("HCl has weaker forces" may be right),
+// so this only counts when the clause names nothing: it is just the noun, the comparison and plain linking words.
+const MORE=/^(stronger|greater|larger|higher|bigger|more|increases?|increased|increasing)$/,LESS=/^(weaker|smaller|lower|less|fewer|decreases?|decreased|decreasing)$/;
+const THING=/^(london|forces?|attractions?|attracted|held|intermolecular|electrostatic|shielding|shielded|repulsion|repel|nuclear|charge|density|bonds?|bonding|polarised|distorted)$/,
+  LINK=/^(so|the|there|are|is|was|be|will|would|it|its|they|them|their|has|have|having|with|means?|meaning|makes?|making|gets?|becomes?|and|this|that|therefore|hence|of|in|to|by|as|also|which|between|more|much|a|an|molecules?|electrons?|outer|nucleus|down|group|across|period|amount|strength|causing|gives?|giving|results?|resulting|electron)$/;
+function weigh(re,t){const out=new Set();for(const c of t.split(/[,.;:()]|\b(?:so|because|but|since|whereas|while|although|than|therefore|hence)\b/)){const w=c.trim().split(/\s+/);if(w.some(x=>re.test(x)))for(const x of w)if(THING.test(x))out.add(stem(x))}return out}
+function weakened(model,ans){for(const[a,b]of[[MORE,LESS],[LESS,MORE]]){const N=weigh(a,model);for(const n of weigh(b,model))N.delete(n);if(!N.size)continue;
+    const good=weigh(a,ans);if([...good].some(n=>N.has(n)))continue;
+    for(const c of ans.split(/[,.;:()]|\b(?:so|because|but|since|whereas|while|although|therefore|hence)\b/)){const w=c.trim().split(/\s+/).filter(Boolean);
+      if(w.some(x=>b.test(x))&&!w.some(x=>/^(not|no|than)$/.test(x))&&w.some(x=>THING.test(x)&&N.has(stem(x)))&&w.every(x=>b.test(x)||THING.test(x)||LINK.test(x)))return true}}
+  return false}
+
 // "The covalent bonds get stronger" is not a point about London forces: the kind of bond named has to be one the mark scheme (or question) is about.
 const KIND={covalent:[/\bcovalent bonds?/,/covalent|[a-z]\d*[ =≡][a-z]+ (bond|link)|c c\b|c h\b|c=c/],ionic:[/\bionic (bonds?|attractions?|forces?)/,/ionic|\bions?\b|lattice|\d[+-]/],metallic:[/\bmetallic (bonds?|attractions?)/,/metal|sea of|delocalised electrons|cations/],
   hydrogen:[/(?<!no )\bhydrogen bonds?/,/hydrogen bond|h bond/],london:[/\b(london|dispersion|van der waals)( \w+)?/,/london|dispersion|van der waals|intermolecular|dipole/]};
@@ -216,6 +228,6 @@ function mark(ms,answer,context){if(!String(answer||'').trim())return ms.map(()=
   // Copying the question out earns nothing.
   if(context){const q=tidy(context).replace(/[.?!]+(?=\s|$)/g,' ').replace(/\s+/g,' ');t=sentences(t).filter(x=>x.split(' ').length<6||!q.includes(x)).join('. ')}
   const all=tidy((context||'')+' '+ms.map(m=>Array.isArray(m)?m[0]:m).join(' '));
-  return ms.map(m=>{const r=Array.isArray(m)&&m[1];if(!r)return 0;try{const v=point(r,t);return v>0&&(reversed(tidy(m[0]),t)||wrongBond(tidy(m[0]),all,t))?-1:v}catch(e){return 0}})}
+  return ms.map(m=>{const r=Array.isArray(m)&&m[1];if(!r)return 0;try{const v=point(r,t);return v>0&&(reversed(tidy(m[0]),t)||weakened(tidy(m[0]),t)||wrongBond(tidy(m[0]),all,t))?-1:v}catch(e){return 0}})}
 root.BLMark={mark,point,tidy,prepare,compile};
 })(typeof window!=='undefined'?window:globalThis);

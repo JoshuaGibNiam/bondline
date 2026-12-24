@@ -15,6 +15,7 @@ jobs:
         with: { node-version: 22 }
       - run: node tools/check/static.mjs
       - run: node tools/webhook-test.mjs
+      - run: node tools/check/marking.mjs
   browser:
     runs-on: ubuntu-latest
     timeout-minutes: 15

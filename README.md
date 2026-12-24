@@ -24,6 +24,17 @@ To check the rules, use the **Rules Playground** button on the Rules page:
 - Signed in as any user, a `get` of `/users/<that user's id>/notes/test` is **allowed**, and of `/users/someone-else/notes/test` is **denied**.
 - A `create` of `/notebooks/abc` is **allowed** when the data has `owner` and `memberIds` set to your own id, and **denied** when `owner` is someone else.
 
+## Marking written answers (`sq-mark.js`)
+
+Written parts of the structured questions are marked in the browser by fixed rules, with no AI and no network. Each marking point is `['what the examiner looks for', 'rule']`. Service worker version is `bondline-v54-3`. No Firebase, Netlify or Stripe steps.
+
+- **What it reads:** synonyms and exam shorthand, small typos, H2O and H₂O, "not" and "no", which of two things is said to be bigger or stronger, and equations in any multiple.
+- **What it rejects:** answers that say the opposite of the point, contradict themselves, name the wrong kind of bond, or copy the question.
+- **Writing a rule:** the rule language is explained at the top of `sq-mark.js`. Every marking point needs one. Watch out: ` + ` joins everything between two ` OR `s or ` & `s, so `a|b + c` means "(a or b) and c".
+- **Checking:** `node tools/check/marking.mjs -v` scores the sample answers in `tools/check/marking/` and runs on GitHub. When you add or change a written question, add a few sample answers, wrong ones included.
+- **Accuracy:** seven rounds of answers were scored before any fix was made for them: 4,614 of 4,830 marking points agreed (95.5%; rounds ranged from 93.0% to 96.7%), against about 88% for the old key words. The total mark for a part was the same about 91% of the time. The sample answers and their marks were written with AI, not taken from real students, so check it against real answers when you can.
+- **Limits:** it can be fooled by unusual wording and by a wrong reason that uses the right words. Students can change any tick. The older `xp` questions and full papers are still marked by the student.
+
 ## New in version 1.53: pick up where you left off
 
 - **Lesson links:** the welcome screen no longer covers links that open a course, drill or tool (`wireWelcome`), and `?app` links keep their course (`v16DeepLinks`).
