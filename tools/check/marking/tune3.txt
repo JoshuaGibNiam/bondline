@@ -399,3 +399,7 @@
 11 ligand substitution. it's reversible so adding water pushes the equilibrium back
 10 ligand exchange
 00 redox; the water oxidises it
+# halo-sn.2
+11 The C–Br bond breaks to give a carbocation. Then OH⁻ attacks the carbocation in a fast step.
+11 In the slow step the C-Br bond breaks and leaves a carbocation, then hydroxide attacks the carbocation
+01 OH- attacks the carbocation in a fast step

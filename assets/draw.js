@@ -3,7 +3,7 @@
    inkmol.js reads the molecule and inktext.js the words, all in the browser. Tap anything on the pad to correct it. */
 (function () {
   'use strict';
-  var NS = 'http://www.w3.org/2000/svg', V = '155';
+  var NS = 'http://www.w3.org/2000/svg', V = '1554';
   function el(t, c, h) { var e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; }
   function esc(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function s(t, a) { var e = document.createElementNS(NS, t); for (var k in a) e.setAttribute(k, a[k]); return e; }
@@ -20,7 +20,7 @@
   function mount(host, opt) {
     opt = opt || {}; css(); var P = { base: empty(), st: [] }, hist = [], redo = [], d = empty(), info = null, L = 0, cur = null, out = null, tm = 0, down = null, pid = uid(), mode = 'pen', ink = true, memo = {}, stylus = 0, dirty = false;
     var root = el('div', 'dw'), left = el('div'), pad = el('div', 'dw-pad'), svg = s('svg', { role: 'img', 'aria-label': 'Drawing pad' }), gI = s('g', { fill: 'none', stroke: '#121a24', 'stroke-width': 2.4, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }), gD = s('g', {}); svg.appendChild(gI); svg.appendChild(gD); pad.appendChild(svg);
-    var hint = el('div', 'dw-hint', '<b>Draw here</b>Bonds, letters, curly arrows, dots, charges and short notes all become digital.'); pad.appendChild(hint); left.appendChild(pad); var bar = el('div', 'dw-bar'); left.appendChild(bar); var right = el('div', 'dw-out'); right.setAttribute('aria-live', 'polite'); root.appendChild(left); root.appendChild(right); host.appendChild(root);
+    var hint = el('div', 'dw-hint', '<b>Draw here</b>Bonds, letters, curly arrows, dots, charges and short notes all become digital. This is a beta, so check the result.'); pad.appendChild(hint); left.appendChild(pad); var bar = el('div', 'dw-bar'); left.appendChild(bar); var right = el('div', 'dw-out'); right.setAttribute('aria-live', 'polite'); root.appendChild(left); root.appendChild(right); host.appendChild(root);
     function b(t, f, title) { var n = el('button', '', t); n.type = 'button'; if (title) n.title = title; n.onclick = function () { pop(); f(); }; bar.appendChild(n); return n; }
     function keep() { hist.push({ base: P.base, st: P.st }); if (hist.length > 200) hist.shift(); redo = []; }
     function go2(h) { P = h; pid = uid(); paint(); calc(); }
@@ -57,7 +57,7 @@
       if (one) { right.appendChild(el('h2', '', Q.length > 1 ? Q.length + ' species' : esc(one.common || one.name || 'Your structure'))); if (Q.length === 1 && one.common && one.name && one.name !== one.common) right.appendChild(el('p', 'm', esc(one.name))); } else if (!out) right.appendChild(el('h2', '', 'Your drawing'));
       var t = el('div', 'tidy'); if (Q.length === 1 && !more) t.innerHTML = one.svg || ''; else try { t.innerHTML = window.BondlineChem.svg(settled()); } catch (e) {} right.appendChild(t);
       Q.slice(0, 6).forEach(function (q) { right.appendChild(el('p', '', (Q.length > 1 ? esc(q.common || q.name || '') + ' ' : '') + '<b>' + esc(q.formula).replace(/\d+/g, function (x) { return x.replace(/\d/g, function (c) { return '₀₁₂₃₄₅₆₇₈₉'[+c]; }); }) + (q.charge ? '<sup>' + (Math.abs(q.charge) > 1 ? Math.abs(q.charge) : '') + (q.charge > 0 ? '+' : '−') + '</sup>' : '') + '</b> · ' + q.mass.toFixed(2) + ' g mol⁻¹')); });
-      iss.slice(0, 3).forEach(function (m) { right.appendChild(el('p', 'w', esc(m))); }); right.appendChild(el('p', 'm', (info && info.unsure.length ? 'One letter was hard to read. Tap it on the pad to check it.' : 'Something wrong? Tap it on the pad to change it.') + (full() ? '' : ' Pro looks at messy drawings more closely. <a href="/pricing/#compare">See what Pro adds</a>.')));
+      iss.slice(0, 3).forEach(function (m) { right.appendChild(el('p', 'w', esc(m))); }); right.appendChild(el('p', 'm', '<span class="dw-beta">Beta</span> The reader can get drawings wrong, so check the result. ' + (info && info.unsure.length ? 'One letter was hard to read. Tap it on the pad to check it.' : 'Something wrong? Tap it on the pad to change it.') + (full() ? '' : ' Pro looks at messy drawings more closely. <a href="/pricing/#compare">See what Pro adds</a>.')));
       var a = el('div', 'dw-act'), smi = Q.map(function (q) { return q.smiles; }).filter(Boolean).join('.'); (opt.use || []).forEach(function (u, i) { var mol = u[2] === 'mol', n = el('button', i ? '' : 'pri', esc(u[0])); n.type = 'button'; n.disabled = mol ? !!iss.length || !smi : false; n.onclick = function () { if (dirty) calc(); u[1]({ smiles: smi, name: one && Q.length === 1 ? one.common || one.name : '', scheme: settled(), parts: Q }); }; a.appendChild(n); });
       if (smi) { var c = el('button', '', 'Copy as SMILES'); c.type = 'button'; c.onclick = function () { navigator.clipboard && navigator.clipboard.writeText(smi).then(function () { c.textContent = 'Copied'; setTimeout(function () { c.textContent = 'Copy as SMILES'; }, 1500); }); }; a.appendChild(c); } var g = el('button', '', 'Save as an image'); g.type = 'button'; g.onclick = function () { save(window.BondlineChem.svg(settled()), (one && Q.length === 1 && (one.common || one.name)) || 'drawing'); }; a.appendChild(g); right.appendChild(a);
     }

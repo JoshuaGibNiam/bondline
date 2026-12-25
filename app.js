@@ -14247,7 +14247,7 @@ CHANGELOG.unshift({v:'51',n:'1.51',d:'23 December 2026',t:'Sit the practical exa
 
 /* ---------- v1.52: the pen. Draw by hand straight on a drawing; it becomes an ordinary, editable structure ---------- */
 {
-  const PV='155',need=(src,ok)=>ok()?Promise.resolve():new Promise((y,n)=>{const e=document.createElement('script');e.src=src+'?v='+PV;e.onload=y;e.onerror=n;document.head.appendChild(e)});
+  const PV='1554',need=(src,ok)=>ok()?Promise.resolve():new Promise((y,n)=>{const e=document.createElement('script');e.src=src+'?v='+PV;e.onload=y;e.onerror=n;document.head.appendChild(e)});
   let PL=null;const penLoad=()=>PL||(PL=need('assets/sketch2mol.js',()=>window.BLSketch).then(()=>need('assets/ink.js',()=>window.BLInk)).then(()=>{const again=()=>{for(const ed of App.editors.concat(MP.ed||[]))if(ed&&ed.pen)penGo(ed,60)};need('assets/inkmol.js',()=>window.BLInkMol).then(()=>BLInkMol.load('assets/')).then(again).catch(()=>{});need('assets/inktext.js',()=>window.BLInkText).then(()=>BLInkText.load('assets/')).then(again).catch(()=>{})}).catch(e=>{PL=null;throw e}));
   const isPen=t=>t==='pen'||t==='mark',isMP=ed=>MP.ed===ed;
   const inkPath=p=>{let d='M'+f(p[0][0])+' '+f(p[0][1]);if(p.length<2)return d+'l.1 0';for(let i=1;i<p.length-1;i++)d+='Q'+f(p[i][0])+' '+f(p[i][1])+' '+f((p[i][0]+p[i+1][0])/2)+' '+f((p[i][1]+p[i+1][1])/2);return d+'L'+f(p[p.length-1][0])+' '+f(p[p.length-1][1])};
@@ -14271,7 +14271,7 @@ CHANGELOG.unshift({v:'51',n:'1.51',d:'23 December 2026',t:'Sit the practical exa
     ed.undoS.length=Math.min(ed.undoS.length,P.un);ed.undoS.push(P.before);if(ed.undoS.length>100)ed.undoS.shift();ed.redoS=[];ed.changed();try{act22feat('pen:used')}catch(e){}}
   const finishAll=but=>{for(const ed of App.editors.concat(MP.ed||[]))if(ed&&ed.pen&&ed!==but)finish(ed)};
   window.BLPenDone=()=>finishAll();
-  function hint(ed){let h=ed.wrap.querySelector('.pen-hint');const on=App.tool==='pen'&&App.active===ed&&!ed.pen&&!bbox(ed.d)&&!isMP(ed);if(on&&!h){h=document.createElement('div');h.className='pen-hint';h.innerHTML='<b>Draw here</b><span>Bonds, letters, curly arrows, dots, charges and short notes all become digital.</span>';ed.wrap.appendChild(h)}if(h)h.hidden=!on}
+  function hint(ed){let h=ed.wrap.querySelector('.pen-hint');const on=App.tool==='pen'&&App.active===ed&&!ed.pen&&!bbox(ed.d)&&!isMP(ed);if(on&&!h){h=document.createElement('div');h.className='pen-hint';h.innerHTML='<b>Draw here</b><span>Bonds, letters, curly arrows, dots, charges and short notes all become digital. This is a beta, so check the result.</span>';ed.wrap.appendChild(h)}if(h)h.hidden=!on}
 
   // ----- drawing -----
   const _down=Editor.prototype.down,_move=Editor.prototype.move,_up=Editor.prototype.up,_undo=Editor.prototype.undo,_redo=Editor.prototype.redo,_erase=Editor.prototype.eraseAt;let stylus=0;
@@ -14367,9 +14367,10 @@ CHANGELOG.unshift({v:'53',n:'1.53',d:'23 December 2026',t:'Pick up where you lef
 BLSQ.full=proOpen;
 document.addEventListener('click',e=>{if(e.target.closest('[data-sqpro]'))openPro('marker')});
 {const _pr=proRender;proRender=function(){_pr();const B=$('#proBody');if(B&&proWhy==='marker'&&!proActive()&&PRO_CFG.enforce&&!B.querySelector('.pro-why'))B.insertAdjacentHTML('afterbegin','<p class="pro-why">The full written-answer examiner is part of Bondline Pro.</p>')}}
-PRO_FEATS.splice(3,0,['The better examiner','Written answers are marked on what they mean, not just key words. It copes with your own wording and spelling slips, and notices when an answer says the opposite.'],
-  ['The better sketch reader','Reads messy hand-drawn molecules in many ways and keeps the one that makes sense. The free reader reads your drawing once.']);
+PRO_FEATS.splice(3,0,['The better examiner (beta)','Written answers are marked on what they mean, not just key words. It copes with your own wording and spelling slips, and notices when an answer says the opposite.'],
+  ['The better sketch reader (beta)','Reads messy hand-drawn molecules in many ways and keeps the one that makes sense. The free reader reads your drawing once.']);
 CHANGELOG.unshift({v:'55',n:'1.55',d:'24 December 2026',t:'Better marking, and better at messy drawing',items:[
+  ['Both are in beta','The written-answer marker and the sketch reader still make mistakes. Check the ticks and the finished drawing, and change anything that’s wrong.'],
   ['Hand-drawn molecules read better','Everyone gets a new reader that copes much better with messy bonds and letters.'],
   ['A second look at messy sketches (Pro)','Pro compares many ways of reading your drawing and picks the one that makes chemical sense.'],
   ['A new examiner for written answers (Pro)','It understands your own wording and spelling slips, and tells you when an answer says the opposite of the mark scheme. Key-word marking stays free, and you can still change any tick.']]});

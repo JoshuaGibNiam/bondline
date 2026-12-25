@@ -31,3 +31,4 @@
 .dw-pop label{display:block;width:100%;font-size:13px}
 .dw-pop input{display:block;width:100%;font:inherit;font-size:16px;margin-top:4px;padding:8px 10px;border:1px solid #b8c3d2;border-radius:4px}
 .dw-out .m b{color:#121a24}
+.dw-beta{display:inline-block;padding:1px 7px;border:1px solid currentColor;border-radius:99px;font-size:11.5px;font-weight:600;line-height:1.5}

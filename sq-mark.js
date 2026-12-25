@@ -179,7 +179,8 @@ function sayings(re,s){const out=[],r=new RegExp('(?<![a-z+-])(?<!non )(?:'+re+'
     const k=/(\S+\s+)?(\S+)\s+(?:is|are|be|becomes?|was|were|being|has a|have a|(?:shift|mov|go)\w* to the)(?:\s+(?:so|really|quite|slightly|partially|extra|extremely|very|strongly|highly|more|especially|well|a bit))*$/.exec(b);if(k&&!(/ to the$/.test(k[0])&&!/right|left|forward|back|reverse/.test(re)))for(const w of[k[1],k[2]]){const v=(w||'').trim();if((v.length>2||ATOM.test(v))&&!DULL.test(v))set.add(stem(v).slice(0,6))}
     out.push(set)}
   return out}
-function reversed(model,ans){for(const[a,b]of OPP)for(const[x,y]of[[a,b],[b,a]]){const M=sayings(x,model);if(!M.length)continue;const N=new Set(M.flatMap(z=>[...z]));for(const z of sayings(y,model))for(const n of z)N.delete(n);if(!N.size)continue;
+// others: the part's other marking points. If one of them says "fast step", an answer that does isn't contradicting this point's "slow step".
+function reversed(model,ans,others=[]){for(const[a,b]of OPP)for(const[x,y]of[[a,b],[b,a]]){const M=sayings(x,model);if(!M.length)continue;const N=new Set(M.flatMap(z=>[...z]));for(const z of sayings(y,model))for(const n of z)N.delete(n);for(const o of N.size?others:[])for(const z of sayings(y,o))for(const n of z)N.delete(n);if(!N.size)continue;
     const good=sayings(x,ans);if(good.some(z=>[...z].some(n=>N.has(n))))continue;if(sayings(y,ans).some(z=>[...z].some(n=>N.has(n))))return true}
   return false}
 
@@ -228,7 +229,8 @@ function mark(ms,answer,context){if(!String(answer||'').trim())return ms.map(()=
   // Copying the question out earns nothing.
   if(context){const q=tidy(context).replace(/[.?!]+(?=\s|$)/g,' ').replace(/\s+/g,' ');t=sentences(t).filter(x=>x.split(' ').length<6||!q.includes(x)).join('. ')}
   const all=tidy((context||'')+' '+ms.map(m=>Array.isArray(m)?m[0]:m).join(' '));
-  return ms.map(m=>{const r=Array.isArray(m)&&m[1];if(!r)return 0;try{const v=point(r,t);return v>0&&(reversed(tidy(m[0]),t)||weakened(tidy(m[0]),t)||wrongBond(tidy(m[0]),all,t))?-1:v}catch(e){return 0}})}
+  const T=ms.map(m=>tidy(Array.isArray(m)?m[0]:m));
+  return ms.map((m,i)=>{const r=Array.isArray(m)&&m[1];if(!r)return 0;try{const v=point(r,t);return v>0&&(reversed(T[i],t,T.filter((x,k)=>k!==i))||weakened(tidy(m[0]),t)||wrongBond(tidy(m[0]),all,t))?-1:v}catch(e){return 0}})}
 // The free marker looks for each point's key words (sq-kw.js). Equations, comparisons, "rises or falls" and points that need two
 // ideas in one sentence (BOTH) are too hard for key words, so they use the rule, as does a point without key words.
 const BOTH=/eqn\(|cmp\(|(^|\W)(up|down)\(| \+ /;

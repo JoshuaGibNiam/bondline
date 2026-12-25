@@ -26,7 +26,7 @@ To check the rules, use the **Rules Playground** button on the Rules page:
 
 ## New in version 1.55: free and Pro versions of the marker and the sketch reader
 
-Service worker version is `bondline-v55-3`. No Firebase, Netlify or Stripe steps. Both tools run on the device, with no AI service and no network.
+Service worker version is `bondline-v55-4`. Both tools are labelled beta in the app, on `/draw/` and on the pricing page. No Firebase, Netlify or Stripe steps. Both tools run on the device, with no AI service and no network.
 
 | | Free | Pro | Before 1.55 |
 |---|---|---|---|
