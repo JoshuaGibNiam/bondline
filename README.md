@@ -24,9 +24,18 @@ To check the rules, use the **Rules Playground** button on the Rules page:
 - Signed in as any user, a `get` of `/users/<that user's id>/notes/test` is **allowed**, and of `/users/someone-else/notes/test` is **denied**.
 - A `create` of `/notebooks/abc` is **allowed** when the data has `owner` and `memberIds` set to your own id, and **denied** when `owner` is someone else.
 
+## Fix to version 1.55 (`bondline-v55-5`): co-teacher codes, notebook links and Manage subscription
+
+**One Firebase step, needed for this fix to work:** Firebase console → Firestore Database → **Rules**, paste the whole new `firestore.rules`, press **Publish**. Do it as close as you can to putting the new files online. Between the two, co-teacher codes and notebook invite links can't be made or used. Everything else keeps working.
+
+- **Co-teacher codes** now live in `classes/{class}/private/teacher`, and **notebook invite links** in `notebooks/{notebook}/private/link`. Only the owner can read them. Someone joining writes the code or key in `joins/{their id}`, which only they can read, and the rules compare the two.
+- **Codes and links made before this stop working** once the rules are published. Owners see a short note and make a new one. People who already joined stay in.
+- **Manage subscription** (and Manage for supporters) shows for as long as Stripe hasn't ended the subscription, including after a failed payment. It uses `STRIPE_PORTAL_URL`; if that isn't set, it's a link to email us instead.
+- **Check:** `node tools/check/rules.mjs` tests who can do what with classes and notebooks. It reads the rules itself and isn't Google's engine, so the console still has the last word.
+
 ## New in version 1.55: free and Pro versions of the marker and the sketch reader
 
-Service worker version is `bondline-v55-4`. Both tools are labelled beta in the app, on `/draw/` and on the pricing page. No Firebase, Netlify or Stripe steps. Both tools run on the device, with no AI service and no network.
+Service worker version was `bondline-v55-4`. Both tools are labelled beta in the app, on `/draw/` and on the pricing page. No Firebase, Netlify or Stripe steps. Both tools run on the device, with no AI service and no network.
 
 | | Free | Pro | Before 1.55 |
 |---|---|---|---|

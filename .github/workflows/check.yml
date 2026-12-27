@@ -15,6 +15,7 @@ jobs:
         with: { node-version: 22 }
       - run: node tools/check/static.mjs
       - run: node tools/webhook-test.mjs
+      - run: node tools/check/rules.mjs
       - run: node tools/check/marking.mjs
       - run: node tools/check/sketch.mjs
   browser:
