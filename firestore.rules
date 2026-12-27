@@ -49,6 +49,21 @@ service cloud.firestore {
         allow create, update: if signedIn() && request.auth.uid == uid && isMember(nb) && validPresence(request.resource.data);
         allow delete: if signedIn() && (request.auth.uid == uid || get(/databases/$(database)/documents/notebooks/$(nb)).data.owner == request.auth.uid);
       }
+      // The notebook's one working invite link and its role. Only the owner can read it, never the other members.
+      match /private/{doc} {
+        allow read, delete: if signedIn() && nbData(nb).owner == request.auth.uid;
+        allow create, update: if signedIn() && doc == 'link' && nbData(nb).owner == request.auth.uid
+                              && request.resource.data.keys().hasOnly(['key', 'role', 'at'])
+                              && request.resource.data.key is string && request.resource.data.key.size() >= 20 && request.resource.data.key.size() <= 40
+                              && request.resource.data.role in ['editor', 'viewer']
+                              && request.resource.data.at is number;
+      }
+      // Someone joining with a link writes its key here first, where only they can see it. joinByLink() then checks it.
+      match /joins/{uid} {
+        allow get, delete: if isOwner(uid);
+        allow create, update: if isOwner(uid) && request.resource.data.keys().hasOnly(['key'])
+                              && request.resource.data.key == nbLink(nb).key;
+      }
     }
 
     // Invite links. Anyone signed in who has the (long, random) link can read that one invite.
@@ -57,7 +72,8 @@ service cloud.firestore {
       allow get: if signedIn() && key.size() >= 20;
       allow list: if false;
       allow create: if signedIn() && key.size() >= 20 && validInvite(request.resource.data)
-                    && get(/databases/$(database)/documents/notebooks/$(request.resource.data.nb)).data.owner == request.auth.uid;
+                    && get(/databases/$(database)/documents/notebooks/$(request.resource.data.nb)).data.owner == request.auth.uid
+                    && getAfter(/databases/$(database)/documents/notebooks/$(request.resource.data.nb)/private/link).data.key == key;
       allow update: if false;
       allow delete: if signedIn() && resource.data.by == request.auth.uid;
     }
@@ -83,6 +99,10 @@ service cloud.firestore {
       return get(/databases/$(database)/documents/notebooks/$(nb)).data;
     }
 
+    function nbLink(nb) {
+      return get(/databases/$(database)/documents/notebooks/$(nb)/private/link).data;
+    }
+
     function isMember(nb) {
       return signedIn() && request.auth.uid in nbData(nb).memberIds;
     }
@@ -91,6 +111,8 @@ service cloud.firestore {
       return isMember(nb) && nbData(nb).roles[request.auth.uid] in ['owner', 'editor'];
     }
 
+    // joinKey, linkKey and linkRole are left over from before the link moved to private/link. They no longer do
+    // anything: they can stay in an old notebook or be removed, but never be added or changed.
     function validNotebook(d) {
       return d.keys().hasOnly(['name', 'owner', 'roles', 'people', 'memberIds', 'inviteEmails', 'inviteEditors', 'at', 'joinKey', 'linkKey', 'linkRole'])
           && d.name is string && d.name.size() > 0 && d.name.size() <= 100
@@ -109,27 +131,29 @@ service cloud.firestore {
           && d.owner == request.auth.uid
           && d.memberIds == [request.auth.uid]
           && d.roles.keys().hasOnly([request.auth.uid])
-          && d.inviteEmails.size() == 0 && d.inviteEditors.size() == 0;
+          && d.inviteEmails.size() == 0 && d.inviteEditors.size() == 0
+          && !d.keys().hasAny(['joinKey', 'linkKey', 'linkRole']);
     }
 
     // The owner can change anything except who owns it.
     function ownerUpdate() {
+      let change = request.resource.data.diff(resource.data);
       return resource.data.owner == request.auth.uid
-          && request.resource.data.owner == resource.data.owner;
+          && request.resource.data.owner == resource.data.owner
+          && !change.addedKeys().hasAny(['joinKey', 'linkKey', 'linkRole'])
+          && !change.changedKeys().hasAny(['joinKey', 'linkKey', 'linkRole']);
     }
 
-    // Someone with a valid invite link adds only themselves, with the link's role.
+    // Someone with the working invite link (its key is in joins/{their id}) adds only themselves, with the link's role.
     function joinByLink(nb) {
       let d = request.resource.data;
       let o = resource.data;
       let me = request.auth.uid;
-      return ('joinKey' in d)
-          && !(me in o.memberIds)
-          && get(/databases/$(database)/documents/invites/$(d.joinKey)).data.nb == nb
-          && get(/databases/$(database)/documents/invites/$(d.joinKey)).data.on == true
-          && d.diff(o).affectedKeys().hasOnly(['roles', 'people', 'memberIds', 'joinKey'])
+      return !(me in o.memberIds)
+          && d.diff(o).affectedKeys().hasOnly(['roles', 'people', 'memberIds'])
+          && get(/databases/$(database)/documents/notebooks/$(nb)/joins/$(me)).data.key == nbLink(nb).key
           && d.roles.diff(o.roles).affectedKeys().hasOnly([me])
-          && d.roles[me] == get(/databases/$(database)/documents/invites/$(d.joinKey)).data.role
+          && d.roles[me] == nbLink(nb).role
           && d.people.diff(o.people).affectedKeys().hasOnly([me])
           && d.memberIds.toSet() == o.memberIds.toSet().union([me].toSet())
           && d.memberIds.size() == o.memberIds.size() + 1;
@@ -293,7 +317,7 @@ service cloud.firestore {
                                     || request.auth.uid in resource.data.teacherIds);
       allow create: if signedIn() && validNewClass(request.resource.data);
       allow update: if signedIn() && validClass(request.resource.data)
-                    && (classOwnerUpdate() || coTeacherUpdate() || classJoin() || classLeave() || teacherJoin() || teacherLeave());
+                    && (classOwnerUpdate() || coTeacherUpdate() || classJoin() || classLeave() || teacherJoin(cid) || teacherLeave());
       allow delete: if signedIn() && resource.data.owner == request.auth.uid;
 
       match /assignments/{aid} {
@@ -308,6 +332,20 @@ service cloud.firestore {
                               && request.resource.data.keys().hasOnly(['a', 'w', 'at'])
                               && request.resource.data.a is list && request.resource.data.a.size() <= 60
                               && request.resource.data.w is list && request.resource.data.w.size() <= 60;
+      }
+      // The class's one working co-teacher code. Only the owner can read it, never students or co-teachers.
+      match /private/{doc} {
+        allow read, delete: if isClassOwner(cid);
+        allow create, update: if doc == 'teacher' && isClassOwner(cid)
+                              && request.resource.data.keys().hasOnly(['code', 'at'])
+                              && request.resource.data.code is string && request.resource.data.code.size() == 8
+                              && request.resource.data.at is number;
+      }
+      // Someone joining as a co-teacher writes the code here first, where only they can see it. teacherJoin() then checks it.
+      match /joins/{uid} {
+        allow get, delete: if isOwner(uid);
+        allow create, update: if isOwner(uid) && request.resource.data.keys().hasOnly(['code'])
+                              && request.resource.data.code == teacherCode(cid);
       }
       // Each student's name and email: readable only by the teachers and that student.
       match /members/{uid} {
@@ -349,7 +387,7 @@ service cloud.firestore {
                     && classData(request.resource.data.cid).code == code;
       allow delete: if signedIn() && resource.data.by == request.auth.uid;
     }
-    // Co-teacher codes (version 27): the same idea, pointing at the class's tcode.
+    // Co-teacher codes (version 27): the same idea, for the code in classes/{cid}/private/teacher.
     match /teacherCodes/{code} {
       allow get: if signedIn() && code.size() == 8;
       allow list, update: if false;
@@ -358,12 +396,16 @@ service cloud.firestore {
                     && request.resource.data.by == request.auth.uid
                     && request.resource.data.cid is string
                     && classData(request.resource.data.cid).owner == request.auth.uid
-                    && classData(request.resource.data.cid).get('tcode', '') == code;
+                    && getAfter(/databases/$(database)/documents/classes/$(request.resource.data.cid)/private/teacher).data.code == code;
       allow delete: if signedIn() && resource.data.by == request.auth.uid;
     }
 
     function classData(cid) {
       return get(/databases/$(database)/documents/classes/$(cid)).data;
+    }
+
+    function teacherCode(cid) {
+      return get(/databases/$(database)/documents/classes/$(cid)/private/teacher).data.code;
     }
 
     function isClassOwner(cid) {
@@ -379,6 +421,8 @@ service cloud.firestore {
       return signedIn() && request.auth.uid in classData(cid).memberIds;
     }
 
+    // tcode is left over from before the co-teacher code moved to private/teacher. It no longer does anything:
+    // it can stay in an old class or be removed, but never be added or changed.
     function validClass(d) {
       return d.keys().hasOnly(['name', 'owner', 'ownerName', 'code', 'memberIds', 'at', 'lastJoin', 'teacherIds', 'teacherNames', 'tcode', 'nbs'])
           && d.name is string && d.name.size() > 0 && d.name.size() <= 100
@@ -400,17 +444,17 @@ service cloud.firestore {
           && d.owner == request.auth.uid
           && d.memberIds.size() == 0
           && d.get('teacherIds', []).size() == 0
-          && !('lastJoin' in d);
+          && !('lastJoin' in d) && !('tcode' in d);
     }
 
-    // The lecturer can rename the class, remove students and co-teachers, make a co-teacher code and link
-    // notebooks, but can't add anyone directly or change the class code.
+    // The lecturer can rename the class, remove students and co-teachers and link notebooks, but can't add anyone directly or change the class code.
     function classOwnerUpdate() {
       let d = request.resource.data;
       let o = resource.data;
       return o.owner == request.auth.uid
           && d.owner == o.owner && d.code == o.code
           && d.diff(o).affectedKeys().hasOnly(['name', 'ownerName', 'memberIds', 'teacherIds', 'teacherNames', 'tcode', 'nbs'])
+          && (!('tcode' in d) || d.tcode == o.get('tcode', ''))
           && o.memberIds.toSet().hasAll(d.memberIds)
           && o.get('teacherIds', []).toSet().hasAll(d.get('teacherIds', []));
     }
@@ -446,16 +490,15 @@ service cloud.firestore {
           && d.memberIds.toSet() == o.memberIds.toSet().difference([me].toSet());
     }
 
-    // A co-teacher adds only themselves, proving they know the teacher code: "T<tcode>:<their id>".
-    function teacherJoin() {
+    // A co-teacher adds only themselves, proving they know the working code with joins/{their id}.
+    function teacherJoin(cid) {
       let d = request.resource.data;
       let o = resource.data;
       let me = request.auth.uid;
       let t = o.get('teacherIds', []);
-      return ('tcode' in o)
-          && !(me in t) && me != o.owner && !(me in o.memberIds)
-          && d.lastJoin == 'T' + o.tcode + ':' + me
-          && d.diff(o).affectedKeys().hasOnly(['teacherIds', 'teacherNames', 'lastJoin'])
+      return !(me in t) && me != o.owner && !(me in o.memberIds)
+          && d.diff(o).affectedKeys().hasOnly(['teacherIds', 'teacherNames'])
+          && get(/databases/$(database)/documents/classes/$(cid)/joins/$(me)).data.code == teacherCode(cid)
           && d.teacherIds.toSet() == t.toSet().union([me].toSet())
           && d.teacherIds.size() == t.size() + 1
           && d.teacherNames.diff(o.get('teacherNames', {})).affectedKeys().hasOnly([me])

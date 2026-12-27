@@ -5635,7 +5635,7 @@ function wirePredictor(){
 }
 
 /* ---------- shared notebooks: collaborators, invites, live per-block sync ---------- */
-const SH={nbs:new Map(),subs:new Map(),state:new Map(),last:new Map(),pres:new Map(),invites:[],root:null,inv:null,started:false,busy:{},again:{},presNb:null,dlg:null};
+const SH={nbs:new Map(),links:new Map(),subs:new Map(),state:new Map(),last:new Map(),pres:new Map(),invites:[],root:null,inv:null,started:false,busy:{},again:{},presNb:null,dlg:null};
 const NB_ROLE={owner:'Owner',editor:'Can edit',viewer:'Can view and comment'};
 const FV=()=>firebase.firestore.FieldValue;
 const shUid=()=>FB.user&&FB.user.uid;
@@ -5779,10 +5779,14 @@ async function shCheckJoin(){const key=shPendingJoin();if(!key)return;
   if(!(Store.mode==='cloud'&&FB.user)){nbDialog(`<h2 id="nbTitle">Join a shared notebook</h2><p>Someone has invited you to a shared notebook in Bondline. Sign in (or create a free account) to join it.</p><div class="np-row"><span class="np-sp"></span><button class="btn" data-nb="close">Not now</button><button class="btn primary" data-nb="signin">Sign in</button></div>`);return}
   let inv=null;try{const d=await FB.db.collection('invites').doc(key).get();inv=d.exists?d.data():null}catch(e){}
   try{localStorage.removeItem('bondline.pendingJoin')}catch(e){}
-  if(!inv||!inv.on){nbDialog(`<h2 id="nbTitle">This invite link doesn't work</h2><p>The link may have been turned off by the notebook's owner. Ask them for a new one.</p><div class="np-row"><span class="np-sp"></span><button class="btn primary" data-nb="close">OK</button></div>`);return}
+  if(!inv||!inv.on){shDeadLink();return}
   if(SH.nbs.has(inv.nb)){closeNotebook();shShowNb(inv.nb);toast(`You're already in “${inv.name}”`);return}
   nbDialog(`<h2 id="nbTitle">Join “${esc(inv.name)}”?</h2><p><b>${esc(inv.from||'Someone')}</b> invited you to this shared notebook. You'll be able to <b>${inv.role==='editor'?'view and edit':'view and comment on'}</b> its notes, and the other members will see your name.</p><div class="np-row"><span class="np-sp"></span><button class="btn" data-nb="close">Not now</button><button class="btn primary" data-nbjoinkey="${esc(key)}" data-nbid="${esc(inv.nb)}" data-role="${inv.role==='editor'?'editor':'viewer'}">Join notebook</button></div>`)}
-async function shJoinLink(key,nb,role){const me=shUid(),F=FV();try{await shRef(nb).update({['roles.'+me]:role,['people.'+me]:shMe(),memberIds:F.arrayUnion(me),joinKey:key});closeNotebook();toast('Joined the shared notebook');setTimeout(()=>shShowNb(nb),800)}catch(e){shErr(e)}}
+// The key goes in joins/{my id}, where only I can read it. The other members must never see it: it works for anyone who has it.
+async function shJoinLink(key,nb,role){const me=shUid(),F=FV(),pr=shRef(nb).collection('joins').doc(me);
+  try{await pr.set({key});await shRef(nb).update({['roles.'+me]:role,['people.'+me]:shMe(),memberIds:F.arrayUnion(me)});pr.delete().catch(()=>{});closeNotebook();toast('Joined the shared notebook');setTimeout(()=>shShowNb(nb),800)}
+  catch(e){if(e&&e.code==='permission-denied'){console.warn('join',e);shDeadLink()}else shErr(e)}}
+function shDeadLink(){nbDialog(`<h2 id="nbTitle">This invite link doesn't work</h2><p>The link may have been turned off by the notebook's owner. Ask them for a new one.</p><div class="np-row"><span class="np-sp"></span><button class="btn primary" data-nb="close">OK</button></div>`)}
 async function shJoinEmail(nb){const me=shUid(),F=FV(),inv=SH.invites.find(x=>x.id===nb),em=shMe().e;if(!inv)return;const role=(inv.inviteEditors||[]).includes(em)?'editor':'viewer';
   try{await shRef(nb).update({['roles.'+me]:role,['people.'+me]:shMe(),memberIds:F.arrayUnion(me),inviteEmails:F.arrayRemove(em),inviteEditors:F.arrayRemove(em)});SH.invites=SH.invites.filter(x=>x.id!==nb);toast(`Joined “${inv.name}”`);setTimeout(()=>shShowNb(nb),800)}catch(e){shErr(e)}}
 async function shDecline(nb){const F=FV(),em=shMe().e;try{await shRef(nb).update({inviteEmails:F.arrayRemove(em),inviteEditors:F.arrayRemove(em)});SH.invites=SH.invites.filter(x=>x.id!==nb);renderFolders();toast('Invitation declined')}catch(e){shErr(e)}}
@@ -5794,8 +5798,22 @@ function shNeedSignIn(){if(!FB.cfg){toast('Shared notebooks need the installed B
 function newNotebook(){if(shNeedSignIn())return;SH.dlg={mode:'new'};nbDialog(`<h2 id="nbTitle">New shared notebook</h2><p class="hm-muted">A shared notebook is a folder you share with classmates or colleagues. Everyone in it sees the same notes, and changes appear live.</p><label class="nb-f">Name<input id="nbName" maxlength="100" placeholder="e.g. Organic chemistry study group"></label><div class="np-row"><span class="np-sp"></span><button class="btn" data-nb="close">Cancel</button><button class="btn primary" data-nb="create">Create</button></div>`)}
 async function shCreate(){const name=($('#nbName').value||'').trim().slice(0,100);if(!name){$('#nbName').focus();return}const me=shUid(),id=shKey(20);
   try{await shRef(id).set({name,owner:me,roles:{[me]:'owner'},people:{[me]:shMe()},memberIds:[me],inviteEmails:[],inviteEditors:[],at:Date.now()});SH.nbs.set(id,{id,name,owner:me,roles:{[me]:'owner'},people:{[me]:shMe()},memberIds:[me],inviteEmails:[],inviteEditors:[]});shListen(id);shShowNb(id);openNotebook(id);toast(`Created “${name}”. Invite people below.`)}catch(e){shErr(e)}}
-function openNotebook(nb){if(!SH.nbs.has(nb))return;SH.dlg={mode:'manage',nb};renderNotebook();$('#nbScrim').hidden=false}
+function openNotebook(nb){if(!SH.nbs.has(nb))return;SH.dlg={mode:'manage',nb};SH.links.delete(nb);if(shIsOwner(nb))shLoadLink(nb);renderNotebook();$('#nbScrim').hidden=false}
 function shLink(key){return location.origin+location.pathname.replace(/index\.html$/,'')+'#join='+key}
+// The invite link lives in private/link, which only the owner can read. SH.links holds {key,role}, null (no link) or {err}.
+const shLinkRef=nb=>shRef(nb).collection('private').doc('link');
+async function shLoadLink(nb){let v;try{const d=await shLinkRef(nb).get();v=d.exists?d.data():null}catch(e){console.warn('link',e);v={err:true}}
+  SH.links.set(nb,v);if(SH.dlg&&SH.dlg.mode==='manage'&&SH.dlg.nb===nb){const em=$('#nbEmail'),t=em&&em.value,f=em&&document.activeElement===em;renderNotebook();if(t){const e2=$('#nbEmail');if(e2){e2.value=t;if(f)e2.focus()}}}}
+async function shNewLink(nb,role){const d=SH.nbs.get(nb),key=shKey(28),F=FV(),old=(SH.links.get(nb)||{}).key||d.linkKey,b=FB.db.batch();
+  b.set(shLinkRef(nb),{key,role,at:Date.now()});b.set(FB.db.collection('invites').doc(key),{nb,role,by:shUid(),name:String(d.name).slice(0,100),from:shMe().n,on:true,at:Date.now()});
+  if(d.linkKey||d.linkRole||d.joinKey)b.update(shRef(nb),{linkKey:F.delete(),linkRole:F.delete(),joinKey:F.delete()});
+  await b.commit();SH.links.set(nb,{key,role});if(old)FB.db.collection('invites').doc(old).delete().catch(()=>{});renderNotebook()}
+async function shLinkOff(nb){const key=(SH.links.get(nb)||{}).key;await shLinkRef(nb).delete();SH.links.set(nb,null);if(key)await FB.db.collection('invites').doc(key).delete().catch(()=>{});renderNotebook()}
+function shLinkHTML(d,L){
+  if(L===undefined)return`<p class="hm-muted">Checking for a link…</p>`;
+  if(L&&L.err)return`<p class="hm-muted">Couldn’t load the invite link. Check your connection, then close this and open it again.</p>`;
+  if(L)return`<p class="hm-muted">Anyone signed in who opens this link can join as <b>${L.role==='viewer'?'a viewer':'an editor'}</b>.</p><div class="sh-link"><input readonly value="${esc(shLink(L.key))}" aria-label="Invite link"><button class="btn small" data-nb="copy">Copy</button></div><button class="linkbtn danger" data-nb="linkoff">Turn off this link</button>`;
+  return`${d.linkKey?`<p class="nb-note">This notebook’s earlier link has been turned off to keep the notebook safer. Make a new one if you still need it.</p>`:''}<p class="hm-muted">Make a link you can send in a group chat. Anyone signed in who opens it can join.</p><div class="nb-inv-row"><select id="nbLinkRole" aria-label="Role for people who join with the link"><option value="editor">People who join can edit</option><option value="viewer">People who join can only view</option></select><button class="btn" data-nb="link">Create link</button></div>`}
 function renderNotebook(){const D=SH.dlg;if(!D||D.mode!=='manage')return;const d=SH.nbs.get(D.nb);if(!d){closeNotebook();return}const own=shIsOwner(D.nb),me=shUid(),people=d.people||{},roles=d.roles||{};
   const ppl=(d.memberIds||[]).map(u=>({u,p:people[u]||{n:'Member',e:''},r:roles[u]||'viewer'})).sort((a,b)=>(a.r==='owner'?-1:b.r==='owner'?1:0)||String(a.p.n).localeCompare(String(b.p.n)));
   const inv=(d.inviteEmails||[]).map(e=>({e,r:(d.inviteEditors||[]).includes(e)?'editor':'viewer'}));
@@ -5803,7 +5821,7 @@ function renderNotebook(){const D=SH.dlg;if(!D||D.mode!=='manage')return;const d
   $('#nbBody').innerHTML=`<div class="nb-head">${own?`<input class="nb-title-in" id="nbRename" value="${esc(d.name)}" maxlength="100" aria-label="Notebook name">`:`<h2 id="nbTitle">${esc(d.name)}</h2>`}<span class="sh-role">${esc(NB_ROLE[roles[me]]||'')}</span></div>
    <section class="nb-sec"><h3>People (${ppl.length})</h3><div class="nb-ppl">${ppl.map(x=>`<div class="nb-p"><span class="acct-av sm" aria-hidden="true">${esc((String(x.p.n).trim()[0]||'?').toUpperCase())}</span><span class="nb-who"><b>${esc(x.p.n)}${x.u===me?' (you)':''}</b><small>${esc(x.p.e||'')}</small></span>${own&&x.r!=='owner'?`<select data-nbrole="${esc(x.u)}" aria-label="Role for ${esc(x.p.n)}"><option value="editor"${x.r==='editor'?' selected':''}>Can edit</option><option value="viewer"${x.r==='viewer'?' selected':''}>Can view</option></select><button class="linkbtn danger" data-nbkick="${esc(x.u)}">Remove</button>`:`<span class="nb-r">${esc(NB_ROLE[x.r]||'')}</span>`}</div>`).join('')}</div></section>
    ${own?`<section class="nb-sec"><h3>Invite by email</h3><p class="hm-muted">They'll see the invitation in their sidebar after signing in to Bondline with this email. Bondline doesn't send an email, so let them know.</p><div class="nb-inv-row"><input id="nbEmail" type="email" placeholder="name@example.com" aria-label="Email address"><select id="nbEmailRole" aria-label="Role"><option value="editor">Can edit</option><option value="viewer">Can view</option></select><button class="btn primary" data-nb="invite">Invite</button></div>${inv.length?`<div class="nb-pending">${inv.map(x=>`<div class="nb-p"><span class="nb-who"><b>${esc(x.e)}</b><small>Invited · ${x.r==='editor'?'can edit':'can view'}</small></span><button class="linkbtn danger" data-nbuninvite="${esc(x.e)}">Cancel</button></div>`).join('')}</div>`:''}</section>
-   <section class="nb-sec"><h3>Invite link</h3>${d.linkKey?`<p class="hm-muted">Anyone signed in who opens this link can join as <b>${(d.linkRole||'editor')==='editor'?'an editor':'a viewer'}</b>.</p><div class="sh-link"><input readonly value="${esc(shLink(d.linkKey))}" aria-label="Invite link"><button class="btn small" data-nb="copy">Copy</button></div><button class="linkbtn danger" data-nb="linkoff">Turn off this link</button>`:`<p class="hm-muted">Make a link you can send in a group chat. Anyone signed in who opens it can join.</p><div class="nb-inv-row"><select id="nbLinkRole" aria-label="Role for people who join with the link"><option value="editor">People who join can edit</option><option value="viewer">People who join can only view</option></select><button class="btn" data-nb="link">Create link</button></div>`}</section>`:''}
+   <section class="nb-sec"><h3>Invite link</h3>${shLinkHTML(d,SH.links.get(D.nb))}</section>`:''}
    ${verifyNote}
    <div class="np-row nb-foot">${own?'<button class="linkbtn danger" data-nb="delete">Delete notebook</button>':'<button class="linkbtn danger" data-nb="leave">Leave notebook</button>'}<span class="np-sp"></span><button class="btn primary" data-nb="close">Done</button></div>`}
 async function nbAction(e){const t=e.target;const F=()=>FV();const D=SH.dlg||{},nb=D.nb,ref=nb?shRef(nb):null;
@@ -5815,13 +5833,12 @@ async function nbAction(e){const t=e.target;const F=()=>FV();const D=SH.dlg||{},
     if(k==='verify'){await FB.user.sendEmailVerification();toast('Verification email sent. Open the link in it, then sign in again.');return}
     if(k==='invite'){const em=($('#nbEmail').value||'').trim().toLowerCase(),role=$('#nbEmailRole').value;if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){toast('Type a valid email address');$('#nbEmail').focus();return}
       await ref.update({inviteEmails:F().arrayUnion(em),inviteEditors:role==='editor'?F().arrayUnion(em):F().arrayRemove(em)});toast(`Invited ${em}. Let them know to sign in to Bondline with that email.`);return}
-    if(k==='link'){const key=shKey(28),role=$('#nbLinkRole').value==='viewer'?'viewer':'editor',d=SH.nbs.get(nb);a.disabled=true;
-      await FB.db.collection('invites').doc(key).set({nb,role,by:shUid(),name:String(d.name).slice(0,100),from:shMe().n,on:true,at:Date.now()});await ref.update({linkKey:key,linkRole:role});return}
+    if(k==='link'){a.disabled=true;await shNewLink(nb,$('#nbLinkRole').value==='viewer'?'viewer':'editor');return}
     if(k==='copy'){const v=$('#nbBody .sh-link input').value;try{await navigator.clipboard.writeText(v);toast('Invite link copied')}catch(err){$('#nbBody .sh-link input').select();toast('Press Ctrl+C to copy the link')}return}
-    if(k==='linkoff'){const d=SH.nbs.get(nb);if(!a.classList.contains('armed')){a.classList.add('armed');a.textContent='Click again to turn the link off';return}if(d.linkKey)await FB.db.collection('invites').doc(d.linkKey).delete().catch(()=>{});await ref.update({linkKey:F().delete(),linkRole:F().delete()});toast('The invite link no longer works');return}
+    if(k==='linkoff'){if(!a.classList.contains('armed')){a.classList.add('armed');a.textContent='Click again to turn the link off';return}await shLinkOff(nb);toast('The invite link no longer works');return}
     if(k==='leave'){if(!a.classList.contains('armed')){a.classList.add('armed');a.textContent='Click again to leave';return}const me=shUid();await ref.collection('presence').doc(me).delete().catch(()=>{});await ref.update({['roles.'+me]:F().delete(),['people.'+me]:F().delete(),memberIds:F().arrayRemove(me)});closeNotebook();shDrop(nb);toast('You left the notebook');return}
     if(k==='delete'){if(!a.classList.contains('armed')){a.classList.add('armed');a.textContent='Delete it and all its notes for everyone? Click again';return}a.disabled=true;
-      const d=SH.nbs.get(nb);for(const col of['blocks','notes','presence']){const s=await ref.collection(col).get();await Promise.all(s.docs.map(x=>x.ref.delete()))}if(d.linkKey)await FB.db.collection('invites').doc(d.linkKey).delete().catch(()=>{});await ref.delete();closeNotebook();shDrop(nb);toast(`Deleted “${d.name}”`);return}
+      const d=SH.nbs.get(nb);for(const col of['blocks','notes','presence']){const s=await ref.collection(col).get();await Promise.all(s.docs.map(x=>x.ref.delete()))}if(d.linkKey)await FB.db.collection('invites').doc(d.linkKey).delete().catch(()=>{});await shLinkOff(nb).catch(e=>console.warn(e));await ref.delete();closeNotebook();shDrop(nb);toast(`Deleted “${d.name}”`);return}
     const kick=t.closest('[data-nbkick]');if(kick){if(!kick.classList.contains('armed')){kick.classList.add('armed');kick.textContent='Click again to remove';return}const u=kick.dataset.nbkick;await ref.update({['roles.'+u]:F().delete(),['people.'+u]:F().delete(),memberIds:F().arrayRemove(u)});toast('Removed from the notebook');return}
     const un=t.closest('[data-nbuninvite]');if(un){const em=un.dataset.nbuninvite;await ref.update({inviteEmails:F().arrayRemove(em),inviteEditors:F().arrayRemove(em)});return}
     const jk=t.closest('[data-nbjoinkey]');if(jk){jk.disabled=true;await shJoinLink(jk.dataset.nbjoinkey,jk.dataset.nbid,jk.dataset.role);return}
@@ -7623,6 +7640,13 @@ PRO.ent=v18get('bondline.ent',null);
 const PRO_BADGE='<span class="pro-b" aria-label="Pro">Pro</span>';
 function proUntil(e){e=e||PRO.ent;if(!e)return 0;return Math.max(+e.subUntil||0,+e.passUntil||0,+e.grantUntil||0)}
 function proActive(){return proUntil()>Date.now()}
+/* A subscription that Stripe hasn't ended yet can still charge the card, even when Pro is off (say, after a failed payment).
+   So the way to cancel depends on the subscription, never on whether Pro is on. */
+const subLive=(id,st)=>!!(id&&st&&!['cancelled','incomplete_expired'].includes(st));
+const subFailed=st=>st==='past_due'||st==='unpaid';
+function subManage(e,label){return e.portal?`<a class="btn small" href="${esc(e.portal)}" target="_blank" rel="noopener">${label}</a>`
+  :`<a class="btn small" href="mailto:bondlinenotes@gmail.com?subject=${encodeURIComponent('Bondline: manage my subscription')}">Email us to change or cancel</a>`}
+function subWarn(e,st,what){return`<div class="pro-status prev"><span class="pro-ok">!</span><div><b>${subFailed(st)?'Your last payment didn’t go through':'Your subscription is on hold'}</b><small>${what?what+(what==='Pro'?' is':' are')+' off for now, but your':'Your'} subscription hasn’t ended. Update your card to ${what?'turn '+(what==='Pro'?'it':'them')+' back on':'keep it going'}, or cancel so you aren’t charged again.</small></div>${subManage(e,'Manage subscription')}</div>`}
 function proOpen(){return !PRO_CFG.enforce||proActive()}
 function proSells(){return !!(PRO_CFG.checkout.monthly||PRO_CFG.checkout.semester)}
 function v18Date(t){return new Date(t).toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'})}
@@ -7865,15 +7889,16 @@ function openPro(why){closeMenus();proWhy=why||'';let sc=$('#proScrim');
   proRender();sc.hidden=false;document.body.classList.add('sk-lock');$('#proClose').focus();proRefresh();
 }
 function closePro(){const sc=$('#proScrim');if(sc)sc.hidden=true;document.body.classList.remove('sk-lock')}
-function proRender(){const B=$('#proBody');if(!B)return;const u=FB&&FB.user,act=proActive(),e=PRO.ent||{},sells=proSells(),wl=v18get('bondline.waitlist',null);
+function proRender(){const B=$('#proBody');if(!B)return;const u=FB&&FB.user,act=proActive(),e=PRO.ent||{},sells=proSells(),wl=v18get('bondline.waitlist',null),live=subLive(e.subId,e.subStatus);
   const why={icho:'The full IChO course is part of Bondline Pro.',cie:'The full Cambridge A Level course is part of Bondline Pro.',stpm:'The full STPM course is part of Bondline Pro.',ap:'The full AP Chemistry course is part of Bondline Pro.',ib:'The full IB Chemistry course is part of Bondline Pro.',jee:'The full JEE Main course is part of Bondline Pro.',neet:'The full NEET UG course is part of Bondline Pro.',exam:'Mock exams are part of Bondline Pro.',fix:'Weak-spot practice is part of Bondline Pro.',weak:'The full weak-spot ranking is part of Bondline Pro.'}[proWhy];
   let status='';
   if(act){const sub=+e.subUntil>Date.now(),cancelled=e.subStatus==='cancelled';
-    status=`<div class="pro-status"><span class="pro-ok">${ico('<path d="M5 12.5l4.2 4.2L19 7"/>')}</span><div><b>You have Bondline Pro</b><small>${sub?(cancelled?`Cancelled. Pro stays on until ${v18Date(+e.subUntil)}.`:e.subStatus==='trialing'?`Free trial. Your first payment is around ${v18Date(+e.subUntil-DAY)} unless you cancel before then.`:`Monthly plan, renews around ${v18Date(+e.subUntil-3*DAY)}.`):+e.passUntil>Date.now()?`Semester pass, runs until ${v18Date(+e.passUntil)}.`:`Until ${v18Date(proUntil())}.`}</small></div>${e.portal?`<a class="btn small" href="${esc(e.portal)}" target="_blank" rel="noopener">Manage subscription</a>`:''}</div>`}
+    status=`<div class="pro-status"><span class="pro-ok">${ico('<path d="M5 12.5l4.2 4.2L19 7"/>')}</span><div><b>You have Bondline Pro</b><small>${sub?(cancelled?`Cancelled. Pro stays on until ${v18Date(+e.subUntil)}.`:e.subStatus==='trialing'?`Free trial. Your first payment is around ${v18Date(+e.subUntil-DAY)} unless you cancel before then.`:subFailed(e.subStatus)?`Your last payment didn’t go through. Update your card by ${v18Date(+e.subUntil)} to keep Pro, or cancel.`:`Monthly plan, renews around ${v18Date(+e.subUntil-3*DAY)}.`):+e.passUntil>Date.now()?`Semester pass, runs until ${v18Date(+e.passUntil)}.`:`Until ${v18Date(proUntil())}.`}${!sub&&live?(subFailed(e.subStatus)?' Your monthly plan’s last payment didn’t go through.':' You also have a monthly plan.'):''}</small></div>${live||e.portal?subManage(e,'Manage subscription'):''}</div>`}
   else if(!PRO_CFG.enforce)status=`<div class="pro-status prev"><span class="pro-ok">${ico('<path d="M12 3.5l2.2 5.1 5.3.5-4 3.6 1.2 5.3L12 15.3 7.3 18l1.2-5.3-4-3.6 5.3-.5z"/>')}</span><div><b>Free while Pro is in preview</b><small>Every Pro feature is unlocked for everyone right now. ${sells?'You can still subscribe early to support Bondline.':'Join the list and we’ll email you before anything changes.'}</small></div></div>`;
   else if(why)status=`<p class="pro-why">${why}</p>`;
+  if(live&&!act)status=subWarn(e,e.subStatus,PRO_CFG.enforce?'Pro':'')+status;
   const plan=(k,name,price,per,sub,tag)=>`<div class="pro-plan${k==='semester'?' best':''}">${tag?`<span class="pro-tag">${tag}</span>`:''}<b class="pro-pn">${name}</b><div class="pro-pr">${proWas(k)}<b>${esc(price)}</b><span>${per}</span></div><small>${sub}</small>
-    ${act?'':sells&&PRO_CFG.checkout[k]?`<button class="btn${k==='semester'?' primary':''}" data-proact="buy:${k}">${u?(k==='monthly'&&PRO_CFG.trialDays&&!e.trialUsed&&!e.subId?`Start ${PRO_CFG.trialDays}-day free trial`:'Continue to checkout'):'Sign in to buy'}</button>`:`<button class="btn${k==='semester'?' primary':''}" data-proact="wait:${k}"${wl?' disabled':''}>${wl?'You’re on the list':'Notify me'}</button>`}</div>`;
+    ${act||(live&&k==='monthly')?'':sells&&PRO_CFG.checkout[k]?`<button class="btn${k==='semester'?' primary':''}" data-proact="buy:${k}">${u?(k==='monthly'&&PRO_CFG.trialDays&&!e.trialUsed&&!e.subId?`Start ${PRO_CFG.trialDays}-day free trial`:'Continue to checkout'):'Sign in to buy'}</button>`:`<button class="btn${k==='semester'?' primary':''}" data-proact="wait:${k}"${wl?' disabled':''}>${wl?'You’re on the list':'Notify me'}</button>`}</div>`;
   B.innerHTML=`${status}
    <ul class="pro-feats">${PRO_FEATS.map(([a,b])=>`<li>${ico('<path d="M5 12.5l4.2 4.2L19 7"/>')}<span><b>${a}</b>${b}</span></li>`).join('')}</ul>
    ${PRO_CFG.saleOn&&!act?`<p class="pro-sale"><b>${esc(PRO_CFG.saleText)}.</b> Every plan is half price. Subscribe monthly before then and you keep ${esc(PRO_CFG.price.monthly)} a month.</p>`:''}
@@ -11528,7 +11553,7 @@ CHANGELOG.unshift({v:'26',d:'10 November 2026',t:'Reaction guide and a Back butt
    Tutor-made quizzes, every kind of content as class work, per-question insights, worksheets with answer keys,
    live class quizzes, co-teachers, class notebooks, a teacher plan with class passes, class-only accounts
    for students without email, and quizzes marked on the server. */
-const TC={qz:new Map(),co:new Map(),tab:v18get('bondline.tc.tab','work'),ed:null,bank:null,run:null,cards:null,drill:null,live:null,play:null,
+const TC={qz:new Map(),co:new Map(),tcode:new Map(),tab:v18get('bondline.tc.tab','work'),ed:null,bank:null,run:null,cards:null,drill:null,live:null,play:null,
   req:undefined,pass:{},passUntil:0,passBy:'',fnOK:null,stu:null,ins:null,icache:new Map(),wsDlg:null,lpPin:'',lpName:''};
 const tcFV=()=>window.firebase.firestore.FieldValue;
 const tcMe=()=>FB.user&&FB.user.uid;
@@ -11658,9 +11683,11 @@ clJoin=async function(raw){const code=clNorm(raw),err=$('#clJoinErr');if(code.le
     const td=await FB.db.collection('teacherCodes').doc(code).get();if(!td.exists){if(err)err.textContent='No class has that code. Check it with your teacher.';return}
     if(tcAnon()){if(err)err.textContent='Co-teachers need a full Bondline account. Log out and sign in with your email.';return}
     const cid=td.data().cid,me=FB.user.uid;if(CL.own.has(cid)||TC.co.has(cid)){if(err)err.textContent='You already teach that class.';return}
-    await clRef(cid).update({teacherIds:tcFV().arrayUnion(me),['teacherNames.'+me]:shMe().n,lastJoin:'T'+code+':'+me});
+    // The code goes in joins/{my id}, where only I can read it. Students must never see it.
+    const pr=clRef(cid).collection('joins').doc(me);await pr.set({code});
+    await clRef(cid).update({teacherIds:tcFV().arrayUnion(me),['teacherNames.'+me]:shMe().n});pr.delete().catch(()=>{});
     CL.pendingCode='';try{sessionStorage.removeItem('bondline.classCode')}catch(e){}toast('You’re now a co-teacher of this class.');setTimeout(()=>clOpenClass(cid,true),500)}
-  catch(e){console.warn(e);if(err)err.textContent='Couldn’t join with that code. If you’re already a student in the class, leave it first.'}};
+  catch(e){console.warn(e);if(err)err.textContent='Couldn’t join with that code. It may have been replaced, so ask for the newest one. If you’re already a student in the class, leave it first.'}};
 const _clCreate=clCreate;clCreate=async function(name){if(tcAnon())return toast('Class-only accounts can’t make classes.');return _clCreate(name)};
 
 /* ---------- class page ---------- */
@@ -11980,8 +12007,8 @@ function tcPeopleTab(c){const own=tcIsOwner(c),people=tcPeople(c),asg=[...CL.asg
    ${people.length?`<div class="tc-ppl">${people.map(p=>{const done=asg.filter(a=>CL.res.get(a.id+'_'+p.u)).length;return`<div class="tc-pp"><span class="acct-av sm" aria-hidden="true">${esc((String(p.n).trim()[0]||'?').toUpperCase())}</span><span class="tc-ppn"><b>${esc(p.n)}</b><small>${p.e?esc(p.e):'Class-only account'}${p.at?' · joined '+esc(tcDate(p.at)):''}</small></span><span class="hm-muted">${done}/${asg.length} done</span><button class="linkbtn" data-clrm="${esc(p.u)}">Remove</button></div>`}).join('')}</div>`:'<p class="hm-muted">No students yet. Share the class code or invite link. Students without an email address (or under 13) can join with just a first name from the Classes page.</p>'}
    <div class="cl-sec-h"><h2 class="qz-h">Co-teachers</h2></div>
    ${co.length?`<div class="tc-ppl">${co.map(x=>`<div class="tc-pp"><span class="acct-av sm" aria-hidden="true">${esc((x.n.trim()[0]||'?').toUpperCase())}</span><span class="tc-ppn"><b>${esc(x.n)}</b><small>Can set work and see all results</small></span>${own?`<button class="linkbtn" data-t="corm" data-id="${esc(x.u)}">Remove</button>`:x.u===tcMe()?`<button class="linkbtn" data-t="coleave">Leave</button>`:''}</div>`).join('')}</div>`:'<p class="hm-muted">No co-teachers yet.</p>'}
-   ${own?(c.tcode?`<div class="cl-code tc-tcode"><div><span class="hm-kicker">Teacher code</span><b>${clFmt(c.tcode)}</b></div><button class="btn" data-t="copytcode">Copy code</button><button class="btn" data-t="copytlink">Copy link</button><span class="np-sp"></span><button class="linkbtn" data-t="newtcode">New code</button></div><p class="hm-muted">Give this to another teacher or a teaching assistant. Don’t give it to students: co-teachers can see every student’s results.</p>`
-     :`<button class="btn" data-t="newtcode">Invite a co-teacher</button><p class="hm-muted">Co-teachers can set work, see every result and manage students. Only you can delete the class.</p>`):''}`}
+   ${own?(tcCode(c)===undefined?'<p class="hm-muted">Checking for a teacher code…</p>':tcCode(c)===false?'<p class="hm-muted">Couldn’t load the teacher code. Check your connection, then open the class again.</p>':tcCode(c)?`<div class="cl-code tc-tcode"><div><span class="hm-kicker">Teacher code</span><b>${clFmt(tcCode(c))}</b></div><button class="btn" data-t="copytcode">Copy code</button><button class="btn" data-t="copytlink">Copy link</button><span class="np-sp"></span><button class="linkbtn" data-t="newtcode">New code</button></div><p class="hm-muted">Give this to another teacher or a teaching assistant. Don’t give it to students: co-teachers can see every student’s results.</p>`
+     :`${c.tcode?'<p class="hm-muted">This class’s earlier teacher code has been turned off to keep results safer. Make a new one if you still need it.</p>':''}<button class="btn" data-t="newtcode">Invite a co-teacher</button><p class="hm-muted">Co-teachers can set work, see every result and manage students. Only you can delete the class.</p>`):''}`}
 function tcSettingsTab(c){const own=tcIsOwner(c);
   return`<h2 class="qz-h">Class</h2><div class="tc-set"><button class="btn" data-cla="rename">Rename the class</button><button class="btn" data-t="wsjoin">Print a join slip</button></div>
    <div class="cl-danger">${own?`<button class="btn" data-cla="delclass">Delete class</button><p class="hm-muted">Deletes the class, its assignments and every result. Students keep their own notes.</p>`:`<button class="btn" data-t="coleave">Stop co-teaching this class</button>`}</div>`}
@@ -12257,14 +12284,20 @@ function tcOrd(n){const s=['th','st','nd','rd'],v=n%100;return n+(s[(v-20)%10]||
 function lpLeave(){const P=TC.play;if(P&&P.unsub)try{P.unsub()}catch(e){}TC.play=null;CL.view='list';clRender()}
 
 /* ---------- co-teachers ---------- */
-async function tcNewTcode(c){if(!tcIsOwner(c))return;const code=clCode();
-  try{if(c.tcode)await FB.db.collection('teacherCodes').doc(c.tcode).delete().catch(()=>{});await clRef(c.id).update({tcode:code});await FB.db.collection('teacherCodes').doc(code).set({cid:c.id,by:FB.user.uid,at:Date.now()});toast('Teacher code ready. Share it only with other teachers.')}
+// The code lives in private/teacher, which only the owner can read. TC.tcode holds the code, null (none) or false (couldn’t load).
+const tcCodeRef=id=>clRef(id).collection('private').doc('teacher');
+function tcCode(c){if(!TC.tcode.has(c.id)){TC.tcode.set(c.id,undefined);tcCodeRef(c.id).get().then(d=>d.exists?d.data().code:null,e=>{console.warn('teacher code',e);return false}).then(v=>{if(TC.tcode.has(c.id)&&TC.tcode.get(c.id)===undefined){TC.tcode.set(c.id,v);clRefresh()}})}return TC.tcode.get(c.id)}
+const _clLeaveView=clLeaveView;clLeaveView=function(q){TC.tcode.clear();return _clLeaveView(q)};
+async function tcNewTcode(c){if(!tcIsOwner(c))return;const code=clCode(),old=TC.tcode.get(c.id)||c.tcode;
+  try{const b=FB.db.batch();b.set(tcCodeRef(c.id),{code,at:Date.now()});b.set(FB.db.collection('teacherCodes').doc(code),{cid:c.id,by:FB.user.uid,at:Date.now()});if(c.tcode)b.update(clRef(c.id),{tcode:tcFV().delete()});await b.commit();
+    if(old)FB.db.collection('teacherCodes').doc(old).delete().catch(()=>{});TC.tcode.set(c.id,code);clRefresh();toast('Teacher code ready. Share it only with other teachers.')}
   catch(e){console.warn(e);toast('Couldn’t make a teacher code. Check that the latest database rules are published.')}}
 async function tcCoRemove(c,u){try{await clRef(c.id).update({teacherIds:tcFV().arrayRemove(u),['teacherNames.'+u]:tcFV().delete()});toast('Co-teacher removed.')}catch(e){console.warn(e);toast('Couldn’t remove the co-teacher.')}}
 async function tcCoLeave(c){const me=tcMe();try{await clRef(c.id).update({teacherIds:tcFV().arrayRemove(me),['teacherNames.'+me]:tcFV().delete()});TC.co.delete(c.id);clLeaveView();toast('You’ve stopped co-teaching that class.')}catch(e){console.warn(e);toast('Couldn’t leave the class.')}}
 
 // Deleting a class also removes its answer keys and co-teacher code.
-const _clDelete=clDelete;clDelete=async function(c){try{const s=await clRef(c.id).collection('keys').get();await Promise.all(s.docs.map(d=>d.ref.delete()));if(c.tcode)await FB.db.collection('teacherCodes').doc(c.tcode).delete().catch(()=>{})}catch(e){console.warn(e)}return _clDelete(c)};
+const _clDelete=clDelete;clDelete=async function(c){try{const s=await clRef(c.id).collection('keys').get();await Promise.all(s.docs.map(d=>d.ref.delete()));if(c.tcode)await FB.db.collection('teacherCodes').doc(c.tcode).delete().catch(()=>{})}catch(e){console.warn(e)}
+  try{const t=await tcCodeRef(c.id).get();if(t.exists){await FB.db.collection('teacherCodes').doc(t.data().code).delete().catch(()=>{});await tcCodeRef(c.id).delete()}}catch(e){console.warn(e)}return _clDelete(c)};
 /* ---------- class notebooks: shared notebooks linked to a class ---------- */
 function tcNbEntries(c){return(c.nbs||[]).map(x=>{const[id,r]=String(x).split(':');return{raw:x,id,role:r==='e'?'editor':'viewer'}})}
 function tcNbTab(c){const me=tcMe(),ents=tcNbEntries(c),linked=new Set(ents.map(e=>e.id));
@@ -12391,8 +12424,8 @@ function tcClick(e){const t=e.target;
     case'corm':if(!b.classList.contains('armed')){b.classList.add('armed');b.textContent='Click again';return}return tcCoRemove(c,id);
     case'coleave':if(!b.classList.contains('armed')){b.classList.add('armed');b.textContent='Click again to stop co-teaching';return}return tcCoLeave(c);
     case'newtcode':return tcNewTcode(c);
-    case'copytcode':navigator.clipboard&&navigator.clipboard.writeText(clFmt(c.tcode)).then(()=>toast('Teacher code copied.'),()=>toast(clFmt(c.tcode)));return;
-    case'copytlink':{const u=location.origin+'/?teach='+c.tcode;navigator.clipboard&&navigator.clipboard.writeText(u).then(()=>toast('Link copied.'),()=>toast(u));return}
+    case'copytcode':navigator.clipboard&&navigator.clipboard.writeText(clFmt(tcCode(c))).then(()=>toast('Teacher code copied.'),()=>toast(clFmt(tcCode(c))));return;
+    case'copytlink':{const u=location.origin+'/?teach='+tcCode(c);navigator.clipboard&&navigator.clipboard.writeText(u).then(()=>toast('Link copied.'),()=>toast(u));return}
     case'wsjoin':return tcJoinSlips(c);
     case'opennb':return shShowNb(id);
     case'nbsync':return tcNbSync(c,id,true);
@@ -13677,11 +13710,11 @@ CHANGELOG.unshift({v:'35',d:'20 November 2026',t:'Full syllabus checklists',item
   function openRedeem(code){rdState={code:code||rdState.code||'',done:null,busy:false,err:''};try{if(!rdState.code)rdState.code=sessionStorage.getItem('bondline.redeem')||''}catch(e){}rdRender();v44Open($('#rdScrim'))}
 
   // ----- Bondline Supporter -----
-  function spRender(){const sc=v44Scrim('spScrim','v44-m sp-m','Keep Bondline free for students','Bondline Supporter'),B=sc.querySelector('.wn-body'),u=FB&&FB.user,e=PRO.ent||{},on=supActive(),P=PRO_CFG.supporter;
+  function spRender(){const sc=v44Scrim('spScrim','v44-m sp-m','Keep Bondline free for students','Bondline Supporter'),B=sc.querySelector('.wn-body'),u=FB&&FB.user,e=PRO.ent||{},on=supActive(),live=subLive(e.supId,e.supStatus),P=PRO_CFG.supporter;
     const perks=[['A supporter heart','A small ♥ next to your name in Bondline.'],['Two supporter colour schemes','Aurora and Gold Leaf, in light and dark.'],['Every printable cheat sheet','All fourteen double-sided sheets, ready to print.'],['Our thanks','Your support pays for hosting and new features, and keeps notes, practice and the virtual lab free for everyone.']];
-    B.innerHTML=`${on?`<div class="pro-status"><span class="pro-ok sp-heart">♥</span><div><b>Thank you for supporting Bondline</b><small>${e.supStatus==='cancelled'?`Cancelled. Your perks stay on until ${v18Date(+e.supUntil)}.`:`Renews monthly. You can cancel any time.`}</small></div>${e.portal?`<a class="btn small" href="${esc(e.portal)}" target="_blank" rel="noopener">Manage</a>`:''}</div>`:`<p>Bondline is made by a small team in Malaysia, with no ads. If it helps you, you can chip in each month.</p>`}
+    B.innerHTML=`${on?`<div class="pro-status"><span class="pro-ok sp-heart">♥</span><div><b>Thank you for supporting Bondline</b><small>${e.supStatus==='cancelled'?`Cancelled. Your perks stay on until ${v18Date(+e.supUntil)}.`:subFailed(e.supStatus)?`Your last payment didn’t go through. Update your card by ${v18Date(+e.supUntil)} to keep your perks, or cancel.`:`Renews monthly. You can cancel any time.`}</small></div>${live||e.portal?subManage(e,'Manage'):''}</div>`:live?subWarn(e,e.supStatus,'Your supporter perks'):`<p>Bondline is made by a small team in Malaysia, with no ads. If it helps you, you can chip in each month.</p>`}
       <ul class="pro-feats">${perks.map(([a,b])=>`<li><span class="sp-li">♥</span><span><b>${a}</b>${b}</span></li>`).join('')}</ul>
-      ${on?'':`<div class="sp-buy"><div class="pro-pr"><b>${esc(P.price)}</b><span>per month</span></div><button class="btn primary" id="spGo">${u?'Become a supporter':'Sign in to support'}</button></div>`}
+      ${on||live?'':`<div class="sp-buy"><div class="pro-pr"><b>${esc(P.price)}</b><span>per month</span></div><button class="btn primary" id="spGo">${u?'Become a supporter':'Sign in to support'}</button></div>`}
       <p class="hm-muted">Supporting doesn’t include Bondline Pro; it’s a thank-you that keeps the free parts free. Cancel any time and your perks stay until the end of the month you paid for. Payments by Stripe. See the <a href="/terms/#supporter" target="_blank" rel="noopener">terms</a>.</p>`;
     const g=B.querySelector('#spGo');if(g)g.onclick=()=>{if(!u){v44Close(sc);return signInFirst('Sign in first, so your supporter perks are linked to your account.')}
       if(!P.checkout)return toast('Supporting opens soon. Thank you!');v29Checkout({plan:'supporter',uid:u.uid,email:u.email||''},g)}}
