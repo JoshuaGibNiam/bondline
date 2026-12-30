@@ -1,4 +1,4 @@
-# Bondline: chemistry notebook (version 1.55)
+# Bondline: chemistry notebook (version 1.56)
 
 An installable web app for organic chemistry:
 
@@ -23,6 +23,16 @@ Version 12 needs **new Firestore security rules** for shared notebooks and your 
 To check the rules, use the **Rules Playground** button on the Rules page:
 - Signed in as any user, a `get` of `/users/<that user's id>/notes/test` is **allowed**, and of `/users/someone-else/notes/test` is **denied**.
 - A `create` of `/notebooks/abc` is **allowed** when the data has `owner` and `memberIds` set to your own id, and **denied** when `owner` is someone else.
+
+## New in version 1.56: the "What Pro does" cards
+
+Service worker version is `bondline-v56-1`. No Firebase, Netlify or Stripe steps.
+
+- Five short cards (`PI` in `app.js`, `.pi-` in `extras.css`): full papers, the examiner, weak topics, practical exams, every unit. Prices and the trial come from `pro-config.js`.
+- **When it opens by itself:** at most once, on Home, six seconds after nothing else is open. On the free plan that is after 15 answers over at least 2 days (`piDue`). With Pro it is the first visit with Pro on, and each card has a button that opens the feature.
+- **Opening it any time:** the link in the Bondline Pro window, the command palette, or `/?app&pro=tour`.
+- Usage statistics count it as `protour`, and presses on "See plans" as `protour-plans`.
+- **Fix:** the Pro window in the app now mentions the free trial. `trialDays` was set in `pro-config.js` but never reached the app.
 
 ## New in version 1.55: free and Pro versions of the marker and the sketch reader
 
