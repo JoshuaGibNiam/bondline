@@ -103,6 +103,28 @@ for (const pro of [false, true]) test(`the drawing page uses the ${pro ? 'Pro' :
   await p.locator('.dw-out h2', { hasText: /propane/i }).waitFor({ timeout: 8000 });
   assert.equal(await p.evaluate(() => window.wasQuick), !pro); assert.equal(await p.locator('.dw-out a[href*=pricing]').count(), pro ? 0 : 1);
 });
+const day = n => { const d = new Date(Date.now() - n * 864e5); return [d.getFullYear(), d.getMonth() + 1, d.getDate()].map(x => String(x).padStart(2, '0')).join('-'); };
+const learner = (p, o = {}) => p.addInitScript(o => { if (sessionStorage.i) return; sessionStorage.i = 1; localStorage.setItem('bondline.welcomed', '1'); for (const k in o) localStorage.setItem(k, JSON.stringify(o[k])); },
+  { 'bondline.updSeen': 53, 'bondline.daylog': { [day(1)]: { n: 9, ok: 5 }, [day(0)]: { n: 9, ok: 5 } }, ...o });
+const CARDS = '#piScrim:not([hidden])';
+test('the Pro cards open once for someone who uses the app, and lead to the plans', 'phone', async p => {
+  await learner(p); await p.goto(BASE + '/?app'); await p.locator(CARDS).waitFor({ timeout: 25000 });
+  for (let k = 0; k < 4; k++) await p.locator('#piFoot .primary').click();
+  const trial = await p.evaluate(() => `${window.BONDLINE_PRO.trialDays} days free, then ${window.BONDLINE_PRO.price.monthly} a month`);
+  assert.match(await p.locator('.pi-price').textContent(), new RegExp(trial.replace('$', '\\$')));
+  await p.locator('#piFoot .primary').click(); await p.locator('#proScrim:not([hidden]) .pro-plans').waitFor();
+  assert.equal(await p.locator(CARDS).count(), 0);
+  await p.reload(); await p.waitForTimeout(8000); assert.equal(await p.locator(CARDS).count(), 0);
+});
+test('the Pro cards stay away from new people and from lessons', 'phone', async p => {
+  await learner(p, { 'bondline.daylog': {} }); await p.goto(BASE + '/?app'); await p.waitForTimeout(8000); assert.equal(await p.locator(CARDS).count(), 0);
+  await p.evaluate(d => localStorage.setItem('bondline.daylog', JSON.stringify(d)), { [day(1)]: { n: 20, ok: 9 }, [day(0)]: { n: 9, ok: 5 } });
+  await p.goto(BASE + UNIT); await p.waitForTimeout(8000); assert.equal(await p.locator(CARDS).count(), 0);
+});
+test('with Pro, each card opens its feature', 'desktop', async p => {
+  await learner(p, { 'bondline.ent': { passUntil: Date.now() + 864e5 } }); await p.goto(BASE + '/?app&pro=tour');
+  await p.locator(CARDS + ' [data-pi=go]').click(); await p.locator('#ppScrim:not([hidden])').waitFor(); assert.equal(await p.locator(CARDS).count(), 0);
+});
 test('the Back button on Bondle goes back', 'desktop', async p => {
   await p.goto(BASE + '/guides/'); await p.evaluate(() => { location.href = '/bondle/'; }); await p.waitForURL('**/bondle/');
   await p.locator('#help[open] .dlg-x button').click(); // first-time visitors get the rules, which cover the button

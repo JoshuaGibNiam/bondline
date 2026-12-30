@@ -7614,7 +7614,7 @@ function v17AfterBoot(){syncAcctBtn();syncPractice();
 
 /* ---------- v18: Progress (weak spots), mock exams, Bondline Pro ---------- */
 const V18_Q=new URLSearchParams(location.search);
-const PRO_CFG=(()=>{const c=window.BONDLINE_PRO||{};return{enforce:!!c.enforce,checkout:Object.assign({monthly:'',semester:''},c.checkout||{}),price:Object.assign({monthly:'US$4',semester:'US$19'},c.price||{}),was:c.was||{},saleOn:!!c.saleOn,saleText:c.saleText||'',passDays:c.passDays||150}})();
+const PRO_CFG=(()=>{const c=window.BONDLINE_PRO||{};return{enforce:!!c.enforce,checkout:Object.assign({monthly:'',semester:''},c.checkout||{}),price:Object.assign({monthly:'US$4',semester:'US$19'},c.price||{}),was:c.was||{},saleOn:!!c.saleOn,saleText:c.saleText||'',passDays:c.passDays||150,trialDays:+c.trialDays||0}})();
 function proWas(k){return PRO_CFG.saleOn&&PRO_CFG.was[k]?`<s class="pro-was" aria-label="was ${esc(PRO_CFG.was[k])}">${esc(PRO_CFG.was[k])}</s>`:''}
 const PRO={ent:null,uid:null,poll:null};
 function v18get(k,d){try{const v=JSON.parse(localStorage.getItem(k)||'null');return v==null?d:v}catch(e){return d}}
@@ -14383,6 +14383,69 @@ function coHold(f,course){const L=window.BL_LATE;if(!L||L.done)return f();const 
   lateDo(()=>{if(n===coHeld&&(App.mode===m||course&&App.mode==='course'))f()})}
 {const _u=coUnit,_s=coStart,_q=coSQRun,_h=coHome,_p=coPick;coUnit=id=>coHold(()=>_u(id),true);coStart=cfg=>coHold(()=>_s(cfg),true);coSQRun=k=>coHold(()=>_q(k),true);
   coHome=function(){coHeld++;return _h.apply(this,arguments)};coPick=function(){coHeld++;return _p.apply(this,arguments)}}
+
+/* ---------- v1.56: "What Pro does", five short cards ----------
+   Opens by itself once, on Home, in a quiet moment (nothing else open), and never during a lesson, quiz or note:
+   - on the free plan, after 15 answers over at least 2 days, so nobody meets it before they've used the app;
+   - with Pro, the first time it's on, where each card has a button that opens the feature.
+   Any way of closing it counts as seen. It can always be reopened from the Pro window, the command palette or /?app&pro=tour. */
+const PI={i:0,shown:false,t:0,back:null,wait:6000};
+const PI_KEY=()=>proActive()?'bondline.proIntroPro':'bondline.proIntro';
+const PI_CARDS=[
+ {t:'Sit the whole paper, against the clock',b:()=>'Full papers in your exam’s own format and timing, for A Level, STPM, AP, IB, JEE and NEET. You get your mark and, for A Level, AP and IB, an estimated grade.',go:['Pick a paper',()=>ppOpen()],
+  v:()=>`<div class="pi-paper"><div class="pi-row"><b>Full paper</b><span class="pi-clock">1:14:32</span></div>${[92,74,84].map((w,k)=>`<div class="pi-q"><i>${k+1}</i><span style="width:${w}%"></span></div>`).join('')}<div class="pi-row pi-foot"><span>Estimated grade</span><b class="pi-grade">B</b></div></div>`},
+ {t:'Answers marked on what you mean',b:()=>'Free marking looks for key words. The Pro examiner also understands your own wording and spelling slips. It’s in beta, so check its ticks and change any that are wrong.',go:['Try a written question',()=>{setMode('course');coHome()}],
+  v:()=>`<div class="pi-ans"><small>Why does ice float on water?</small><p>“The molecules are more spread out in ice, so its density is smaller.”</p><ul><li>${ico('<path d="M5 12.5l4.2 4.2L19 7"/>')}Open lattice in ice</li><li>${ico('<path d="M5 12.5l4.2 4.2L19 7"/>')}Less dense than liquid water</li></ul></div>`},
+ {t:'See what to fix first',b:()=>'The free plan shows your weakest topic. Pro ranks all of them and builds practice from the questions you got wrong.',go:['See my topics',()=>setMode('progress')],
+  v:()=>`<div class="pi-bars">${[['Esters',38,'bad'],['NMR',54,'mid'],['Alkenes',71,'mid'],['Alcohols',90,'ok']].map(([n,p,c])=>`<div class="pi-bar ${c}"><span>${n}</span><i><b style="width:${p}%"></b></i><em>${p}%</em></div>`).join('')}</div>`},
+ {t:'Practise the practical at home',b:()=>'Read the burette, fill in your own table and find the unknown salts, in the style of A Level Paper 3 and 5, STPM, CBSE and IB. The lab’s 20 extra instruments open too.',go:['Open practical exams',()=>{location.href='/practical/'}],
+  v:()=>`<div class="pi-lab"><svg viewBox="0 0 120 150" aria-hidden="true"><path class="g" d="M38 4v142M82 4v142"/><path class="l" d="M40 65.7q20 12 40 0v80H40z"/>${[...Array(11)].map((_,k)=>`<path class="g" d="M${k%5?64:52} ${15+k*12.6}H82"/>`).join('')}<text x="90" y="19">24</text><text x="90" y="145">25</text></svg><div><small>Final reading</small><span class="pi-read">24.45<i></i></span><small>cm³</small></div></div>`},
+ {t:'Open every unit',b:()=>{const c=piCourse();return`The first 3 units of every course are free. Pro opens the rest, with every question${c?`: all ${c.units.length} units of ${esc(c.name)}`:''}.`},go:['Go to my course',()=>{setMode('course');coHome()}],last:true,
+  v:()=>`<div class="pi-units">${Array.from({length:Math.min(40,(piCourse()||{units:{length:37}}).units.length)},(_,k)=>`<i class="${k<3?'free':''}">${k+1}</i>`).join('')}</div>`}];
+function piCourse(){return COURSES[CO.c||v18get('bondline.course','')]||null}
+function piPrice(){const e=PRO.ent||{},p=esc(PRO_CFG.price.monthly);
+  if(proActive())return'<p class="pi-price"><b>You have Bondline Pro.</b> All of this is on now.</p>';
+  if(!PRO_CFG.enforce)return'<p class="pi-price"><b>Free while Pro is in preview.</b></p>';
+  if(!PRO_CFG.checkout.monthly)return'';
+  const trial=PRO_CFG.trialDays&&!e.trialUsed&&!e.subId;
+  return`<p class="pi-price"><b>${trial?`${PRO_CFG.trialDays} days free, then ${p} a month`:`${p} a month`}</b> until you cancel.${trial?' You need a card to start the trial.':''} There are one-off passes too. If you’re under 18, ask a parent first.</p>`}
+function openProIntro(i){closeMenus();closePro();let sc=$('#piScrim');
+  if(!sc){sc=document.createElement('div');sc.id='piScrim';sc.className='scrim v17-scrim';sc.hidden=true;
+    sc.innerHTML=`<div class="wn pi-m" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="piTitle"><header class="pi-h"><span class="hm-kicker" id="piStep"></span><button class="sf-b" data-pi="close" aria-label="Close"><svg viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></header><div class="pi-body" id="piBody" aria-live="polite"></div><footer class="pi-f" id="piFoot"></footer></div>`;
+    document.body.appendChild(sc);
+    sc.addEventListener('click',e=>{if(e.target===sc)return closeProIntro();const b=e.target.closest('[data-pi]');if(b)piAct(b.dataset.pi)});
+    sc.addEventListener('keydown',e=>{
+      if(e.key==='Escape'){e.stopPropagation();return closeProIntro()}
+      if(e.key==='ArrowRight'&&PI.i<PI_CARDS.length-1)return piAct('next');if(e.key==='ArrowLeft'&&PI.i)return piAct('back');
+      if(e.key==='Tab'){const f=[...sc.querySelectorAll('button')],a=document.activeElement;if(e.shiftKey&&!f.slice(1).includes(a)){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&a===f[f.length-1]){e.preventDefault();f[0].focus()}}});
+    let x0=null;sc.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
+    sc.addEventListener('touchend',e=>{if(x0==null)return;const d=e.changedTouches[0].clientX-x0;x0=null;if(d<-50&&PI.i<PI_CARDS.length-1)piAct('next');else if(d>50&&PI.i)piAct('back')})}
+  if(sc.hidden)PI.back=document.activeElement;
+  PI.shown=true;PI.i=i||0;v18set(PI_KEY(),Date.now());sc.hidden=false;document.body.classList.add('sk-lock');piRender();act22feat('protour')}
+function closeProIntro(){const sc=$('#piScrim');if(!sc||sc.hidden)return;sc.hidden=true;document.body.classList.remove('sk-lock');if(PI.back&&PI.back.isConnected)PI.back.focus({preventScroll:true})}
+function piRender(f){const c=PI_CARDS[PI.i],n=PI_CARDS.length,pro=proOpen(),last=PI.i===n-1;
+  $('#piStep').textContent=`${pro?'Your':'Bondline'} Pro · ${PI.i+1} of ${n}`;
+  $('#piBody').innerHTML=`<div class="pi-v" aria-hidden="true">${c.v()}</div><h2 id="piTitle">${c.t}</h2><p>${c.b()}</p>${pro?`<button class="linkbtn pi-go" data-pi="go">${c.go[0]}</button>`:''}${last?piPrice():''}`;
+  $('#piFoot').innerHTML=`<button class="btn" data-pi="${PI.i?'back':'close'}">${PI.i?'Back':'Not now'}</button><span class="pi-dots" aria-hidden="true">${PI_CARDS.map((_,k)=>`<i class="${k===PI.i?'on':''}"></i>`).join('')}</span><button class="btn primary" data-pi="${last?(pro?'close':'plans'):'next'}">${last?(pro?'Done':'See plans'):'Next'}</button>`;
+  (f?$('#piFoot .primary'):$('#piScrim .pi-m')).focus({preventScroll:true})}
+function piAct(a){
+  if(a==='close')return closeProIntro();
+  if(a==='next'||a==='back'){PI.i=Math.max(0,Math.min(PI_CARDS.length-1,PI.i+(a==='next'?1:-1)));return piRender(true)}
+  if(a==='go'){const f=PI_CARDS[PI.i].go[1];closeProIntro();return f()}
+  if(a==='plans'){act22feat('protour-plans');closeProIntro();openPro()}}
+function piDue(){if(PI.shown||!PRO_CFG.enforce||v18get(PI_KEY(),null))return false;if(proActive())return true;
+  if(!proSells())return false;const L=Object.values(v18get('bondline.daylog',{})).filter(d=>d&&d.n);return L.length>=2&&L.reduce((s,d)=>s+d.n,0)>=15}
+function piMaybe(){clearTimeout(PI.t);if(App.mode!=='home'||!piDue())return;PI.t=setTimeout(()=>{if(App.mode!=='home'||!piDue())return;if(annUp()||msgBusy()||document.hidden)return piMaybe();openProIntro()},PI.wait)}
+{const _sm=setMode;setMode=function(){const r=_sm.apply(this,arguments);piMaybe();return r}}
+{const _hm=heard22maybe;heard22maybe=function(){if(!PI.shown)return _hm.apply(this,arguments)}}
+{const _hs=heard22show;heard22show=function(){if(!PI.shown)return _hs.apply(this,arguments)}}
+{const _pr=proRender;proRender=function(){_pr();const f=$('#proBody .pro-feats');if(f&&!$('#proBody [data-pitour]'))f.insertAdjacentHTML('beforebegin','<button class="linkbtn pi-open" data-pitour>See what Pro does in 5 short cards</button>')}}
+document.addEventListener('click',e=>{if(e.target.closest('[data-pitour]'))openProIntro()});
+{const _ci=cmdItems;cmdItems=function(){const I=_ci();I.push({label:'See what Pro does',kind:'Help',fn:()=>openProIntro(),kw:'pro features tour walkthrough upgrade paid introduction'});return I}}
+{const _a=v27AfterBoot;v27AfterBoot=function(){_a();if(V18_Q.get('pro')==='tour'){if(!$('#hello').hidden)closeHello();openProIntro();history.replaceState(null,'',location.pathname+'?app')}else piMaybe()}}
+CHANGELOG.unshift({v:'56',n:'1.56',d:'30 December 2026',t:'See what Pro does',items:[
+  ['Five short cards','A quick look at full papers, the examiner, weak topics, practical exams and the full courses. If you have Pro, each card has a button that takes you there.'],
+  ['Shown once','It opens by itself one time at most, never during a lesson or quiz. To see it again, open Bondline Pro from the account menu.']]});
 
 /* Phones: the bottom bar is the only way between sections. The side panel is just the list for this section, named after it. */
 {const b=$('#openSide'),t=$('#pnTitle'),name=()=>{const n=t.textContent.trim()||'Menu';if(b.lastChild.textContent!==n){[...b.childNodes].forEach(x=>{if(x.nodeType===3)x.remove()});b.append(n)}};
